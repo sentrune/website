@@ -15,3 +15,106 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Sentrune website conventions
+
+### Product truth (non-negotiable)
+
+- Sentrune is an **AI infrastructure engineer for Linux servers**:
+  detect → evidence → investigate → propose → approve → execute → verify.
+- Names: **Manager** (control plane: identity, policy, approvals, audit),
+  **Frontier** (authenticated tunnel broker; outbound-only), **Edge** (Go agent
+  on customer-owned Linux hosts).
+- Current maturity: **P13 AI investigation and P14 governed remediation are
+  validated on staging.** P15 onboarding and autonomous monitoring are in
+  development. Public registration, customer-admin flows, commercial billing
+  and BYO/portable AI workers are not launched.
+- Never invent: prices, launch dates, customer logos, testimonials, production
+  deployments, uptime/SLA commitments, SOC 2 / ISO 27001 / other certifications,
+  automatic rollback, or fully unsupervised remediation.
+- A model recommendation is never authorization to act. Keep observations,
+  hypotheses and human authorization visually and verbally separate.
+- The incident demo is **synthetic**. Keep visible labels such as
+  "Illustrative example · synthetic data". If real screenshots are added later,
+  label them as product screenshots and do not present them as live telemetry.
+- No official domain, support address, docs URL or console URL has been
+  established. These come from `NEXT_PUBLIC_*` values; never hardcode a
+  made-up destination.
+
+### Stack and build
+
+- Next.js App Router + React 19 + TypeScript strict + Tailwind CSS v4, pnpm only.
+- Static export: `output: "export"`, `trailingSlash: true`; build output is `out/`.
+  Route handlers (`sitemap.ts`, `robots.ts`) must set `export const dynamic = "force-static"`.
+- No server runtime, CMS, second frontend framework, or experimental caching /
+  React Compiler for this site. Read the bundled Next 16 docs before using a new
+  API: `node_modules/next/dist/docs/`.
+- Images must be static-export compatible. The OG image is `public/og.png`.
+- Fonts: Instrument Sans (display/body) and JetBrains Mono (technical labels),
+  loaded through `next/font/google`.
+
+### Design system
+
+- All colour, type, spacing, radius, shadow and motion tokens live in
+  `src/styles/tokens.css`; base/type utilities live in `src/app/globals.css`.
+  Use semantic utilities (`bg-base`, `text-ink-2`, `border-line`, `text-accent`)
+  rather than raw hex values.
+- One controlled accent: cyan-teal. Operational colours are `ok`, `warn`, `crit`,
+  `info` and are reserved for status.
+- Use the real Sentrune rune mark (monochrome accent), not a new logo.
+- Layout primitives: `Container`, `Section`, `SectionHeading`, `PageHero`,
+  `Button`, `Badge`, `Card`, `FinalCTA`.
+- Reuse `WorkflowStepper`, `IncidentConsole`, `InfrastructureTopology`,
+  `AuthorizationEnvelope` and `MaturityPanel`; do not fork copies.
+- Maximum content width 1200px, 64px header, 13px card radius. Do not turn every
+  block into a rounded card.
+- Content lives in `src/content/*`; site/nav metadata in `src/config/*`.
+  Keep page-specific prose in page files, shared data in content modules.
+
+### Client JS and motion
+
+- Default to Server Components. Client components are limited to navigation,
+  the mobile menu and the workflow stepper unless a new interaction requires it.
+- CSS-first motion. The only site-wide entrance is the hero's `animate-rise`.
+  No scroll-reveal animations. Use Motion for React only if a stateful
+  demonstration genuinely needs it.
+- Respect `prefers-reduced-motion`; animate transform/opacity, never
+  `transition: all`.
+
+### Accessibility and quality
+
+- Semantic HTML, one `<h1>` per page, visible `:focus-visible` outlines, labelled
+  icon buttons, decorative icons `aria-hidden`, keyboard-operable menus/tabs.
+- No horizontal overflow at 390/768/1440/1920. Use `min-w-0` on flex/grid
+  children that hold long technical strings.
+- Text contrast must pass WCAG AA in both dark and light bands. The light band
+  overrides tokens via `[data-tone="light"]`; check tinted surfaces, not just the
+  page background.
+- Keep technical labels legible; do not go below 9px for meaningful text.
+
+### Verification before calling work done
+
+```bash
+pnpm lint
+pnpm build          # must produce out/ without errors
+```
+
+- Use external Playwright + Chromium (already on the machine) for screenshots at
+  390, 768, 1440 and 1920; do not add them to project dependencies.
+- Check: overflow (`scrollWidth === clientWidth`), console errors, keyboard tab
+  order, mobile menu + Escape, workflow tab arrow keys, FAQ `<details>`, reduced
+  motion, canonical/OG tags, internal links.
+- Run Lighthouse against a static server with production cache headers; report
+  measured scores, not expectations. Last homepage run: 90 performance,
+  100 accessibility, 100 best practices, 100 SEO (mobile, throttled).
+
+### Boundaries
+
+- This is the public marketing website repository:
+  `github.com/sentrune/website`. Do not add product control-plane, Edge agent or
+  customer console code here.
+- Do not modify any separate Sentrune product repository from this project.
+  Reading product material for factual copy is allowed when access exists;
+  writing is not.
+- Do not deploy, publish, push or open PRs without explicit owner authorization.
+

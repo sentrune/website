@@ -1,0 +1,165 @@
+# Sentrune Design System
+
+This is the implemented design system for the Sentrune marketing site. It
+describes what exists in code, not an aspirational style guide. Tokens live in
+`src/styles/tokens.css`; base styles and type utilities live in
+`src/app/globals.css`.
+
+## 1. Identity
+
+**Positioning:** an AI infrastructure engineer for Linux servers that detects
+failures, investigates probable causes with AI and helps teams execute approved,
+evidence-grounded remediation with independent recovery verification.
+
+**Visual direction:** premium technical editorial. Deep graphite surfaces,
+restrained cyan-teal accent, Instrument Sans display typography, JetBrains Mono
+for evidence and infrastructure metadata. One light "paper" band is used to
+separate observed facts, hypotheses and authorization. The Sentrune rune is the
+only decorative brand motif.
+
+**Quality references:** Linear (precision, type), Vercel (editorial hierarchy),
+incident.io and Sentry (authentic operational storytelling). These are references,
+not templates.
+
+## 2. Colour tokens
+
+Semantic tokens only. Components never use raw hex values.
+
+### Dark (default)
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--base` | `#0a0e0d` | Page background |
+| `--base-raised` | `#0d1211` | Header/footer bands |
+| `--panel` | `#111716` | Primary surfaces |
+| `--panel-2` | `#161d1b` | Secondary surfaces / hover |
+| `--panel-3` | `#1b2421` | Deep fills |
+| `--line` | `rgb(233 243 240 / .08)` | Hairlines |
+| `--line-strong` | `rgb(233 243 240 / .15)` | Controls, stronger dividers |
+| `--ink` | `#eef4f1` | Primary text |
+| `--ink-2` | `#a8b3b0` | Body / secondary text |
+| `--ink-3` | `#7c8784` | Metadata (passes AA down to 9px) |
+| `--accent` | `#5ce0c3` | Brand accent, focus, active |
+| `--accent-ink` | `#05211b` | Text on accent |
+| `--ok` | `#4ed49a` | Verified / healthy |
+| `--warn` | `#eabf62` | Hypothesis / attention |
+| `--crit` | `#f27961` | Failure / service down |
+| `--info` | `#7fa8ff` | Observed facts |
+
+### Light band (`[data-tone="light"]`)
+
+`Section tone="light"` swaps the same semantic tokens to a paper palette
+(`--base #f2f4ee`, `--panel #fbfcf8`, `--ink #101915`). The accent darkens to
+`#0a6554`, warn to `#7d560a`, ok to `#0f6b46`, and muted text to `#5c6863` so
+text passes AA on tinted panels, not just the page background.
+
+**Rule:** brand accent is scarce. Status colours appear only on status. Do not
+add random accent hues, gradient text or glow orbs.
+
+## 3. Typography
+
+- **Display/body:** Instrument Sans (variable, self-hosted via `next/font`).
+- **Technical:** JetBrains Mono (variable), used for evidence, logs, identifiers,
+  eyebrow labels and availability chips. Never for long prose.
+
+| Class | Size | Use |
+| --- | --- | --- |
+| `.type-display` | `clamp(2.75rem, 5.6vw, 4.75rem)`, 1.0 line-height, -0.045em | Homepage hero |
+| `.type-page` | `clamp(2.5rem, 5vw, 4.1rem)` | Page hero `<h1>` |
+| `.type-section` | `clamp(1.9rem, 3.6vw, 3rem)` | Section `<h2>` |
+| `.type-subsection` | `clamp(1.35rem, 2.2vw, 1.7rem)` | Sub-sections, stage titles |
+| `.type-card` | `1.0625rem` / 560 | Card and row titles |
+| `.lead` | `clamp(1.0625rem, 1.45vw, 1.25rem)` | Section intros |
+| `.copy` | `0.9375rem` / 1.65 | Body copy |
+| `.eyebrow` | mono, 11px, uppercase, 0.16em | Section labels |
+| `.mono-label` | mono, 11px, uppercase, 0.08em | Field labels |
+| `.technical` | mono, 12px | Technical snippets |
+
+Headings use `text-wrap: balance`; paragraphs use `text-pretty`. Numerals in
+comparisons use `tabular-nums`.
+
+## 4. Layout
+
+- Content width: `--container: 1200px`.
+- Gutters: `clamp(1.25rem, 4vw, 2rem)`.
+- Section spacing: `clamp(4.5rem, 9vw, 8rem)`; tight variant
+  `clamp(3rem, 6vw, 5rem)`.
+- Header: 64px, sticky, `bg-base/95` + backdrop blur.
+- Radii: 6px (chips), 9px (controls), 13px (panels), 18px (rare large panels).
+- Shadows: one inset hairline + a single deep drop shadow, never stacked glows.
+- Breakpoints follow Tailwind defaults; primary layouts switch at `lg` (1024px).
+
+## 5. Component interfaces
+
+| Component | File | Interface |
+| --- | --- | --- |
+| `Container` | `components/ui/Container.tsx` | `children`, `className`, `narrow` |
+| `Section` | `components/ui/Section.tsx` | `id`, `tone: dark \| light`, `size`, `className` |
+| `SectionHeading` | `components/ui/SectionHeading.tsx` | `eyebrow`, `title`, `description`, `id`, `align` |
+| `PageHero` | `components/sections/PageHero.tsx` | `eyebrow`, `title`, `description`, `actions`, `aside`, `meta` |
+| `Button` | `components/ui/Button.tsx` | link: `href`, `external`, `onClick`; action: `type`, `disabled`, `onClick`; `variant: primary \| secondary \| ghost`, `size` |
+| `Badge` | `components/ui/Badge.tsx` | `tone: neutral \| accent \| ok \| warn \| crit \| info \| outline`, `dot` |
+| `FinalCTA` | `components/sections/FinalCTA.tsx` | `eyebrow`, `title`, `description`, `secondaryHref`, `secondaryLabel` |
+| `MaturityPanel` | `components/sections/MaturityPanel.tsx` | no props; honest rollout status |
+| `WorkflowStepper` | `components/product/WorkflowStepper.tsx` | no props; 7 client-side tabs driven by `content/workflow.ts` |
+| `IncidentConsole` | `components/product/IncidentConsole.tsx` | no props; synthetic incident figure |
+| `InfrastructureTopology` | `components/product/InfrastructureTopology.tsx` | no props; Manager/Frontier/Edge connection model |
+| `AuthorizationEnvelope` | `components/product/AuthorizationEnvelope.tsx` | `compact`; signed approval record |
+
+All page heroes use `PageHero`. All section headings use `SectionHeading`. No
+page re-implements the header, footer, button or section spacing.
+
+## 6. Motion
+
+- Durations: 140ms fast interactions, 220ms state changes, 420ms hero entrance.
+- Easing: `cubic-bezier(0.22, 1, 0.36, 1)`.
+- Only the hero uses a coordinated entrance (`animate-rise` + delays).
+- Workflow steps cross-fade with `animate-fade`; a status dot pulses.
+- No scroll-triggered reveals, parallax, autoplay or `transition: all`.
+- `prefers-reduced-motion` disables entrance, pulse, smooth scroll and transitions.
+
+## 7. Truth and status language
+
+Three evidence labels are used consistently:
+
+- **Observed** (info/blue): probe output with a command and timestamp.
+- **Inferred** (warn/amber): a model hypothesis with confidence and rejected
+  alternatives.
+- **Authorized** (accent/teal): a signed human decision for one action/window.
+- **Verified** (ok/green): fresh evidence of recovery.
+
+Availability taxonomy:
+
+- `Pilot` — available in scoped pilot workspaces.
+- `Staging validated` — validated on staging; limited availability.
+- `In development` — P15 onboarding and autonomous monitoring.
+- `Planned` — not available today; not part of current entitlements.
+
+Synthetic demo data is always visibly labelled. Real screenshots, if supplied
+later, should replace the demo content without inheriting the "synthetic" label.
+
+## 8. Accessibility
+
+- WCAG AA text contrast in dark and light bands (verified with Lighthouse).
+- Every interactive element has a visible `:focus-visible` outline.
+- Mobile menu: labelled toggle, `aria-expanded`/`aria-controls`, Escape closes
+  and returns focus, click-outside closes, links close the panel.
+- Workflow tabs: roving tabindex, Arrow/Home/End support, `aria-live` stage
+  announcement.
+- FAQ uses native `<details>/<summary>`.
+- Icons are `aria-hidden`; icon-only buttons have `aria-label`.
+- No horizontal overflow at 390/768/1440/1920.
+
+## 9. Measured QA (2026-12-04)
+
+Static export served with production cache headers, Lighthouse mobile defaults
+(throttled):
+
+- Homepage: **Performance 90 · Accessibility 100 · Best Practices 100 · SEO 100**
+- CLS 0.0; LCP ~2.7s; TBT ~360ms on a 4× throttled mobile profile.
+- All routes built to `out/`; ESLint clean; TypeScript strict passes.
+- Playwright checks: no console errors, no overflow at four widths, keyboard
+  menu/tabs and reduced-motion validated.
+
+Re-measure after meaningful visual or dependency changes; do not quote stale
+numbers.

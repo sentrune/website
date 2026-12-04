@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sentrune — marketing website
 
-## Getting Started
+A prelaunch marketing site for **Sentrune**, an AI infrastructure engineer for
+Linux servers. It explains the loop:
 
-First, run the development server:
+**detect → evidence → investigate → propose → approve → execute → verify**
+
+Public repository: [github.com/sentrune/website](https://github.com/sentrune/website).
+This repository contains the marketing website only. It is not the Sentrune Go
+backend or the customer console, and it does not call either.
+
+## Status
+
+- P13 AI investigation and P14 governed remediation are **validated on staging**.
+- P15 onboarding and autonomous monitoring are **in development**.
+- Public registration, customer-admin flows, commercial billing and BYO/portable
+  AI workers are **not launched**.
+- No official domain, support address, docs URL, console URL or certification is
+  established. Do not imply one.
+
+## Stack
+
+- Next.js 16 App Router, React 19, TypeScript strict.
+- Tailwind CSS v4 with semantic design tokens.
+- Static export (`output: "export"`) to `out/`. No Node server at runtime.
+- pnpm only. `pnpm-lock.yaml` is committed.
+- Instrument Sans + JetBrains Mono via `next/font`; Lucide icons.
+- No CMS, no analytics, no billing, no fake forms, no experimental caching or
+  React Compiler.
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm lint
+pnpm build        # static export to out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Serve the export locally with any static server, for example:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm build
+python3 -m http.server 4173 --directory out
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Production hosting should serve the `out/` directory with:
 
-## Learn More
+- `/product/`-style trailing-slash directories (`trailingSlash: true`).
+- Long-lived immutable caching for `/_next/static/*` and font files.
+- Short/no-cache HTML, and gzip or Brotli compression.
+- `404.html` for unknown routes.
 
-To learn more about Next.js, take a look at the following resources:
+## Configuration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All configuration is build-time and public. Copy `.env.example` to `.env.local`
+for local use, or set the variables in the deployment build environment.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, sitemap, robots | `https://sentrune.example` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Enables a real `mailto:` early-access channel | unset (prelaunch notice) |
+| `NEXT_PUBLIC_DOCS_URL` | External documentation destination | unset ("Soon") |
+| `NEXT_PUBLIC_APP_URL` | External console/sign-in destination | unset ("Soon") |
 
-## Deploy on Vercel
+The placeholder origin is intentional: Sentrune brand governance forbids
+implying an official domain that has not been established. Replace it before
+publishing.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+  app/                 routes, metadata, sitemap, robots, not-found
+  components/
+    layout/            Header, Navigation, MobileNavigation, Footer, Logo
+    ui/                Container, Section, SectionHeading, Button, Badge, Card
+    sections/          Homepage and reusable page sections
+    product/           IncidentConsole, WorkflowStepper, Topology, Envelope
+  config/              site + navigation metadata
+  content/             workflow, features, security, pricing data
+  lib/                 cn() and page metadata helper
+  styles/              tokens.css, animations.css
+public/og.png          static Open Graph image (1200×630)
+DESIGN_SYSTEM.md       implemented design system
+```
+
+## Content rules
+
+- Keep observed facts, model hypotheses and human authorization visibly separate.
+- The incident walkthrough is synthetic and labelled as such. Never call it live
+  telemetry or a customer incident.
+- Do not add prices, launch dates, customer logos, testimonials, certifications,
+  uptime claims, automatic rollback or fully autonomous remediation claims.
+- New availability labels must use the existing taxonomy: Pilot / Staging
+  validated / In development / Planned.
+
+## Verification (last measured 2026-12-04)
+
+- `pnpm lint` — clean.
+- `pnpm build` — clean static export; TypeScript strict passes.
+- Playwright (external tool, not a project dependency): no console errors and no
+  horizontal overflow at 390 / 768 / 1440 / 1920; mobile menu, Escape, tab
+  arrow-keys, FAQ `<details>` and reduced-motion checked.
+- Lighthouse, static export served with production cache headers, mobile
+  throttling:
+  - Homepage: **90 performance · 100 accessibility · 100 best practices · 100 SEO**
+  - Product: 93 / 100 / 100 / 100
+  - Features: 91 / 100 / 100 / 100
+  - Pricing: 93 / 100 / 100 / 100
+  - Early access: 96 / 100 / 100 / 100
+  - How It Works: 93 / 100 / 100 / 100
+  - Security: 84 / 100 / 100 / 100
+  - Re-run if the layout, copy density or dependencies change materially.
+- CLS 0 on the homepage. Remeasure after meaningful changes; do not quote stale
+  scores.
+
+## Not included
+
+- No public signup, checkout, billing or lead-capture form.
+- No fabricated success states; with no contact email configured the early-access
+  page states that a request channel is being finalized.
+- No deployment or push is performed by this repository's setup.

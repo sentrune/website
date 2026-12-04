@@ -1,0 +1,42 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { isActivePath, primaryNavigation } from "@/config/navigation";
+import { cn } from "@/lib/utils";
+
+export function Navigation() {
+  const pathname = usePathname();
+
+  return (
+    <nav aria-label="Primary" className="hidden lg:block">
+      <ul className="flex items-center gap-1">
+        {primaryNavigation.map((item) => {
+          const active = isActivePath(pathname, item.href);
+          return (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative inline-flex h-8 items-center rounded-[6px] px-2.5 text-[0.8125rem] font-medium transition-colors duration-[var(--dur-fast)]",
+                  active
+                    ? "text-ink"
+                    : "text-ink-2 hover:bg-panel hover:text-ink",
+                )}
+              >
+                {item.label}
+                {active ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-2.5 -bottom-[15px] h-px bg-accent"
+                  />
+                ) : null}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
