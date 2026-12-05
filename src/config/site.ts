@@ -1,9 +1,54 @@
+const PLACEHOLDER_ORIGIN = "https://sentrune.example";
+
 function publicEnv(name: string): string | null {
   const value = process.env[name]?.trim();
   return value ? value.replace(/\/+$/, "") : null;
 }
 
-const contactEmail = publicEnv("NEXT_PUBLIC_CONTACT_EMAIL");
+function normalizeHttpUrl(raw: string | null): string | null {
+  if (!raw) return null;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return null;
+    }
+    return parsed.toString().replace(/\/+$/, "");
+  } catch {
+    return null;
+  }
+}
+
+function resolveSiteOrigin(): string {
+  const candidate =
+    publicEnv("NEXT_PUBLIC_SITE_URL") ?? publicEnv("CF_PAGES_URL");
+  if (!candidate) return PLACEHOLDER_ORIGIN;
+  const withScheme = /^https?:\/\//i.test(candidate)
+    ? candidate
+    : `https://${candidate}`;
+  try {
+    const parsed = new URL(withScheme);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.origin;
+    }
+  } catch {
+    return PLACEHOLDER_ORIGIN;
+  }
+  return PLACEHOLDER_ORIGIN;
+}
+
+function resolveContactEmail(): string | null {
+  const raw = publicEnv("NEXT_PUBLIC_CONTACT_EMAIL");
+  if (!raw) return null;
+  const cleaned = raw.replace(/^mailto:/i, "").split("?")[0]?.trim() ?? "";
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned) ? cleaned : null;
+}
+
+const siteOrigin = resolveSiteOrigin();
+const contactEmail = resolveContactEmail();
+const contactUrl = normalizeHttpUrl(publicEnv("NEXT_PUBLIC_CONTACT_URL"));
+const contactMailto = contactEmail
+  ? `mailto:${contactEmail}?subject=${encodeURIComponent("Sentrune pilot evaluation")}`
+  : null;
 
 export const siteConfig = {
   name: "Sentrune",
@@ -12,12 +57,18 @@ export const siteConfig = {
     "Sentrune detects Linux service failures, investigates probable root causes with evidence, and helps teams authorize and execute governed remediation with independent recovery verification.",
   // No official domain is established yet (see Sentrune brand governance).
   // Set NEXT_PUBLIC_SITE_URL before any public deployment.
-  url: publicEnv("NEXT_PUBLIC_SITE_URL") ?? "https://sentrune.example",
+  url: siteOrigin,
+  isPlaceholderUrl: siteOrigin === PLACEHOLDER_ORIGIN,
   locale: "en_US",
   contactEmail,
+  contactMailto,
   links: {
-    docs: publicEnv("NEXT_PUBLIC_DOCS_URL"),
-    app: publicEnv("NEXT_PUBLIC_APP_URL"),
+    docs: normalizeHttpUrl(publicEnv("NEXT_PUBLIC_DOCS_URL")),
+    app: normalizeHttpUrl(publicEnv("NEXT_PUBLIC_APP_URL")),
+    contact: contactUrl,
+    github: "https://github.com/sentrune/website",
+    githubInquiry:
+      "https://github.com/sentrune/website/issues/new?title=Pilot+evaluation+inquiry",
     earlyAccess: "/early-access/",
   },
   ogImage: {

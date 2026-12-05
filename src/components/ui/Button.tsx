@@ -50,7 +50,7 @@ export function Button(props: ButtonProps) {
 
   if ("href" in props && props.href !== undefined) {
     const { href, external, onClick } = props;
-    const isExternal = external ?? /^https?:\/\//.test(href);
+    const isExternal = external ?? /^https?:\/\//i.test(href);
 
     if (isExternal) {
       return (
@@ -61,6 +61,14 @@ export function Button(props: ButtonProps) {
           target="_blank"
           rel="noopener noreferrer"
         >
+          {children}
+        </a>
+      );
+    }
+
+    if (href.startsWith("mailto:") || href.startsWith("#")) {
+      return (
+        <a href={href} onClick={onClick} className={classes}>
           {children}
         </a>
       );

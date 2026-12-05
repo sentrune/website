@@ -46,10 +46,10 @@ const governedSteps = [
 ] as const;
 
 const boundaries = [
-  "Allowlisted typed actions only; Sentrune never exposes an arbitrary shell to the model.",
-  "Proposer and approver are distinct identities; self-approval is refused by policy.",
-  "Every approval grant is time-bounded and revalidated by the Edge immediately before execution.",
-  "No automatic rollback is claimed. If post-action verification fails, the incident stays open for human operators.",
+  "Allowlisted typed actions only; no arbitrary shell is exposed to the model.",
+  "Proposer and approver are distinct identities; self-approval is refused.",
+  "Nonce-bound, time-limited HMAC grants are revalidated by Edge before execution.",
+  "No automatic rollback is claimed; failed verification leaves the incident open.",
 ] as const;
 
 export function GovernedLoop() {
@@ -63,7 +63,7 @@ export function GovernedLoop() {
         />
 
         {/* Open architectural state pipeline: top status hairlines + single focal Human Gate */}
-        <div className="mt-10 grid gap-6 lg:mt-12 lg:grid-cols-[minmax(0,1.22fr)_auto_13.5rem_auto_minmax(0,0.92fr)] lg:items-center lg:gap-4">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-6 lg:mt-12 lg:grid-cols-[minmax(0,1.22fr)_auto_13.5rem_auto_minmax(0,0.92fr)] lg:items-center lg:gap-4">
           {/* Left Zone: Automated Read-Only (01-04) */}
           <div className="min-w-0 border-t-2 border-info pt-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -75,7 +75,7 @@ export function GovernedLoop() {
               </span>
             </div>
 
-            <ol className="mt-4 grid gap-x-6 gap-y-5 border-t border-line pt-4 sm:grid-cols-2">
+            <ol className="mt-3.5 grid gap-x-6 gap-y-3.5 border-t border-line pt-3.5 sm:mt-4 sm:grid-cols-2 sm:gap-y-5 sm:pt-4">
               {readOnlySteps.map((step) => (
                 <li key={step.index} className="min-w-0">
                   <div className="flex items-baseline gap-2">
@@ -104,7 +104,7 @@ export function GovernedLoop() {
           </div>
 
           {/* Single elevated focal node: Explicit Human Approval Gate */}
-          <div className="flex flex-col items-center justify-center rounded-[var(--radius-md)] border border-line-accent bg-accent-soft px-4 py-6 text-center">
+          <div className="flex flex-col items-center justify-center rounded-[var(--radius-md)] border border-line-accent bg-accent-soft px-4 py-4 text-center sm:py-6">
             <span className="grid size-9 place-items-center rounded-full border border-line-accent bg-panel text-accent">
               <LockKeyhole className="size-4" aria-hidden="true" />
             </span>
@@ -137,11 +137,11 @@ export function GovernedLoop() {
               </span>
             </div>
 
-            <ol className="mt-4 divide-y divide-line border-t border-line">
+            <ol className="mt-3.5 divide-y divide-line border-t border-line sm:mt-4">
               {governedSteps.map((step) => (
                 <li
                   key={step.index}
-                  className="min-w-0 py-3 first:pt-3.5 last:pb-0"
+                  className="min-w-0 py-2.5 first:pt-3 last:pb-0 sm:py-3 sm:first:pt-3.5"
                 >
                   <div className="flex items-baseline gap-2">
                     <span className="font-mono text-[0.75rem] font-medium text-ok numeric">
@@ -161,7 +161,7 @@ export function GovernedLoop() {
         </div>
 
         {/* Lower detail split: Boundary guarantees + single framed Authorization Envelope */}
-        <div className="mt-12 grid gap-10 border-t border-line pt-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-14">
+        <div className="mt-9 grid gap-8 border-t border-line pt-8 sm:mt-12 sm:gap-10 sm:pt-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-14">
           <div className="min-w-0">
             <h3 className="type-subsection">
               Enforced by architecture, not prompt instructions
@@ -172,7 +172,7 @@ export function GovernedLoop() {
               enforced deterministically across Manager and Edge.
             </p>
 
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
               {boundaries.map((rule) => (
                 <li
                   key={rule}
@@ -186,10 +186,10 @@ export function GovernedLoop() {
               ))}
             </ul>
 
-            <p className="mt-5 border-l-2 border-line-strong pl-3.5 text-[0.875rem] leading-[1.55] text-ink-3">
-              Pilot investigations are team-managed and scoped to bounded Linux
-              diagnostics. Sentrune does not claim general availability for
-              unsupervised remediation or full-stack APM tracing.
+            <p className="mt-4 border-l-2 border-line-strong pl-3.5 text-[0.875rem] leading-[1.55] text-ink-3 sm:mt-5">
+              Pilot investigations are team-managed over bounded Linux
+              diagnostics; unsupervised remediation and full-stack APM tracing
+              are not claimed.
             </p>
           </div>
 

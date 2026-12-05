@@ -93,6 +93,9 @@ export function Footer() {
                     Security model
                   </Link>
                 </li>
+                <li>
+                  <ExternalItem label="GitHub" href={siteConfig.links.github} />
+                </li>
               </ul>
             </nav>
           </div>
@@ -102,9 +105,9 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>© {year} Sentrune. All rights reserved.</span>
             <span>Customer-owned Linux infrastructure.</span>
-            {siteConfig.contactEmail ? (
+            {siteConfig.contactEmail && siteConfig.contactMailto ? (
               <a
-                href={`mailto:${siteConfig.contactEmail}`}
+                href={siteConfig.contactMailto}
                 className="transition-colors hover:text-ink"
               >
                 {siteConfig.contactEmail}

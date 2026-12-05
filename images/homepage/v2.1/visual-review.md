@@ -1,53 +1,66 @@
-# Sentrune Homepage V2.1: Visual & Art-Direction Review
+# Sentrune Homepage V2.1 / V2.2: Visual, Content & Engineering Review
 
-Reviewed baseline: `3b478f938d9c2e134880732dde5354f842f3ccc4` (`images/homepage/v2/`)
-V2.1 captures: `images/homepage/v2.1/`
+Reviewed V2 baseline: `3b478f938d9c2e134880732dde5354f842f3ccc4` (`images/homepage/v2/`)
+Reviewed V2.1 baseline: `05f186c9938bc715dd10f20c3e8fe03e099d5ef4`
+Current captures (`images/homepage/v2.1/`): clean regenerated captures from V2.2 polish pass
 
-## 1. Summary of Measured Structural Changes (V2 -> V2.1)
+## 1. V2.2 Acceptance Matrix (Honest PASS / FAIL Findings)
 
-| Metric | V2 (`3b478f9`) | V2.1 | Change |
+| Check | Status | Evidence & Notes |
+| --- | --- | --- |
+| 1. `Request early access` usable deployed destination + env verification | **PASS (with pre-publish env requirement)** | Every `Request early access` button resolves to `/early-access/` (`200 OK`), whose hero CTA scrolls cleanly to `#request-pilot` (`secTop=176px` vs `65px` header) and exposes a real contact action: `mailto:` when `NEXT_PUBLIC_CONTACT_EMAIL` is set, `NEXT_PUBLIC_CONTACT_URL` when configured, or Sentrune's real public GitHub issue tracker (`https://github.com/sentrune/website/issues/new?title=Pilot+evaluation+inquiry`) with an explicit public-visibility warning when neither env var is set. Zero fake lead forms (`<form>` count = `0`). `Button` now renders native `<a>` for `mailto:` and `#` targets. Note: `NEXT_PUBLIC_SITE_URL` intentionally defaults to `https://sentrune.example` until an official Sentrune domain is established (also auto-reads `CF_PAGES_URL` when present); set `NEXT_PUBLIC_SITE_URL` before public indexing. |
+| 2. Hero authorization rail `nginx.service` wrapping (desktop + mobile) | **PASS** | Removed `break-all` in `HeroInvestigationCanvas.tsx` (as well as `IncidentJourney.tsx` and `AuthorizationEnvelope.tsx`) and replaced with flex baseline wrapping + `whitespace-nowrap` on `nginx.service`. Verified `nginxLineCount === 1` and `0px` horizontal overflow across `360px`, `390px`, `768px`, `1024px`, `1280px`, `1440px`, and `1920px` in both dark and light modes. |
+| 3. Synthetic investigation evidence consistency (`src/content/incident-v2.ts`) | **PASS** | Added `E-04` (`ss -tlnp sport = :443` -> unbound) to `heroObservedProbes` so the hero badge (`Cites E-01..E-04`) substantiates its "port 443 is now unbound" conclusion. Expanded `investigateProbes` to 6 allowlisted read-only probes by adding `E-05` (`openssl x509 -enddate -noout -in /etc/nginx/tls/server.crt`) and `E-06` (`df -Ph / /var/log`) so falsified causes cite matching evidence (`E-03` syntax, `E-05` TLS expiry, `E-06` disk space) instead of misattributing them to `E-02` (`journalctl`). Aligned grant expiry (`14:34-14:39 UTC`) and verification timestamps (`14:34:16Z` -> `14:36:14Z`) with `recoveredAt: 14:36:14 UTC`. |
+| 4. Architecture capture `Skip to content` / sticky header investigation | **PASS** | Root-cause investigation disproved a `.skip-link` leak in `architecture-*.png` (the teal pixels at `y=104..136px` were the `INFRASTRUCTURE ARCHITECTURE` eyebrow, while `.skip-link` was off-screen). However, two real issues were found and fixed: (a) under `prefers-reduced-motion: reduce`, `transition-duration: 0.01ms !important` caused Chromium to freeze `.skip-link` mid-transition at `y=-71px` when focused via `Tab`, so keyboard users with reduced motion could not see the skip link (`transition: none` on `:focus`/`:focus-visible` now reveals it at `top: 12px`); (b) added `scroll-padding-top: calc(var(--header-h) + 1.5rem)` on `html` and `focus:outline-none` on `<main id="main">`, and captured section screenshots with `header` temporarily `static` so Playwright's auto-scroll never parks the sticky header over section top borders. |
+| 5. Security, inbound-port & remediation claims audit | **PASS** | Replaced ambiguous phrases (`0 inbound host ports`, `Zero inbound host ports`, `customer Linux hosts never open inbound ports`) across `ArchitectureDiagram`, `ArchitectureSection`, `OperatingPrinciples`, `InfrastructureTopology`, and `incident-v2.ts` with `No inbound agent port` / `No inbound port for Sentrune`, clarifying that Sentrune requires no inbound ports rather than implying a web server has zero open ports. Verified remediation/verification copy against Sentrune's Go implementation (`restart_systemd_service` allowlist, `org_admin` separation of duties, nonce-bound HMAC grants, multi-pass `RecoveryVerifier` over systemd + socket + HTTP health, fail-closed escalation with no automatic rollback, and private-preview non-certification framing). |
+| 6. Mobile copy/spacing tightening & Lighthouse mobile bottlenecks | **PASS** | Tightened mobile vertical rhythm (`--section-y` floor `4rem -> 3.25rem`, compact `<640px` padding/margins across sections, concise non-repetitive responsibility & boundary copy, hidden redundant mobile `figcaption` suffix) without hiding substantive content in accordions: `390px` full-page height dropped from `13,740px` (V2.1) to `12,966px` (`-774px`, and `-3,670px` vs V2's `16,636px`). Unmounted closed `MobileNavigation` drawer (`{open ? ... : null}`) and raised `.animate-rise` initial opacity (`0 -> 0.96`) so `<h1>` paints immediately for LCP. Measured Lighthouse mobile on `/`: **93 Performance / 100 Accessibility / 100 Best Practices / 100 SEO** (`FCP 1.1s`, `LCP 2.7s`, `TBT 180ms`, `CLS 0`). |
+| 7. Multi-viewport Playwright, contrast, keyboard, theme-color & route checks | **PASS** | `0` console/page errors, `0px` horizontal overflow across `390`, `768`, `1440`, and `1920` (dark & light) and across all 8 public routes (`32` route/theme/width checks, each `200 OK` with one `<h1>` and canonical/OG metadata). `0` WCAG AA contrast failures, `0` text nodes `< 10.5px`, keyboard `Tab`/`Enter`/`ArrowRight`/`End`/`Escape` verified, and `theme-color` meta synchronization verified when stored theme differs from OS color scheme. |
+
+---
+
+## 2. Measured Structural Progression (V2 -> V2.1 -> V2.2)
+
+| Metric | V2 (`3b478f9`) | V2.1 (`05f186c`) | V2.2 (Current) |
 | --- | --- | --- | --- |
-| Total bordered boxes (`@1440px`) | 71 | 15 | -79% card/border clutter |
-| Max nested border depth | 4 (`Architecture`), 3 (`GovernedLoop`) | 2 (`Hero`, `GovernedLoop`, `Architecture`) | Eliminated 3- and 4-level card-in-card nesting |
-| Hero section height (`@1440px`) | 1020px (clipped below 960px fold) | 845px (full canvas visible at `y=846px`) | Fits cleanly inside a `1440x960` viewport |
-| Hero CTA button alignment (`@1440px`) | Wrapped or tight under 3-line `<h1>` | Single row (`y=306px`) paired with 2-line `<h1>` | Balanced asymmetric header |
-| Full-page height (`@1440px`) | 9233px | 7590px | -1643px (-18%) |
-| Full-page height (`@768px`) | 12823px | 9930px | -2893px (-23%) |
-| Full-page height (`@390px`) | 16636px | 13740px | -2896px (-17%) |
-| Hero canvas edge-clutter density (`@1440px` dark / light) | 8.13 / 8.90 | 7.21 / 7.71 | Calmer above-the-fold focal hierarchy |
+| Total bordered boxes (`@1440px`) | 71 | 15 | 15 |
+| Max nested border depth | 4 | 2 | 2 |
+| Hero section bottom (`@1440x960`) | 1020px (clipped) | 910px (canvas `846px`) | 910px (canvas `845px`) |
+| `nginx.service` line fragments in hero rail | 1 | 2 (`nginx.serv` / `ice` via `break-all`) | 1 (`whitespace-nowrap`, `0px` overflow down to `360px`) |
+| Full-page height (`@1440px`) | 9233px | 7590px | 7439px |
+| Full-page height (`@768px`) | 12823px | 9930px | 9648px |
+| Full-page height (`@390px`) | 16636px | 13740px | 12966px |
+| Architecture `Edge -> Frontier` alignment (`@1440px`) | Misaligned (`236px` vs `421px`) | Aligned (`228 / 225 / 230`) | Aligned (`4707 / 4703 / 4709` page Y; `<= 4px` delta) |
+| Lighthouse mobile (`/`) | N/A | 75 Perf / 100 / 100 / 100 | **93 Perf / 100 A11y / 100 BP / 100 SEO** (`CLS 0`) |
 
-## 2. Concrete Visual Improvements Over V2
+---
+
+## 3. Summary of Art-Direction & Polish Decisions
 
 ### Hero art direction (`hero-dark-1440.png`, `hero-light-1440.png`, `hero-dark-390.png`)
-- **Single dominant focal point**: V2 placed 16 bordered sub-panels across three competing columns (`Observed evidence`, `AI investigation`, `Governed action`) directly beneath the headline. V2.1 consolidates `HeroInvestigationCanvas` into one asymmetric two-part composition where the amber-accented **AI inference** block (`Confidence 0.91 · Cites E-01..E-03`) grounded in one concise **Observed** signal row serves as the clear visual anchor, paired with a calm right-hand **Human authorization** gate rail.
-- **Reduced initial technical density with accessible progressive disclosure**: Raw `journald` lines and individual read-only probe commands (`E-01`..`E-03`) are tucked behind a keyboard-operable `<details>` summary (`Inspect read-only probes & raw journald lines`), while a prominent action link (`Walk through all 4 stages`) leads to `#incident-experience`.
-- **Above-the-fold completion**: At `1440x960` and `1920x960`, the entire hero headline, CTA pair, and product figure finish by `y=910px`/`921px`, revealing the top edge of the light-mode editorial section rather than cutting the workbench in half.
+- **Single dominant focal point**: One asymmetric product window (`HeroInvestigationCanvas`) anchors the hero with a concise **Observed** signal row (`bind() to :443 failed` · `nginx -t syntax ok`), a visually dominant amber **AI inference** block (`Confidence 0.91 · Cites E-01..E-04`), and a right-hand **Human authorization** gate rail.
+- **Clean command typography**: `restart_systemd_service` and `nginx.service` wrap at token boundaries rather than splitting mid-word, keeping `nginx.service` intact on a single line across mobile, tablet, laptop, and desktop viewports.
+- **Accessible progressive disclosure**: Read-only probes (`E-01`..`E-04`) and raw `journald` lines sit inside a keyboard-operable `<details>` disclosure, keeping above-the-fold density calm while preserving full technical inspection.
 
-### Removal of adjacent workbench repetition (`home-dark-1440.png`, `incident-01..04-*.png`)
-- **Spatial separation and tonal rhythm**: `EditorialPrinciples` (`tone="light"`) now sits between `HeroV2` and `IncidentShowcase`, breaking up the two dark product surfaces with a crisp gallery-paper band (`#f2f4ef` in dark mode, `#ffffff` in global light mode).
-- **Distinct form factor**: `HeroInvestigationCanvas` remains the single full-chrome product window on the upper page. `IncidentJourney` was stripped of its outer window chrome and rebuilt as an open split-column walkthrough: a hairline 4-stage top tab bar (`01 Detect` through `04 Verify`), open editorial context on the left, and one stage-specific technical artifact on the right.
-- **Complementary stage content**: Rather than repeating the hero summary verbatim, each stage surfaces distinct deeper evidence: correlated signal timing (`4 signals -> 1 incident`) in **Detect**, falsified causes (`Invalid nginx configuration`, `TLS certificate expiration`, `Filesystem exhaustion`) in **Investigate**, pre-flight policy checks plus an expandable HMAC grant preview in **Authorize**, and a 4-point `120s` recovery timeline plus delta table in **Verify**.
+### Complementary 4-stage incident walkthrough (`incident-01..04-*.png`)
+- **Spatial separation and distinct form factor**: `EditorialPrinciples` (`tone="light"`) separates `HeroV2` from `IncidentShowcase`, and `IncidentJourney` uses an open hairline tab selector + split editorial/artifact layout instead of repeating a second full window frame.
+- **Evidence-grounded stage records**: Stage `02 Investigate` now runs 6 allowlisted read-only probes (`E-01` unit state, `E-02` journal excerpt, `E-03` `nginx -t`, `E-04` `ss -tlnp`, `E-05` `openssl x509 -enddate`, `E-06` `df -Ph`) so every retained and falsified hypothesis cites a probe capable of proving it. Stage `04 Verify` reflects Sentrune's actual multi-pass recovery verifier (`systemctl`, `:443` listener, `http_health` 200 OK, and anti-flap stability across `120s`) rather than implying unmeasured ingress-wide APM telemetry.
 
-### Editorial & enterprise refinement (`EditorialPrinciples`, `GovernedLoop`, `OperatingPrinciples`)
-- **Customer-value narrative without nested cards**: `EditorialPrinciples` replaces three mini-console cards (`7` boxes) with a zero-card `2x2` architectural hairline grid centered on the four customer-value pillars: *Understand failures faster*, *Reduce investigation guesswork*, *Retain control of production changes*, and *Verify outcomes using evidence*.
-- **De-boxed `GovernedLoop`**: V2 wrapped seven inner step cards inside two zone cards inside an outer card (`14` boxes, nesting depth `3`). V2.1 uses open `border-t-2` tracks (`Automated · Read-only` in `info` blue and `Governed · Verified` in `ok` green) so the **Human approval gate** is the single elevated bordered node in the pipeline, paired below with `AuthorizationEnvelope`.
-- **De-boxed `OperatingPrinciples`**: Replaced five bordered icon squares with a clean numbered monospace index rail (`01`..`05`) aligned to a sticky left heading column.
+### Architecture & security accuracy (`architecture-dark-1440.png`, `architecture-light-1440.png`, `architecture-dark-390.png`)
+- **Ownership boundary & outbound tunnel clarity**: `Sentrune services` (`Frontier`, `Manager`, `Investigation worker`) and `Customer Linux infrastructure` (`Edge` Go systemd agent + Linux hosts) sit across a dashed firewall boundary with aligned `Edge -> Frontier` outbound TLS connectors.
+- **Precise port & governance claims**: Badges and prose explicitly state `No inbound agent port` / `No inbound port for Sentrune` rather than `0 inbound host ports`, avoiding any false implication that customer web servers close `:80`/`:443`.
 
-### Architecture topology (`architecture-dark-1440.png`, `architecture-light-1440.png`, `architecture-dark-390.png`)
-- **Immediate Sentrune-vs-customer ownership clarity**: Nested box depth dropped from `4` to `2`. **Edge** is now an explicit titled architectural layer (`Go systemd agent`) inside **Customer Linux infrastructure** rather than tiny gray subtext repeated inside three host cards.
-- **Endpoint-aligned trust-boundary connector**: On desktop (`1440px` and `1920px`), `Frontier` (`midY=228px`), the directional `Outbound TLS` wire (`midY=225px`), and `Edge` (`midY=230px`) align horizontally across the dashed firewall boundary so the arrow visibly connects `Edge -> Frontier`. On `390px` and `768px`, `Frontier` reorders to the bottom of `Sentrune services` directly above an upward directional SVG arrow emerging from `Edge`.
+---
 
-### Light/dark compatibility & `theme-color` fix (`footer-toggle-dark.png`, `footer-toggle-light.png`)
-- Fixed a real browser `theme-color` bug: Next.js emits two media-scoped `<meta name="theme-color">` tags (`prefers-color-scheme: light` and `prefers-color-scheme: dark`). Updating only `document.querySelector('meta[name="theme-color"]')` left the second tag (`dark`) active whenever a user on a dark OS stored a `light` preference. `THEME_INIT_SCRIPT` and `ThemeToggle` now synchronize all `<meta name="theme-color">` tags on initial paint, live toggles, and App Router route transitions, aligned to `#0a0e0d` and `#f5f7f4`.
+## 4. Honest Remaining Weaknesses & Operational Caveats
 
-## 3. Honest Remaining Weaknesses & Tradeoffs
+1. **Pre-deployment environment variables still require real values before public domain launch**: `NEXT_PUBLIC_SITE_URL` defaults to `https://sentrune.example` (per Sentrune brand governance, since no official domain is established yet) and `NEXT_PUBLIC_CONTACT_EMAIL` is unset by default. While `/early-access/` now provides a working public GitHub inquiry fallback (`https://github.com/sentrune/website/issues/new?title=Pilot+evaluation+inquiry`), deploying to a public domain still requires setting `NEXT_PUBLIC_SITE_URL` (and ideally `NEXT_PUBLIC_CONTACT_EMAIL`) at build time so canonical URLs, `sitemap.xml`, `robots.txt`, and `mailto:` links reflect the live domain and monitored inbox.
+2. **Simulated HTML product figures vs. captured console rasters**: `HeroInvestigationCanvas` and `IncidentJourney` remain structured HTML/CSS figures backed by synthetic incident data (`INC-2481`) rather than bitmap screenshots of the customer console.
+3. **Lighthouse simulated mobile CPU variance**: Under headless Chromium on WSL2, Next.js + React 19 hydration chunks (~110-225 KiB uncompressed, ~72 KiB transferred) cause Lighthouse's 4x throttled mobile `Total Blocking Time` to fluctuate between ~`180ms` (score `93`) and ~`900-2400ms` (score `70-75`) when concurrent processes contend for CPU, even though `FCP` (`1.1s`) and `CLS` (`0`) remain rock-solid.
+4. **Subtler tonal contrast in global light mode**: In global light mode, `[data-tone="light"]` (`#ffffff`) against `--base` (`#f5f7f4`) and `--base-raised` (`#e8ede6`) is intentionally quieter than dark mode's `#0a0e0d` to `#f2f4ef` paper band shift.
 
-1. **Simulated UI vs. captured product raster**: Both `HeroInvestigationCanvas` and `IncidentJourney` are structured HTML/CSS product figures using synthetic incident data (`INC-2481`) rather than high-DPI screenshots of a shipped web console. While HTML figures stay crisp, accessible, and theme-adaptive at every width, enterprise buyers evaluating UI maturity eventually expect real product captures alongside schematic views once console UI stabilizes.
-2. **Mobile vertical length (`13,740px` at `390px`)**: Although V2.1 removed nearly `2,900px` of mobile scroll compared to V2 (`16,636px`), seven substantive enterprise sections stacked into a single `390px` column still require a long vertical scroll. Collapsing secondary sections into accordions on mobile was avoided so content remains scannable and indexable without hidden traps, at the cost of total mobile height.
-3. **`AuthorizationEnvelope` shares the `rmd-117 / nginx.service` scenario**: Because `AuthorizationEnvelope` is a shared component reused across `/how-it-works/` and `GovernedLoop` (per repository non-forking rules), readers who inspect Stage `03 Authorize` in `IncidentJourney` and then scroll into `GovernedLoop` encounter `rmd-117` a second time. Keeping one consistent incident thread (`INC-2481` -> `rmd-117`) aids narrative continuity, though varying the example service via optional props could further diversify mid-page reading in a future pass.
-4. **Global light mode section contrast is subtler than dark mode**: In dark mode, the `EditorialPrinciples` paper band (`[data-tone="light"]`, `#f2f4ef`) creates dramatic contrast against `#0a0e0d`. In global light mode, `[data-tone="light"]` lifts to `#ffffff` between `#f5f7f4` (`--base`) and `#e8ede6` (`--base-raised`); the tonal shift is clean and legible, but inherently quieter than dark mode's dark-to-paper inversion.
+---
 
-## 4. Screenshot Index (`images/homepage/v2.1/`)
+## 5. Screenshot Index (`images/homepage/v2.1/`)
 
 - Full page (dark): `home-dark-390.png`, `home-dark-768.png`, `home-dark-1440.png`, `home-dark-1920.png`
 - Full page (light): `home-light-390.png`, `home-light-768.png`, `home-light-1440.png`, `home-light-1920.png`

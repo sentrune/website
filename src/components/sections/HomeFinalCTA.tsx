@@ -24,8 +24,8 @@ export function HomeFinalCTA() {
       />
       <LogoMark className="pointer-events-none absolute -right-12 top-1/2 hidden h-[24rem] w-[22rem] -translate-y-1/2 opacity-[0.05] lg:block" />
 
-      <div className="container-x relative py-16 lg:py-22">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-16">
+      <div className="container-x relative py-12 sm:py-16 lg:py-22">
+        <div className="grid gap-9 sm:gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-16">
           <div className="min-w-0">
             <p className="eyebrow">Early access pilot</p>
             <h2 className="type-section mt-4 max-w-3xl">

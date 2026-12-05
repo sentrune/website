@@ -5,6 +5,7 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
     scrollbar-color: var(--panel-3) var(--base);
   }
 
@@ -207,8 +208,10 @@
     transition: transform var(--dur-fast) var(--ease-out);
   }
 
+  .skip-link:focus,
   .skip-link:focus-visible {
     transform: translateY(0);
+    transition: none;
     outline-offset: 2px;
   }
 

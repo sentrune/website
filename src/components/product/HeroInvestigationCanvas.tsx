@@ -53,7 +53,7 @@ export function HeroInvestigationCanvas() {
         {/* Focused two-part stage: Dominant Diagnosis on left | Explicit Human Gate on right */}
         <div className="grid divide-y divide-console-line lg:grid-cols-[minmax(0,1.36fr)_minmax(0,0.64fr)] lg:divide-x lg:divide-y-0">
           {/* Left focal stage: Incident -> Observed Fact -> AI Root-Cause Hypothesis */}
-          <div className="min-w-0 p-5 sm:p-6 lg:p-7">
+          <div className="min-w-0 p-4 sm:p-6 lg:p-7">
             <div className="flex flex-wrap items-center gap-2.5">
               <Badge tone="crit" dot>
                 Service down
@@ -98,7 +98,7 @@ export function HeroInvestigationCanvas() {
                   <Sparkles className="size-3.5" aria-hidden="true" />
                   AI inference
                 </span>
-                <Badge tone="warn">Confidence 0.91 · Cites E-01..E-03</Badge>
+                <Badge tone="warn">Confidence 0.91 · Cites E-01..E-04</Badge>
               </div>
               <p className="mt-2 text-[0.9375rem] leading-[1.58] text-console-ink">
                 Incoming worker raced the draining{" "}
@@ -133,7 +133,11 @@ export function HeroInvestigationCanvas() {
                       </dt>
                       <dd
                         className={
-                          row.tone === "crit" ? "text-crit" : "text-ok"
+                          row.tone === "crit"
+                            ? "text-crit"
+                            : row.tone === "warn"
+                              ? "text-warn"
+                              : "text-ok"
                         }
                       >
                         {row.output}
@@ -164,7 +168,7 @@ export function HeroInvestigationCanvas() {
           </div>
 
           {/* 3. Right authority stage: Explicit Human Gate */}
-          <div className="flex min-w-0 flex-col justify-between bg-console-surface/55 p-5 sm:p-6 lg:p-7">
+          <div className="flex min-w-0 flex-col justify-between bg-console-surface/55 p-4 sm:p-6 lg:p-7">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 font-mono text-[0.75rem] font-medium uppercase tracking-[0.07em] text-accent">
@@ -180,23 +184,27 @@ export function HeroInvestigationCanvas() {
                 <p className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-console-ink-3">
                   Allowlisted proposal · rmd-117
                 </p>
-                <p className="mt-1 break-all font-mono text-[0.875rem] font-semibold text-console-ink">
-                  restart_systemd_service{" "}
-                  <span className="text-accent">nginx.service</span>
+                <p className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 font-mono text-[0.875rem] font-semibold text-console-ink">
+                  <span className="min-w-0 break-words">
+                    restart_systemd_service
+                  </span>
+                  <span className="whitespace-nowrap text-accent">
+                    nginx.service
+                  </span>
                 </p>
               </div>
 
-              <p className="mt-4 text-[0.875rem] leading-[1.55] text-console-ink-2">
+              <p className="mt-3.5 text-[0.875rem] leading-[1.55] text-console-ink-2">
                 Execution pauses for a separate{" "}
                 <code className="font-mono text-[0.8125rem] text-console-ink">
                   org_admin
                 </code>{" "}
-                to sign a 5-minute HMAC grant, followed by a 120-second recovery
-                verification check.
+                to sign a 5-minute, nonce-bound HMAC grant, followed by
+                multi-pass recovery verification.
               </p>
             </div>
 
-            <div className="mt-5 pt-2">
+            <div className="mt-4 pt-1 sm:mt-5 sm:pt-2">
               <a
                 href="#incident-experience"
                 className="group inline-flex min-h-10 w-full items-center justify-between rounded-[8px] border border-console-line-strong bg-console-bg px-3.5 py-2 font-mono text-[0.75rem] font-medium text-console-ink transition-colors duration-[var(--dur-fast)] hover:border-line-accent hover:text-accent"
@@ -243,7 +251,7 @@ export function HeroInvestigationCanvas() {
               Verified recovery
             </span>
           </div>
-          <span>Not live customer telemetry</span>
+          <span className="hidden sm:inline">Not live customer telemetry</span>
         </figcaption>
       </div>
     </figure>

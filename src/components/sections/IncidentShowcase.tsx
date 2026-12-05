@@ -17,7 +17,7 @@ export function IncidentShowcase() {
           description="Follow one Linux service incident across correlated detection, falsifiable investigation, human-gated authorization, and sustained post-action verification."
         />
 
-        <div className="mt-10 lg:mt-12">
+        <div className="mt-8 sm:mt-10 lg:mt-12">
           <IncidentJourney />
         </div>
       </Container>

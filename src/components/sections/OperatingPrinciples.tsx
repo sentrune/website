@@ -37,8 +37,8 @@ const operatingPrinciples = [
     index: "05",
     title: "Lightweight Linux host integration",
     description:
-      "Edge installs as a compact Go-native systemd service with outbound TLS only. It runs alongside existing configuration management without taking custody of your servers.",
-    detail: "Go-native Linux agent · Zero inbound host ports",
+      "Edge installs as a compact Go-native systemd service that dials outbound TLS to Frontier. Sentrune requires no inbound host ports and never takes custody of your servers.",
+    detail: "Go-native Linux agent · No inbound port for Sentrune",
   },
 ] as const;
 
@@ -46,7 +46,7 @@ export function OperatingPrinciples() {
   return (
     <Section className="border-b border-line">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:self-start">
             <SectionHeading
               eyebrow="Enterprise operating principles"
@@ -54,15 +54,15 @@ export function OperatingPrinciples() {
               description="The governance model that protects production changes shapes every layer of tenancy, diagnostics, authorization, and audit."
             />
 
-            <div className="mt-7 border-t border-line pt-5">
+            <div className="mt-6 border-t border-line pt-5 sm:mt-7">
               <p className="text-[0.875rem] leading-[1.6] text-ink-3">
-                Controls are described as engineered and validated. Sentrune does
-                not claim SOC 2, ISO 27001, or other third-party compliance
-                certifications today.
+                Controls are described as engineered and exercised in private
+                preview. Sentrune does not claim independent security audits,
+                SOC 2, ISO 27001, or other certifications today.
               </p>
               <Link
                 href="/security/"
-                className="mt-4 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent transition-colors duration-[var(--dur-fast)] hover:text-accent-strong"
+                className="mt-3.5 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent transition-colors duration-[var(--dur-fast)] hover:text-accent-strong"
               >
                 Read the full security model
                 <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -75,7 +75,7 @@ export function OperatingPrinciples() {
             {operatingPrinciples.map((item) => (
               <li
                 key={item.index}
-                className="grid gap-2 py-6 first:pt-6 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-5 lg:py-7 lg:first:pt-0"
+                className="grid gap-1.5 py-5 first:pt-5 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-5 sm:py-6 sm:first:pt-6 lg:py-7 lg:first:pt-0"
               >
                 <span className="font-mono text-[0.8125rem] font-medium text-accent numeric sm:pt-1">
                   {item.index}

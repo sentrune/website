@@ -44,7 +44,7 @@ export function ArchitectureDiagram() {
           <Badge tone="accent" dot>
             Outbound-only TLS
           </Badge>
-          <Badge tone="outline">0 inbound host ports</Badge>
+          <Badge tone="outline">No inbound agent port</Badge>
         </div>
       </div>
 
@@ -302,9 +302,10 @@ export function ArchitectureDiagram() {
 
       {/* Diagram caption */}
       <figcaption className="border-t border-console-line bg-console-bar px-4 py-3 text-[0.8125rem] text-console-ink-3 sm:px-6">
-        Sentrune never hosts customer workloads or requires inbound SSH. Both
-        Manager and Edge initiate outbound TLS connections to Frontier, and Edge
-        enforces local node policy before running any approved action.
+        Sentrune never hosts customer workloads or requires inbound host ports
+        or SSH. Both Manager and Edge initiate outbound TLS sessions to
+        Frontier, and Edge enforces local policy before running any approved
+        action.
       </figcaption>
     </figure>
   );

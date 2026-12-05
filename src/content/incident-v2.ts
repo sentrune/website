@@ -37,6 +37,13 @@ export const heroObservedProbes = [
     tone: "ok" as const,
     at: "14:32:10Z",
   },
+  {
+    id: "E-04",
+    probe: "ss -tlnp sport = :443",
+    output: "0 listeners (port 443 unbound)",
+    tone: "warn" as const,
+    at: "14:32:11Z",
+  },
 ] as const;
 
 export const heroJournalLines = [
@@ -72,15 +79,15 @@ export const incidentStages: ReadonlyArray<{
     id: "detect",
     index: "01",
     label: "Detect",
-    shortStatus: "Correlated host failure",
+    shortStatus: "Correlated failure",
     headline: "Correlate noisy symptoms into one scoped Linux incident",
     summary:
-      "Instead of paging separately on unit failure, port loss, and upstream 502s, the Edge correlates host state transitions on web-edge-03 within seconds and opens one workspace-scoped incident.",
+      "Instead of paging separately on unit failure, port loss, and failed HTTP health probes, Edge correlates host state transitions on web-edge-03 within seconds and opens one workspace-scoped incident.",
     provenanceLabel: "Observed signal",
     provenanceTone: "info",
     facts: [
       ["Host & OS", "web-edge-03 · Ubuntu 24.04 LTS"],
-      ["Agent transport", "Outbound TLS via Frontier (0 inbound ports)"],
+      ["Agent transport", "Outbound TLS via Frontier (no inbound agent port)"],
       ["Host mutation", "None (deterministic observation)"],
     ],
   },
@@ -88,23 +95,23 @@ export const incidentStages: ReadonlyArray<{
     id: "investigate",
     index: "02",
     label: "Investigate",
-    shortStatus: "Probes & falsification",
+    shortStatus: "Bounded probes",
     headline: "Gather bounded read-only probes and rule out false leads",
     summary:
-      "Fixed read-only probes capture unit state, journal excerpts, socket listeners, and syntax validation. AI reasoning stays visually separate, citing specific probe IDs and recording every falsified cause.",
+      "Allowlisted read-only probes inspect unit state, journal excerpts, socket listeners, config syntax, certificate validity, and disk capacity. AI reasoning stays separate, citing exact probe IDs for every claim.",
     provenanceLabel: "Observed facts + Inferred hypothesis",
     provenanceTone: "warn",
     facts: [
-      ["Diagnostic scope", "4 allowlisted read-only probes"],
+      ["Diagnostic scope", "6 allowlisted read-only probes"],
       ["Payload handling", "Size-capped & redacted before analysis"],
-      ["Falsified causes", "3 ruled out by probe evidence"],
+      ["Falsified causes", "3 ruled out by dedicated probes"],
     ],
   },
   {
     id: "authorize",
     index: "03",
     label: "Authorize",
-    shortStatus: "Explicit human gate",
+    shortStatus: "Signed human gate",
     headline: "Pause at a signed human approval boundary before any change",
     summary:
       "A model hypothesis never grants permission to act. Sentrune proposes one typed, allowlisted action scoped to web-edge-03 and waits for a distinct human approver to sign a short-lived execution grant.",
@@ -113,22 +120,22 @@ export const incidentStages: ReadonlyArray<{
     facts: [
       ["Proposed action", "restart_systemd_service nginx.service"],
       ["Separation rule", "org_admin required (proposer != approver)"],
-      ["Grant lifetime", "5 minutes · single-use · Edge-verified"],
+      ["Grant scope", "5m window · nonce-bound · Edge-verified"],
     ],
   },
   {
     id: "verify",
     index: "04",
     label: "Verify",
-    shortStatus: "120s recovery proof",
+    shortStatus: "Multi-pass check",
     headline: "Confirm sustained service health with fresh post-action probes",
     summary:
-      "A zero exit code from systemctl does not close an incident. Independent probes verify active unit state, TCP :443 listener binding, and sustained zero 5xx responses across a 120-second window.",
+      "A zero exit code from systemctl does not close an incident. Independent multi-pass probes verify active unit state, TCP :443 listener binding, and healthy HTTP 200 responses across a 120-second stabilization window.",
     provenanceLabel: "Verified outcome",
     provenanceTone: "ok",
     facts: [
-      ["Verification window", "120 seconds of fresh post-run probes"],
-      ["Failure behavior", "Incident stays open if any check fails"],
+      ["Stabilization window", "120s multi-pass health & anti-flap checks"],
+      ["Failure behavior", "Incident stays open if any pass fails"],
       ["Audit integrity", "Hash-chained from detection to closure"],
     ],
   },
@@ -160,7 +167,7 @@ export const detectTimeline = [
     offset: "14:32:10Z",
     delta: "t + 2s",
     signal: "http_health /healthz",
-    detail: "502 Bad Gateway (ingress 5xx rose from 0.02% to 18.4%)",
+    detail: "Local HTTP health probe failed (3 consecutive checks; 502)",
     tone: "warn" as const,
   },
 ] as const;
@@ -190,9 +197,23 @@ export const investigateProbes = [
   {
     id: "E-04",
     cmd: "ss -tlnp sport = :443",
-    out: "(empty) draining worker exited; port 443 is now unbound",
+    out: "(empty) draining worker exited; 0 active listeners on :443",
     at: "14:32:11Z",
     tone: "warn" as const,
+  },
+  {
+    id: "E-05",
+    cmd: "openssl x509 -enddate -noout -in /etc/nginx/tls/server.crt",
+    out: "notAfter=Feb 07 00:00:00 2027 GMT (64 days remaining)",
+    at: "14:32:11Z",
+    tone: "ok" as const,
+  },
+  {
+    id: "E-06",
+    cmd: "df -Ph / /var/log",
+    out: "/ 31% used · /var/log 34% used (41G available)",
+    at: "14:32:12Z",
+    tone: "ok" as const,
   },
 ] as const;
 
@@ -204,13 +225,13 @@ export const rejectedCauses = [
   },
   {
     cause: "TLS certificate expiration",
-    probe: "E-02",
-    reason: "Active leaf certificate valid for 64 days; zero TLS alerts logged.",
+    probe: "E-05",
+    reason: "x509 enddate check confirms leaf certificate is valid for 64 days.",
   },
   {
     cause: "Filesystem exhaustion on /var/log",
-    probe: "E-02",
-    reason: "Root and log mounts at 34% capacity; no ENOSPC kernel or unit errors.",
+    probe: "E-06",
+    reason: "df -Ph shows / at 31% and /var/log at 34% utilization (41G free).",
   },
 ] as const;
 
@@ -242,24 +263,24 @@ export const verificationDeltas = [
     metric: "systemd unit state",
     before: "failed (exit 1)",
     after: "active (running)",
-    source: "systemctl is-active · 14:36:14Z",
+    source: "systemctl is-active · 14:34:16Z",
   },
   {
     metric: "TCP :443 socket",
     before: "0 listeners",
     after: "LISTEN (pid 19104)",
-    source: "ss -tlnp · 14:36:15Z",
+    source: "ss -tlnp · 14:34:16Z",
   },
   {
     metric: "HTTP /healthz probe",
     before: "502 Bad Gateway",
     after: "200 OK (14ms)",
-    source: "http_probe · 14:36:16Z",
+    source: "http_health · 14:34:18Z",
   },
   {
-    metric: "5xx rate (120s window)",
-    before: "18.4%",
-    after: "0.0% sustained",
-    source: "window_verify · 14:38:16Z",
+    metric: "Multi-pass stability (120s)",
+    before: "3/3 failing",
+    after: "4/4 healthy (0 flaps)",
+    source: "recovery_verifier · 14:36:14Z",
   },
 ] as const;

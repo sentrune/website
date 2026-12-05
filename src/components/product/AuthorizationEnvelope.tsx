@@ -5,7 +5,7 @@ const envelope: ReadonlyArray<readonly [string, string]> = [
   ["proposal", "rmd-117"],
   ["action", "restart_systemd_service"],
   ["target", "web-edge-03 / nginx.service"],
-  ["window", "14:42–14:47 UTC"],
+  ["window", "14:34–14:39 UTC"],
   ["approver", "org_admin"],
   ["rule", "proposer ≠ approver"],
 ];
@@ -33,7 +33,7 @@ export function AuthorizationEnvelope({ compact = false }: { compact?: boolean }
             <dt className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-console-ink-3">
               {label}
             </dt>
-            <dd className="min-w-0 break-all text-right font-mono text-[0.8125rem] text-console-ink">
+            <dd className="min-w-0 break-words text-right font-mono text-[0.8125rem] text-console-ink">
               {value}
             </dd>
           </div>

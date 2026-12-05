@@ -10,19 +10,19 @@ const responsibilities = [
     name: "Manager",
     role: "Control plane",
     description:
-      "Owns identity, workspace isolation, policy evaluation, human approval workflows, and the tamper-evident audit chain. Decides what is authorized, never touches hosts directly.",
+      "Decides what is authorized through tenant identity, workspace policy, and human approval grants, without direct shell access to hosts.",
   },
   {
     name: "Frontier",
-    role: "Authenticated tunnel broker",
+    role: "Tunnel broker",
     description:
-      "Brokers authenticated outbound TLS tunnels between Manager and Edge so customer Linux hosts never open inbound ports or expose SSH to the control plane.",
+      "Brokers outbound TLS sessions dialed by Manager and Edge, so Sentrune requires no inbound host ports or control-plane SSH access.",
   },
   {
     name: "Edge",
-    role: "Customer-hosted Go agent",
+    role: "Linux agent",
     description:
-      "Runs as a lightweight systemd service on your Linux servers. Collects bounded read-only diagnostics and revalidates signed authorizations locally before executing approved actions.",
+      "Runs on your servers as a Go systemd service, revalidating target state, nonces, and HMAC signatures locally before any approved action.",
   },
 ] as const;
 
@@ -30,7 +30,7 @@ export function ArchitectureSection() {
   return (
     <Section tone="surface" className="border-b border-line">
       <Container>
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
           <SectionHeading
             eyebrow="Infrastructure architecture"
             title={
@@ -50,12 +50,12 @@ export function ArchitectureSection() {
           </Link>
         </div>
 
-        <div className="mt-10 lg:mt-12">
+        <div className="mt-8 sm:mt-10 lg:mt-12">
           <ArchitectureDiagram />
         </div>
 
         {/* Clean border-top responsibility breakdown (not cards) */}
-        <dl className="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-3 lg:gap-10">
+        <dl className="mt-7 grid gap-5 border-t border-line pt-6 md:mt-10 md:grid-cols-3 md:gap-8 md:pt-8 lg:gap-10">
           {responsibilities.map((item) => (
             <div key={item.name} className="min-w-0">
               <dt className="flex items-baseline justify-between gap-3">

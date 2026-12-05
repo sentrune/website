@@ -15,8 +15,8 @@ export function HeroV2() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] bg-[radial-gradient(68%_55%_at_50%_0%,var(--accent-soft),transparent_72%)]"
       />
 
-      <div className="container-x relative pb-12 pt-9 sm:pt-11 lg:pb-16 lg:pt-14">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:items-end lg:gap-10">
+      <div className="container-x relative pb-10 pt-7 sm:pb-12 sm:pt-11 lg:pb-16 lg:pt-14">
+        <div className="grid gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:items-end lg:gap-10">
           <div className="min-w-0 animate-rise">
             <p className="eyebrow flex items-center gap-2.5">
               <span
@@ -25,18 +25,18 @@ export function HeroV2() {
               />
               AI infrastructure engineer for Linux
             </p>
-            <h1 className="type-display mt-3.5 max-w-[16ch]">
+            <h1 className="type-display mt-3 max-w-[16ch] sm:mt-3.5">
               Your infrastructure deserves more than alerts.
             </h1>
           </div>
 
-          <div className="min-w-0 animate-rise delay-1 lg:pb-0.5">
+          <div className="min-w-0 animate-rise lg:pb-0.5">
             <p className="lead max-w-[34rem]">
               Sentrune investigates Linux service failures with bounded
               diagnostic evidence, separates AI inference from observed facts,
               and keeps production changes behind human approval.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-3 sm:mt-5">
               <Button href={siteConfig.links.earlyAccess} size="md">
                 Request early access
                 <ArrowRight
@@ -59,7 +59,7 @@ export function HeroV2() {
           </div>
         </div>
 
-        <div className="mt-9 animate-rise delay-2 sm:mt-10 lg:mt-11">
+        <div className="mt-7 animate-rise sm:mt-10 lg:mt-11">
           <HeroInvestigationCanvas />
         </div>
       </div>

@@ -166,6 +166,7 @@ set only what you need:
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, sitemap and robots | `https://sentrune.example` |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Enables a real `mailto:` early-access action | unset |
+| `NEXT_PUBLIC_CONTACT_URL` | Optional external early-access intake URL when email is unset | unset (falls back to public GitHub inquiry) |
 | `NEXT_PUBLIC_DOCS_URL` | External documentation link | unset (hidden) |
 | `NEXT_PUBLIC_APP_URL` | External console/sign-in link | unset (hidden) |
 

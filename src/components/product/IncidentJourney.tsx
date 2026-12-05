@@ -98,7 +98,7 @@ function InvestigateArtifact() {
           {investigateProbes.map((item) => (
             <li key={item.id} className="py-2.5 first:pt-0 last:pb-0">
               <div className="flex flex-wrap items-baseline justify-between gap-2 text-console-ink-2">
-                <span className="min-w-0 break-all">
+                <span className="min-w-0 break-words">
                   <span className="mr-2 font-semibold text-info">{item.id}</span>
                   $ {item.cmd}
                 </span>
@@ -246,7 +246,7 @@ function AuthorizeArtifact() {
             <p>{`action: "restart_systemd_service" ("nginx.service")`}</p>
             <p>{`target_host: "web-edge-03" ("prod-eu-west")`}</p>
             <p>{`approver_role: "org_admin" (distinct from proposer)`}</p>
-            <p>{`expires_at: "2026-12-05T14:47:00Z" (5m single-use)`}</p>
+            <p>{`expires_at: "2026-12-05T14:39:00Z" (5m · nonce-bound)`}</p>
             <p>{`hmac_sha256: "a41f90c2...9c2e" (revalidated by Edge)`}</p>
           </div>
         ) : null}
@@ -274,8 +274,8 @@ function VerifyArtifact() {
           {[
             { t: "t + 0s", label: "Signed restart run", state: "exit 0" },
             { t: "t + 2s", label: "Unit & :443 socket", state: "LISTEN" },
-            { t: "t + 4s", label: "HTTP /healthz", state: "200 OK" },
-            { t: "t + 120s", label: "Sustained 5xx check", state: "0.0% 5xx" },
+            { t: "t + 4s", label: "Pass 1 /healthz", state: "200 OK" },
+            { t: "t + 120s", label: "Pass 4 stability", state: "0 flaps" },
           ].map((point) => (
             <div
               key={point.t}
@@ -329,7 +329,7 @@ function VerifyArtifact() {
         <span>
           Audit chain:{" "}
           <span className="text-console-ink">
-            detect -&gt; E-01..04 -&gt; rmd-117 -&gt; verify 120s
+            detect -&gt; E-01..06 -&gt; rmd-117 -&gt; verify 120s
           </span>
         </span>
         <span className="text-accent">sha256: 7e9b...41c8</span>
@@ -445,7 +445,7 @@ export function IncidentJourney() {
         role="tabpanel"
         id={`${baseId}-panel`}
         aria-labelledby={`${baseId}-tab-${active.id}`}
-        className="mt-8 lg:mt-10"
+        className="mt-6 sm:mt-8 lg:mt-10"
       >
         <p className="sr-only" aria-live="polite" aria-atomic="true">
           {`Stage ${active.index} of 04: ${active.label}. ${active.headline}`}
@@ -453,7 +453,7 @@ export function IncidentJourney() {
 
         <div
           key={active.id}
-          className="grid gap-8 animate-fade lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-12"
+          className="grid gap-6 animate-fade sm:gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-12"
         >
           {/* Left column: Open editorial stage narrative */}
           <div className="min-w-0">
