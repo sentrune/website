@@ -48,8 +48,8 @@ export default function HomePage() {
   return (
     <>
       <HeroV2 />
-      <IncidentShowcase />
       <EditorialPrinciples />
+      <IncidentShowcase />
       <GovernedLoop />
       <ArchitectureSection />
       <OperatingPrinciples />

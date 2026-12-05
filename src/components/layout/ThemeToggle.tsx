@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { Moon, Sun } from "lucide-react";
 import {
   isTheme,
-  THEME_META_COLORS,
+  syncThemeColorMeta,
   THEME_STORAGE_KEY,
   type Theme,
 } from "@/lib/theme";
@@ -39,11 +40,7 @@ function applyThemeToDocument(theme: Theme, animate: boolean) {
 
   root.dataset.theme = theme;
   root.style.colorScheme = theme;
-
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) {
-    meta.setAttribute("content", THEME_META_COLORS[theme]);
-  }
+  syncThemeColorMeta(theme);
 }
 
 function subscribe(callback: () => void) {
@@ -73,11 +70,18 @@ function getServerSnapshot(): Theme | null {
 }
 
 export function ThemeToggle() {
+  const pathname = usePathname();
   const activeTheme = useSyncExternalStore(
     subscribe,
     getClientSnapshot,
     getServerSnapshot,
   );
+
+  /* Keep all <meta name="theme-color"> tags synchronized with the active
+     theme across initial hydration and client-side App Router transitions. */
+  useEffect(() => {
+    syncThemeColorMeta(readDocumentTheme());
+  }, [pathname, activeTheme]);
 
   useEffect(() => {
     const media = window.matchMedia?.("(prefers-color-scheme: light)");
@@ -86,7 +90,10 @@ export function ThemeToggle() {
     const onSystemChange = (event: MediaQueryListEvent) => {
       try {
         const stored = localStorage.getItem(THEME_STORAGE_KEY);
-        if (isTheme(stored)) return;
+        if (isTheme(stored)) {
+          syncThemeColorMeta(stored);
+          return;
+        }
       } catch {
         // Ignore storage restrictions
       }

@@ -8,16 +8,15 @@ export function HeroV2() {
     <section className="relative overflow-hidden border-b border-line bg-base">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-grid opacity-75"
+        className="pointer-events-none absolute inset-0 bg-grid opacity-70"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(70%_55%_at_50%_0%,var(--accent-soft),transparent_72%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] bg-[radial-gradient(68%_55%_at_50%_0%,var(--accent-soft),transparent_72%)]"
       />
 
-      <div className="container-x relative pb-12 pt-8 sm:pt-10 lg:pb-16 lg:pt-12">
-        {/* Balanced asymmetric editorial header: clean 2-line display title + single-row CTA pair */}
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-end lg:gap-10">
+      <div className="container-x relative pb-12 pt-9 sm:pt-11 lg:pb-16 lg:pt-14">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:items-end lg:gap-10">
           <div className="min-w-0 animate-rise">
             <p className="eyebrow flex items-center gap-2.5">
               <span
@@ -32,10 +31,10 @@ export function HeroV2() {
           </div>
 
           <div className="min-w-0 animate-rise delay-1 lg:pb-0.5">
-            <p className="lead max-w-[33rem]">
-              Sentrune investigates Linux service failures using diagnostic
-              evidence and AI, helps teams authorize safe remediation, and
-              verifies recovery.
+            <p className="lead max-w-[34rem]">
+              Sentrune investigates Linux service failures with bounded
+              diagnostic evidence, separates AI inference from observed facts,
+              and keeps production changes behind human approval.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Button href={siteConfig.links.earlyAccess} size="md">
@@ -45,16 +44,22 @@ export function HeroV2() {
                   aria-hidden="true"
                 />
               </Button>
-              <Button href="#incident-experience" size="md" variant="secondary">
+              <Button
+                href="#incident-experience"
+                size="md"
+                variant="secondary"
+              >
                 Explore an investigation
-                <ArrowDownRight className="size-4 text-ink-3" aria-hidden="true" />
+                <ArrowDownRight
+                  className="size-4 text-ink-3"
+                  aria-hidden="true"
+                />
               </Button>
             </div>
           </div>
         </div>
 
-        {/* Full-stage signature product experience */}
-        <div className="mt-7 animate-rise delay-2 sm:mt-8 lg:mt-9">
+        <div className="mt-9 animate-rise delay-2 sm:mt-10 lg:mt-11">
           <HeroInvestigationCanvas />
         </div>
       </div>

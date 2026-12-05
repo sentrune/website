@@ -1,51 +1,44 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Cpu,
-  FileSearch,
-  Fingerprint,
-  LockKeyhole,
-  ScrollText,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const operatingPrinciples = [
   {
-    icon: LockKeyhole,
+    index: "01",
     title: "Tenant and workspace isolation",
     description:
       "Workspace identity is derived strictly from authenticated claims, never from client parameters. Cross-workspace access is refused across APIs, evidence storage, and tunnel routing.",
-    detail: "Authenticated tenant claims · Isolated workspace boundaries",
+    detail: "Authenticated tenant claims · Isolated workspace scope",
   },
   {
-    icon: FileSearch,
-    title: "Scoped diagnostic access",
+    index: "02",
+    title: "Scoped read-only diagnostic access",
     description:
-      "Fixed, read-only probes inspect systemd units, journald excerpts, listening sockets, process state, and HTTP health endpoints. Output is size-capped, redacted, and treated as untrusted data.",
-    detail: "Bounded read-only probes · Redacted before analysis",
+      "Fixed probes inspect systemd units, journald excerpts, listening sockets, process state, and HTTP health endpoints. Output is size-capped, redacted, and treated as untrusted input.",
+    detail: "Bounded read-only probes · Redacted before modeling",
   },
   {
-    icon: Fingerprint,
+    index: "03",
     title: "Human authorization and separation of duties",
     description:
       "Role-based permissions separate observers, proposers, approvers, and workspace administrators. Proposers cannot approve their own remediation proposals.",
-    detail: "proposer ≠ approver · Time-bounded HMAC grants",
+    detail: "proposer != approver · Short-lived HMAC grants",
   },
   {
-    icon: ScrollText,
+    index: "04",
     title: "Tamper-evident auditability",
     description:
       "An append-only, hash-chained record links incident detection, diagnostic snapshots, AI hypotheses, human approval decisions, execution output, and verification checks.",
     detail: "Append-only ledger · End-to-end attribution",
   },
   {
-    icon: Cpu,
-    title: "Resource-conscious infrastructure integration",
+    index: "05",
+    title: "Lightweight Linux host integration",
     description:
-      "Edge installs as a compact Go-native systemd service with outbound TLS only. It integrates alongside existing configuration management without taking custody of your hosts.",
-    detail: "Go-native Linux agent · No inbound host ports",
+      "Edge installs as a compact Go-native systemd service with outbound TLS only. It runs alongside existing configuration management without taking custody of your servers.",
+    detail: "Go-native Linux agent · Zero inbound host ports",
   },
 ] as const;
 
@@ -53,7 +46,7 @@ export function OperatingPrinciples() {
   return (
     <Section className="border-b border-line">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:self-start">
             <SectionHeading
               eyebrow="Enterprise operating principles"
@@ -77,17 +70,18 @@ export function OperatingPrinciples() {
             </div>
           </div>
 
-          <ul className="divide-y divide-line border-t border-line lg:border-t-0">
+          {/* Open typographic ledger: numbered index rail without repetitive icon boxes */}
+          <ol className="divide-y divide-line border-t border-line lg:border-t-0">
             {operatingPrinciples.map((item) => (
               <li
-                key={item.title}
-                className="grid gap-4 py-5 first:pt-5 lg:grid-cols-[2.5rem_minmax(0,1fr)] lg:first:pt-0"
+                key={item.index}
+                className="grid gap-2 py-6 first:pt-6 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-5 lg:py-7 lg:first:pt-0"
               >
-                <span className="grid size-10 place-items-center rounded-[9px] border border-line bg-panel text-accent">
-                  <item.icon className="size-4" aria-hidden="true" />
+                <span className="font-mono text-[0.8125rem] font-medium text-accent numeric sm:pt-1">
+                  {item.index}
                 </span>
                 <div className="min-w-0">
-                  <h3 className="text-[1.1875rem] font-semibold tracking-[-0.015em] text-ink">
+                  <h3 className="text-[1.25rem] font-[560] leading-[1.25] tracking-[-0.02em] text-ink">
                     {item.title}
                   </h3>
                   <p className="copy mt-2 max-w-2xl">{item.description}</p>
@@ -97,7 +91,7 @@ export function OperatingPrinciples() {
                 </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </Container>
     </Section>

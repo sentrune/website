@@ -12,9 +12,9 @@ export function IncidentShowcase() {
     >
       <Container>
         <SectionHeading
-          eyebrow="The incident experience"
-          title="See the system. Understand the failure."
-          description="Follow one connected Linux service incident across detection, read-only evidence collection, human-gated remediation, and independent recovery verification."
+          eyebrow="Interactive incident deep dive"
+          title="Step inside each stage of the record."
+          description="Follow one Linux service incident across correlated detection, falsifiable investigation, human-gated authorization, and sustained post-action verification."
         />
 
         <div className="mt-10 lg:mt-12">

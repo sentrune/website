@@ -1,4 +1,4 @@
-import { ArrowRight, Check, LockKeyhole, ShieldAlert } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, LockKeyhole } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -8,22 +8,22 @@ const readOnlySteps = [
   {
     index: "01",
     name: "Detect",
-    detail: "Service failure observed by Edge",
+    detail: "Deterministic service failure observed by Edge",
   },
   {
     index: "02",
     name: "Evidence",
-    detail: "Capped read-only probes collected",
+    detail: "Bounded read-only host probes collected",
   },
   {
     index: "03",
     name: "Investigate",
-    detail: "AI hypothesis cited to evidence",
+    detail: "AI hypothesis cited to specific probe IDs",
   },
   {
     index: "04",
     name: "Propose",
-    detail: "Allowlisted action & check plan",
+    detail: "Typed allowlisted action & verification plan",
   },
 ] as const;
 
@@ -36,12 +36,12 @@ const governedSteps = [
   {
     index: "06",
     name: "Verify",
-    detail: "Fresh probes confirm recovery window",
+    detail: "Fresh probes confirm sustained recovery window",
   },
   {
     index: "07",
     name: "Audit",
-    detail: "Hash-chained record links every stage",
+    detail: "Hash-chained record links every decision",
   },
 ] as const;
 
@@ -59,122 +59,117 @@ export function GovernedLoop() {
         <SectionHeading
           eyebrow="The governed incident loop"
           title="Investigation is automated. Execution is governed."
-          description="Sentrune connects diagnostic evidence, proposed actions, human authorization, and recovery verification in one unbroken chain, with an explicit authority gate before any host state changes."
+          description="Diagnostic collection and root-cause analysis run read-only by default. Host state changes occur only after workspace policy checks and a signed human decision."
         />
 
-        {/* Visual pipeline with vertically centered human authority gate and explicit connectors */}
-        <div className="mt-9 rounded-[var(--radius-lg)] border border-line-strong bg-panel p-5 shadow-[var(--shadow-panel)] sm:p-6 lg:mt-10 lg:p-7">
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_auto_14.5rem_auto_minmax(0,0.95fr)] lg:items-center lg:gap-0">
-            {/* Automated Read-Only Zone */}
-            <div className="rounded-[var(--radius-md)] border border-line bg-base-raised/70 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.06em] text-info">
-                  Automated · Read-only
-                </span>
-                <span className="font-mono text-[0.75rem] text-ink-3">
-                  No host mutation
-                </span>
-              </div>
-
-              <ol className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
-                {readOnlySteps.map((step) => (
-                  <li
-                    key={step.index}
-                    className="rounded-[var(--radius-sm)] border border-line bg-panel p-3"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[0.9375rem] font-semibold text-ink">
-                        {step.name}
-                      </span>
-                      <span className="font-mono text-[0.75rem] text-ink-3 numeric">
-                        {step.index}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[0.8125rem] leading-[1.45] text-ink-2">
-                      {step.detail}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            {/* Connector 1 */}
-            <div
-              aria-hidden="true"
-              className="hidden items-center px-2 text-accent lg:flex"
-            >
-              <span className="h-px w-4 bg-line-accent" />
-              <ArrowRight className="size-4 -ml-1" />
-            </div>
-
-            {/* Proportionate Human Authorization Boundary */}
-            <div className="flex flex-col items-center justify-center rounded-[var(--radius-md)] border border-line-accent bg-accent-soft px-4 py-5 text-center">
-              <span className="grid size-9 place-items-center rounded-full border border-line-accent bg-panel text-accent">
-                <LockKeyhole className="size-4" aria-hidden="true" />
+        {/* Open architectural state pipeline: top status hairlines + single focal Human Gate */}
+        <div className="mt-10 grid gap-6 lg:mt-12 lg:grid-cols-[minmax(0,1.22fr)_auto_13.5rem_auto_minmax(0,0.92fr)] lg:items-center lg:gap-4">
+          {/* Left Zone: Automated Read-Only (01-04) */}
+          <div className="min-w-0 border-t-2 border-info pt-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.07em] text-info">
+                Automated · Read-only
               </span>
-              <p className="mt-3 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.07em] text-accent">
-                Human approval gate
-              </p>
-              <p className="mt-1.5 text-[0.8125rem] leading-[1.5] text-ink-2">
-                Policy validation, separate approver role, and signed 5m
-                authorization.
-              </p>
+              <span className="font-mono text-[0.75rem] text-ink-3">
+                Zero host mutation
+              </span>
             </div>
 
-            {/* Connector 2 */}
-            <div
-              aria-hidden="true"
-              className="hidden items-center px-2 text-accent lg:flex"
-            >
-              <span className="h-px w-4 bg-line-accent" />
-              <ArrowRight className="size-4 -ml-1" />
+            <ol className="mt-4 grid gap-x-6 gap-y-5 border-t border-line pt-4 sm:grid-cols-2">
+              {readOnlySteps.map((step) => (
+                <li key={step.index} className="min-w-0">
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-mono text-[0.75rem] font-medium text-info numeric">
+                      {step.index}
+                    </span>
+                    <span className="text-[1rem] font-semibold text-ink">
+                      {step.name}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[0.875rem] leading-[1.5] text-ink-2">
+                    {step.detail}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Connector into Human Gate */}
+          <div
+            aria-hidden="true"
+            className="flex justify-center text-accent lg:px-1"
+          >
+            <ArrowDown className="size-4 lg:hidden" />
+            <ArrowRight className="hidden size-4 lg:block" />
+          </div>
+
+          {/* Single elevated focal node: Explicit Human Approval Gate */}
+          <div className="flex flex-col items-center justify-center rounded-[var(--radius-md)] border border-line-accent bg-accent-soft px-4 py-6 text-center">
+            <span className="grid size-9 place-items-center rounded-full border border-line-accent bg-panel text-accent">
+              <LockKeyhole className="size-4" aria-hidden="true" />
+            </span>
+            <p className="mt-3 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.07em] text-accent">
+              Human approval gate
+            </p>
+            <p className="mt-1.5 text-[0.8125rem] leading-[1.5] text-ink-2">
+              Separate approver role, workspace policy check, and signed 5m
+              grant.
+            </p>
+          </div>
+
+          {/* Connector out of Human Gate */}
+          <div
+            aria-hidden="true"
+            className="flex justify-center text-accent lg:px-1"
+          >
+            <ArrowDown className="size-4 lg:hidden" />
+            <ArrowRight className="hidden size-4 lg:block" />
+          </div>
+
+          {/* Right Zone: Governed Execution & Proof (05-07) */}
+          <div className="min-w-0 border-t-2 border-ok pt-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.07em] text-ok">
+                Governed · Verified
+              </span>
+              <span className="font-mono text-[0.75rem] text-ink-3">
+                Scoped runner
+              </span>
             </div>
 
-            {/* Restricted Execution & Verification Zone */}
-            <div className="rounded-[var(--radius-md)] border border-line bg-base-raised/70 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.06em] text-ok">
-                  Governed · Verified
-                </span>
-                <span className="font-mono text-[0.75rem] text-ink-3">
-                  Scoped runner
-                </span>
-              </div>
-
-              <ol className="mt-3.5 space-y-2.5">
-                {governedSteps.map((step) => (
-                  <li
-                    key={step.index}
-                    className="rounded-[var(--radius-sm)] border border-line bg-panel p-3"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[0.9375rem] font-semibold text-ink">
-                        {step.name}
-                      </span>
-                      <span className="font-mono text-[0.75rem] text-ink-3 numeric">
-                        {step.index}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[0.8125rem] leading-[1.45] text-ink-2">
-                      {step.detail}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <ol className="mt-4 divide-y divide-line border-t border-line">
+              {governedSteps.map((step) => (
+                <li
+                  key={step.index}
+                  className="min-w-0 py-3 first:pt-3.5 last:pb-0"
+                >
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-mono text-[0.75rem] font-medium text-ok numeric">
+                      {step.index}
+                    </span>
+                    <span className="text-[1rem] font-semibold text-ink">
+                      {step.name}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[0.875rem] leading-[1.5] text-ink-2">
+                    {step.detail}
+                  </p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
 
-        {/* Lower detail split: Boundary guarantees + Signed Authorization Envelope */}
-        <div className="mt-9 grid gap-9 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start lg:gap-12">
-          <div>
+        {/* Lower detail split: Boundary guarantees + single framed Authorization Envelope */}
+        <div className="mt-12 grid gap-10 border-t border-line pt-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-14">
+          <div className="min-w-0">
             <h3 className="type-subsection">
-              Clear operational boundaries at every handoff
+              Enforced by architecture, not prompt instructions
             </h3>
             <p className="copy mt-2.5 max-w-xl">
               Investigation and remediation have been exercised in a private
-              environment with guided pilot onboarding. Sentrune enforces strict
-              execution boundaries by architecture rather than prompt instruction.
+              environment with guided pilot onboarding. Execution boundaries are
+              enforced deterministically across Manager and Edge.
             </p>
 
             <ul className="mt-5 space-y-3">
@@ -183,7 +178,7 @@ export function GovernedLoop() {
                   key={rule}
                   className="flex items-start gap-3 text-[0.9375rem] leading-[1.55] text-ink-2"
                 >
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-line-accent bg-accent-soft text-accent">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent-soft text-accent">
                     <Check className="size-3" aria-hidden="true" />
                   </span>
                   <span>{rule}</span>
@@ -191,20 +186,11 @@ export function GovernedLoop() {
               ))}
             </ul>
 
-            <div className="mt-5 flex items-start gap-3 rounded-[var(--radius-sm)] border border-line bg-panel p-3.5">
-              <ShieldAlert
-                className="mt-0.5 size-4 shrink-0 text-warn"
-                aria-hidden="true"
-              />
-              <p className="text-[0.875rem] leading-[1.55] text-ink-2">
-                <strong className="font-medium text-ink">
-                  Explicit operational scope:
-                </strong>{" "}
-                Pilot investigations are team-managed and focused on bounded Linux
-                diagnostics. Sentrune does not claim general availability for
-                unsupervised remediation or broad APM tracing.
-              </p>
-            </div>
+            <p className="mt-5 border-l-2 border-line-strong pl-3.5 text-[0.875rem] leading-[1.55] text-ink-3">
+              Pilot investigations are team-managed and scoped to bounded Linux
+              diagnostics. Sentrune does not claim general availability for
+              unsupervised remediation or full-stack APM tracing.
+            </p>
           </div>
 
           <AuthorizationEnvelope compact />
