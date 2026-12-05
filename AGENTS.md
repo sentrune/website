@@ -46,6 +46,13 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Next.js App Router + React 19 + TypeScript strict + Tailwind CSS v4, pnpm only.
 - Static export: `output: "export"`, `trailingSlash: true`; build output is `out/`.
   Route handlers (`sitemap.ts`, `robots.ts`) must set `export const dynamic = "force-static"`.
+- Dev binds `0.0.0.0:3100` so WSL2 and the Windows host can reach it.
+  `allowedDevOrigins` covers private `10.x` WSL addresses and `*.local`. Do not
+  move dev back to port 3000/3001: Windows services may own those ports and
+  shadow the WSL server.
+- `pnpm preview` (alias `pnpm start`) serves `out/` with trailing-slash routing,
+  gzip, `404.html` and immutable asset caching on `0.0.0.0:4173`. It is a local
+  static preview, not a production server and not part of the export.
 - No server runtime, CMS, second frontend framework, or experimental caching /
   React Compiler for this site. Read the bundled Next 16 docs before using a new
   API: `node_modules/next/dist/docs/`.

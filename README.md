@@ -32,16 +32,47 @@ backend or the customer console, and it does not call either.
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:3000
+pnpm dev          # binds 0.0.0.0:3100, reachable from Windows
 pnpm lint
 pnpm build        # static export to out/
+pnpm preview      # serves out/ on 0.0.0.0:4173
 ```
 
-Serve the export locally with any static server, for example:
+### Accessing from the Windows host (WSL2)
+
+`pnpm dev` binds to `0.0.0.0`. Next.js also allows the private `10.x` WSL address
+and `*.local` hostnames through `allowedDevOrigins` in `next.config.ts`.
+
+1. Start `pnpm dev` inside WSL.
+2. From Windows, open **http://localhost:3100** (WSL2 localhost forwarding), or
+   use the WSL address printed by the dev server / `hostname -I`, for example
+   `http://10.x.x.x:3100`.
+3. If Windows says the connection is refused while WSL works:
+   - Check for a stale process holding the port: `ss -ltnp | grep :3100`.
+     Stop it if it is an old dev server, then restart `pnpm dev`.
+   - If Windows Firewall is blocking the WSL adapter, run **PowerShell as
+     Administrator**:
+     ```powershell
+     New-NetFirewallRule -DisplayName "WSL Sentrune 3100" -Direction Inbound `
+       -Protocol TCP -LocalPort 3100 -Action Allow
+     ```
+     For the static preview, also allow port 4173 (or whichever `PORT` you use).
+     Remove the rule with `Remove-NetFirewallRule -DisplayName "WSL Sentrune 3100"`.
+   - `http://localhost:3100` and `http://<WSL-IP>:3100` are both supported by the
+     dev-origin configuration; no Next.js origin warning should appear.
+
+### Static preview
+
+`pnpm preview` (or `pnpm start`) runs a zero-dependency local static server for
+`out/`. It is not a production server and is not included in the export. It
+mirrors the hosting requirements below: trailing-slash directories, `404.html`,
+gzip, `no-cache` HTML and immutable `/_next/static/*` caching. It binds to
+`0.0.0.0:4173`, so the Windows host can reach it on `localhost` or the WSL IP:
 
 ```bash
 pnpm build
-python3 -m http.server 4173 --directory out
+pnpm preview      # http://localhost:4173
+PORT=8080 pnpm preview
 ```
 
 Production hosting should serve the `out/` directory with:
@@ -81,6 +112,7 @@ src/
   content/             workflow, features, security, pricing data
   lib/                 cn() and page metadata helper
   styles/              tokens.css, animations.css
+scripts/preview.mjs    local static preview server (not production)
 public/og.png          static Open Graph image (1200×630)
 DESIGN_SYSTEM.md       implemented design system
 ```
