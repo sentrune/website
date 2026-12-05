@@ -27,7 +27,7 @@ const structuredData = {
       name: "Sentrune",
       url: siteConfig.url,
       description:
-        "Sentrune builds AI infrastructure engineering software for Linux servers, with human-governed remediation.",
+        "Sentrune builds an AI infrastructure engineer for Linux servers, with human-governed remediation.",
     },
     {
       "@type": "WebSite",

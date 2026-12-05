@@ -33,7 +33,7 @@ export const pricingTerms: readonly PricingTerm[] = [
   {
     label: "Company Account subscription",
     description:
-      "Commercial subscriptions are being designed around a Company Account that can group one or more workspaces. Packaging is being set with pilot customers.",
+      "Commercial subscriptions are being designed around a Company Account that can group one or more workspaces. Packaging is still under design.",
     icon: ServerCog,
   },
   {
@@ -87,7 +87,7 @@ export const pricingFaq = [
   {
     question: "Are prices available yet?",
     answer:
-      "No. Commercial terms are being finalized with pilot workspaces, and this site does not publish prices, launch dates or entitlement guarantees.",
+      "No. Commercial terms are still under design, and this site does not publish prices, launch dates or entitlement guarantees.",
   },
   {
     question: "Do I need my own AI provider key?",
@@ -124,7 +124,7 @@ export const pricingFacts = [
 
 export const commercialNotes = {
   planned:
-    "The commercial model is still being shaped with pilot customers. Nothing on this page is a quote or a contractual commitment.",
+    "The commercial model is still under design. Nothing on this page is a quote or a contractual commitment.",
   pilotUsage:
     "AI usage is recorded per workspace and capped during the pilot. There is no checkout, invoice or overage billing.",
   pilotCta:

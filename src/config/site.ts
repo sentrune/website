@@ -7,9 +7,9 @@ const contactEmail = publicEnv("NEXT_PUBLIC_CONTACT_EMAIL");
 
 export const siteConfig = {
   name: "Sentrune",
-  title: "Sentrune — AI infrastructure engineering for Linux servers",
+  title: "Sentrune — AI infrastructure engineer for Linux servers",
   description:
-    "Sentrune detects Linux service failures, investigates probable root causes using AI, and helps teams safely execute approved remediation with verified recovery.",
+    "Sentrune detects Linux service failures, investigates probable root causes with evidence, and helps teams authorize and execute governed remediation with independent recovery verification.",
   // No official domain is established yet (see Sentrune brand governance).
   // Set NEXT_PUBLIC_SITE_URL before any public deployment.
   url: publicEnv("NEXT_PUBLIC_SITE_URL") ?? "https://sentrune.example",
@@ -24,7 +24,7 @@ export const siteConfig = {
     path: "/og.png",
     width: 1200,
     height: 630,
-    alt: "Sentrune — AI infrastructure engineering for Linux servers",
+    alt: "Sentrune — AI infrastructure engineer for Linux servers",
   },
 } as const;
 

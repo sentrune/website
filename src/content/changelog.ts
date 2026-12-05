@@ -21,39 +21,18 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   {
     slug: "governed-incident-loop-private-preview",
     date: "2026-12-05",
-    title: "The governed incident loop reaches private preview",
+    title: "The governed incident loop validated in private preview",
     category: "Preview",
     summary:
-      "Detection, evidence, AI investigation, typed proposals, signed approval, restricted execution and independent verification now form one exercised loop in the private preview environment.",
+      "Detection, bounded evidence, AI investigation, typed proposals, signed approval, restricted execution and independent verification have been exercised end to end in a private preview environment.",
     details: [
-      "Deterministic detection opens an incident and captures bounded, read-only evidence from the host.",
-      "The investigation presents confirmed findings, rejected hypotheses and a confidence level before any action is proposed.",
-      "Remediation remains a typed, allowlisted proposal. A human authorizes one action for one time window, and the Edge executes only that action.",
+      "Deterministic detection opens an incident and captures bounded, read-only evidence from a Linux host.",
+      "The investigation returns confirmed findings, rejected hypotheses and a confidence level before any action is proposed.",
+      "Remediation stays a typed, allowlisted proposal. A human authorizes one action for one time window, and the Edge executes only that action.",
       "Verification uses fresh probes; a successful command is not treated as recovery.",
+      "Guided onboarding, single-use Edge enrollment, customer-scoped approvals and a durable investigation queue were exercised in the same environment.",
     ],
-    scope: "Private preview · not a customer release",
-  },
-  {
-    slug: "guided-onboarding-private-preview",
-    date: "2026-12-05",
-    title: "Guided onboarding exercised in private preview",
-    category: "Preview",
-    summary:
-      "The onboarding path has been exercised end to end with the Sentrune team, from Edge installation to the first synthetic incident.",
-    details: [
-      "Edge enrollment is single-use and time-limited.",
-      "A workspace is provisioned with the team; there is no public self-serve flow.",
-      "The first evaluation uses synthetic incidents in a non-production environment.",
-    ],
-    scope: "Private preview · provisioned with the team",
-  },
-  {
-    slug: "customer-facing-site-and-changelog",
-    date: "2026-12-05",
-    title: "A clearer product site, and a home for product notes",
-    category: "Improved",
-    summary:
-      "The site now leads with the product, the incident loop, the security model and the pilot path. Significant customer-facing changes are recorded here instead of being repeated across marketing pages.",
-    scope: "Public website",
+    scope:
+      "Private preview · not a customer release · standalone workers are not offered",
   },
 ];

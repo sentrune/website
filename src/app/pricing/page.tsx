@@ -20,7 +20,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   description:
-    "Sentrune pricing is being finalized with pilot customers. See what a scoped pilot includes and the planned Company Account with workspaces underneath — with no invented prices.",
+    "Commercial terms are still under design. See what a scoped pilot includes and the planned Company Account with workspaces underneath — with no invented prices.",
   path: "/pricing/",
   ogTitle: "Sentrune pricing — pilot terms and the planned model",
 });
@@ -41,7 +41,7 @@ export default function PricingPage() {
       <PageHero
         eyebrow="Pricing"
         title="Pilot terms today. Public pricing when it's ready."
-        description="Pricing is being shaped with pilot customers. This page explains what a scoped pilot includes and the planned Company Account → Workspaces structure — without inventing prices or entitlements."
+        description="Commercial terms are still under design. This page explains what a scoped pilot includes and the planned Company Account → Workspaces structure — without inventing prices or entitlements."
         actions={
           <>
             <Button href={siteConfig.links.earlyAccess}>
@@ -85,7 +85,7 @@ export default function PricingPage() {
           <SectionHeading
             eyebrow="Current pilot"
             title="What a scoped pilot includes."
-            description="The pilot is intentionally constrained. It exists to validate the loop with real operators, not to serve as a self-serve product tier."
+            description="The pilot is intentionally constrained. It exists to validate the loop in a controlled evaluation, not to serve as a self-serve product tier."
           />
 
           <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line md:grid-cols-3">

@@ -101,7 +101,7 @@ export default function ChangelogPage() {
                 labelled and never presented as a release.
               </p>
               <p className="mt-5 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-ink-3">
-                {entries.length} notes · newest first
+                {entries.length} {entries.length === 1 ? "note" : "notes"} · newest first
               </p>
             </aside>
 

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   category: "technology",
   keywords: [
-    "AI infrastructure engineering",
+    "AI infrastructure engineer",
     "Linux server monitoring",
     "AI incident investigation",
     "governed remediation",
