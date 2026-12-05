@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { HeroV2 } from "@/components/sections/HeroV2";
 import { IncidentShowcase } from "@/components/sections/IncidentShowcase";
@@ -7,6 +8,10 @@ import { ArchitectureSection } from "@/components/sections/ArchitectureSection";
 import { OperatingPrinciples } from "@/components/sections/OperatingPrinciples";
 import { HomeFinalCTA } from "@/components/sections/HomeFinalCTA";
 import { siteConfig } from "@/config/site";
+
+const heroPreviewEnabled =
+  process.env.NODE_ENV !== "production" ||
+  process.env.NEXT_PUBLIC_HERO_PREVIEW === "1";
 
 export const metadata: Metadata = {
   title: { absolute: siteConfig.title },
@@ -44,10 +49,21 @@ const structuredData = {
   ],
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const HeroPrototypeHost = heroPreviewEnabled
+    ? (await import("@/components/prototype/HeroPrototypeHost"))
+        .HeroPrototypeHost
+    : null;
+
   return (
     <>
-      <HeroV2 />
+      {HeroPrototypeHost ? (
+        <Suspense fallback={<HeroV2 />}>
+          <HeroPrototypeHost baseline={<HeroV2 />} />
+        </Suspense>
+      ) : (
+        <HeroV2 />
+      )}
       <EditorialPrinciples />
       <IncidentShowcase />
       <GovernedLoop />
