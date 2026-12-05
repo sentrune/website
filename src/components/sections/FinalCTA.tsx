@@ -7,6 +7,8 @@ type FinalCTAProps = {
   eyebrow?: string;
   title?: string;
   description?: string;
+  primaryHref?: string;
+  primaryLabel?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
 };
@@ -15,6 +17,8 @@ export function FinalCTA({
   eyebrow = "Early access",
   title = "Give your team an engineer that keeps the thread.",
   description = "Bring one Linux host into a pilot workspace. See the evidence, review the proposal, authorize the action and verify the result yourself.",
+  primaryHref = siteConfig.links.earlyAccess,
+  primaryLabel = "Request early access",
   secondaryHref = "/how-it-works/",
   secondaryLabel = "Review the workflow",
 }: FinalCTAProps) {
@@ -33,8 +37,8 @@ export function FinalCTA({
           <h2 className="type-section mt-4">{title}</h2>
           <p className="lead mt-5 max-w-2xl">{description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={siteConfig.links.earlyAccess} size="lg">
-              Request early access
+            <Button href={primaryHref} size="lg">
+              {primaryLabel}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Button>
             <Button href={secondaryHref} size="lg" variant="secondary">

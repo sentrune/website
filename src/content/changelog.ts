@@ -21,7 +21,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   {
     slug: "governed-incident-loop-private-preview",
     date: "2026-12-05",
-    title: "The governed incident loop validated in private preview",
+    title: "Governed incident loop exercised in private preview",
     category: "Preview",
     summary:
       "Detection, bounded evidence, AI investigation, typed proposals, signed approval, restricted execution and independent verification have been exercised end to end in a private preview environment.",
@@ -30,9 +30,10 @@ export const changelogEntries: readonly ChangelogEntry[] = [
       "The investigation returns confirmed findings, rejected hypotheses and a confidence level before any action is proposed.",
       "Remediation stays a typed, allowlisted proposal. A human authorizes one action for one time window, and the Edge executes only that action.",
       "Verification uses fresh probes; a successful command is not treated as recovery.",
-      "Guided onboarding, single-use Edge enrollment, customer-scoped approvals and a durable investigation queue were exercised in the same environment.",
+      "Guided onboarding, single-use Edge enrollment, organization-scoped approvals and a durable investigation queue were exercised in the same environment.",
+      "The private preview remains under active development. This note records a checkpoint, not final completion.",
     ],
     scope:
-      "Private preview · not a customer release · standalone workers are not offered",
+      "Private preview checkpoint · not a customer release · further work remains",
   },
 ];

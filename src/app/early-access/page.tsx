@@ -217,8 +217,10 @@ export default function EarlyAccessPage() {
         eyebrow="Evaluate the loop"
         title="One host is enough to see whether this is real."
         description="The pilot starts with synthetic incidents in a non-production environment. Bring a failure you understand, and check whether Sentrune's evidence, proposal and verification records hold up."
-        secondaryHref="/how-it-works/"
-        secondaryLabel="See the full workflow"
+        primaryHref="/how-it-works/"
+        primaryLabel="See the evaluation steps"
+        secondaryHref="/security/"
+        secondaryLabel="Read the security model"
       />
     </>
   );

@@ -159,8 +159,8 @@ export default function ChangelogPage() {
               </ol>
 
               <p className="mt-5 max-w-2xl text-[0.75rem] leading-[1.6] text-ink-3">
-                Dates record when a note was published. A preview note is not a
-                release date or a promise of availability.
+                Dates record when a note was added to this changelog. A preview note
+                is not a release date or a promise of availability.
               </p>
             </div>
           </div>

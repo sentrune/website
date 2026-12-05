@@ -165,7 +165,20 @@ open a pull request without explicit owner authorization.
 
 - `src/app/icon.svg` is the Sentrune rune app icon, adapted to the site's
   cyan-teal accent. Its rune geometry matches the core product mark.
-- `public/og.png` is the static 1200×630 Open Graph image using the same rune and
+- `src/app/favicon.ico` is the multi-size browser fallback, generated from the
+  same `icon.svg` rune with a transparent background.
+- `public/og.png` is the live 1200×630 Open Graph image using the same rune and
   lockup.
 - `src/components/layout/Logo.tsx` renders the same rune path in
   `var(--accent)`. Do not introduce a different logo.
+
+Regenerate the OG image and favicon from one source of truth:
+
+```bash
+pnpm build
+NODE_PATH=/path/to/node_modules node scripts/generate-brand-assets.mjs
+```
+
+The generator uses external Playwright + Chromium, not a project dependency. It
+writes `public/og.png` by default; pass `--og public/og-review.png` for a review
+copy.
