@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
-import { MaturityPanel } from "@/components/sections/MaturityPanel";
 import { InfrastructureTopology } from "@/components/product/InfrastructureTopology";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { platformComponents } from "@/content/home";
 import { siteConfig } from "@/config/site";
@@ -45,57 +42,11 @@ const outcomes = [
   },
 ] as const;
 
-const executionModels = [
-  {
-    name: "Shared workers",
-    status: "Pilot",
-    tone: "accent" as const,
-    description:
-      "Investigation runs on shared Sentrune workers. AI usage is metered per workspace and capped during the pilot.",
-  },
-  {
-    name: "Bring your own AI",
-    status: "Planned",
-    tone: "outline" as const,
-    description:
-      "Connect a preferred provider key or worker while keeping the same evidence, proposal and approval model.",
-  },
-  {
-    name: "Customer-owned execution",
-    status: "Planned",
-    tone: "outline" as const,
-    description:
-      "Run execution capacity inside infrastructure you control for stricter network and data boundaries.",
-  },
-] as const;
-
-const rollout = [
-  { label: "P13 AI investigation", status: "Validated on staging", tone: "ok" as const },
-  {
-    label: "P14 governed remediation",
-    status: "Validated on staging",
-    tone: "ok" as const,
-  },
-  {
-    label: "P15 onboarding & autonomous monitoring",
-    status: "In development",
-    tone: "warn" as const,
-  },
-  {
-    label: "Public registration & customer-admin flows",
-    status: "Not yet launched",
-    tone: "outline" as const,
-  },
-  {
-    label: "Commercial subscriptions & billing",
-    status: "Not yet launched",
-    tone: "outline" as const,
-  },
-  {
-    label: "BYO AI workers & customer-owned execution",
-    status: "Planned",
-    tone: "outline" as const,
-  },
+const snapshot = [
+  "Customer-owned Linux hosts",
+  "Outbound-only connectivity",
+  "Human-approved remediation",
+  "Evidence-based verification",
 ] as const;
 
 export default function ProductPage() {
@@ -103,8 +54,8 @@ export default function ProductPage() {
     <>
       <PageHero
         eyebrow="Product"
-        title="One governed loop, split across three components."
-        description="Sentrune keeps identity, policy and approval in a central control plane; evidence collection and execution next to the host. Manager, Frontier and Edge are the seams that make that possible."
+        title="From a failed check to a verified fix, in one governed loop."
+        description="Sentrune runs as three components — Manager, Frontier and Edge — but you work with one connected incident: evidence, investigation, approval, execution and verification."
         actions={
           <>
             <Button href={siteConfig.links.earlyAccess}>
@@ -116,7 +67,28 @@ export default function ProductPage() {
             </Button>
           </>
         }
-        aside={<MaturityPanel />}
+        aside={
+          <div className="rounded-[var(--radius-md)] border border-line bg-panel/70 p-5">
+            <p className="mono-label">At a glance</p>
+            <ul className="mt-4 space-y-3">
+              {snapshot.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-[0.8125rem] leading-[1.5] text-ink-2"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 border-t border-line pt-3 text-[0.75rem] leading-[1.55] text-ink-3">
+              The control plane decides. The Edge observes and enforces.
+            </p>
+          </div>
+        }
       />
 
       <Section className="border-b border-line">
@@ -132,14 +104,14 @@ export default function ProductPage() {
               <div key={component.name} className="bg-base p-6">
                 <div className="flex items-center justify-between gap-3">
                   <component.icon className="size-4 text-accent" aria-hidden="true" />
-                  <span className="font-mono text-[0.5625rem] tabular-nums text-ink-3">
+                  <span className="font-mono text-[0.625rem] tabular-nums text-ink-3">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-5 text-[1.0625rem] font-[580] tracking-[-0.02em]">
+                <h2 className="mt-5 text-[1.0625rem] font-[580] tracking-[-0.02em]">
                   {component.name}
-                </h3>
-                <p className="mono-label mt-1 text-[0.5625rem]">{component.role}</p>
+                </h2>
+                <p className="mono-label mt-1">{component.role}</p>
                 <p className="copy mt-3">{component.description}</p>
               </div>
             ))}
@@ -177,7 +149,7 @@ export default function ProductPage() {
                     {outcome.index}
                   </span>
                   <div>
-                    <h3 className="type-card">{outcome.title}</h3>
+                    <h2 className="type-card">{outcome.title}</h2>
                     <p className="copy mt-2 max-w-xl">{outcome.body}</p>
                   </div>
                 </li>
@@ -189,77 +161,31 @@ export default function ProductPage() {
 
       <Section className="border-b border-line">
         <Container>
-          <SectionHeading
-            eyebrow="Commercial architecture"
-            title="Shared today. Portable when it is ready."
-            description="The pilot uses shared investigation capacity. The architecture is designed to move AI and execution closer to the customer without changing the evidence or approval model."
-          />
-          <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line md:grid-cols-3">
-            {executionModels.map((model) => (
-              <div key={model.name} className="bg-base p-6">
-                <Badge tone={model.tone}>{model.status}</Badge>
-                <h3 className="type-card mt-4">{model.name}</h3>
-                <p className="copy mt-2">{model.description}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-5 max-w-3xl text-[0.75rem] leading-[1.6] text-ink-3">
-            Planned capabilities are not available today and are not included in any
-            current pilot entitlement. This site does not publish unreleased
-            commitments.
-          </p>
-        </Container>
-      </Section>
-
-      <Section id="status" className="border-b border-line">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+          <div className="grid gap-10 rounded-[var(--radius-md)] border border-line bg-panel/50 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-8">
             <div>
-              <SectionHeading
-                eyebrow="Rollout status"
-                title="What is real, what is in progress."
-                description="Sentrune is being built in the open against a staging environment. The status below is the honest boundary of what has been validated and what has not."
-              />
-              <p className="mt-6 max-w-md text-[0.75rem] leading-[1.6] text-ink-3">
-                Staging validation is not a production guarantee. No certifications,
-                customer deployments or uptime commitments are claimed. See the{" "}
-                <Link
-                  href="/security/"
-                  className="text-accent underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent-strong"
-                >
-                  security model
-                </Link>
-                .
+              <p className="eyebrow">How it fits</p>
+              <h2 className="type-subsection mt-3">
+                Your servers stay yours. Sentrune keeps the thread.
+              </h2>
+              <p className="copy mt-2 max-w-2xl">
+                The Edge runs on your Linux hosts and needs no inbound port. The
+                Manager holds identity, policy, approvals and audit. You keep
+                ownership of the estate; the product keeps one accountable record of
+                what happened.
               </p>
             </div>
-
-            <ul className="overflow-hidden rounded-[var(--radius-md)] border border-line">
-              {rollout.map((row) => (
-                <li
-                  key={row.label}
-                  className="flex flex-col gap-2 border-b border-line p-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <span className="text-[0.8125rem] text-ink-2">{row.label}</span>
-                  <Badge tone={row.tone}>{row.status}</Badge>
-                </li>
-              ))}
-            </ul>
+            <Button href="/security/" variant="secondary">
+              Read the security model
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Button>
           </div>
-
-          <Link
-            href="/early-access/"
-            className="mt-8 inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-accent transition-colors hover:text-accent-strong"
-          >
-            How pilot access works
-            <ArrowUpRight className="size-3.5" aria-hidden="true" />
-          </Link>
         </Container>
       </Section>
 
       <FinalCTA
         eyebrow="Start small"
         title="Bring one host. Validate one full loop."
-        description="A pilot starts on staging with a synthetic failure: evidence, investigation, proposal, approval, execution and verification. Production access comes after the loop is understood."
+        description="A pilot starts with a synthetic failure in a non-production environment: evidence, investigation, proposal, approval, execution and verification. Production access comes after the loop is understood."
         secondaryHref="/features/"
         secondaryLabel="Explore capabilities"
       />

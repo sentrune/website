@@ -5,7 +5,6 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { securityControls, securityNonClaims } from "@/content/security";
 import { siteConfig } from "@/config/site";
@@ -74,22 +73,26 @@ export default function SecurityPage() {
         }
         aside={
           <div className="rounded-[var(--radius-md)] border border-line bg-panel/70 p-5">
-            <p className="mono-label text-[0.5625rem]">Posture</p>
+            <p className="mono-label">Design posture</p>
             <ul className="mt-4 space-y-2.5">
-              <li>
-                <Badge tone="ok">Designed &amp; staging-validated</Badge>
-              </li>
-              <li>
-                <Badge tone="outline">No certifications claimed</Badge>
-              </li>
-              <li>
-                <Badge tone="accent">Outbound-only Edge</Badge>
-              </li>
+              {[
+                "Tenant-scoped by authenticated claims",
+                "Role-governed approvals",
+                "Signed, time-bounded authorization",
+                "Outbound-only Edge connectivity",
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2 text-[0.8125rem] leading-[1.5] text-ink-2"
+                >
+                  <Check
+                    className="mt-0.5 size-3 shrink-0 text-accent"
+                    aria-hidden="true"
+                  />
+                  {item}
+                </li>
+              ))}
             </ul>
-            <p className="mt-4 border-t border-line pt-3 text-[0.6875rem] leading-[1.55] text-ink-3">
-              Mechanisms are described as designed and validated on staging. They are
-              not independent certification or a production guarantee.
-            </p>
           </div>
         }
       />
@@ -139,7 +142,7 @@ export default function SecurityPage() {
               <div key={component.name} className="bg-base p-6">
                 <div className="flex items-center justify-between gap-3">
                   <component.icon className="size-4 text-accent" aria-hidden="true" />
-                  <span className="mono-label text-[0.5625rem]">{component.role}</span>
+                  <span className="mono-label">{component.role}</span>
                 </div>
                 <h3 className="mt-4 text-[1.0625rem] font-[580] tracking-[-0.02em]">
                   {component.name}
@@ -171,8 +174,8 @@ export default function SecurityPage() {
                 description="Security marketing is easy to overstate. This is the boundary of what is true today."
               />
               <p className="mt-6 max-w-md text-[0.75rem] leading-[1.6] text-ink-3">
-                If an assurance is not listed as validated here, do not assume it.
-                Ask the team directly during a pilot conversation.
+                If an assurance is not described here, do not assume it. Ask the
+                team directly during a pilot conversation.
               </p>
             </div>
 
@@ -205,15 +208,14 @@ export default function SecurityPage() {
               <div>
                 <p className="eyebrow">Vulnerability reporting</p>
                 <h2 className="type-subsection mt-3">
-                  Found something? A private reporting channel is being prepared.
+                  Found something? Use the private channel when it opens.
                 </h2>
                 <p className="copy mt-2 max-w-2xl">
-                  Sentrune is under active development. A public support address and
-                  a monitored security inbox are not established yet, so this site
-                  does not publish one or accept reports through a fake form.
+                  A monitored security inbox is not published yet, and this site
+                  does not accept reports through a form.
                 </p>
               </div>
-              <Badge tone="outline">Private channel · soon</Badge>
+              <span className="mono-label">Channel not yet published</span>
             </div>
             <p className="mt-5 border-t border-line pt-4 text-[0.75rem] leading-[1.6] text-ink-3">
               Until a channel is published, do not disclose exploit details in public

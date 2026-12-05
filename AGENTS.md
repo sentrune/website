@@ -25,10 +25,27 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Names: **Manager** (control plane: identity, policy, approvals, audit),
   **Frontier** (authenticated tunnel broker; outbound-only), **Edge** (Go agent
   on customer-owned Linux hosts).
-- Current maturity: **P13 AI investigation and P14 governed remediation are
-  validated on staging.** P15 onboarding and autonomous monitoring are in
-  development. Public registration, customer-admin flows, commercial billing
-  and BYO/portable AI workers are not launched.
+- Public copy is evergreen. Do not publish phase identifiers (P13–P16),
+  staging-acceptance milestones, rollout dashboards, capability-status matrices
+  or repeated prelaunch notices. Internal build progress stays out of the
+  marketing pages.
+- Public availability today: pilot access by invitation; guided onboarding with
+  the team; no public signup, checkout or commercial billing; no standalone
+  shared-worker offering. Investigation and remediation have been exercised in a
+  private environment, and worker support is in development; neither is general
+  availability.
+- Public availability facts are centralized in `src/config/capabilities.ts` and
+  commercial assumptions in `src/config/commercial.ts`. Explain them in prose on
+  Pricing and Early Access; do not re-declare them as status chips elsewhere.
+- Customer-facing product history lives in `src/content/changelog.ts`. Entries
+  need a date, title, category, summary and scope when availability matters.
+  Preview entries must say they are private-preview work, never a release.
+- The planned billing hierarchy is **Company Account → Workspaces**. Pilot usage
+  is recorded per workspace, but no billing exists and workspace-level billing
+  is not the chosen model.
+- Do not claim standalone shared workers or complete metrics/logs/traces
+  collection. Pilot investigations are team-managed, worker support is in
+  development, and Sentrune collects bounded diagnostics only.
 - Never invent: prices, launch dates, customer logos, testimonials, production
   deployments, uptime/SLA commitments, SOC 2 / ISO 27001 / other certifications,
   automatic rollback, or fully unsupervised remediation.
@@ -71,12 +88,14 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Use the real Sentrune rune mark (monochrome accent), not a new logo.
 - Layout primitives: `Container`, `Section`, `SectionHeading`, `PageHero`,
   `Button`, `Badge`, `Card`, `FinalCTA`.
-- Reuse `WorkflowStepper`, `IncidentConsole`, `InfrastructureTopology`,
-  `AuthorizationEnvelope` and `MaturityPanel`; do not fork copies.
+- Reuse `WorkflowStepper`, `IncidentConsole`, `InfrastructureTopology` and
+  `AuthorizationEnvelope`; do not fork copies.
 - Maximum content width 1200px, 64px header, 13px card radius. Do not turn every
   block into a rounded card.
 - Content lives in `src/content/*`; site/nav metadata in `src/config/*`.
   Keep page-specific prose in page files, shared data in content modules.
+- The `/changelog/` page is the only public location for product-change history.
+  Do not turn marketing pages back into a development status report.
 
 ### Client JS and motion
 
@@ -112,8 +131,10 @@ pnpm build          # must produce out/ without errors
   order, mobile menu + Escape, workflow tab arrow keys, FAQ `<details>`, reduced
   motion, canonical/OG tags, internal links.
 - Run Lighthouse against a static server with production cache headers; report
-  measured scores, not expectations. Last homepage run: 90 performance,
-  100 accessibility, 100 best practices, 100 SEO (mobile, throttled).
+  measured scores, not expectations. Final build: all eight routes scored 100
+  for accessibility, best practices and SEO. Performance varied 63–95 under
+  concurrent local services (homepage repeated runs 67–94), so re-measure on an
+  idle host rather than quoting a fixed score.
 
 ### Boundaries
 

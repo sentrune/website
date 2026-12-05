@@ -38,7 +38,7 @@ export function InfrastructureTopology() {
   return (
     <figure className="overflow-hidden rounded-[var(--radius-md)] border border-line bg-panel shadow-[var(--shadow-panel)]">
       <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-        <span className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-ink-3">
+        <span className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-3">
           Connectivity model
         </span>
         <Badge tone="accent" dot>
@@ -49,7 +49,7 @@ export function InfrastructureTopology() {
       <div className="p-4 sm:p-5">
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center sm:gap-4">
           <div>
-            <p className="mono-label text-[0.5625rem]">Sentrune cloud</p>
+            <p className="mono-label">Sentrune cloud</p>
             <div className="mt-2.5 space-y-1.5">
               <TopologyNode
                 icon={ServerCog}
@@ -74,7 +74,7 @@ export function InfrastructureTopology() {
               aria-hidden="true"
               className="h-px w-8 border-t border-dashed border-line-strong sm:h-5 sm:w-px sm:border-l sm:border-t-0"
             />
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-base px-2 py-1 font-mono text-[0.5rem] uppercase tracking-[0.08em] text-ink-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-base px-2 py-1 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-ink-3">
               <Lock className="size-2.5 text-accent" aria-hidden="true" />
               Outbound TLS
             </span>
@@ -85,7 +85,7 @@ export function InfrastructureTopology() {
           </div>
 
           <div>
-            <p className="mono-label text-[0.5625rem]">Customer network</p>
+            <p className="mono-label">Customer network</p>
             <div className="mt-2.5 space-y-1.5">
               <TopologyNode
                 icon={Server}

@@ -30,10 +30,10 @@ export function WhyAlertsFail() {
           <div>
             <div className="overflow-hidden rounded-[var(--radius-md)] border border-line bg-panel/60">
               <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-                <span className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-ink-3">
+                <span className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-3">
                   On-call pager · 14:32
                 </span>
-                <span className="font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-crit">
+                <span className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-crit">
                   3 alerts
                 </span>
               </div>
@@ -57,13 +57,13 @@ export function WhyAlertsFail() {
                         {row.message}
                       </span>
                     </span>
-                    <span className="font-mono text-[0.5625rem] text-ink-3">
+                    <span className="font-mono text-[0.625rem] text-ink-3">
                       {row.time}
                     </span>
                   </li>
                 ))}
               </ul>
-              <div className="border-t border-line bg-base/40 px-4 py-2.5 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-ink-3">
+              <div className="border-t border-line bg-base/40 px-4 py-2.5 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
                 0 linked evidence · 0 proposed actions · 0 authorizations
               </div>
             </div>

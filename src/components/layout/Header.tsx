@@ -6,38 +6,17 @@ import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
 
-function LaunchLink({
-  label,
-  href,
-}: {
-  label: string;
-  href: string | null;
-}) {
-  if (href) {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex h-8 items-center gap-1 rounded-[6px] px-2 text-[0.8125rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
-      >
-        {label}
-        <ArrowUpRight className="size-3" aria-hidden="true" />
-      </a>
-    );
-  }
-
+function LaunchLink({ label, href }: { label: string; href: string }) {
   return (
-    <span
-      aria-disabled="true"
-      className="inline-flex h-8 cursor-not-allowed items-center gap-1.5 px-2 text-[0.8125rem] text-ink-3"
-      title={`${label} opens with launch`}
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-[6px] px-2 text-[0.8125rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
     >
       {label}
-      <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-ink-3">
-        Soon
-      </span>
-    </span>
+      <ArrowUpRight className="size-3" aria-hidden="true" />
+    </a>
   );
 }
 
@@ -57,9 +36,15 @@ export function Header() {
         </div>
 
         <div className="hidden items-center gap-1 lg:flex">
-          <LaunchLink label="Docs" href={siteConfig.links.docs} />
-          <LaunchLink label="Sign in" href={siteConfig.links.app} />
-          <span className="mx-1 h-4 w-px bg-line-strong" aria-hidden="true" />
+          {siteConfig.links.docs ? (
+            <LaunchLink label="Docs" href={siteConfig.links.docs} />
+          ) : null}
+          {siteConfig.links.app ? (
+            <LaunchLink label="Sign in" href={siteConfig.links.app} />
+          ) : null}
+          {siteConfig.links.docs || siteConfig.links.app ? (
+            <span className="mx-1 h-4 w-px bg-line-strong" aria-hidden="true" />
+          ) : null}
           <Button href={siteConfig.links.earlyAccess} size="sm">
             Request early access
           </Button>

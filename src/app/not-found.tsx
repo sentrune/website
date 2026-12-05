@@ -41,7 +41,7 @@ export default function NotFound() {
             <ArrowRight className="size-4" aria-hidden="true" />
           </Button>
         </div>
-        <p className="mt-10 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-ink-3">
+        <p className="mt-10 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
           Sentrune / error surface
         </p>
         <Link

@@ -88,7 +88,7 @@ export function WorkflowStepper() {
                 >
                   <span
                     className={cn(
-                      "font-mono text-[0.5625rem] tabular-nums",
+                      "font-mono text-[0.625rem] tabular-nums",
                       selected ? "text-accent" : "text-ink-3",
                     )}
                   >
@@ -125,13 +125,13 @@ export function WorkflowStepper() {
                 <Badge tone={kind.badge} dot>
                   {kind.text}
                 </Badge>
-                <span className="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-ink-3">
+                <span className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-ink-3">
                   {active.index} / 07 · Synthetic example
                 </span>
               </div>
               <span
                 className={cn(
-                  "font-mono text-[0.5625rem] uppercase tracking-[0.12em]",
+                  "font-mono text-[0.625rem] uppercase tracking-[0.12em]",
                   toneText[active.tone],
                 )}
               >
@@ -145,7 +145,7 @@ export function WorkflowStepper() {
             <dl className="mt-6 grid gap-px overflow-hidden rounded-[var(--radius-sm)] border border-line bg-line sm:grid-cols-2">
               {active.records.map((record) => (
                 <div key={record.label} className="bg-panel p-3">
-                  <dt className="mono-label text-[0.5625rem]">{record.label}</dt>
+                  <dt className="mono-label">{record.label}</dt>
                   <dd
                     className={cn(
                       "mt-1.5 font-mono text-[0.6875rem]",
@@ -167,7 +167,7 @@ export function WorkflowStepper() {
             </dl>
 
             <div className="mt-5 border-l border-line-accent pl-3.5">
-              <p className="mono-label text-[0.5625rem]">Why this matters</p>
+              <p className="mono-label">Why this matters</p>
               <p className="mt-1.5 max-w-2xl text-[0.8125rem] leading-[1.6] text-ink-2">
                 {active.note}
               </p>

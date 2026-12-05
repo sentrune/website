@@ -60,7 +60,7 @@ add random accent hues, gradient text or glow orbs.
 
 - **Display/body:** Instrument Sans (variable, self-hosted via `next/font`).
 - **Technical:** JetBrains Mono (variable), used for evidence, logs, identifiers,
-  eyebrow labels and availability chips. Never for long prose.
+  eyebrow labels and status dots. Never for long prose.
 
 | Class | Size | Use |
 | --- | --- | --- |
@@ -100,7 +100,6 @@ comparisons use `tabular-nums`.
 | `Button` | `components/ui/Button.tsx` | link: `href`, `external`, `onClick`; action: `type`, `disabled`, `onClick`; `variant: primary \| secondary \| ghost`, `size` |
 | `Badge` | `components/ui/Badge.tsx` | `tone: neutral \| accent \| ok \| warn \| crit \| info \| outline`, `dot` |
 | `FinalCTA` | `components/sections/FinalCTA.tsx` | `eyebrow`, `title`, `description`, `secondaryHref`, `secondaryLabel` |
-| `MaturityPanel` | `components/sections/MaturityPanel.tsx` | no props; honest rollout status |
 | `WorkflowStepper` | `components/product/WorkflowStepper.tsx` | no props; 7 client-side tabs driven by `content/workflow.ts` |
 | `IncidentConsole` | `components/product/IncidentConsole.tsx` | no props; synthetic incident figure |
 | `InfrastructureTopology` | `components/product/InfrastructureTopology.tsx` | no props; Manager/Frontier/Edge connection model |
@@ -118,9 +117,9 @@ page re-implements the header, footer, button or section spacing.
 - No scroll-triggered reveals, parallax, autoplay or `transition: all`.
 - `prefers-reduced-motion` disables entrance, pulse, smooth scroll and transitions.
 
-## 7. Truth and status language
+## 7. Truth, availability and product notes
 
-Three evidence labels are used consistently:
+Four evidence labels are used consistently:
 
 - **Observed** (info/blue): probe output with a command and timestamp.
 - **Inferred** (warn/amber): a model hypothesis with confidence and rejected
@@ -128,12 +127,37 @@ Three evidence labels are used consistently:
 - **Authorized** (accent/teal): a signed human decision for one action/window.
 - **Verified** (ok/green): fresh evidence of recovery.
 
-Availability taxonomy:
+### Availability
 
-- `Pilot` — available in scoped pilot workspaces.
-- `Staging validated` — validated on staging; limited availability.
-- `In development` — P15 onboarding and autonomous monitoring.
-- `Planned` — not available today; not part of current entitlements.
+- Marketing pages explain availability in prose, not a status matrix or a
+  dashboard of badges.
+- `src/config/capabilities.ts` holds concise public availability facts:
+  pilot access is by invitation; guided onboarding is with the team; public
+  signup, billing and standalone shared workers are not open; portable workers
+  are planned.
+- Do not publish phase identifiers, staging-acceptance milestones, rollout
+  panels, capability-status chips or repeated prelaunch notices.
+- Keep security and commercial limits truthful. A concise statement on Security,
+  Pricing or Early Access is enough; do not repeat the same disclaimer in every
+  section.
+
+### Changelog
+
+`/changelog/` and `src/content/changelog.ts` are the only public home for
+product-change history.
+
+- Categories: **New**, **Improved**, **Fixed**, **Preview**.
+- Preview entries describe work exercised in a private environment. They are not
+  releases and must never imply general availability.
+- Dates record when a note was published; a preview note is not a release date.
+- No internal phase identifiers, commit hashes, credentials, test accounts or
+  private infrastructure details.
+- Edit marketing pages only when a material capability, availability statement,
+  pricing term or safety claim changes.
+
+The changelog uses an editorial timeline: a mono date/category rail, generous
+type and hairlines. It avoids colorful status badges and generic changelog
+template styling.
 
 Synthetic demo data is always visibly labelled. Real screenshots, if supplied
 later, should replace the demo content without inheriting the "synthetic" label.
@@ -150,16 +174,22 @@ later, should replace the demo content without inheriting the "synthetic" label.
 - Icons are `aria-hidden`; icon-only buttons have `aria-label`.
 - No horizontal overflow at 390/768/1440/1920.
 
-## 9. Measured QA (2026-12-04)
+## 9. Measured QA (2026-12-05)
 
 Static export served with production cache headers, Lighthouse mobile defaults
-(throttled):
+(throttled). Performance varies widely with concurrent local services; do not
+treat a single run as a stable score.
 
-- Homepage: **Performance 90 · Accessibility 100 · Best Practices 100 · SEO 100**
-- CLS 0.0; LCP ~2.7s; TBT ~360ms on a 4× throttled mobile profile.
+- All eight public routes, including `/changelog/`: **100 accessibility, 100
+  best practices, 100 SEO.**
+- Observed performance range across the final build: 63–95; homepage repeated
+  runs 67–94. Re-measure on an idle host before quoting performance.
+- CLS 0.0; LCP ~2.5–2.8s in the representative home/changelog runs. TBT varied
+  heavily under local contention.
 - All routes built to `out/`; ESLint clean; TypeScript strict passes.
-- Playwright checks: no console errors, no overflow at four widths, keyboard
-  menu/tabs and reduced-motion validated.
+- Playwright: 36 page/width combinations; no overflow, broken internal links or
+  content-page console errors; one `<h1>` per page. Keyboard menu/tabs, FAQ and
+  reduced-motion validated.
 
 Re-measure after meaningful visual or dependency changes; do not quote stale
 numbers.

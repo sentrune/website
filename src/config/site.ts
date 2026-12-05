@@ -20,12 +20,6 @@ export const siteConfig = {
     app: publicEnv("NEXT_PUBLIC_APP_URL"),
     earlyAccess: "/early-access/",
   },
-  maturity: {
-    summary:
-      "P13 AI investigation and P14 governed remediation are validated on staging. P15 onboarding and autonomous monitoring are in development.",
-    short:
-      "P13 investigation and P14 remediation validated on staging. P15 onboarding in development.",
-  },
   ogImage: {
     path: "/og.png",
     width: 1200,

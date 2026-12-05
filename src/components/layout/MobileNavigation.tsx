@@ -86,7 +86,7 @@ export function MobileNavigation() {
                       )}
                     >
                       {item.label}
-                      <span className="mono-label text-[0.5625rem]">
+                      <span className="mono-label">
                         {active ? "current" : ""}
                       </span>
                     </Link>
@@ -96,40 +96,48 @@ export function MobileNavigation() {
             </ul>
           </nav>
 
-          <div className="mt-5 grid grid-cols-2 gap-2">
-            {siteConfig.links.docs ? (
-              <Button href={siteConfig.links.docs} external variant="secondary" size="md">
-                Docs
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </Button>
-            ) : (
-              <div className="flex items-center justify-center rounded-[8px] border border-dashed border-line px-3 text-center text-[0.75rem] text-ink-3">
-                Docs open at launch
-              </div>
-            )}
-            {siteConfig.links.app ? (
-              <Button href={siteConfig.links.app} external variant="secondary" size="md">
-                Sign in
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </Button>
-            ) : (
-              <div className="flex items-center justify-center rounded-[8px] border border-dashed border-line px-3 text-center text-[0.75rem] text-ink-3">
-                Sign-in opens at launch
-              </div>
-            )}
-          </div>
+          {siteConfig.links.docs || siteConfig.links.app ? (
+            <div
+              className={cn(
+                "mt-5 grid gap-2",
+                siteConfig.links.docs && siteConfig.links.app
+                  ? "grid-cols-2"
+                  : "grid-cols-1",
+              )}
+            >
+              {siteConfig.links.docs ? (
+                <Button
+                  href={siteConfig.links.docs}
+                  external
+                  variant="secondary"
+                  size="md"
+                >
+                  Docs
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </Button>
+              ) : null}
+              {siteConfig.links.app ? (
+                <Button
+                  href={siteConfig.links.app}
+                  external
+                  variant="secondary"
+                  size="md"
+                >
+                  Sign in
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </Button>
+              ) : null}
+            </div>
+          ) : null}
 
           <Button
             href={siteConfig.links.earlyAccess}
             onClick={() => setOpen(false)}
             size="lg"
-            className="mt-3 w-full"
+            className="mt-5 w-full"
           >
             Request early access
           </Button>
-          <p className="mt-3 text-center text-[0.75rem] text-ink-3">
-            Pre-launch. No public signup is enabled on this site.
-          </p>
         </div>
       </div>
     </div>

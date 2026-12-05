@@ -64,7 +64,7 @@ export function EvidenceBoundary() {
                   <p className="text-[0.8125rem] leading-[1.55] text-ink">
                     {finding.claim}
                   </p>
-                  <p className="mt-1 font-mono text-[0.5625rem] uppercase tracking-[0.06em] text-ink-3">
+                  <p className="mt-1 font-mono text-[0.625rem] uppercase tracking-[0.06em] text-ink-3">
                     {finding.source}
                   </p>
                 </li>
@@ -94,7 +94,7 @@ export function EvidenceBoundary() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 border-t border-line pt-3 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-ink-3">
+            <p className="mt-4 border-t border-line pt-3 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-ink-3">
               Kept in the record · not discarded
             </p>
           </div>
@@ -112,14 +112,14 @@ export function EvidenceBoundary() {
             <dl className="mt-4 space-y-2.5">
               {envelope.map(([label, value]) => (
                 <div key={label} className="flex items-baseline justify-between gap-3">
-                  <dt className="mono-label text-[0.5625rem]">{label}</dt>
+                  <dt className="mono-label">{label}</dt>
                   <dd className="text-right font-mono text-[0.625rem] text-ink">
                     {value}
                   </dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-4 border-t border-line pt-3 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-ink-3">
+            <p className="mt-4 border-t border-line pt-3 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-ink-3">
               Signed · time-bounded · revalidated
             </p>
           </div>

@@ -24,20 +24,6 @@ function ExternalItem({
   );
 }
 
-function SoonItem({ label, note }: { label: string; note: string }) {
-  return (
-    <span
-      title={note}
-      className="flex items-baseline gap-2 text-[0.875rem] text-ink-3"
-    >
-      {label}
-      <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-ink-3">
-        Soon
-      </span>
-    </span>
-  );
-}
-
 export function Footer() {
   const year = new Date().getFullYear();
 
@@ -52,9 +38,6 @@ export function Footer() {
             <p className="copy mt-4">
               An AI infrastructure engineer for Linux servers. Detect, investigate,
               approve and verify — with evidence at every step.
-            </p>
-            <p className="technical mt-6 border-l border-line-accent pl-3 text-[0.6875rem] text-ink-3">
-              {siteConfig.maturity.short}
             </p>
           </div>
 
@@ -81,22 +64,26 @@ export function Footer() {
               <h2 className="mono-label">Resources</h2>
               <ul className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-col">
                 <li>
-                  {siteConfig.links.docs ? (
-                    <ExternalItem label="Documentation" href={siteConfig.links.docs} />
-                  ) : (
-                    <SoonItem
+                  <Link
+                    href="/changelog/"
+                    className="text-[0.875rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
+                  >
+                    Changelog
+                  </Link>
+                </li>
+                {siteConfig.links.docs ? (
+                  <li>
+                    <ExternalItem
                       label="Documentation"
-                      note="Documentation opens with launch"
+                      href={siteConfig.links.docs}
                     />
-                  )}
-                </li>
-                <li>
-                  {siteConfig.links.app ? (
+                  </li>
+                ) : null}
+                {siteConfig.links.app ? (
+                  <li>
                     <ExternalItem label="Sign in" href={siteConfig.links.app} />
-                  ) : (
-                    <SoonItem label="Sign in" note="Sign-in opens with launch" />
-                  )}
-                </li>
+                  </li>
+                ) : null}
                 <li>
                   <Link
                     href="/security/"
@@ -116,9 +103,6 @@ export function Footer() {
             <span className="text-ink-3">Customer-owned Linux infrastructure.</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <span className="font-mono text-[0.5625rem] uppercase tracking-[0.1em]">
-              Pre-launch · no public signup
-            </span>
             {siteConfig.contactEmail ? (
               <a
                 href={`mailto:${siteConfig.contactEmail}`}

@@ -34,9 +34,10 @@ export function Hero() {
               Your infrastructure deserves more than alerts.
             </h1>
             <p className="lead mt-6 max-w-[36rem]">
-              Sentrune detects Linux service failures, investigates probable root
-              causes using AI, and helps teams safely execute approved remediation
-              with verified recovery.
+              Sentrune is an AI infrastructure engineer for Linux servers. It
+              detects service failures, investigates probable root causes with
+              evidence, and executes only human-approved remediation — then
+              verifies recovery.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={siteConfig.links.earlyAccess} size="lg">
@@ -54,16 +55,13 @@ export function Hero() {
               {principles.map((principle) => (
                 <li
                   key={principle}
-                  className="flex items-center gap-1.5 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-ink-3"
+                  className="flex items-center gap-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ink-3"
                 >
                   <Check className="size-3 text-accent" aria-hidden="true" />
                   {principle}
                 </li>
               ))}
             </ul>
-            <p className="mt-3 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-ink-3">
-              Pilot by invitation · No public signup on this site
-            </p>
           </div>
 
           <div className="min-w-0 animate-rise delay-2">

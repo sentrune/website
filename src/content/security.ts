@@ -80,6 +80,5 @@ export const securityNonClaims = [
   "No SOC 2, ISO 27001 or other certification is claimed.",
   "No production customer deployments or uptime commitments are implied.",
   "No automatic rollback is promised; failed verification returns the incident for review.",
-  "Staging validation is evidence of a working loop, not a production guarantee.",
-  "Public registration, full customer-admin approval flows and commercial billing are not fully launched.",
+  "Controls are exercised in private preview. They have not been independently audited or certified.",
 ] as const;

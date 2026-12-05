@@ -11,16 +11,41 @@ import {
   TerminalSquare,
 } from "lucide-react";
 
-export type FeatureStatus = "Pilot" | "Staging validated" | "Planned";
+export type FeatureGroupId = "observe" | "investigate" | "govern";
+
+export const featureGroups: ReadonlyArray<{
+  id: FeatureGroupId;
+  title: string;
+  description: string;
+}> = [
+  {
+    id: "observe",
+    title: "Observe and detect",
+    description:
+      "Discover the estate, watch the right signals and collect bounded evidence when something fails.",
+  },
+  {
+    id: "investigate",
+    title: "Investigate and remediate",
+    description:
+      "Turn evidence into a probable cause, a constrained proposal and a verified outcome.",
+  },
+  {
+    id: "govern",
+    title: "Govern and connect",
+    description:
+      "Keep every action attributable and every host connection outbound-only.",
+  },
+];
 
 export type Feature = {
   id: string;
   index: string;
+  group: FeatureGroupId;
   title: string;
   summary: string;
   bullets: readonly string[];
   detail: string;
-  status: FeatureStatus;
   icon: LucideIcon;
 };
 
@@ -28,21 +53,22 @@ export const features: readonly Feature[] = [
   {
     id: "monitoring",
     index: "01",
+    group: "observe",
     title: "Linux monitoring and service discovery",
     summary:
-      "Discover services on customer-owned Linux hosts and watch them with host metrics, logs, traces and direct probes — without replacing the tooling already in place.",
+      "Discover services on customer-owned Linux hosts and check them with host health signals, service state and direct probes. Sentrune collects bounded diagnostics; it does not replace your existing metrics, logging or tracing stack.",
     bullets: [
       "systemd units, listening ports, processes and HTTP endpoints",
-      "Node, process, log and trace collection through the Edge agent",
+      "Bounded host health signals, service state and log excerpts through the Edge agent",
       "Health checks scoped to a workspace and a monitored service",
     ],
-    detail: "Edge collectors · systemd · journald · ports · HTTP",
-    status: "Pilot",
+    detail: "Edge probes · systemd · journald · ports · HTTP",
     icon: Activity,
   },
   {
     id: "detection",
     index: "02",
+    group: "observe",
     title: "Incident detection",
     summary:
       "Failed probes open timestamped incidents with scope and severity. Detection stays deterministic, so the record of what happened does not depend on a model.",
@@ -52,27 +78,12 @@ export const features: readonly Feature[] = [
       "Deterministic detection separate from AI investigation",
     ],
     detail: "probe failures · correlation · incident record",
-    status: "Pilot",
     icon: ScanSearch,
   },
   {
-    id: "investigation",
-    index: "03",
-    title: "Autonomous investigation",
-    summary:
-      "An evidence-grounded investigation proposes a probable root cause, confirmed findings, rejected hypotheses and a confidence level. The reasoning trail is part of the incident.",
-    bullets: [
-      "Model investigation with explicit provenance labels",
-      "Confirmed findings and rejected hypotheses kept together",
-      "Deterministic fallback labelled separately from model output",
-    ],
-    detail: "P13 validated on staging · confidence · provenance",
-    status: "Staging validated",
-    icon: BrainCircuit,
-  },
-  {
     id: "evidence",
-    index: "04",
+    index: "03",
+    group: "observe",
     title: "Diagnostic evidence",
     summary:
       "A bounded, read-only evidence set gives the investigation something real to work with — and gives the operator something inspectable to challenge.",
@@ -82,12 +93,27 @@ export const features: readonly Feature[] = [
       "Every finding linked back to a probe and a timestamp",
     ],
     detail: "read-only probes · capped snippets · redaction",
-    status: "Pilot",
     icon: FileSearch,
+  },
+  {
+    id: "investigation",
+    index: "04",
+    group: "investigate",
+    title: "Autonomous investigation",
+    summary:
+      "An evidence-grounded investigation proposes a probable root cause, confirmed findings, rejected hypotheses and a confidence level. The reasoning trail is part of the incident.",
+    bullets: [
+      "Model investigation with explicit provenance labels",
+      "Confirmed findings and rejected hypotheses kept together",
+      "Deterministic fallback labelled separately from model output",
+    ],
+    detail: "confidence · provenance · rejected hypotheses",
+    icon: BrainCircuit,
   },
   {
     id: "remediation",
     index: "05",
+    group: "investigate",
     title: "Governed remediation",
     summary:
       "Remediation is a typed proposal, not free-form shell. Allowlisted actions move through policy, human approval and a restricted execution path.",
@@ -96,13 +122,13 @@ export const features: readonly Feature[] = [
       "Signed authorization with proposer exclusion and expiry",
       "Edge-enforced execution; the console never runs host commands",
     ],
-    detail: "P14 validated on staging · human approval · restricted runner",
-    status: "Staging validated",
+    detail: "human approval · restricted runner · signed authorization",
     icon: TerminalSquare,
   },
   {
     id: "verification",
     index: "06",
+    group: "investigate",
     title: "Independent recovery verification",
     summary:
       "A successful command is not treated as recovery. Fresh probes confirm service state, port binding and error rate across an observation window.",
@@ -112,12 +138,12 @@ export const features: readonly Feature[] = [
       "Unverified outcomes return the incident for human review",
     ],
     detail: "fresh probes · baseline window · separate stage",
-    status: "Staging validated",
     icon: CircleCheck,
   },
   {
     id: "audit",
     index: "07",
+    group: "govern",
     title: "Audit and operational history",
     summary:
       "Detection, evidence, approval, execution and verification are connected in an append-only record, so an incident can be reconstructed after the fact.",
@@ -127,12 +153,12 @@ export const features: readonly Feature[] = [
       "Incident history retained for review and postmortems",
     ],
     detail: "append-only · hash chain · operator attribution",
-    status: "Pilot",
     icon: ScrollText,
   },
   {
     id: "connectivity",
     index: "08",
+    group: "govern",
     title: "Secure Edge connectivity",
     summary:
       "A Go-native agent dials outbound through an authenticated tunnel broker. Customer hosts need no inbound port, and enrollment is short-lived and single-use.",
@@ -142,7 +168,6 @@ export const features: readonly Feature[] = [
       "Policy enforced locally by the Edge during execution",
     ],
     detail: "outbound-only · single-use enrollment · Go agent",
-    status: "Pilot",
     icon: Cable,
   },
 ];
@@ -152,7 +177,7 @@ export const plannedFeatures = [
     icon: BrainCircuit,
     title: "Bring your own AI",
     description:
-      "Connect a preferred provider, key or worker instead of using shared investigation capacity.",
+      "Connect a preferred provider, key or worker instead of pilot-managed investigation capacity.",
   },
   {
     icon: ShieldCheck,

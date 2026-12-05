@@ -26,7 +26,7 @@ export function WorkflowStory() {
             {legend.map((item) => (
               <li
                 key={item.label}
-                className="flex items-center gap-1.5 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-ink-3"
+                className="flex items-center gap-1.5 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-ink-3"
               >
                 <span
                   aria-hidden="true"

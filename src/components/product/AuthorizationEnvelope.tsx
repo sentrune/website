@@ -30,12 +30,12 @@ export function AuthorizationEnvelope({ compact = false }: { compact?: boolean }
             key={label}
             className="flex items-baseline justify-between gap-4 border-b border-line py-2 last:border-b-0"
           >
-            <dt className="mono-label text-[0.5625rem]">{label}</dt>
+            <dt className="mono-label">{label}</dt>
             <dd className="text-right font-mono text-[0.625rem] text-ink">{value}</dd>
           </div>
         ))}
       </dl>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-base/40 px-4 py-3 font-mono text-[0.5625rem] text-ink-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-base/40 px-4 py-3 font-mono text-[0.625rem] text-ink-3">
         <span>authorization_hash a41f…9c2e</span>
         <span className="text-accent">HMAC signed</span>
       </div>

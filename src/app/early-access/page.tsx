@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { ArrowRight, Check, CircleAlert, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { publicAvailability } from "@/config/capabilities";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Early Access",
   description:
-    "Sentrune early access is a scoped pilot, not a public launch. See what a pilot involves, what it does not include, and how to start a conversation with the team.",
+    "Sentrune early access is a scoped pilot, not a self-serve product. See what a pilot involves, what it does not include, and how to start a conversation with the team.",
   path: "/early-access/",
   ogTitle: "Sentrune early access — pilot access, honestly scoped",
 });
@@ -31,14 +31,21 @@ const pilotSteps = [
   },
   {
     index: "03",
-    title: "Validate on staging",
-    body: "Reproduce a synthetic failure and walk the evidence, investigation, proposal and approval records. Production write actions are not the first step.",
+    title: "Validate the loop safely",
+    body: "Reproduce a synthetic failure in a non-production environment and walk the evidence, investigation, proposal and approval records. Production write actions are not the first step.",
   },
   {
     index: "04",
     title: "Review the loop together",
     body: "Inspect the evidence trail, the rejected hypotheses and the verification result with the team. Decide whether a production pilot makes sense.",
   },
+] as const;
+
+const accessRows = [
+  { label: "Pilot access", value: publicAvailability.pilotAccess },
+  { label: "Onboarding", value: publicAvailability.onboarding },
+  { label: "Public signup", value: publicAvailability.publicSignup },
+  { label: "Commercial billing", value: publicAvailability.billing },
 ] as const;
 
 const notIncluded = [
@@ -54,8 +61,8 @@ export default function EarlyAccessPage() {
     <>
       <PageHero
         eyebrow="Early access"
-        title="Early access is a pilot, not a public launch."
-        description="Sentrune is opening in deliberately small steps. A pilot validates the full incident loop with real operators on staging before any production write access is discussed."
+        title="Start with one Linux host in a scoped pilot."
+        description="Pilot access is by invitation. Evaluation begins in a non-production environment with synthetic incidents, before any production write access is discussed."
         actions={
           siteConfig.contactEmail ? (
             <>
@@ -63,14 +70,14 @@ export default function EarlyAccessPage() {
                 Email the team
                 <Mail className="size-4" aria-hidden="true" />
               </Button>
-              <Button href="/product/#status" variant="secondary">
-                Review rollout status
+              <Button href="/how-it-works/" variant="secondary">
+                See the workflow
               </Button>
             </>
           ) : (
             <>
-              <Button href="/product/#status">
-                Review rollout status
+              <Button href="/how-it-works/">
+                Explore the workflow
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Button>
               <Button href="/security/" variant="secondary">
@@ -81,28 +88,20 @@ export default function EarlyAccessPage() {
         }
         aside={
           <div className="rounded-[var(--radius-md)] border border-line bg-panel/70 p-5">
-            <div className="flex items-center gap-2">
-              <CircleAlert className="size-4 text-warn" aria-hidden="true" />
-              <p className="mono-label text-[0.5625rem]">Access status</p>
-            </div>
-            <ul className="mt-4 space-y-2.5">
-              <li>
-                <Badge tone="accent">Pilot workspaces by invitation</Badge>
-              </li>
-              <li>
-                <Badge tone="outline">Public signup not enabled</Badge>
-              </li>
-              <li>
-                <Badge tone="outline">Billing not implemented</Badge>
-              </li>
-              <li>
-                <Badge tone="ok">P13 / P14 validated on staging</Badge>
-              </li>
-            </ul>
-            <p className="mt-4 border-t border-line pt-3 text-[0.6875rem] leading-[1.55] text-ink-3">
-              This site does not pretend a form submitted successfully. No request
-              channel is fabricated.
-            </p>
+            <p className="mono-label">Access today</p>
+            <dl className="mt-4 space-y-3">
+              {accessRows.map((row) => (
+                <div
+                  key={row.label}
+                  className="flex items-baseline justify-between gap-4 border-b border-line pb-3 last:border-b-0 last:pb-0"
+                >
+                  <dt className="text-[0.75rem] text-ink-3">{row.label}</dt>
+                  <dd className="text-right text-[0.75rem] font-medium text-ink-2">
+                    {row.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         }
       />
@@ -136,11 +135,11 @@ export default function EarlyAccessPage() {
               <SectionHeading
                 eyebrow="Boundaries"
                 title="What a pilot does not include."
-                description="A pilot is not a discount on a finished product. It is a scoped evaluation of an in-progress one, and the limits are part of the arrangement."
+                description="A pilot is not a discount on a finished product. It is a scoped evaluation, and the limits are part of the arrangement."
               />
               <p className="mt-6 max-w-md text-[0.75rem] leading-[1.6] text-ink-3">
-                P15 onboarding, commercial subscriptions and portable AI workers are
-                still being built. Nothing on this page creates an entitlement.
+                Pilot terms are agreed directly with the team. Nothing on this page
+                creates an entitlement.
               </p>
             </div>
 
@@ -174,9 +173,8 @@ export default function EarlyAccessPage() {
                   </h2>
                   <p className="copy mt-2 max-w-2xl">
                     Include your Linux distribution, the approximate size of the
-                    estate and the incident types you would want to validate on
-                    staging. The address below is a request channel, not a support
-                    desk.
+                    estate and the incident types you would want to validate. The
+                    address below is a request channel, not a support desk.
                   </p>
                   <p className="mt-4 font-mono text-[0.8125rem] text-accent">
                     {siteConfig.contactEmail}
@@ -185,13 +183,13 @@ export default function EarlyAccessPage() {
               ) : (
                 <>
                   <h2 className="type-subsection mt-3">
-                    A public request channel is being finalized.
+                    Pilot conversations start with the team.
                   </h2>
                   <p className="copy mt-2 max-w-2xl">
-                    No request form or public signup is enabled on this site, and no
-                    email address has been established for this launch surface yet.
-                    Until one is configured, the rollout status and the security model
-                    are the authoritative public references.
+                    A public request form is not open on this site. If you already
+                    work with the Sentrune team, continue that conversation directly.
+                    Otherwise, the workflow and security pages explain what a pilot
+                    evaluates.
                   </p>
                 </>
               )}
@@ -204,37 +202,21 @@ export default function EarlyAccessPage() {
                   <Mail className="size-4" aria-hidden="true" />
                 </Button>
               ) : null}
-              <Button href="/product/#status" variant="secondary">
-                Rollout status
+              <Button href="/how-it-works/" variant="secondary">
+                See the workflow
               </Button>
               <Button href="/security/" variant="ghost">
                 Security model
               </Button>
             </div>
           </div>
-
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-            {[
-              "No fabricated form",
-              "No implied acceptance",
-              "No public signup",
-            ].map((item) => (
-              <li
-                key={item}
-                className="flex items-center gap-1.5 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-ink-3"
-              >
-                <Check className="size-3 text-accent" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
         </Container>
       </Section>
 
       <FinalCTA
         eyebrow="Evaluate the loop"
         title="One host is enough to see whether this is real."
-        description="The pilot starts on staging with synthetic incidents. Bring a failure you understand, and check whether Sentrune's evidence, proposal and verification records hold up."
+        description="The pilot starts with synthetic incidents in a non-production environment. Bring a failure you understand, and check whether Sentrune's evidence, proposal and verification records hold up."
         secondaryHref="/how-it-works/"
         secondaryLabel="See the full workflow"
       />

@@ -40,11 +40,7 @@ export function FinalCTA({
             <Button href={secondaryHref} size="lg" variant="secondary">
               {secondaryLabel}
             </Button>
-          </div>
-          <p className="mt-5 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
-            Pilot access is opening in stages. This site does not accept public signups.
-          </p>
-        </div>
+          </div>        </div>
       </div>
     </section>
   );

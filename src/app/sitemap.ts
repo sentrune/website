@@ -11,10 +11,11 @@ const routes = [
   { path: "/security/", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/pricing/", priority: 0.7, changeFrequency: "monthly" as const },
   { path: "/early-access/", priority: 0.7, changeFrequency: "monthly" as const },
+  { path: "/changelog/", priority: 0.6, changeFrequency: "weekly" as const },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-04T00:00:00Z");
+  const lastModified = new Date("2026-12-05T00:00:00Z");
 
   return routes.map((route) => ({
     url: absoluteUrl(route.path),

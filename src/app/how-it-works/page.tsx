@@ -104,7 +104,7 @@ export default function HowItWorksPage() {
         }
         aside={
           <div className="rounded-[var(--radius-md)] border border-line bg-panel/70 p-5">
-            <p className="mono-label text-[0.5625rem]">Reading the record</p>
+            <p className="mono-label">Reading the record</p>
             <ul className="mt-4 space-y-3">
               {legend.map((item) => (
                 <li key={item.label} className="flex items-start gap-2.5">
@@ -121,7 +121,7 @@ export default function HowItWorksPage() {
         }
         meta={
           <nav aria-label="On this page">
-            <ul className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-ink-3">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
               {[
                 ["#stages", "Incident stages"],
                 ["#evidence", "Evidence probes"],
@@ -178,7 +178,7 @@ export default function HowItWorksPage() {
                     <dl className="mt-5 grid gap-px overflow-hidden rounded-[var(--radius-sm)] border border-line bg-line sm:grid-cols-2">
                       {step.records.map((record) => (
                         <div key={record.label} className="bg-base p-3">
-                          <dt className="mono-label text-[0.5625rem]">
+                          <dt className="mono-label">
                             {record.label}
                           </dt>
                           <dd
@@ -262,7 +262,7 @@ export default function HowItWorksPage() {
                     key={label}
                     className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[12rem_minmax(0,1fr)]"
                   >
-                    <dt className="mono-label text-[0.5625rem]">{label}</dt>
+                    <dt className="mono-label">{label}</dt>
                     <dd className="font-mono text-[0.6875rem] text-ink-2">{value}</dd>
                   </div>
                 ))}
@@ -331,8 +331,7 @@ export default function HowItWorksPage() {
           <div className="mt-6 max-w-3xl border-l border-warn/50 pl-4">
             <p className="text-[0.8125rem] leading-[1.65] text-ink-2">
               If verification fails, the incident stays open for human review.
-              Sentrune does not claim automatic rollback. Independent verification is
-              a P14 capability validated on staging, not a production guarantee.
+              Sentrune does not claim automatic rollback.
             </p>
           </div>
         </Container>

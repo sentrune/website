@@ -9,6 +9,7 @@ export const primaryNavigation: readonly NavItem[] = [
   { label: "Features", href: "/features/" },
   { label: "Pricing", href: "/pricing/" },
   { label: "Security", href: "/security/" },
+  { label: "Changelog", href: "/changelog/" },
 ];
 
 export const footerNavigation: ReadonlyArray<{
@@ -29,7 +30,6 @@ export const footerNavigation: ReadonlyArray<{
     items: [
       { label: "Request early access", href: "/early-access/" },
       { label: "Pricing model", href: "/pricing/" },
-      { label: "Rollout status", href: "/product/#status" },
     ],
   },
 ];

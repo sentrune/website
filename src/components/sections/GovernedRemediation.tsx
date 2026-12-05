@@ -55,13 +55,13 @@ export function GovernedRemediation() {
               <li key={step.title} className="relative pb-7 pl-7 last:pb-0">
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[9px] top-0 grid size-4 place-items-center rounded-full border border-line-accent bg-panel font-mono text-[0.5rem] text-accent"
+                  className="absolute -left-[9px] top-0 grid size-4 place-items-center rounded-full border border-line-accent bg-panel font-mono text-[0.625rem] text-accent"
                 >
                   {index + 1}
                 </span>
                 <h3 className="type-card">{step.title}</h3>
                 <p className="copy mt-1.5 max-w-xl">{step.body}</p>
-                <p className="mt-1.5 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-ink-3">
+                <p className="mt-1.5 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-ink-3">
                   {step.detail}
                 </p>
               </li>
@@ -86,8 +86,6 @@ export function GovernedRemediation() {
             <p className="rounded-[var(--radius-sm)] border border-line bg-panel-2/40 p-4 text-[0.75rem] leading-[1.6] text-ink-3">
               <span className="font-medium text-ink-2">No automatic rollback is claimed.</span>{" "}
               If verification fails, the incident stays open for human review.
-              P14 governed remediation is validated on staging; pilot availability is
-              limited.
             </p>
           </div>
         </div>

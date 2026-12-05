@@ -32,7 +32,6 @@ export const aiCapabilities: ReadonlyArray<{
   title: string;
   description: string;
   detail: string;
-  status?: string;
 }> = [
   {
     icon: FileSearch,
@@ -59,9 +58,8 @@ export const aiCapabilities: ReadonlyArray<{
     icon: Waypoints,
     title: "Provider-independent by design",
     description:
-      "The investigation layer is not tied to a single model vendor. Bring-your-own AI workers, keys and customer-owned execution are planned.",
-    detail: "shared workers today · BYO planned",
-    status: "Planned",
+      "The investigation layer is not tied to a single model vendor. It is designed for provider portability as Sentrune expands beyond pilot-managed investigation.",
+    detail: "model-agnostic · provider-independent",
   },
 ] as const;
 
@@ -102,23 +100,20 @@ export const gettingStartedSteps = [
     title: "Install the Edge agent",
     description:
       "A Go-native agent installs as a systemd service, dials outbound and needs no inbound host port.",
-    meta: "Available in pilot",
     detail: "opskeeper-edge.service · outbound TLS",
   },
   {
     index: "02",
     title: "Connect a workspace",
     description:
-      "Enrollment is single-use and short-lived. Pilot workspaces are provisioned directly with the Sentrune team while self-serve onboarding is built.",
-    meta: "P15 in development",
-    detail: "single-use token · provisioned with the team",
+      "Enrollment is single-use and short-lived. Pilot workspaces are provisioned directly with the Sentrune team.",
+    detail: "single-use token · guided provisioning",
   },
   {
     index: "03",
     title: "Validate one investigation",
     description:
-      "Reproduce a synthetic failure on staging, review the evidence trail and inspect the proposal before any production write action is considered.",
-    meta: "P13/P14 validated on staging",
+      "Reproduce a synthetic failure, review the evidence trail and inspect the proposal before any production write action is considered.",
     detail: "synthetic incident · review before execution",
   },
 ] as const;

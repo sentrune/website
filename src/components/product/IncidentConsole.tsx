@@ -18,7 +18,7 @@ export function IncidentConsole() {
         <div className="flex h-10 min-w-0 items-center justify-between gap-2 border-b border-line bg-base/40 px-3.5">
           <div className="flex min-w-0 items-center gap-2 text-ink-2">
             <LogoMark className="size-3.5 shrink-0" />
-            <span className="truncate font-mono text-[0.5625rem] uppercase tracking-[0.16em]">
+            <span className="truncate font-mono text-[0.625rem] uppercase tracking-[0.16em]">
               Sentrune / Operations
             </span>
           </div>
@@ -30,7 +30,7 @@ export function IncidentConsole() {
         <div className="p-3.5 sm:p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-ink-3">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-ink-3">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="size-1.5 rounded-full bg-crit" aria-hidden="true" />
                   INC-2481
@@ -55,8 +55,8 @@ export function IncidentConsole() {
           <div className="mt-3.5 grid gap-2.5 xl:grid-cols-[1.05fr_0.95fr]">
             <div className="rounded-[var(--radius-sm)] border border-line bg-panel-2/50 p-3">
               <div className="flex items-center justify-between">
-                <span className="mono-label text-[0.5625rem]">Observed</span>
-                <span className="font-mono text-[0.5625rem] text-ink-3">
+                <span className="mono-label">Observed</span>
+                <span className="font-mono text-[0.625rem] text-ink-3">
                   read-only probes
                 </span>
               </div>
@@ -82,33 +82,31 @@ export function IncidentConsole() {
 
             <div className="rounded-[var(--radius-sm)] border border-dashed border-warn/35 bg-warn/[0.045] p-3">
               <div className="flex items-center justify-between">
-                <span className="mono-label text-[0.5625rem] text-warn">AI hypothesis</span>
-                <span className="font-mono text-[0.5625rem] text-warn">0.92</span>
+                <span className="mono-label text-warn">AI hypothesis</span>
+                <span className="font-mono text-[0.625rem] text-warn">0.92</span>
               </div>
               <p className="mt-2 text-[0.75rem] leading-[1.5] text-ink-2">
                 The unit reloaded at 14:31:52Z. The worker exited before it could
                 re-bind port 8443.
               </p>
-              <p className="mt-2 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-ink-3">
+              <p className="mt-2 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-ink-3">
                 Supported by evidence 1–3
               </p>
             </div>
           </div>
 
           <div className="mt-2.5 rounded-[var(--radius-sm)] border border-line bg-panel-2/40 p-3">
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="mono-label text-[0.5625rem]">Proposed remediation</p>
-                <p className="mt-1 truncate font-mono text-[0.6875rem] text-ink">
-                  restart_systemd_service{" "}
-                  <span className="text-ink-3">checkout-api</span>
-                </p>
-              </div>
+            <div className="flex items-center justify-between gap-3">
+              <p className="mono-label">Proposed remediation</p>
               <Badge tone="warn" dot className="shrink-0">
                 Awaiting approval
               </Badge>
             </div>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.5625rem] uppercase tracking-[0.06em] text-ink-3">
+            <p className="mt-1 break-words font-mono text-[0.6875rem] text-ink">
+              restart_systemd_service{" "}
+              <span className="text-ink-3">checkout-api</span>
+            </p>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.625rem] uppercase tracking-[0.06em] text-ink-3">
               <span>risk: low</span>
               <span>scope: prod-web-03</span>
               <span>expires: 14:47Z</span>
@@ -125,7 +123,7 @@ export function IncidentConsole() {
           </div>
         </div>
 
-        <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-base/50 px-3.5 py-2 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-ink-3">
+        <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-base/50 px-3.5 py-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
           <span>Illustrative example · synthetic data</span>
           <span>Not live telemetry</span>
         </figcaption>
