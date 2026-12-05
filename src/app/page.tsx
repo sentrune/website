@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/sections/Hero";
-import { TrustStrip } from "@/components/sections/TrustStrip";
-import { WhyAlertsFail } from "@/components/sections/WhyAlertsFail";
-import { WorkflowStory } from "@/components/sections/WorkflowStory";
-import { EvidenceBoundary } from "@/components/sections/EvidenceBoundary";
-import { GovernedRemediation } from "@/components/sections/GovernedRemediation";
-import { CustomerInfrastructure } from "@/components/sections/CustomerInfrastructure";
-import { AICapabilities } from "@/components/sections/AICapabilities";
-import { SecurityHighlights } from "@/components/sections/SecurityHighlights";
-import { GettingStarted } from "@/components/sections/GettingStarted";
-import { FinalCTA } from "@/components/sections/FinalCTA";
+import { HeroV2 } from "@/components/sections/HeroV2";
+import { IncidentShowcase } from "@/components/sections/IncidentShowcase";
+import { EditorialPrinciples } from "@/components/sections/EditorialPrinciples";
+import { GovernedLoop } from "@/components/sections/GovernedLoop";
+import { ArchitectureSection } from "@/components/sections/ArchitectureSection";
+import { OperatingPrinciples } from "@/components/sections/OperatingPrinciples";
+import { HomeFinalCTA } from "@/components/sections/HomeFinalCTA";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -51,17 +47,13 @@ const structuredData = {
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <TrustStrip />
-      <WhyAlertsFail />
-      <WorkflowStory />
-      <EvidenceBoundary />
-      <GovernedRemediation />
-      <CustomerInfrastructure />
-      <AICapabilities />
-      <SecurityHighlights />
-      <GettingStarted />
-      <FinalCTA />
+      <HeroV2 />
+      <IncidentShowcase />
+      <EditorialPrinciples />
+      <GovernedLoop />
+      <ArchitectureSection />
+      <OperatingPrinciples />
+      <HomeFinalCTA />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

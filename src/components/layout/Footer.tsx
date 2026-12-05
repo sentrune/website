@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { footerNavigation } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 
@@ -16,10 +17,10 @@ function ExternalItem({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1 text-[0.875rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
+      className="inline-flex items-center gap-1 text-[0.9375rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
     >
       {label}
-      <ArrowUpRight className="size-3" aria-hidden="true" />
+      <ArrowUpRight className="size-3.5" aria-hidden="true" />
     </a>
   );
 }
@@ -30,14 +31,14 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-base-raised">
       <div className="container-x py-14 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,0.9fr)] lg:gap-10">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,0.9fr)] lg:gap-10">
           <div className="max-w-sm">
             <Link href="/" aria-label="Sentrune home" className="inline-flex">
               <Logo />
             </Link>
             <p className="copy mt-4">
               An AI infrastructure engineer for Linux servers. Detect, investigate,
-              approve and verify — with evidence at every step.
+              authorize, and verify with evidence at every step.
             </p>
           </div>
 
@@ -50,7 +51,7 @@ export function Footer() {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="text-[0.875rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
+                        className="text-[0.9375rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
                       >
                         {item.label}
                       </Link>
@@ -66,7 +67,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="/changelog/"
-                    className="text-[0.875rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
+                    className="text-[0.9375rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
                   >
                     Changelog
                   </Link>
@@ -87,7 +88,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="/security/"
-                    className="text-[0.875rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
+                    className="text-[0.9375rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
                   >
                     Security model
                   </Link>
@@ -97,12 +98,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 text-[0.75rem] text-ink-3 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-5 border-t border-line pt-6 text-[0.8125rem] text-ink-3 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>© {year} Sentrune. All rights reserved.</span>
-            <span className="text-ink-3">Customer-owned Linux infrastructure.</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
+            <span>Customer-owned Linux infrastructure.</span>
             {siteConfig.contactEmail ? (
               <a
                 href={`mailto:${siteConfig.contactEmail}`}
@@ -111,6 +110,9 @@ export function Footer() {
                 {siteConfig.contactEmail}
               </a>
             ) : null}
+          </div>
+          <div className="flex items-center">
+            <ThemeToggle />
           </div>
         </div>
       </div>

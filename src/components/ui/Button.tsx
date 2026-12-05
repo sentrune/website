@@ -7,16 +7,16 @@ type Size = "sm" | "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-accent text-accent-ink shadow-[0_1px_0_rgb(255_255_255/0.22)_inset,0_8px_24px_-12px_var(--accent-glow)] hover:bg-accent-strong",
+    "bg-accent text-accent-ink shadow-[0_1px_0_rgb(255_255_255/0.22)_inset,0_10px_26px_-14px_var(--accent-glow)] hover:bg-accent-strong",
   secondary:
-    "border border-line-strong bg-panel/70 text-ink hover:border-line-strong hover:bg-panel-2",
-  ghost: "text-ink-2 hover:bg-panel hover:text-ink",
+    "border border-line-strong bg-panel text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06)] hover:border-line-strong hover:bg-panel-2",
+  ghost: "text-ink-2 hover:bg-panel-2 hover:text-ink",
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "h-9 gap-1.5 rounded-[7px] px-3 text-[0.8125rem]",
-  md: "h-10 gap-2 rounded-[8px] px-4 text-[0.875rem]",
-  lg: "h-12 gap-2.5 rounded-[9px] px-5 text-[0.9375rem]",
+  sm: "h-9 gap-1.5 rounded-[7px] px-3.5 text-[0.875rem]",
+  md: "h-10 gap-2 rounded-[8px] px-4 text-[0.9375rem]",
+  lg: "h-12 gap-2.5 rounded-[9px] px-5.5 text-[0.9375rem]",
 };
 
 const baseClasses =
