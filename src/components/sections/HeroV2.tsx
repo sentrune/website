@@ -628,6 +628,19 @@ export function HeroV2() {
                           {activeStage.status}
                         </span>
                       </p>
+                      {isCurrentStage && activeStage.id === "approval" ? (
+                        <button
+                          type="button"
+                          onClick={reviewApproval}
+                          className="hidden shrink-0 items-center gap-1 text-[0.75rem] font-medium text-accent hover:underline lg:inline-flex"
+                        >
+                          Review linked approval
+                          <ArrowDownRight
+                            className="size-3.5"
+                            aria-hidden="true"
+                          />
+                        </button>
+                      ) : null}
                       {!isCurrentStage ? (
                         <button
                           type="button"
@@ -641,19 +654,6 @@ export function HeroV2() {
                     <p className="mt-1 text-[0.8125rem] leading-[1.5] text-console-ink-3">
                       {activeStage.guidance}
                     </p>
-                    {isCurrentStage && activeStage.id === "approval" ? (
-                      <button
-                        type="button"
-                        onClick={reviewApproval}
-                        className="mt-2 hidden items-center gap-1 text-[0.75rem] font-medium text-accent hover:underline lg:inline-flex"
-                      >
-                        Review linked approval
-                        <ArrowDownRight
-                          className="size-3.5"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    ) : null}
                   </div>
                 </div>
 
