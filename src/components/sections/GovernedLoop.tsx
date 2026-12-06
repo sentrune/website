@@ -73,17 +73,8 @@ export function GovernedLoop() {
           </div>
         </div>
 
-        <div className="mt-10 border-t-2 border-info pt-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-2">
-              Automated · Read-only
-            </span>
-            <span className="font-mono text-[0.75rem] text-ink-3">
-              Zero host mutation
-            </span>
-          </div>
-
-          <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
+        <div className="mt-10 border-t-2 border-info pt-5">
+          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
             {readOnlySteps.map((step, idx) => (
               <li
                 key={step.index}
@@ -127,17 +118,8 @@ export function GovernedLoop() {
           </div>
         </div>
 
-        <div className="mt-8 border-t-2 border-ok pt-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-2">
-              Governed · Verified
-            </span>
-            <span className="font-mono text-[0.75rem] text-ink-3">
-              Scoped runner
-            </span>
-          </div>
-
-          <ol className="mt-4 grid gap-4 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line">
+        <div className="mt-8 border-t-2 border-ok pt-5">
+          <ol className="grid gap-4 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line">
             {governedSteps.map((step, idx) => (
               <li
                 key={step.index}

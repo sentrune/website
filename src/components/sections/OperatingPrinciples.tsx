@@ -40,55 +40,53 @@ export function OperatingPrinciples() {
   return (
     <Section className="border-b border-line">
       <Container>
-        <div className="grid gap-8 border-b border-line pb-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-16 lg:pb-10">
-          <div className="min-w-0">
-            <h2 className="type-section max-w-[18ch]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div className="min-w-0 lg:self-start">
+            <p className="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ink-3">
+              Security and operational control
+            </p>
+            <h2 className="type-section mt-4 max-w-[18ch]">
               Built for teams responsible for production.
             </h2>
-            <p className="lead mt-5 max-w-2xl">
+            <p className="lead mt-5 max-w-xl">
               Investigations stay within defined permissions. Production changes
               require approval, and every important decision is recorded for
               review.
             </p>
+
+            <div className="mt-7 border-t border-line pt-5">
+              <p className="max-w-md text-[0.875rem] leading-[1.6] text-ink-3">
+                Controls are described as engineered and exercised in private
+                preview. Sentrune does not claim independent security audits,
+                SOC 2, ISO 27001, or other certifications today.
+              </p>
+              <Link
+                href="/security/"
+                className="mt-3.5 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent transition-colors duration-[var(--dur-fast)] hover:text-accent-strong"
+              >
+                Read the full security model
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
-          <div className="min-w-0 border-t border-line pt-4 lg:pb-1">
-            <p className="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ink-3">
-              Security and operational control
-            </p>
-            <p className="mt-2 text-[0.875rem] leading-[1.6] text-ink-3">
-              Controls are described as engineered and exercised in private
-              preview. Sentrune does not claim independent security audits, SOC
-              2, ISO 27001, or other certifications today.
-            </p>
-            <Link
-              href="/security/"
-              className="mt-3.5 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent transition-colors duration-[var(--dur-fast)] hover:text-accent-strong"
-            >
-              Read the full security model
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-
-        <ol className="divide-y divide-line">
-          {operatingPrinciples.map((item) => (
-            <li
-              key={item.title}
-              className="grid gap-3 py-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-12 lg:py-9"
-            >
-              <h3 className="text-[1.25rem] font-[560] leading-[1.25] tracking-[-0.02em] text-ink">
-                {item.title}
-              </h3>
-              <div className="min-w-0">
-                <p className="copy max-w-2xl">{item.description}</p>
+          <ol className="divide-y divide-line border-t border-line lg:border-t-0">
+            {operatingPrinciples.map((item) => (
+              <li
+                key={item.title}
+                className="min-w-0 py-7 first:pt-6 lg:py-8 lg:first:pt-0"
+              >
+                <h3 className="text-[1.375rem] font-[560] leading-[1.25] tracking-[-0.02em] text-ink">
+                  {item.title}
+                </h3>
+                <p className="copy mt-2.5 max-w-2xl">{item.description}</p>
                 <p className="mt-2 font-mono text-[0.75rem] text-ink-3">
                   {item.detail}
                 </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Container>
     </Section>
   );

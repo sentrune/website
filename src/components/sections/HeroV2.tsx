@@ -27,7 +27,6 @@ import {
   consoleOrg,
   consoleRecentChats,
   governedRemediation,
-  heroFootnotes,
   incidentJourney,
   incidentRoom,
   investigationReport,
@@ -859,12 +858,6 @@ export function HeroV2() {
             <span>Not live customer telemetry</span>
           </figcaption>
         </figure>
-
-        <div className="mt-4 grid grid-cols-1 gap-2 border-t border-line pt-3 text-[0.75rem] leading-[1.5] text-ink-3 sm:grid-cols-3 sm:gap-6">
-          {heroFootnotes.map((item) => (
-            <p key={item.title}>{item.title}</p>
-          ))}
-        </div>
       </div>
     </section>
   );
