@@ -51,7 +51,7 @@ export function MobileNavigation() {
         ref={toggleRef}
         type="button"
         aria-expanded={open}
-        aria-controls={panelId}
+        aria-controls={open ? panelId : undefined}
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         onClick={() => setOpen((value) => !value)}
         className="inline-flex size-9 items-center justify-center rounded-[7px] border border-line bg-panel/60 text-ink-2 transition-colors duration-[var(--dur-fast)] hover:border-line-strong hover:text-ink"
@@ -63,83 +63,84 @@ export function MobileNavigation() {
         )}
       </button>
 
-      <div
-        ref={panelRef}
-        id={panelId}
-        hidden={!open}
-        className="animate-fade absolute inset-x-0 top-full border-b border-line bg-base/98 shadow-[var(--shadow-float)] backdrop-blur-xl"
-      >
-        <div className="container-x py-5">
-          <nav aria-label="Mobile">
-            <ul className="flex flex-col">
-              {primaryNavigation.map((item) => {
-                const active = isActivePath(pathname, item.href);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "flex items-center justify-between border-b border-line py-3.5 text-[1.0625rem] font-medium tracking-[-0.01em]",
-                        active ? "text-accent" : "text-ink",
-                      )}
-                    >
-                      {item.label}
-                      <span className="mono-label">
-                        {active ? "current" : ""}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+      {open ? (
+        <div
+          ref={panelRef}
+          id={panelId}
+          className="animate-fade absolute inset-x-0 top-full border-b border-line bg-base/98 shadow-[var(--shadow-float)] backdrop-blur-xl"
+        >
+          <div className="container-x py-5">
+            <nav aria-label="Mobile">
+              <ul className="flex flex-col">
+                {primaryNavigation.map((item) => {
+                  const active = isActivePath(pathname, item.href);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "flex items-center justify-between border-b border-line py-3.5 text-[1.0625rem] font-medium tracking-[-0.01em]",
+                          active ? "text-accent" : "text-ink",
+                        )}
+                      >
+                        {item.label}
+                        <span className="mono-label">
+                          {active ? "current" : ""}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
 
-          {siteConfig.links.docs || siteConfig.links.app ? (
-            <div
-              className={cn(
-                "mt-5 grid gap-2",
-                siteConfig.links.docs && siteConfig.links.app
-                  ? "grid-cols-2"
-                  : "grid-cols-1",
-              )}
+            {siteConfig.links.docs || siteConfig.links.app ? (
+              <div
+                className={cn(
+                  "mt-5 grid gap-2",
+                  siteConfig.links.docs && siteConfig.links.app
+                    ? "grid-cols-2"
+                    : "grid-cols-1",
+                )}
+              >
+                {siteConfig.links.docs ? (
+                  <Button
+                    href={siteConfig.links.docs}
+                    external
+                    variant="secondary"
+                    size="md"
+                  >
+                    Docs
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Button>
+                ) : null}
+                {siteConfig.links.app ? (
+                  <Button
+                    href={siteConfig.links.app}
+                    external
+                    variant="secondary"
+                    size="md"
+                  >
+                    Sign in
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Button>
+                ) : null}
+              </div>
+            ) : null}
+
+            <Button
+              href={siteConfig.links.earlyAccess}
+              onClick={() => setOpen(false)}
+              size="lg"
+              className="mt-5 w-full"
             >
-              {siteConfig.links.docs ? (
-                <Button
-                  href={siteConfig.links.docs}
-                  external
-                  variant="secondary"
-                  size="md"
-                >
-                  Docs
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </Button>
-              ) : null}
-              {siteConfig.links.app ? (
-                <Button
-                  href={siteConfig.links.app}
-                  external
-                  variant="secondary"
-                  size="md"
-                >
-                  Sign in
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </Button>
-              ) : null}
-            </div>
-          ) : null}
-
-          <Button
-            href={siteConfig.links.earlyAccess}
-            onClick={() => setOpen(false)}
-            size="lg"
-            className="mt-5 w-full"
-          >
-            Request early access
-          </Button>
+              Request early access
+            </Button>
+          </div>
         </div>
-      </div>
+      ) : null}
     </div>
   );
 }

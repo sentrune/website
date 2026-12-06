@@ -37,7 +37,7 @@ export function Logo({ className, markClassName }: LogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2 text-ink", className)}>
       <LogoMark className={cn("h-[1.375rem] w-[1.25rem]", markClassName)} />
-      <span className="text-[1.0625rem] font-[580] tracking-[-0.035em]">
+      <span className="text-[1.0625rem] font-[580] tracking-[-0.02em]">
         Sentrune
       </span>
     </span>

@@ -19,10 +19,10 @@ export function Navigation() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative inline-flex h-8 items-center whitespace-nowrap rounded-[6px] px-2.5 text-[0.8125rem] font-medium transition-colors duration-[var(--dur-fast)]",
+                  "relative inline-flex h-8 items-center whitespace-nowrap rounded-[6px] px-2.5 text-[0.875rem] font-medium transition-colors duration-[var(--dur-fast)]",
                   active
                     ? "text-ink"
-                    : "text-ink-2 hover:bg-panel hover:text-ink",
+                    : "text-ink-2 hover:bg-panel-2 hover:text-ink",
                 )}
               >
                 {item.label}

@@ -54,7 +54,7 @@ export const features: readonly Feature[] = [
     id: "monitoring",
     index: "01",
     group: "observe",
-    title: "Linux monitoring and service discovery",
+    title: "Infrastructure monitoring and service discovery",
     summary:
       "Discover services on customer-owned Linux hosts and check them with host health signals, service state and direct probes. Sentrune collects bounded diagnostics; it does not replace your existing metrics, logging or tracing stack.",
     bullets: [
@@ -101,7 +101,7 @@ export const features: readonly Feature[] = [
     group: "investigate",
     title: "Autonomous investigation",
     summary:
-      "An evidence-grounded investigation proposes a probable root cause, confirmed findings, rejected hypotheses and a confidence level. The reasoning trail is part of the incident.",
+      "An evidence-grounded AI incident investigation proposes a probable root cause, confirmed findings, rejected hypotheses and a confidence level. The reasoning trail is part of the incident.",
     bullets: [
       "Model investigation with explicit provenance labels",
       "Confirmed findings and rejected hypotheses kept together",

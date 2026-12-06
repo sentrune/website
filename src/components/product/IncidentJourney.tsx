@@ -1,0 +1,526 @@
+"use client";
+
+import { useId, useRef, useState } from "react";
+import {
+  Check,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  LockKeyhole,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  XCircle,
+} from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
+import {
+  authorizeChecks,
+  detectTimeline,
+  incidentStages,
+  investigateProbes,
+  rejectedCauses,
+  syntheticIncidentMeta,
+  verificationDeltas,
+} from "@/content/incident-v2";
+import { cn } from "@/lib/utils";
+
+function DetectArtifact() {
+  return (
+    <div className="divide-y divide-console-line">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-console-bar px-4 py-3 sm:px-6">
+        <span className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.07em] text-console-ink">
+          Correlated host signal timeline · {syntheticIncidentMeta.host}
+        </span>
+        <Badge tone="info">4 signals -&gt; 1 incident</Badge>
+      </div>
+
+      <ol className="divide-y divide-console-line px-4 sm:px-6">
+        {detectTimeline.map((item) => (
+          <li
+            key={item.offset}
+            className="grid gap-1.5 py-3.5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-baseline sm:gap-4"
+          >
+            <div className="flex items-baseline gap-2 font-mono text-[0.75rem] numeric">
+              <span className="text-console-ink-2">{item.offset}</span>
+              <span className="text-console-ink-3">({item.delta})</span>
+            </div>
+            <div className="min-w-0">
+              <p
+                className={cn(
+                  "font-mono text-[0.8125rem] font-semibold",
+                  item.tone === "crit"
+                    ? "text-crit"
+                    : item.tone === "warn"
+                      ? "text-warn"
+                      : "text-info",
+                )}
+              >
+                {item.signal}
+              </p>
+              <p className="mt-0.5 text-[0.875rem] leading-[1.5] text-console-ink-2">
+                {item.detail}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-console-surface/60 px-4 py-3 font-mono text-[0.75rem] text-console-ink-3 sm:px-6">
+        <span>
+          Opened{" "}
+          <span className="font-medium text-console-ink">
+            {syntheticIncidentMeta.id}
+          </span>{" "}
+          in workspace{" "}
+          <span className="text-console-ink">
+            {syntheticIncidentMeta.workspace}
+          </span>
+        </span>
+        <span>{syntheticIncidentMeta.edgeAgent}</span>
+      </div>
+    </div>
+  );
+}
+
+function InvestigateArtifact() {
+  return (
+    <div className="divide-y divide-console-line">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-console-bar px-4 py-3 sm:px-6">
+        <span className="inline-flex items-center gap-2 font-mono text-[0.75rem] font-medium uppercase tracking-[0.07em] text-console-ink">
+          <Terminal className="size-3.5 text-info" aria-hidden="true" />
+          Read-only diagnostic bundle
+        </span>
+        <Badge tone="info">Observed facts</Badge>
+      </div>
+
+      <div className="bg-console-code px-4 py-3.5 font-mono text-[0.75rem] sm:px-6">
+        <ol className="divide-y divide-console-line">
+          {investigateProbes.map((item) => (
+            <li key={item.id} className="py-2.5 first:pt-0 last:pb-0">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 text-console-ink-2">
+                <span className="min-w-0 break-words">
+                  <span className="mr-2 font-semibold text-info">{item.id}</span>
+                  $ {item.cmd}
+                </span>
+                <span className="shrink-0 text-console-ink-3 numeric">
+                  {item.at}
+                </span>
+              </div>
+              <p
+                className={cn(
+                  "mt-1 break-words text-[0.8125rem] leading-[1.5]",
+                  item.tone === "crit"
+                    ? "text-crit"
+                    : item.tone === "warn"
+                      ? "text-warn"
+                      : "text-ok",
+                )}
+              >
+                {item.out}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {/* Falsification & retained hypothesis ledger */}
+      <div className="px-4 py-4 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-2 font-mono text-[0.75rem] font-medium uppercase tracking-[0.07em] text-warn">
+            <Sparkles className="size-3.5" aria-hidden="true" />
+            Hypothesis evaluation &amp; falsified causes
+          </span>
+          <Badge tone="warn">Inferred · 0.91</Badge>
+        </div>
+
+        <ul className="mt-3 divide-y divide-console-line border-t border-console-line text-[0.875rem]">
+          <li className="flex items-start justify-between gap-4 bg-warn-soft/70 px-3 py-2.5">
+            <div className="min-w-0">
+              <p className="font-medium text-console-ink">
+                Socket drain race during reload on :443
+              </p>
+              <p className="mt-0.5 text-[0.8125rem] text-console-ink-2">
+                Consistent with E-01, E-02, E-03, and E-04; port 443 is now free.
+              </p>
+            </div>
+            <span className="shrink-0 font-mono text-[0.75rem] font-medium text-warn">
+              Primary (0.91)
+            </span>
+          </li>
+          {rejectedCauses.map((item) => (
+            <li
+              key={item.cause}
+              className="flex items-start justify-between gap-4 py-2.5"
+            >
+              <div className="flex min-w-0 items-start gap-2.5">
+                <XCircle
+                  className="mt-0.5 size-4 shrink-0 text-console-ink-3"
+                  aria-hidden="true"
+                />
+                <div className="min-w-0">
+                  <p className="font-medium text-console-ink">{item.cause}</p>
+                  <p className="mt-0.5 text-[0.8125rem] text-console-ink-2">
+                    {item.reason}
+                  </p>
+                </div>
+              </div>
+              <span className="shrink-0 font-mono text-[0.75rem] text-console-ink-3">
+                Ruled out · {item.probe}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function AuthorizeArtifact() {
+  const [inspectEnvelope, setInspectEnvelope] = useState(false);
+
+  return (
+    <div className="divide-y divide-console-line">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-console-bar px-4 py-3 sm:px-6">
+        <span className="inline-flex items-center gap-2 font-mono text-[0.75rem] font-medium uppercase tracking-[0.07em] text-console-ink">
+          <LockKeyhole className="size-3.5 text-accent" aria-hidden="true" />
+          Proposal rmd-117 · Pre-execution policy checks
+        </span>
+        <Badge tone="accent" dot>
+          Human gate
+        </Badge>
+      </div>
+
+      <ul className="divide-y divide-console-line px-4 sm:px-6">
+        {authorizeChecks.map((check) => {
+          const pending = check.status === "Pending human";
+          return (
+            <li
+              key={check.label}
+              className="flex flex-col justify-between gap-2 py-3.5 sm:flex-row sm:items-center"
+            >
+              <div className="min-w-0">
+                <p className="text-[0.9375rem] font-medium text-console-ink">
+                  {check.label}
+                </p>
+                <p className="mt-0.5 text-[0.8125rem] leading-[1.5] text-console-ink-2">
+                  {check.detail}
+                </p>
+              </div>
+              <Badge
+                tone={pending ? "warn" : "ok"}
+                dot
+                className="w-fit shrink-0"
+              >
+                {check.status}
+              </Badge>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="bg-accent-soft/60 px-4 py-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div className="min-w-0">
+            <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.06em] text-accent">
+              Signed grant preview
+            </p>
+            <p className="mt-0.5 text-[0.8125rem] text-console-ink-2">
+              Read-only preview. No live host command is executed here.
+            </p>
+          </div>
+          <button
+            type="button"
+            aria-expanded={inspectEnvelope}
+            onClick={() => setInspectEnvelope((prev) => !prev)}
+            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-[8px] border border-line-accent bg-console-bg px-3.5 py-2 font-mono text-[0.75rem] font-medium text-console-ink transition-colors duration-[var(--dur-fast)] hover:border-accent hover:text-accent"
+          >
+            <ShieldCheck className="size-4 text-accent" aria-hidden="true" />
+            {inspectEnvelope ? "Hide signed grant" : "Inspect signed grant"}
+          </button>
+        </div>
+
+        {inspectEnvelope ? (
+          <div className="mt-3 rounded-[var(--radius-xs)] border border-console-line bg-console-code p-3.5 font-mono text-[0.75rem] leading-[1.65] text-console-ink-2 animate-fade">
+            <p className="text-accent">{`// Synthetic HMAC authorization grant`}</p>
+            <p>{`proposal_id: "rmd-117"`}</p>
+            <p>{`action: "restart_systemd_service" ("nginx.service")`}</p>
+            <p>{`target_host: "web-edge-03" ("prod-eu-west")`}</p>
+            <p>{`approver_role: "org_admin" (distinct from proposer)`}</p>
+            <p>{`expires_at: "2026-12-05T14:39:00Z" (5m · nonce-bound)`}</p>
+            <p>{`hmac_sha256: "a41f90c2...9c2e" (revalidated by Edge)`}</p>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function VerifyArtifact() {
+  return (
+    <div className="divide-y divide-console-line">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-console-bar px-4 py-3 sm:px-6">
+        <span className="inline-flex items-center gap-2 font-mono text-[0.75rem] font-medium uppercase tracking-[0.07em] text-console-ink">
+          <CheckCircle2 className="size-3.5 text-ok" aria-hidden="true" />
+          Post-action verification · 120s observation window
+        </span>
+        <Badge tone="ok" dot>
+          Verified
+        </Badge>
+      </div>
+
+      {/* Selective timeline visualization of the 120s recovery window */}
+      <div className="bg-console-surface/50 px-4 py-4 sm:px-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            { t: "t + 0s", label: "Signed restart run", state: "exit 0" },
+            { t: "t + 2s", label: "Unit & :443 socket", state: "LISTEN" },
+            { t: "t + 4s", label: "Pass 1 /healthz", state: "200 OK" },
+            { t: "t + 120s", label: "Pass 4 stability", state: "0 flaps" },
+          ].map((point) => (
+            <div
+              key={point.t}
+              className="border-t-2 border-ok pt-2 font-mono text-[0.75rem]"
+            >
+              <p className="text-console-ink-3 numeric">{point.t}</p>
+              <p className="mt-0.5 font-sans text-[0.8125rem] font-medium text-console-ink">
+                {point.label}
+              </p>
+              <p className="text-ok">{point.state}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="px-4 sm:px-6">
+        <div className="hidden grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)_minmax(0,0.95fr)_minmax(0,0.95fr)] gap-4 border-b border-console-line py-2.5 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-console-ink-3 md:grid">
+          <span>Probe check</span>
+          <span>Before</span>
+          <span>After</span>
+          <span className="text-right">Evidence source</span>
+        </div>
+        <ul className="divide-y divide-console-line">
+          {verificationDeltas.map((row) => (
+            <li
+              key={row.metric}
+              className="grid gap-1.5 py-3 md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)_minmax(0,0.95fr)_minmax(0,0.95fr)] md:items-center md:gap-4"
+            >
+              <span className="text-[0.875rem] font-medium text-console-ink">
+                {row.metric}
+              </span>
+              <span className="font-mono text-[0.8125rem] text-crit">
+                <span className="mr-1.5 text-console-ink-3 md:hidden">
+                  Before:
+                </span>
+                {row.before}
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[0.8125rem] font-medium text-ok">
+                <Check className="size-3.5 shrink-0" aria-hidden="true" />
+                {row.after}
+              </span>
+              <span className="font-mono text-[0.75rem] text-console-ink-3 md:text-right numeric">
+                {row.source}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-console-bar px-4 py-2.5 font-mono text-[0.75rem] text-console-ink-3 sm:px-6">
+        <span>
+          Audit chain:{" "}
+          <span className="text-console-ink">
+            detect -&gt; E-01..06 -&gt; rmd-117 -&gt; verify 120s
+          </span>
+        </span>
+        <span className="text-accent">sha256: 7e9b...41c8</span>
+      </div>
+    </div>
+  );
+}
+
+export function IncidentJourney() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const baseId = useId();
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const active = incidentStages[activeIndex];
+
+  const select = (index: number) => {
+    const next = Math.max(0, Math.min(incidentStages.length - 1, index));
+    setActiveIndex(next);
+    tabRefs.current[next]?.focus();
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+        event.preventDefault();
+        select((activeIndex + 1) % incidentStages.length);
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+        event.preventDefault();
+        select(
+          (activeIndex - 1 + incidentStages.length) % incidentStages.length,
+        );
+        break;
+      case "Home":
+        event.preventDefault();
+        select(0);
+        break;
+      case "End":
+        event.preventDefault();
+        select(incidentStages.length - 1);
+        break;
+      default:
+        break;
+    }
+  };
+
+  return (
+    <div>
+      {/* Architectural hairline stage selector (distinct from the Hero window) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[0.75rem] text-ink-3">
+        <span>
+          Scenario:{" "}
+          <strong className="font-medium text-ink">
+            {syntheticIncidentMeta.id}
+          </strong>{" "}
+          · {syntheticIncidentMeta.host} · {syntheticIncidentMeta.service}
+        </span>
+        <span>Illustrative example · Synthetic data</span>
+      </div>
+
+      <div
+        role="tablist"
+        aria-label="Incident investigation stages"
+        onKeyDown={onKeyDown}
+        className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4 sm:gap-x-6"
+      >
+        {incidentStages.map((stage, index) => {
+          const selected = index === activeIndex;
+          return (
+            <button
+              key={stage.id}
+              ref={(node) => {
+                tabRefs.current[index] = node;
+              }}
+              id={`${baseId}-tab-${stage.id}`}
+              role="tab"
+              type="button"
+              aria-selected={selected}
+              aria-controls={`${baseId}-panel`}
+              tabIndex={selected ? 0 : -1}
+              onClick={() => setActiveIndex(index)}
+              className={cn(
+                "group flex min-h-14 flex-col items-start justify-start border-t-2 pt-3 pb-2 text-left transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)]",
+                selected
+                  ? "border-accent text-ink"
+                  : "border-line-strong text-ink-3 hover:border-ink-3 hover:text-ink-2",
+              )}
+            >
+              <span className="inline-flex items-baseline gap-2">
+                <span
+                  className={cn(
+                    "font-mono text-[0.75rem] font-medium numeric",
+                    selected ? "text-accent" : "text-ink-3",
+                  )}
+                >
+                  {stage.index}
+                </span>
+                <span className="text-[1rem] font-semibold tracking-[-0.015em]">
+                  {stage.label}
+                </span>
+              </span>
+              <span className="mt-1 font-mono text-[0.75rem] text-ink-3">
+                {stage.shortStatus}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Open split-column deep dive: Editorial stage context + Single focused artifact */}
+      <div
+        role="tabpanel"
+        id={`${baseId}-panel`}
+        aria-labelledby={`${baseId}-tab-${active.id}`}
+        className="mt-6 sm:mt-8 lg:mt-10"
+      >
+        <p className="sr-only" aria-live="polite" aria-atomic="true">
+          {`Stage ${active.index} of 04: ${active.label}. ${active.headline}`}
+        </p>
+
+        <div
+          key={active.id}
+          className="grid gap-6 animate-fade sm:gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-12"
+        >
+          {/* Left column: Open editorial stage narrative */}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Badge tone={active.provenanceTone} dot>
+                {active.provenanceLabel}
+              </Badge>
+              <span className="font-mono text-[0.75rem] text-ink-3 numeric">
+                Stage {active.index} of 04
+              </span>
+            </div>
+
+            <h3 className="type-subsection mt-3.5 text-ink">
+              {active.headline}
+            </h3>
+            <p className="copy-lg mt-3 text-ink-2">{active.summary}</p>
+
+            <dl className="mt-6 divide-y divide-line border-y border-line text-[0.875rem]">
+              {active.facts.map(([label, value]) => (
+                <div
+                  key={label}
+                  className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5"
+                >
+                  <dt className="text-ink-3">{label}</dt>
+                  <dd className="font-mono text-[0.8125rem] text-ink">
+                    {value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-6 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
+                disabled={activeIndex === 0}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-[8px] border border-line-strong bg-panel px-3.5 font-mono text-[0.75rem] font-medium uppercase tracking-[0.06em] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:bg-panel-2 hover:text-ink disabled:pointer-events-none disabled:opacity-40"
+              >
+                <ChevronLeft className="size-4" aria-hidden="true" />
+                Previous
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveIndex((prev) =>
+                    Math.min(incidentStages.length - 1, prev + 1),
+                  )
+                }
+                disabled={activeIndex === incidentStages.length - 1}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-[8px] border border-line-strong bg-panel px-3.5 font-mono text-[0.75rem] font-medium uppercase tracking-[0.06em] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:bg-panel-2 hover:text-ink disabled:pointer-events-none disabled:opacity-40"
+              >
+                Next stage
+                <ChevronRight className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          {/* Right column: Single stage-specific technical record */}
+          <div className="min-w-0 overflow-hidden rounded-[var(--radius-md)] border border-console-line-strong bg-console-bg shadow-[var(--shadow-panel)]">
+            {active.id === "detect" ? <DetectArtifact /> : null}
+            {active.id === "investigate" ? <InvestigateArtifact /> : null}
+            {active.id === "authorize" ? <AuthorizeArtifact /> : null}
+            {active.id === "verify" ? <VerifyArtifact /> : null}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

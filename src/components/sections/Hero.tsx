@@ -28,16 +28,16 @@ export function Hero() {
                 aria-hidden="true"
                 className="live-dot inline-block size-1.5 rounded-full bg-accent"
               />
-              AI infrastructure for Linux
+              Autonomous AI Infrastructure Engineer
             </p>
             <h1 className="type-display mt-6">
               Your infrastructure deserves more than alerts.
             </h1>
             <p className="lead mt-6 max-w-[36rem]">
-              Sentrune is an AI infrastructure engineer for Linux servers. It
-              detects service failures, investigates probable root causes with
-              evidence, and executes only human-approved remediation — then
-              verifies recovery.
+              Sentrune is an autonomous AI infrastructure engineer for Linux
+              applications, services and infrastructure. It detects service
+              failures, investigates probable root causes with evidence, and
+              executes only human-approved remediation — then verifies recovery.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={siteConfig.links.earlyAccess} size="lg">

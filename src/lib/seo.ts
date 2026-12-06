@@ -39,7 +39,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: [siteConfig.ogImage.path],
+      images: [image],
     },
   };
 }

@@ -4,19 +4,20 @@ import { Badge } from "@/components/ui/Badge";
 const envelope: ReadonlyArray<readonly [string, string]> = [
   ["proposal", "rmd-117"],
   ["action", "restart_systemd_service"],
-  ["target", "prod-web-03 / checkout-api"],
-  ["window", "14:42–14:47 UTC"],
-  ["approver", "org_admin"],
+  ["target", "web-edge-03 / nginx.service"],
+  ["window", "14:34–14:39 UTC"],
+  // Display label for the synthetic grant; the RBAC id is org_admin.
+  ["approver", "Workspace Admin"],
   ["rule", "proposer ≠ approver"],
 ];
 
 export function AuthorizationEnvelope({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="overflow-hidden rounded-[var(--radius-md)] border border-line bg-panel shadow-[var(--shadow-panel)]">
-      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+    <div className="overflow-hidden rounded-[var(--radius-md)] border border-line-strong bg-console-bg shadow-[var(--shadow-panel)]">
+      <div className="flex items-center justify-between gap-3 border-b border-console-line bg-console-bar px-4 py-3 sm:px-5">
         <div className="flex items-center gap-2">
           <ShieldCheck className="size-4 text-accent" aria-hidden="true" />
-          <h3 className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink">
+          <h3 className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.08em] text-console-ink">
             Authorization envelope
           </h3>
         </div>
@@ -24,20 +25,24 @@ export function AuthorizationEnvelope({ compact = false }: { compact?: boolean }
           Approval required
         </Badge>
       </div>
-      <dl className={compact ? "px-4 py-2" : "px-4 py-3"}>
+      <dl className={compact ? "px-4 py-2 sm:px-5" : "px-4 py-3 sm:px-5"}>
         {envelope.map(([label, value]) => (
           <div
             key={label}
-            className="flex items-baseline justify-between gap-4 border-b border-line py-2 last:border-b-0"
+            className="flex items-baseline justify-between gap-4 border-b border-console-line py-2.5 last:border-b-0"
           >
-            <dt className="mono-label">{label}</dt>
-            <dd className="text-right font-mono text-[0.625rem] text-ink">{value}</dd>
+            <dt className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-console-ink-3">
+              {label}
+            </dt>
+            <dd className="min-w-0 break-words text-right font-mono text-[0.8125rem] text-console-ink">
+              {value}
+            </dd>
           </div>
         ))}
       </dl>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-base/40 px-4 py-3 font-mono text-[0.625rem] text-ink-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-console-line bg-console-bar px-4 py-3 font-mono text-[0.75rem] text-console-ink-3 sm:px-5">
         <span>authorization_hash a41f…9c2e</span>
-        <span className="text-accent">HMAC signed</span>
+        <span className="font-medium text-accent">HMAC signed</span>
       </div>
     </div>
   );

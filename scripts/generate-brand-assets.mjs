@@ -3,7 +3,7 @@
  * Regenerates the OG image and favicon from the existing brand mark.
  *
  * Requires:
- *   - `pnpm build` first, so the Instrument Sans and JetBrains Mono files exist
+ *   - `pnpm build` first, so the Inter and JetBrains Mono files exist
  *     in out/_next/static/media.
  *   - External Playwright + Chromium (the same tooling used for site QA). This
  *     is intentionally not a project dependency.
@@ -66,24 +66,24 @@ function latinFontFile(family) {
 }
 
 const fontData = (file) => fs.readFileSync(file).toString("base64");
-const instrument = fontData(latinFontFile("Instrument Sans"));
+const inter = fontData(latinFontFile("Inter"));
 const mono = fontData(latinFontFile("JetBrains Mono"));
 
 const mark = "M347 153H223L160 214l43 42h106l43 42-63 61H165";
 
 const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;src:url(data:font/woff2;base64,${instrument}) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;src:url(data:font/woff2;base64,${inter}) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;src:url(data:font/woff2;base64,${mono}) format('woff2')}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{position:relative;background:#0a0e0d;color:#eef4f1;font-family:'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased}
+body{position:relative;background:#0a0e0d;color:#eef4f1;font-family:'Inter',sans-serif;font-feature-settings:'cv01' 1,'ss03' 1;-webkit-font-smoothing:antialiased}
 .grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(233,243,240,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(233,243,240,.06) 1px,transparent 1px);background-size:72px 72px}
 .watermark{position:absolute;left:770px;top:45px;width:499px;height:539px}
 .brand{position:absolute;left:64px;top:57px;display:flex;align-items:center;gap:9px}
 .brand svg{display:block;width:26px;height:28px}
-.word{font-size:20.5px;font-weight:580;letter-spacing:-.035em;line-height:1;color:#eef4f1}
+.word{font-size:20.5px;font-weight:580;letter-spacing:-.02em;line-height:1;color:#eef4f1}
 .eyebrow{position:absolute;right:64px;top:64px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;font-weight:500;color:#5ce0c3;white-space:nowrap}
-h1{position:absolute;left:64px;top:197px;max-width:910px;font-size:74px;line-height:.97;letter-spacing:-.045em;font-weight:560}
+h1{position:absolute;left:64px;top:197px;max-width:910px;font-size:74px;line-height:.97;letter-spacing:-.032em;font-weight:560}
 .sub{position:absolute;left:64px;top:372px;max-width:790px;font-size:24px;line-height:1.5;color:#a8b3b0}
 .divider{position:absolute;left:64px;right:64px;top:538px;height:1px;background:#292e2d}
 .steps{position:absolute;left:64px;top:558px;display:flex;gap:64px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;font-weight:500;color:#7c8784}
@@ -92,9 +92,9 @@ h1{position:absolute;left:64px;top:197px;max-width:910px;font-size:74px;line-hei
 <div class="grid"></div>
 <svg class="watermark" viewBox="136 129 235 254" fill="none" aria-hidden="true"><path d="${mark}" stroke="#0f1b18" stroke-width="52" stroke-linejoin="bevel" stroke-linecap="square"/></svg>
 <div class="brand"><svg viewBox="136 129 235 254" fill="none" aria-hidden="true"><path d="${mark}" stroke="#5ce0c3" stroke-width="52" stroke-linejoin="bevel" stroke-linecap="square"/></svg><span class="word">Sentrune</span></div>
-<div class="eyebrow">AI INFRASTRUCTURE ENGINEER FOR LINUX SERVERS</div>
+<div class="eyebrow">AUTONOMOUS AI INFRASTRUCTURE ENGINEER</div>
 <h1>Your infrastructure deserves more than alerts.</h1>
-<p class="sub">Detect service failures. Investigate with AI and evidence. Execute human-approved fixes. Verify recovery.</p>
+<p class="sub">Detect incidents across Linux applications and services. Investigate with AI and evidence. Execute human-approved remediation. Verify recovery.</p>
 <div class="divider"></div>
 <div class="steps"><span>DETECT</span><span>INVESTIGATE</span><span>APPROVE</span><span class="accent">VERIFY</span></div>
 </body></html>`;

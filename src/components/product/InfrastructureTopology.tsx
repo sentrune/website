@@ -101,7 +101,7 @@ export function InfrastructureTopology() {
               />
               <div className="flex items-center gap-2 rounded-[var(--radius-sm)] border border-dashed border-line px-3 py-2 text-[0.625rem] text-ink-3">
                 <Cable className="size-3.5" aria-hidden="true" />
-                No inbound host ports
+                No inbound port for Sentrune
               </div>
             </div>
           </div>

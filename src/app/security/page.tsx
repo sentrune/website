@@ -11,9 +11,9 @@ import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Security",
+  title: "Security model",
   description:
-    "How Sentrune scopes tenancy, authorizes actions and enforces execution: authenticated claims, role-based access, signed approval envelopes, restricted Edge execution, replay prevention and hash-chained audit.",
+    "Security for an autonomous AI infrastructure engineer: scoped tenancy, role-based access, signed approval, restricted Edge execution and hash-chained audit.",
   path: "/security/",
   ogTitle: "The Sentrune security model — scoped, signed and auditable",
 });

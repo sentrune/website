@@ -14,9 +14,9 @@ import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Changelog",
+  title: "Product changelog",
   description:
-    "Customer-facing Sentrune product notes: new capabilities, improvements, fixes and clearly labelled private-preview milestones.",
+    "Product notes for the autonomous AI infrastructure engineer: capabilities, improvements, fixes and clearly labelled private-preview milestones.",
   path: "/changelog/",
   ogTitle: "Sentrune changelog — product notes and preview milestones",
 });

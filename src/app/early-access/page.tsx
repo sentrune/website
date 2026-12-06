@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Mail } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Section } from "@/components/ui/Section";
@@ -11,9 +11,9 @@ import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Early Access",
+  title: "Early access pilot",
   description:
-    "Sentrune early access is a scoped pilot, not a self-serve product. See what a pilot involves, what it does not include, and how to start a conversation with the team.",
+    "Early access is a scoped pilot for the autonomous AI infrastructure engineer, not a self-serve product. See what a pilot includes and what it does not.",
   path: "/early-access/",
   ogTitle: "Sentrune early access — pilot access, honestly scoped",
 });
@@ -64,9 +64,9 @@ export default function EarlyAccessPage() {
         title="Start with one Linux host in a scoped pilot."
         description="Pilot access is by invitation. Evaluation begins in a non-production environment with synthetic incidents, before any production write access is discussed."
         actions={
-          siteConfig.contactEmail ? (
+          siteConfig.contactMailto ? (
             <>
-              <Button href={`mailto:${siteConfig.contactEmail}`}>
+              <Button href={siteConfig.contactMailto}>
                 Email the team
                 <Mail className="size-4" aria-hidden="true" />
               </Button>
@@ -74,14 +74,24 @@ export default function EarlyAccessPage() {
                 See the workflow
               </Button>
             </>
+          ) : siteConfig.links.contact ? (
+            <>
+              <Button href={siteConfig.links.contact} external>
+                Request pilot access
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Button>
+              <Button href="/how-it-works/" variant="secondary">
+                See the workflow
+              </Button>
+            </>
           ) : (
             <>
-              <Button href="/how-it-works/">
-                Explore the workflow
-                <ArrowRight className="size-4" aria-hidden="true" />
+              <Button href="#request-pilot">
+                Request a pilot conversation
+                <ArrowDownRight className="size-4" aria-hidden="true" />
               </Button>
-              <Button href="/security/" variant="secondary">
-                Read the security model
+              <Button href="/how-it-works/" variant="secondary">
+                See the workflow
               </Button>
             </>
           )
@@ -161,12 +171,12 @@ export default function EarlyAccessPage() {
         </Container>
       </Section>
 
-      <Section className="border-b border-line">
+      <Section id="request-pilot" className="border-b border-line">
         <Container>
           <div className="grid gap-8 rounded-[var(--radius-md)] border border-line bg-panel/60 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-8">
             <div>
               <p className="eyebrow">Start a conversation</p>
-              {siteConfig.contactEmail ? (
+              {siteConfig.contactEmail && siteConfig.contactMailto ? (
                 <>
                   <h2 className="type-subsection mt-3">
                     Tell us which failure you want to understand.
@@ -180,28 +190,54 @@ export default function EarlyAccessPage() {
                     {siteConfig.contactEmail}
                   </p>
                 </>
+              ) : siteConfig.links.contact ? (
+                <>
+                  <h2 className="type-subsection mt-3">
+                    Tell us which failure you want to understand.
+                  </h2>
+                  <p className="copy mt-2 max-w-2xl">
+                    Share your Linux distribution, the approximate size of the
+                    estate and the service failure modes you want to validate in a
+                    non-production pilot workspace.
+                  </p>
+                </>
               ) : (
                 <>
                   <h2 className="type-subsection mt-3">
-                    Pilot conversations start with the team.
+                    Initiate a scoped pilot inquiry.
                   </h2>
                   <p className="copy mt-2 max-w-2xl">
-                    A public request form is not open on this site. If you already
-                    work with the Sentrune team, continue that conversation directly.
-                    Otherwise, the workflow and security pages explain what a pilot
-                    evaluates.
+                    No self-serve form is open on this site. Until a dedicated
+                    pilot inbox is published on an official Sentrune domain, you
+                    can open an inquiry on Sentrune&apos;s public GitHub tracker or
+                    continue directly with your existing team contact.
+                  </p>
+                  <p className="mt-3 text-[0.8125rem] leading-[1.55] text-ink-3">
+                    Public tracker note: share only high-level Linux distribution
+                    and evaluation goals. Never post private hostnames, logs or
+                    credentials in a public GitHub issue.
                   </p>
                 </>
               )}
             </div>
 
             <div className="flex flex-col gap-2">
-              {siteConfig.contactEmail ? (
-                <Button href={`mailto:${siteConfig.contactEmail}`}>
+              {siteConfig.contactMailto ? (
+                <Button href={siteConfig.contactMailto}>
                   Email Sentrune
                   <Mail className="size-4" aria-hidden="true" />
                 </Button>
-              ) : null}
+              ) : siteConfig.links.contact ? (
+                <Button href={siteConfig.links.contact} external>
+                  Request pilot access
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Button>
+              ) : (
+                <Button href={siteConfig.links.githubInquiry} external>
+                  Open GitHub inquiry
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Button>
+              )}
               <Button href="/how-it-works/" variant="secondary">
                 See the workflow
               </Button>

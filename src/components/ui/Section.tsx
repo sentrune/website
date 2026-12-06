@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 type SectionProps = {
   children: ReactNode;
   id?: string;
-  tone?: "dark" | "light";
+  tone?: "default" | "dark" | "light" | "surface";
   size?: "default" | "tight";
   className?: string;
 };
@@ -12,7 +12,7 @@ type SectionProps = {
 export function Section({
   children,
   id,
-  tone = "dark",
+  tone = "default",
   size = "default",
   className,
 }: SectionProps) {
@@ -21,7 +21,8 @@ export function Section({
       id={id}
       data-tone={tone === "light" ? "light" : undefined}
       className={cn(
-        "relative bg-base text-ink",
+        "relative text-ink",
+        tone === "surface" ? "bg-base-raised" : "bg-base",
         size === "tight" ? "section-tight" : "section",
         className,
       )}

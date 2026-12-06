@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/config/site";
+import { THEME_INIT_SCRIPT, THEME_META_COLORS } from "@/lib/theme";
 import "./globals.css";
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
@@ -27,13 +28,18 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   category: "technology",
   keywords: [
+    "AI SRE",
+    "AI SRE for applications and services running on Linux",
+    "autonomous AI infrastructure engineer",
     "AI infrastructure engineer",
-    "Linux server monitoring",
+    "infrastructure monitoring",
     "AI incident investigation",
+    "root cause analysis",
     "governed remediation",
+    "human-approved remediation",
+    "verified recovery",
     "SRE automation",
-    "systemd monitoring",
-    "infrastructure operations",
+    "Linux infrastructure",
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
@@ -61,7 +67,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: [siteConfig.ogImage.path],
+    images: [
+      {
+        url: siteConfig.ogImage.path,
+        width: siteConfig.ogImage.width,
+        height: siteConfig.ogImage.height,
+        alt: siteConfig.ogImage.alt,
+      },
+    ],
   },
   icons: {
     icon: "/icon.svg",
@@ -75,22 +88,29 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "dark",
-  themeColor: "#0a0e0d",
+  colorScheme: "dark light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_META_COLORS.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_META_COLORS.dark },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${instrumentSans.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col overflow-x-clip bg-base font-sans text-ink antialiased">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
         <Header />
-        <main id="main" tabIndex={-1} className="flex-1">
+        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
         <Footer />
