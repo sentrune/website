@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -161,10 +161,30 @@ export function HeroV2() {
   const [view, setView] = useState<ViewTab>("investigation");
   const [navMode, setNavMode] = useState<"focus" | "power">("focus");
   const [approvalHighlighted, setApprovalHighlighted] = useState(false);
+  const [isLargeViewport, setIsLargeViewport] = useState(false);
+  const [canUseChat, setCanUseChat] = useState(false);
   const baseId = useId();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const journeyToggleRef = useRef<HTMLButtonElement | null>(null);
   const sidePanelRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsLargeViewport(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 640px)");
+    const sync = () => setCanUseChat(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  const activeView: ViewTab = canUseChat ? view : "investigation";
 
   const activeStage =
     incidentJourney.find((stage) => stage.id === selectedStageId) ??
@@ -209,6 +229,7 @@ export function HeroV2() {
       nextIndex = viewTabs.length - 1;
     }
     if (nextIndex !== null) {
+      if (viewTabs[nextIndex].id === "chat" && !canUseChat) nextIndex = 0;
       event.preventDefault();
       setView(viewTabs[nextIndex].id);
       tabRefs.current[nextIndex]?.focus();
@@ -291,19 +312,20 @@ export function HeroV2() {
             Illustrative product demonstration using synthetic incident data.
             Not real customer data or live telemetry.
           </p>
-          <div className="relative overflow-hidden rounded-[12px] border border-console-line-strong bg-console-bg shadow-[0_1px_0_var(--line-subtle)_inset,0_30px_90px_-58px_rgb(0_0_0/0.8)]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-[18%] top-0 h-px bg-[linear-gradient(to_right,transparent,var(--line-accent),transparent)]"
-            />
-            <div className="grid lg:grid-cols-[10.5rem_minmax(0,1fr)]">
-              <aside className="hidden flex-col border-r border-console-line bg-console-bar/60 lg:flex">
+          <div className="max-lg:mx-0 max-lg:w-[calc(100%+var(--gutter))]">
+            <div className="relative overflow-hidden rounded-[12px] border border-console-line-strong bg-console-bg shadow-[0_1px_0_var(--line-subtle)_inset,0_30px_90px_-58px_rgb(0_0_0/0.8)] max-lg:rounded-r-none max-lg:rounded-bl-none max-lg:border-r-0 max-lg:border-b-0 max-lg:shadow-[inset_-80px_0_80px_-56px_var(--edge-shadow)]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-[18%] top-0 h-px bg-[linear-gradient(to_right,transparent,var(--line-accent),transparent)]"
+              />
+              <div className="grid min-w-[60rem] grid-cols-[9.5rem_minmax(0,1fr)] sm:grid-cols-[10rem_minmax(0,1fr)] lg:min-w-0 lg:grid-cols-[10.5rem_minmax(0,1fr)]">
+                <aside className="flex flex-col border-r border-console-line bg-console-bar/60">
                 <div className="flex items-center gap-2 border-b border-console-line px-3 py-3">
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-[7px] bg-accent-soft">
                     <LogoMark className="size-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[0.75rem] font-semibold tracking-[-0.01em] text-console-ink">
+                    <p className="truncate text-[0.6875rem] font-semibold tracking-[-0.01em] text-console-ink sm:text-[0.75rem]">
                       {consoleOrg.name}
                     </p>
                     <p className="truncate text-[0.625rem] text-console-ink-3">
@@ -361,7 +383,7 @@ export function HeroV2() {
                               <li key={item.id}>
                                 <div
                                   className={cn(
-                                    "relative flex min-h-8 items-center gap-2 rounded-[6px] px-2 text-[0.75rem]",
+                                    "relative flex min-h-8 items-center gap-2 rounded-[6px] px-2 text-[0.6875rem] sm:text-[0.75rem]",
                                     active
                                       ? "bg-console-surface-2 font-medium text-console-ink"
                                       : "text-console-ink-3",
@@ -413,7 +435,7 @@ export function HeroV2() {
                     <ul className="space-y-0.5">
                       {consoleRecentChats.map((chat) => (
                         <li key={chat}>
-                          <div className="flex min-h-7 items-center gap-2 rounded-[6px] px-2 text-[0.6875rem] text-console-ink-3">
+                          <div className="flex min-h-7 items-center gap-2 rounded-[6px] px-2 text-[0.625rem] text-console-ink-3 sm:text-[0.6875rem]">
                             <MessageSquare
                               className="size-3.5 shrink-0"
                               aria-hidden="true"
@@ -498,7 +520,7 @@ export function HeroV2() {
 
                   <h2
                     id={`${baseId}-incident-heading`}
-                    className="mt-1.5 text-[1.1rem] font-[560] leading-[1.3] tracking-[-0.02em] text-console-ink sm:text-[1.25rem]"
+                    className="mt-1.5 text-[1rem] font-[560] leading-[1.3] tracking-[-0.02em] text-console-ink sm:text-[1.25rem]"
                   >
                     {consoleIncident.title}
                   </h2>
@@ -541,7 +563,7 @@ export function HeroV2() {
                       aria-expanded={journeyOpen}
                       aria-controls={`${baseId}-journey`}
                       onClick={() => setJourneyOpen(!journeyOpen)}
-                      className="mt-2 flex w-full items-center gap-3 border-y border-console-line py-2.5 text-left sm:hidden"
+                      className="mt-2 flex w-[9.5rem] max-w-full items-center gap-3 border-y border-console-line py-2.5 text-left sm:hidden"
                     >
                       <span className="min-w-0 flex-1">
                         <span className="block text-[0.6875rem] text-console-ink-3">
@@ -592,6 +614,7 @@ export function HeroV2() {
                             <button
                               type="button"
                               onClick={() => selectStage(stage.id)}
+                              tabIndex={isLargeViewport ? 0 : -1}
                               aria-current={isCurrent ? "step" : undefined}
                               aria-pressed={selected}
                               className={cn(
@@ -669,7 +692,7 @@ export function HeroV2() {
                       <button
                         type="button"
                         onClick={reviewApproval}
-                        className="mt-2 inline-flex items-center gap-1 text-[0.75rem] font-medium text-accent hover:underline"
+                        className="mt-2 hidden items-center gap-1 text-[0.75rem] font-medium text-accent hover:underline lg:inline-flex"
                       >
                         Review linked approval
                         <ArrowDownRight
@@ -681,15 +704,15 @@ export function HeroV2() {
                   </div>
                 </div>
 
-                <div className="grid border-t border-console-line lg:grid-cols-[minmax(0,1fr)_17rem]">
-                  <div className="min-w-0 p-4 sm:p-5">
+                <div className="grid grid-cols-[minmax(0,1fr)_17rem] border-t border-console-line">
+                  <div className="min-w-0 p-4 pb-10 sm:p-5 sm:pb-12 lg:pb-5">
                     <div
                       role="tablist"
                       aria-label="Incident view"
                       className="flex w-full gap-5 border-b border-console-line"
                     >
                       {viewTabs.map((tab, index) => {
-                        const active = view === tab.id;
+                        const active = activeView === tab.id;
                         return (
                           <button
                             key={tab.id}
@@ -706,6 +729,7 @@ export function HeroV2() {
                             onKeyDown={(e) => handleTabKeyDown(e, index)}
                             className={cn(
                               "-mb-px border-b-2 px-0.5 pb-2 pt-0.5 text-[0.75rem] font-medium transition-colors duration-[var(--dur-fast)]",
+                              tab.id === "chat" && "hidden sm:inline-flex",
                               active
                                 ? "border-accent text-console-ink"
                                 : "border-transparent text-console-ink-3 hover:text-console-ink",
@@ -721,8 +745,8 @@ export function HeroV2() {
                       id={`${baseId}-panel-investigation`}
                       role="tabpanel"
                       aria-labelledby={`${baseId}-tab-investigation`}
-                      tabIndex={0}
-                      hidden={view !== "investigation"}
+                      tabIndex={isLargeViewport ? 0 : undefined}
+                      hidden={activeView !== "investigation"}
                       className="mt-3.5 animate-fade"
                     >
                       <p className="text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-warn">
@@ -740,7 +764,7 @@ export function HeroV2() {
                           <EvidenceList />
                         </div>
                         <details className="group sm:hidden">
-                          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[0.75rem] font-medium text-console-ink-2">
+                          <summary className="flex w-[11.5rem] max-w-full cursor-pointer list-none items-center justify-between gap-2 text-[0.6875rem] font-medium text-console-ink-2">
                             Evidence · {investigationReport.evidence.length}{" "}
                             observed probes
                             <ChevronDown
@@ -761,8 +785,8 @@ export function HeroV2() {
                       id={`${baseId}-panel-chat`}
                       role="tabpanel"
                       aria-labelledby={`${baseId}-tab-chat`}
-                      tabIndex={0}
-                      hidden={view !== "chat"}
+                      tabIndex={isLargeViewport ? 0 : undefined}
+                      hidden={activeView !== "chat"}
                       className="mt-3.5 animate-fade"
                     >
                       <div className="space-y-3">
@@ -807,7 +831,7 @@ export function HeroV2() {
                     ref={sidePanelRef}
                     aria-labelledby={`${baseId}-remediation-heading`}
                     className={cn(
-                      "border-t border-console-line p-4 pb-10 transition-shadow duration-[var(--dur-fast)] sm:p-5 sm:pb-10 lg:border-l lg:border-t-0 lg:pb-5",
+                      "border-l border-console-line p-4 pb-10 transition-shadow duration-[var(--dur-fast)] sm:p-5 sm:pb-10 lg:pb-5",
                       approvalHighlighted &&
                         "ring-1 ring-inset ring-line-accent",
                     )}
@@ -848,18 +872,7 @@ export function HeroV2() {
 
                     <ApprovalFacts className="mt-3 hidden grid-cols-2 border-t border-console-line pt-3 lg:grid" />
 
-                    <details className="group mt-3 border-t border-console-line pt-3 lg:hidden">
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[0.75rem] font-medium text-console-ink-2">
-                        Approval evidence
-                        <ChevronDown
-                          className="size-3.5 text-console-ink-3 transition-transform group-open:rotate-180"
-                          aria-hidden="true"
-                        />
-                      </summary>
-                      <ApprovalFacts className="mt-2 grid grid-cols-2" />
-                    </details>
-
-                    <details className="group mt-3 border-t border-console-line pt-3">
+                    <details className="group mt-3 hidden border-t border-console-line pt-3 lg:block">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[0.75rem] font-medium text-console-ink-2">
                         Structured evidence
                         <ChevronDown
@@ -916,8 +929,9 @@ export function HeroV2() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 hidden w-10 bg-gradient-to-l from-base via-base/50 to-transparent lg:block"
+              className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-base via-base/60 to-transparent sm:w-12 lg:w-10 lg:via-base/50"
             />
+            </div>
           </div>
 
           <figcaption className="mt-2.5 flex items-center justify-end px-0.5 text-[0.75rem] text-ink-3">

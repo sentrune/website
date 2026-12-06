@@ -42,6 +42,7 @@
   --selection-bg: #5ce0c3;
   --selection-ink: #041f19;
   --focus-ring: #5ce0c3;
+  --edge-shadow: rgb(0 0 0 / 0.68);
 
   /* Product console & code well surfaces */
   --console-bg: #0c1110;
@@ -128,6 +129,7 @@
   --selection-bg: #0a6554;
   --selection-ink: #ffffff;
   --focus-ring: #0a6554;
+  --edge-shadow: rgb(16 26 23 / 0.18);
 
   /* Crisp architectural light-mode product console surfaces */
   --console-bg: #ffffff;
