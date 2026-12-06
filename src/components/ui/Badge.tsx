@@ -17,14 +17,27 @@ type BadgeProps = {
   children: ReactNode;
   tone?: BadgeTone;
   dot?: boolean;
+  size?: "sm" | "md";
   className?: string;
 };
 
-export function Badge({ children, tone = "neutral", dot = false, className }: BadgeProps) {
+const sizeClasses = {
+  sm: "px-2 py-1 text-[0.6875rem]",
+  md: "px-2.5 py-1 text-[0.75rem]",
+} as const;
+
+export function Badge({
+  children,
+  tone = "neutral",
+  dot = false,
+  size = "sm",
+  className,
+}: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-1 font-mono text-[0.6875rem] font-medium uppercase leading-none tracking-[0.06em]",
+        "inline-flex items-center gap-1.5 rounded-[6px] border font-mono font-medium uppercase leading-none tracking-[0.06em]",
+        sizeClasses[size],
         toneClasses[tone],
         className,
       )}
