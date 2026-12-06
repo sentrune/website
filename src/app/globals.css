@@ -157,6 +157,12 @@
     color: var(--ink-2);
   }
 
+  /* Linear-like product UI face, scoped to the hero demo. */
+  .demo-ui {
+    font-family: var(--font-ui);
+    font-feature-settings: "cv01" 1, "ss03" 1;
+  }
+
   .numeric {
     font-variant-numeric: tabular-nums;
   }

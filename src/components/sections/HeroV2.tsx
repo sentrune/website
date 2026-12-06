@@ -91,13 +91,13 @@ function EvidenceList() {
           className="flex flex-col gap-1 py-2 sm:flex-row sm:items-baseline sm:gap-3"
         >
           <div className="flex shrink-0 items-center gap-2">
-            <span className="font-mono text-[0.6875rem] text-console-ink-3">
+            <span className="text-[0.6875rem] tabular-nums text-console-ink-3">
               {entry.step}.
             </span>
             <span className="rounded border border-console-line px-1 py-0.5 text-[0.6875rem] text-console-ink-3">
               Observed
             </span>
-            <time className="font-mono text-[0.6875rem] text-console-ink-3">
+            <time className="text-[0.6875rem] tabular-nums text-console-ink-3">
               {entry.observedAt}
             </time>
           </div>
@@ -121,18 +121,15 @@ function ApprovalFacts({ className }: { className?: string }) {
       <Fact
         label="Proposal ID"
         value={governedRemediation.proposalId}
-        mono
       />
       <Fact
         label="Workspace"
         value={governedRemediation.workspace}
-        mono
       />
       <Fact
         className="col-span-2"
         label="Target"
         value={`${governedRemediation.targetHost} · ${governedRemediation.targetUnit}`}
-        mono
       />
       <Fact
         className="col-span-2"
@@ -142,12 +139,10 @@ function ApprovalFacts({ className }: { className?: string }) {
       <Fact
         label="Proposed at"
         value={governedRemediation.proposedAt}
-        mono
       />
       <Fact
         label="Expires at"
         value={governedRemediation.expiresAt}
-        mono
       />
     </dl>
   );
@@ -278,7 +273,7 @@ export function HeroV2() {
           aria-label="Illustrative Sentrune Manager incident view with a remediation pending approval"
           aria-describedby={`${baseId}-demo-note`}
           data-nosnippet="true"
-          className="relative mx-auto mt-7 w-full min-w-0 select-none animate-fade delay-3 sm:mt-10 lg:mt-11"
+          className="demo-ui relative mx-auto mt-7 w-full min-w-0 select-none animate-fade delay-3 sm:mt-10 lg:mt-11"
         >
           <p id={`${baseId}-demo-note`} className="sr-only">
             Illustrative product demonstration using synthetic incident data.
@@ -358,7 +353,7 @@ export function HeroV2() {
                               <li key={item.id}>
                                 <div
                                   className={cn(
-                                    "relative flex min-h-8 items-center gap-2 rounded-[6px] px-2 text-[0.625rem] sm:text-[0.6875rem] lg:text-[0.75rem]",
+                                    "relative flex min-h-8 items-center gap-2 rounded-[6px] px-2 text-[0.625rem] font-medium sm:text-[0.6875rem] lg:text-[0.75rem]",
                                     active
                                       ? "bg-console-surface-2 font-medium text-console-ink"
                                       : "text-console-ink-3",
@@ -379,7 +374,7 @@ export function HeroV2() {
                                   {count ? (
                                     <span
                                       className={cn(
-                                        "rounded-full px-1.5 py-0.5 font-mono text-[0.625rem] font-medium",
+                                        "rounded-full px-1.5 py-0.5 text-[0.625rem] font-medium tabular-nums",
                                         countTone === "crit"
                                           ? "bg-crit-soft text-crit"
                                           : "bg-warn-soft text-warn",
@@ -424,7 +419,7 @@ export function HeroV2() {
                 </div>
 
                 <div className="flex items-center gap-2 border-t border-console-line px-3 py-2.5">
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-console-surface-2 font-mono text-[0.625rem] font-semibold text-console-ink-2">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-console-surface-2 text-[0.625rem] font-semibold text-console-ink-2">
                     OR
                   </span>
                   <div className="min-w-0">
@@ -440,7 +435,7 @@ export function HeroV2() {
 
               <div className="min-w-0">
                 <div className="flex items-center justify-between gap-3 border-b border-console-line bg-console-bar px-4 py-2.5 sm:px-5">
-                  <div className="flex min-w-0 items-center gap-1.5 text-[0.75rem] text-console-ink-3">
+                  <div className="flex min-w-0 items-center gap-1.5 text-[0.75rem] font-medium text-console-ink-3">
                     <span className="hidden md:inline">Sentrune</span>
                     <ChevronRight
                       className="hidden size-3 text-console-ink-3 md:inline"
@@ -456,16 +451,16 @@ export function HeroV2() {
                       className="size-3 text-console-ink-3"
                       aria-hidden="true"
                     />
-                    <span className="truncate font-mono font-medium text-console-ink">
+                    <span className="truncate font-medium text-console-ink">
                       #{consoleIncident.id}
                     </span>
                   </div>
 
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="hidden items-center gap-1 rounded-full border border-crit/40 bg-crit-soft px-1.5 py-0.5 font-mono text-[0.625rem] text-crit md:inline-flex">
+                    <span className="hidden items-center gap-1 rounded-full border border-crit/40 bg-crit-soft px-1.5 py-0.5 text-[0.625rem] tabular-nums text-crit md:inline-flex">
                       <BellRing className="size-3" aria-hidden="true" />1
                     </span>
-                    <span className="hidden items-center gap-1 rounded-full border border-warn/40 bg-warn-soft px-1.5 py-0.5 font-mono text-[0.625rem] text-warn md:inline-flex">
+                    <span className="hidden items-center gap-1 rounded-full border border-warn/40 bg-warn-soft px-1.5 py-0.5 text-[0.625rem] tabular-nums text-warn md:inline-flex">
                       <ShieldCheck className="size-3" aria-hidden="true" />1
                     </span>
                     <span className="hidden items-center gap-1.5 text-[0.75rem] text-console-ink-3 lg:inline-flex">
@@ -488,7 +483,7 @@ export function HeroV2() {
                       />
                       {consoleIncident.status}
                     </span>
-                    <span className="font-mono text-[0.75rem] text-console-ink-3">
+                    <span className="text-[0.75rem] text-console-ink-3">
                       #{consoleIncident.id} · {consoleIncident.rule}
                     </span>
                   </div>
@@ -509,13 +504,13 @@ export function HeroV2() {
                     </span>
                     <span>
                       Fired:{" "}
-                      <time className="font-mono">
+                      <time className="tabular-nums">
                         {consoleIncident.firedAt}
                       </time>
                     </span>
                     <span>
                       Occurrences:{" "}
-                      <span className="font-mono text-console-ink-2">
+                      <span className="tabular-nums text-console-ink-2">
                         {consoleIncident.occurrences}
                       </span>
                     </span>
@@ -577,7 +572,7 @@ export function HeroV2() {
                                   : "hover:bg-console-surface/50",
                               )}
                             >
-                              <span className="flex items-center gap-1.5 font-mono text-[0.625rem] text-console-ink-3">
+                              <span className="flex items-center gap-1.5 text-[0.625rem] tabular-nums text-console-ink-3">
                                 <span
                                   aria-hidden="true"
                                   className={cn(
@@ -747,7 +742,7 @@ export function HeroV2() {
                           <div key={message.id} className="flex gap-2.5">
                             <span
                               className={cn(
-                                "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full font-mono text-[0.625rem] font-semibold",
+                                "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-[0.625rem] font-semibold",
                                 message.tone === "accent"
                                   ? "bg-accent-soft text-accent"
                                   : message.tone === "warn"
@@ -762,7 +757,7 @@ export function HeroV2() {
                                 <span className="font-medium text-console-ink-2">
                                   {message.author}
                                 </span>
-                                <time className="font-mono">
+                                <time className="tabular-nums">
                                   {message.at}
                                 </time>
                               </p>
@@ -801,7 +796,7 @@ export function HeroV2() {
                       </h3>
                     </div>
 
-                    <p className="mt-3 font-mono text-[0.875rem] font-medium leading-[1.4] text-console-ink">
+                    <p className="mt-3 text-[0.875rem] font-medium leading-[1.4] text-console-ink">
                       {governedRemediation.action}
                     </p>
                     <dl className="mt-3 space-y-1.5 border-t border-console-line pt-3 text-[0.75rem]">
@@ -836,7 +831,6 @@ export function HeroV2() {
                         <Fact
                           label="Approval ID"
                           value={governedRemediation.approvalId}
-                          mono
                         />
                         <Fact
                           label="Recorded signers"
