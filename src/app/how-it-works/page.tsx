@@ -14,9 +14,9 @@ import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({
-  title: "How It Works",
+  title: "How the incident loop works",
   description:
-    "A detailed walkthrough of the Sentrune loop: deterministic detection, bounded evidence, evidence-grounded AI investigation, typed proposals, signed human approval, restricted execution and independent recovery verification.",
+    "Walk through the Sentrune loop: detection, AI incident investigation, root cause analysis, governed remediation, human approval and independent recovery verification.",
   path: "/how-it-works/",
   ogTitle: "How Sentrune works — from failing check to verified recovery",
 });

@@ -12,9 +12,9 @@ import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Product",
+  title: "Product architecture",
   description:
-    "Sentrune combines a Go control plane, an authenticated tunnel broker and a Linux Edge agent into one governed incident loop — detect, investigate, propose, approve, execute and verify.",
+    "Manager, Frontier and Edge run one governed incident loop across Linux applications, services and infrastructure, from AI incident investigation to human-approved remediation.",
   path: "/product/",
   ogTitle: "Manager, Frontier and Edge — the Sentrune product architecture",
 });

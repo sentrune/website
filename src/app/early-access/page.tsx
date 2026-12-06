@@ -11,9 +11,9 @@ import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Early Access",
+  title: "Early access pilot",
   description:
-    "Sentrune early access is a scoped pilot, not a self-serve product. See what a pilot involves, what it does not include, and how to start a conversation with the team.",
+    "Early access is a scoped pilot for the autonomous AI infrastructure engineer, not a self-serve product. See what a pilot includes and what it does not.",
   path: "/early-access/",
   ogTitle: "Sentrune early access — pilot access, honestly scoped",
 });

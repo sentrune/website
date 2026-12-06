@@ -58,7 +58,7 @@ export function GovernedLoop() {
       <Container>
         <SectionHeading
           eyebrow="The governed incident loop"
-          title="Investigation is automated. Execution is governed."
+          title="Autonomous investigation. Human-approved execution."
           description="Diagnostic collection and root-cause analysis run read-only by default. Host state changes occur only after workspace policy checks and a signed human decision."
         />
 

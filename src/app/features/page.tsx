@@ -11,9 +11,9 @@ import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Features",
+  title: "AI incident investigation and remediation",
   description:
-    "Linux monitoring, deterministic incident detection, evidence-grounded AI investigation, typed remediation proposals, signed approval, restricted execution, recovery verification and hash-chained audit.",
+    "Infrastructure monitoring, AI incident investigation, root cause analysis, governed remediation, verified recovery and audit for Linux applications and services.",
   path: "/features/",
   ogTitle: "Sentrune capabilities — the complete incident loop",
 });

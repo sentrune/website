@@ -1,139 +1,237 @@
-/* Synthetic mid-incident snapshot for the homepage hero.
-   The approval gate is still pending, so this dataset never claims that an
-   action ran or that recovery was verified. The completed four-stage walkthrough
-   lives in src/content/incident-v2.ts. */
+/* Synthetic sample of the Sentrune Manager incident view for the homepage hero.
+   Names, statuses and labels mirror the real console (web/src); the record itself
+   is illustrative and is never presented as live telemetry.
+   The incident is mid-loop: a typed proposal exists, nothing has been approved,
+   executed or independently verified. */
 
-export const heroIncident = {
-  id: "INC-2481",
-  workspace: "prod-eu-west",
-  host: "web-edge-03",
-  os: "Ubuntu 24.04 LTS",
-  service: "nginx.service",
-  detectedAt: "14:32 UTC",
-  attribution: "Illustrative example · Synthetic data",
+export const consoleOrg = {
+  name: "Sentrune Demo",
+  subtitle: "Sentrune · org_admin",
+  workspace: "sentrune-demo",
+  operator: "On-call responder",
+  operatorRole: "org_admin",
 } as const;
 
-export const heroObservedChecks = [
+export const consoleNavGroups = [
   {
-    id: "chk-unit",
-    label: "Service unit",
-    value: "Stopped after reload",
-    source: "systemd state check",
-    tone: "crit" as const,
+    id: "workspace",
+    label: "Workspace",
+    items: [
+      { id: "overview", label: "Overview", icon: "overview", focus: true },
+      {
+        id: "infrastructure",
+        label: "Infrastructure",
+        icon: "infrastructure",
+        focus: true,
+      },
+      {
+        id: "incidents",
+        label: "Incidents",
+        icon: "incidents",
+        count: 1,
+        countTone: "crit" as const,
+        active: true,
+        focus: true,
+      },
+    ],
   },
   {
-    id: "chk-port",
-    label: "HTTPS port :443",
-    value: "No active listener",
-    source: "Local socket check",
-    tone: "warn" as const,
+    id: "operations",
+    label: "Operations",
+    items: [
+      {
+        id: "approvals",
+        label: "Approvals",
+        icon: "approvals",
+        count: 1,
+        countTone: "warn" as const,
+        focus: true,
+      },
+      { id: "audit", label: "Audit log", icon: "audit", focus: false },
+    ],
   },
   {
-    id: "chk-cfg",
-    label: "Configuration test",
-    value: "Syntax valid",
-    source: "nginx config check",
-    tone: "ok" as const,
-  },
-  {
-    id: "chk-env",
-    label: "Certificate & disk",
-    value: "64d valid · 34% log use",
-    source: "TLS & filesystem checks",
-    tone: "ok" as const,
-  },
-] as const;
-
-export const heroClearedSummary =
-  "Configuration, TLS and disk cleared by read-only probes.";
-
-export const heroCheckDetails = [
-  {
-    check: "Systemd service status",
-    finding: "Main process exited with status 1 during a scheduled reload.",
-    outcome: "Observed",
-    tone: "crit" as const,
-  },
-  {
-    check: "Socket & journal inspection",
-    finding: "Port 443 bind failed while the previous worker drained; the port is now unbound.",
-    outcome: "Observed",
-    tone: "warn" as const,
-  },
-  {
-    check: "Nginx configuration validation",
-    finding: "/etc/nginx/nginx.conf syntax check passed with zero warnings.",
-    outcome: "Ruled out",
-    tone: "ok" as const,
-  },
-  {
-    check: "TLS expiry & log filesystem",
-    finding: "Leaf certificate valid for 64 days; /var/log at 34% utilization.",
-    outcome: "Ruled out",
-    tone: "ok" as const,
+    id: "automation",
+    label: "Automation",
+    items: [
+      {
+        id: "investigations",
+        label: "AI investigations",
+        icon: "investigations",
+        focus: true,
+      },
+    ],
   },
 ] as const;
 
-export const heroAuditTrail = [
+export const consoleRecentChats = [
+  "Diagnose #2481",
+  "Review proposal 1042",
+  "Verify prod-web-01",
+  "Inspect #2476",
+  "Review approval 1038",
+] as const;
+
+export const consoleIncident = {
+  id: "2481",
+  severity: "critical",
+  status: "open",
+  title: "HTTPS worker exited during reload on prod-web-01",
+  rule: "nginx.service",
+  server: "prod-web-01",
+  firedAt: "14:31:52 UTC",
+  occurrences: 4,
+} as const;
+
+export const incidentJourney = [
   {
-    time: "14:32:08",
-    category: "Observed",
-    tone: "info" as const,
-    summary:
-      "Correlated a stopped unit, an unbound :443 socket and a local 502 health probe.",
+    id: "detection",
+    label: "Detection",
+    status: "Incident recorded",
+    guidance:
+      "The detection identifies this incident; it does not establish a root cause.",
   },
   {
-    time: "14:32:12",
-    category: "Hypothesis",
-    tone: "warn" as const,
-    summary:
-      "Leading hypothesis: a reload socket race on :443. Configuration, TLS and disk are ruled out.",
+    id: "evidence",
+    label: "Evidence",
+    status: "Evidence recorded",
+    guidance:
+      "Review the incident timeline and the diagnostic observations saved with it.",
   },
   {
-    time: "14:32:14",
-    category: "Human gate",
+    id: "investigation",
+    label: "Investigation",
+    status: "Report recorded",
+    guidance:
+      "An initial diagnosis is not authorization to act.",
+  },
+  {
+    id: "proposal",
+    label: "Proposal",
+    status: "Proposal recorded",
+    guidance:
+      "Only a saved proposal describes an action that can be reviewed for approval.",
+  },
+  {
+    id: "approval",
+    label: "Approval",
+    status: "Pending approval",
+    guidance:
+      "An administrator decision is needed. Sign-off and execution are separate.",
+    current: true,
+  },
+  {
+    id: "execution",
+    label: "Execution",
+    status: "Not executed",
+    guidance:
+      "A completed action is not evidence of independently verified recovery.",
+  },
+  {
+    id: "verification",
+    label: "Verification",
+    status: "Not started",
+    guidance:
+      "Recovery is not confirmed. No independent verification record exists yet.",
+  },
+] as const;
+
+export const investigationReport = {
+  label: "Probable root cause (AI hypothesis, not verified)",
+  summary:
+    "Reload socket race on :443. The incoming worker exited while the previous worker was still draining. Configuration, TLS and disk are ruled out.",
+  evidence: [
+    {
+      step: 1,
+      observedAt: "14:32:09",
+      tool: "systemctl show nginx -p ActiveState,SubState,Result",
+      output: "ActiveState=failed · Result=exit-code",
+    },
+    {
+      step: 2,
+      observedAt: "14:32:10",
+      tool: "nginx -t",
+      output: "configuration syntax is ok",
+    },
+    {
+      step: 3,
+      observedAt: "14:32:11",
+      tool: "ss -tlnp sport = :443",
+      output: "0 listeners on :443",
+    },
+  ],
+  note:
+    "Observed items are tool results Sentrune recorded. The root cause is an AI inference; verify it before acting.",
+} as const;
+
+export const governedRemediation = {
+  action: "Restart the systemd service",
+  proposalStatus: "Pending approval",
+  approvalStatus: "Pending",
+  decision: "Awaiting administrator decision",
+  proposalId: "1042",
+  approvalId: "9014",
+  workspace: consoleOrg.workspace,
+  targetHost: "prod-web-01",
+  targetUnit: "nginx.service",
+  riskClass: "medium",
+  blastRadius: "one service",
+  proposedAt: "14:32:12 UTC",
+  expiresAt: "14:37:12 UTC",
+  maintenanceWindow: "Not configured on this proposal",
+  signers: "None recorded",
+  verification: "No independent verification record",
+  actionHash: "sha256:8f3c…a91d",
+  authorizationHash: "Not issued",
+  note: "A recorded decision does not prove execution or recovery.",
+} as const;
+
+export const incidentRoom = [
+  {
+    id: "m1",
+    author: "Manager",
+    role: "Manager",
+    at: "14:32:08",
     tone: "accent" as const,
-    summary:
-      "Restart of nginx.service proposed and paused for a designated responder. No change executed.",
+    text: "Incident #2481 correlated. Evidence recorded from prod-web-01.",
   },
   {
-    time: "Next",
-    category: "Planned verification",
-    tone: "ok" as const,
-    summary:
-      "If approved, a 120-second multi-pass check would confirm unit state, :443 binding and HTTP 200.",
-  },
-] as const;
-
-export const heroApprovalSafeguards = [
-  {
-    label: "Execution state",
-    value: "Paused for human approval",
+    id: "m2",
+    author: "Investigator",
+    role: "Investigator",
+    at: "14:32:12",
     tone: "warn" as const,
+    text: "Probable root cause: reload socket race on :443. Proposal 1042 is prepared for approval.",
   },
   {
-    label: "Action scope",
-    value: "Single service · No shell access",
+    id: "m3",
+    author: "On-call responder",
+    role: "Approver",
+    at: "14:32:14",
     tone: "neutral" as const,
+    text: "Checking the target, blast radius and expiry before I approve.",
   },
   {
-    label: "Post-fix check",
-    value: "Planned · 120s multi-pass",
+    id: "m4",
+    author: "Manager",
+    role: "Manager",
+    at: "14:32:15",
     tone: "neutral" as const,
+    text: "Approval is pending. No execution has been dispatched.",
   },
 ] as const;
 
 export const heroFootnotes = [
   {
-    title: "Outbound-only Linux agent",
-    detail: "No inbound port for Sentrune or control-plane SSH.",
+    title: "Autonomous investigation",
+    detail: "Evidence-grounded AI investigation with cited probes.",
   },
   {
-    title: "Evidence-separated AI",
-    detail: "Observed host facts never mix with model hypotheses.",
+    title: "Human-approved remediation",
+    detail: "Typed actions require a distinct human approver.",
   },
   {
-    title: "Human-governed changes",
-    detail: "Allowlisted actions require responder approval before execution.",
+    title: "Verified recovery",
+    detail: "Fresh probes confirm recovery, not an exit code.",
   },
 ] as const;

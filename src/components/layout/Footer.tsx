@@ -37,8 +37,9 @@ export function Footer() {
               <Logo />
             </Link>
             <p className="copy mt-4">
-              An AI infrastructure engineer for Linux servers. Detect, investigate,
-              authorize, and verify with evidence at every step.
+              An autonomous AI infrastructure engineer for Linux applications,
+              services and infrastructure. Detect, investigate, approve, and
+              verify with evidence at every step.
             </p>
           </div>
 

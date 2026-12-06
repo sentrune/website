@@ -18,9 +18,9 @@ import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Pricing",
+  title: "Pricing and pilot terms",
   description:
-    "Commercial terms are still under design. See what a scoped pilot includes and the planned Company Account with workspaces underneath — with no invented prices.",
+    "Pilot terms and the planned pricing model for the autonomous AI infrastructure engineer. Commercial terms remain under design; no prices are invented.",
   path: "/pricing/",
   ogTitle: "Sentrune pricing — pilot terms and the planned model",
 });

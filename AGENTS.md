@@ -20,8 +20,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ### Product truth (non-negotiable)
 
-- Sentrune is an **AI infrastructure engineer for Linux servers**:
+- Sentrune is an **autonomous AI infrastructure engineer for applications,
+  services and infrastructure running on Linux**:
   detect → evidence → investigate → propose → approve → execute → verify.
+  Autonomous investigation never authorizes execution; every change remains
+  human-approved.
 - Names: **Manager** (control plane: identity, policy, approvals, audit),
   **Frontier** (authenticated tunnel broker; outbound-only), **Edge** (Go agent
   on customer-owned Linux hosts).

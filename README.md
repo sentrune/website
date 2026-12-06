@@ -1,4 +1,4 @@
-# Sentrune — AI Infrastructure Engineer for Linux Servers
+# Sentrune — Autonomous AI Infrastructure Engineer
 
 <p align="center">
   <img src="src/app/icon.svg" width="76" height="76" alt="Sentrune rune mark">
@@ -6,9 +6,10 @@
 
 **Your infrastructure deserves more than alerts.**
 
-Sentrune helps infrastructure teams detect Linux service failures, investigate
-probable root causes with evidence, review governed remediation proposals,
-authorize safe actions and verify recovery.
+Sentrune is an autonomous AI infrastructure engineer for applications, services
+and infrastructure running on Linux. It monitors for failures, investigates
+incidents with evidence and root cause analysis, and executes only
+human-approved remediation — then verifies recovery.
 
 [What it does](#what-sentrune-does) ·
 [Why it exists](#why-it-exists) ·
@@ -63,7 +64,8 @@ evidence can close the incident.
 
 ## Capabilities
 
-- Linux monitoring, service discovery and deterministic incident detection.
+- Infrastructure monitoring for Linux, service discovery and deterministic
+  incident detection.
 - Bounded, read-only diagnostic evidence with size caps, redaction and
   untrusted-output fencing.
 - Evidence-grounded AI investigation with confirmed findings, rejected
