@@ -27,7 +27,6 @@ import {
   consoleOrg,
   consoleRecentChats,
   governedRemediation,
-  heroFootnotes,
   incidentJourney,
   incidentRoom,
   investigationReport,
@@ -205,33 +204,15 @@ export function HeroV2() {
 
   return (
     <section className="relative overflow-hidden border-b border-line bg-base">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(48%_42%_at_50%_0%,var(--accent-soft),transparent_74%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-full max-w-[1200px] -translate-x-1/2 border-x border-line-subtle xl:block"
-      />
-
       <div className="container-x relative pb-8 pt-7 sm:pb-11 sm:pt-10 lg:pb-12 lg:pt-12">
         <div className="mx-auto flex max-w-[54rem] flex-col items-center text-center animate-rise">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-line-strong bg-panel px-3.5 py-1 shadow-[0_1px_0_var(--line-subtle)_inset]">
-            <span
-              aria-hidden="true"
-              className="live-dot inline-block size-1.5 rounded-full bg-accent"
-            />
-            <span className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.09em] text-accent">
-              Autonomous AI Infrastructure Engineer
-            </span>
-            <span
-              aria-hidden="true"
-              className="hidden h-3 w-px bg-line-strong sm:inline-block"
-            />
-            <span className="hidden font-mono text-[0.6875rem] text-ink-3 sm:inline">
+          <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-mono text-[0.75rem] uppercase tracking-[0.09em] text-ink-3">
+            <span>Autonomous AI Infrastructure Engineer</span>
+            <span aria-hidden="true" className="hidden h-3 w-px bg-line-strong sm:inline-block" />
+            <span className="hidden text-[0.6875rem] tracking-[0.04em] sm:inline">
               Linux applications and services
             </span>
-          </div>
+          </p>
 
           <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(2.25rem,4.6vw,4.125rem)] font-[560] leading-[1.04] tracking-[-0.03em] text-ink text-balance sm:mt-5 sm:max-w-[22ch]">
             <span className="sm:whitespace-nowrap">
@@ -284,10 +265,6 @@ export function HeroV2() {
             className="max-lg:mx-0 max-lg:w-[calc(100%+var(--gutter))]"
           >
             <div className="relative overflow-hidden rounded-[12px] border border-console-line-strong bg-console-bg shadow-[0_1px_0_var(--line-subtle)_inset,0_30px_90px_-58px_rgb(0_0_0/0.8)] max-lg:rounded-r-none max-lg:rounded-bl-none max-lg:border-r-0 max-lg:border-b-0 max-lg:shadow-[inset_-80px_0_80px_-56px_var(--edge-shadow)]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-[18%] top-0 h-px bg-[linear-gradient(to_right,transparent,var(--line-accent),transparent)]"
-              />
               <div className="grid min-w-[60rem] grid-cols-[10.25rem_minmax(0,1fr)] max-lg:-ml-4 sm:grid-cols-[10.25rem_minmax(0,1fr)] lg:min-w-0 lg:grid-cols-[10.5rem_minmax(0,1fr)]">
                 <aside className="flex flex-col border-r border-console-line bg-console-bar/60 max-lg:pl-4">
                 <div className="flex items-center gap-2 border-b border-console-line px-3 py-3">
@@ -880,14 +857,11 @@ export function HeroV2() {
             </div>
           </div>
 
-          <figcaption className="mt-2.5 flex items-center justify-end px-0.5 text-[0.75rem] text-ink-3">
+          <figcaption className="mt-3 flex flex-col gap-1 border-t border-line px-0.5 pt-2.5 text-[0.75rem] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+            <span>Illustrative example · synthetic data</span>
             <span>Not live customer telemetry</span>
           </figcaption>
         </figure>
-
-        <p className="mt-3 text-center text-[0.75rem] leading-[1.5] text-ink-3">
-          {heroFootnotes.map((item) => item.title).join(" · ")}
-        </p>
       </div>
     </section>
   );

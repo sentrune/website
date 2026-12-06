@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { LogoMark } from "@/components/layout/Logo";
+import { Container } from "@/components/ui/Container";
 import { publicAvailability } from "@/config/capabilities";
 import { siteConfig } from "@/config/site";
 
@@ -13,21 +13,13 @@ const pilotFacts = [
 
 export function HomeFinalCTA() {
   return (
-    <section className="relative overflow-hidden bg-base">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-grid opacity-55"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[22rem] bg-[radial-gradient(65%_65%_at_18%_100%,var(--accent-soft),transparent_72%)]"
-      />
-      <LogoMark className="pointer-events-none absolute -right-12 top-1/2 hidden h-[24rem] w-[22rem] -translate-y-1/2 opacity-[0.05] lg:block" />
-
-      <div className="container-x relative py-12 sm:py-16 lg:py-22">
+    <section className="section relative border-t border-line bg-base-sunken">
+      <Container>
         <div className="grid gap-9 sm:gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-16">
           <div className="min-w-0">
-            <p className="eyebrow">Evaluate Sentrune</p>
+            <p className="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ink-3">
+              Evaluate Sentrune
+            </p>
             <h2 className="type-section mt-4 max-w-3xl">
               Explore Sentrune with one Linux host.
             </h2>
@@ -52,9 +44,9 @@ export function HomeFinalCTA() {
 
           <aside
             aria-label="Pilot summary"
-            className="min-w-0 border-l-2 border-line-accent pl-6"
+            className="min-w-0 border-t border-line pt-5"
           >
-            <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.08em] text-accent">
+            <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.08em] text-ink-3">
               Pilot summary
             </p>
             <dl className="mt-4 space-y-3 text-[0.9375rem]">
@@ -72,7 +64,7 @@ export function HomeFinalCTA() {
             </dl>
           </aside>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
