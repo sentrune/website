@@ -27,7 +27,7 @@ const responsibilities = [
 
 export function ArchitectureSection() {
   return (
-    <Section className="border-b border-line">
+    <Section tone="surface" className="border-b border-line">
       <Container>
         <div className="grid gap-6 border-b border-line pb-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-12 lg:pb-8">
           <div className="min-w-0">

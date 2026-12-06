@@ -27,6 +27,7 @@ import {
   consoleOrg,
   consoleRecentChats,
   governedRemediation,
+  heroFootnotes,
   incidentJourney,
   incidentRoom,
   investigationReport,
@@ -206,12 +207,8 @@ export function HeroV2() {
     <section className="relative overflow-hidden border-b border-line bg-base">
       <div className="container-x relative pb-8 pt-7 sm:pb-11 sm:pt-10 lg:pb-12 lg:pt-12">
         <div className="mx-auto flex max-w-[54rem] flex-col items-center text-center animate-rise">
-          <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-mono text-[0.75rem] uppercase tracking-[0.09em] text-ink-3">
+          <p className="font-mono text-[0.75rem] uppercase tracking-[0.09em] text-ink-3">
             <span>Autonomous AI Infrastructure Engineer</span>
-            <span aria-hidden="true" className="hidden h-3 w-px bg-line-strong sm:inline-block" />
-            <span className="hidden text-[0.6875rem] tracking-[0.04em] sm:inline">
-              Linux applications and services
-            </span>
           </p>
 
           <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(2.25rem,4.6vw,4.125rem)] font-[560] leading-[1.04] tracking-[-0.03em] text-ink text-balance sm:mt-5 sm:max-w-[22ch]">
@@ -862,6 +859,12 @@ export function HeroV2() {
             <span>Not live customer telemetry</span>
           </figcaption>
         </figure>
+
+        <div className="mt-4 grid grid-cols-1 gap-2 border-t border-line pt-3 text-[0.75rem] leading-[1.5] text-ink-3 sm:grid-cols-3 sm:gap-6">
+          {heroFootnotes.map((item) => (
+            <p key={item.title}>{item.title}</p>
+          ))}
+        </div>
       </div>
     </section>
   );

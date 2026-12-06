@@ -29,11 +29,11 @@ export function EditorialPrinciples() {
     <Section tone="light" className="border-b border-line">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16">
-          <div className="min-w-0 lg:self-start">
+          <div className="min-w-0 lg:self-start lg:border-r lg:border-line lg:pr-16">
             <p className="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ink-3">
               Why Sentrune
             </p>
-            <h2 className="type-section mt-4 max-w-[15ch]">
+            <h2 className="type-section mt-4">
               Know what failed. Decide what happens next.
             </h2>
             <p className="lead mt-5 max-w-xl">
