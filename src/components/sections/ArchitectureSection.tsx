@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArchitectureDiagram } from "@/components/product/ArchitectureDiagram";
 
 const responsibilities = [
@@ -30,38 +29,48 @@ export function ArchitectureSection() {
   return (
     <Section tone="surface" className="border-b border-line">
       <Container>
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
-          <SectionHeading
-            eyebrow="Infrastructure architecture"
-            title="Your infrastructure stays yours."
-            description="Your applications and services stay on your Linux servers. Sentrune's Edge agent collects diagnostic evidence and executes supported actions only after authorization."
-          />
-          <Link
-            href="/product/"
-            className="inline-flex shrink-0 items-center gap-1.5 text-[0.9375rem] font-medium text-accent transition-colors duration-[var(--dur-fast)] hover:text-accent-strong"
-          >
-            Explore Sentrune&apos;s architecture
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
+        <div className="grid gap-6 border-b border-line pb-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-12 lg:pb-8">
+          <div className="min-w-0">
+            <h2 className="type-section max-w-[18ch]">
+              Your infrastructure stays yours.
+            </h2>
+            <p className="lead mt-5 max-w-2xl">
+              Your applications and services stay on your Linux servers.
+              Sentrune&apos;s Edge agent collects diagnostic evidence and executes
+              supported actions only after authorization.
+            </p>
+          </div>
+          <div className="lg:justify-self-end lg:pb-1">
+            <p className="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ink-3">
+              Infrastructure architecture
+            </p>
+            <Link
+              href="/product/"
+              className="mt-3 inline-flex shrink-0 items-center gap-1.5 text-[0.9375rem] font-medium text-accent transition-colors duration-[var(--dur-fast)] hover:text-accent-strong"
+            >
+              Explore Sentrune&apos;s architecture
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <div className="mt-8 sm:mt-10 lg:mt-12">
           <ArchitectureDiagram />
         </div>
 
-        {/* Clean border-top responsibility breakdown (not cards) */}
-        <dl className="mt-7 grid gap-5 border-t border-line pt-6 md:mt-10 md:grid-cols-3 md:gap-8 md:pt-8 lg:gap-10">
+        <dl className="mt-8 border-t border-line md:mt-10">
           {responsibilities.map((item) => (
-            <div key={item.name} className="min-w-0">
-              <dt className="flex items-baseline justify-between gap-3">
-                <span className="text-[1.125rem] font-semibold tracking-[-0.015em] text-ink">
-                  {item.name}
-                </span>
-                <span className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-accent">
-                  {item.role}
-                </span>
+            <div
+              key={item.name}
+              className="grid gap-1.5 border-b border-line py-5 md:grid-cols-[8rem_9rem_minmax(0,1fr)] md:items-baseline md:gap-6 md:py-6"
+            >
+              <dt className="text-[1.125rem] font-semibold tracking-[-0.015em] text-ink">
+                {item.name}
               </dt>
-              <dd className="copy mt-2.5">{item.description}</dd>
+              <dd className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-3 md:pt-0.5">
+                {item.role}
+              </dd>
+              <dd className="copy mt-1 max-w-2xl md:mt-0">{item.description}</dd>
             </div>
           ))}
         </dl>
