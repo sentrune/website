@@ -8,22 +8,22 @@ const readOnlySteps = [
   {
     index: "01",
     name: "Detect",
-    detail: "Deterministic service failure observed by Edge",
+    detail: "Edge detects a supported service failure.",
   },
   {
     index: "02",
     name: "Evidence",
-    detail: "Bounded read-only host probes collected",
+    detail: "Collects relevant service state, logs and health checks.",
   },
   {
     index: "03",
     name: "Investigate",
-    detail: "AI hypothesis cited to specific probe IDs",
+    detail: "AI explains the likely cause using collected evidence.",
   },
   {
     index: "04",
     name: "Propose",
-    detail: "Typed allowlisted action & verification plan",
+    detail: "Prepares a policy-checked action and recovery plan.",
   },
 ] as const;
 
@@ -31,17 +31,17 @@ const governedSteps = [
   {
     index: "05",
     name: "Execute",
-    detail: "Edge revalidates signature & runs scoped action",
+    detail: "Runs only after Edge validates the approval.",
   },
   {
     index: "06",
     name: "Verify",
-    detail: "Fresh probes confirm sustained recovery window",
+    detail: "Checks service health after execution.",
   },
   {
     index: "07",
     name: "Audit",
-    detail: "Hash-chained record links every decision",
+    detail: "Records evidence, decisions and outcomes.",
   },
 ] as const;
 
@@ -57,9 +57,9 @@ export function GovernedLoop() {
     <Section className="border-b border-line">
       <Container>
         <SectionHeading
-          eyebrow="The governed incident loop"
-          title="Autonomous investigation. Human-approved execution."
-          description="Diagnostic collection and root-cause analysis run read-only by default. Host state changes occur only after workspace policy checks and a signed human decision."
+          eyebrow="Governed AI remediation"
+          title="Your team decides what runs in production."
+          description="Sentrune investigates incidents without changing your servers. When it recommends a supported fix, the platform checks its scope and policy before asking an authorized team member to approve it."
         />
 
         {/* Open architectural state pipeline: top status hairlines + single focal Human Gate */}
@@ -164,12 +164,12 @@ export function GovernedLoop() {
         <div className="mt-9 grid gap-8 border-t border-line pt-8 sm:mt-12 sm:gap-10 sm:pt-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-14">
           <div className="min-w-0">
             <h3 className="type-subsection">
-              Enforced by architecture, not prompt instructions
+              Safety rules enforced by the platform
             </h3>
             <p className="copy mt-2.5 max-w-xl">
-              Investigation and remediation have been exercised in a private
-              environment with guided pilot onboarding. Execution boundaries are
-              enforced deterministically across Manager and Edge.
+              Sentrune checks the action type, target and approval before a
+              change runs on your Linux server. These restrictions are enforced
+              by the platform and Edge agent—not left to the AI model to decide.
             </p>
 
             <ul className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">

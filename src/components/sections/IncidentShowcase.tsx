@@ -12,9 +12,9 @@ export function IncidentShowcase() {
     >
       <Container>
         <SectionHeading
-          eyebrow="Interactive incident deep dive"
-          title="Step inside each stage of the record."
-          description="Follow one Linux service incident across correlated detection, falsifiable investigation, human-gated authorization, and sustained post-action verification."
+          eyebrow="AI incident investigation"
+          title="See how Sentrune investigates an incident."
+          description="Explore a sample Linux service failure from the first alert through AI root cause analysis, human approval and recovery checks. Review the evidence at each step."
         />
 
         <div className="mt-8 sm:mt-10 lg:mt-12">

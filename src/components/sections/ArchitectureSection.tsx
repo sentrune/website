@@ -10,19 +10,19 @@ const responsibilities = [
     name: "Manager",
     role: "Control plane",
     description:
-      "Decides what is authorized through tenant identity, workspace policy, and human approval grants, without direct shell access to hosts.",
+      "Manages workspaces, investigations, policies, approvals and audit records without direct shell access to your servers.",
   },
   {
     name: "Frontier",
     role: "Tunnel broker",
     description:
-      "Brokers outbound TLS sessions dialed by Manager and Edge, so Sentrune requires no inbound host ports or control-plane SSH access.",
+      "Connects Sentrune and your Linux agents through secure outbound connections. No inbound agent port is required.",
   },
   {
     name: "Edge",
     role: "Linux agent",
     description:
-      "Runs on your servers as a Go systemd service, revalidating target state, nonces, and HMAC signatures locally before any approved action.",
+      "Runs on your Linux server, collects diagnostic evidence and checks authorization before executing an approved action.",
   },
 ] as const;
 
@@ -33,19 +33,14 @@ export function ArchitectureSection() {
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
           <SectionHeading
             eyebrow="Infrastructure architecture"
-            title={
-              <>
-                Control plane clarity.{" "}
-                <span className="whitespace-nowrap">Customer-owned</span> servers.
-              </>
-            }
-            description="A clear boundary separates Sentrune's shared control plane from your Linux infrastructure. Workloads stay on your machines; the Edge keeps privileged execution local and policy-bound."
+            title="Your infrastructure stays yours."
+            description="Your applications and services stay on your Linux servers. Sentrune's Edge agent collects diagnostic evidence and executes supported actions only after authorization."
           />
           <Link
             href="/product/"
             className="inline-flex shrink-0 items-center gap-1.5 text-[0.9375rem] font-medium text-accent transition-colors duration-[var(--dur-fast)] hover:text-accent-strong"
           >
-            Explore product architecture
+            Explore Sentrune&apos;s architecture
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </Link>
         </div>

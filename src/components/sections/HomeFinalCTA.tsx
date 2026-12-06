@@ -5,10 +5,10 @@ import { publicAvailability } from "@/config/capabilities";
 import { siteConfig } from "@/config/site";
 
 const pilotFacts = [
-  ["Pilot access", publicAvailability.pilotAccess],
-  ["Onboarding", publicAvailability.onboarding],
-  ["Investigations", publicAvailability.managedInvestigations],
-  ["Commercial billing", publicAvailability.billing],
+  ["Access", publicAvailability.pilotAccess],
+  ["Evaluation", publicAvailability.pilotEvaluation],
+  ["Setup", publicAvailability.onboarding],
+  ["Initial scope", publicAvailability.pilotScope],
 ] as const;
 
 export function HomeFinalCTA() {
@@ -27,35 +27,35 @@ export function HomeFinalCTA() {
       <div className="container-x relative py-12 sm:py-16 lg:py-22">
         <div className="grid gap-9 sm:gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-16">
           <div className="min-w-0">
-            <p className="eyebrow">Early access pilot</p>
+            <p className="eyebrow">Evaluate Sentrune</p>
             <h2 className="type-section mt-4 max-w-3xl">
-              Your infrastructure. Your decisions. Better evidence.
+              Explore Sentrune with one Linux host.
             </h2>
             <p className="lead mt-5 max-w-2xl">
-              Bring one Linux host into an invitation-only pilot workspace with
-              the Sentrune team. Review the diagnostic evidence, inspect the
-              approval boundary, and verify recovery yourself.
+              Start with a guided, non-production pilot. Review a Linux service
+              incident, explore the AI investigation and see how proposed
+              changes and recovery checks are handled.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={siteConfig.links.earlyAccess} size="lg">
-                Request early access
+                Request pilot access
                 <ArrowRight
                   className="size-4 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </Button>
               <Button href="/how-it-works/" size="lg" variant="secondary">
-                Review the full workflow
+                See how Sentrune works
               </Button>
             </div>
           </div>
 
           <aside
-            aria-label="Current pilot availability"
+            aria-label="Pilot summary"
             className="min-w-0 border-l-2 border-line-accent pl-6"
           >
             <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.08em] text-accent">
-              Current availability
+              Pilot summary
             </p>
             <dl className="mt-4 space-y-3 text-[0.9375rem]">
               {pilotFacts.map(([label, value]) => (

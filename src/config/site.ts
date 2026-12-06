@@ -53,8 +53,9 @@ const contactMailto = contactEmail
 export const siteConfig = {
   name: "Sentrune",
   title: "Sentrune — Autonomous AI Infrastructure Engineer",
+  positioning: "AI SRE for applications and services running on Linux",
   description:
-    "Autonomous AI infrastructure engineer for Linux applications, services and infrastructure. AI incident investigation, root cause analysis, governed remediation.",
+    "Sentrune is an autonomous AI infrastructure engineer for applications and services running on Linux. Monitor failures, investigate incidents with AI and verify recovery.",
   // No official domain is established yet (see Sentrune brand governance).
   // Set NEXT_PUBLIC_SITE_URL before any public deployment.
   url: siteOrigin,

@@ -240,11 +240,11 @@ export function HeroV2() {
             <span className="sm:whitespace-nowrap">more than alerts.</span>
           </h1>
 
-          <p className="mt-4 max-w-[41rem] text-[clamp(1.03125rem,1.25vw,1.15rem)] leading-[1.6] tracking-[-0.008em] text-ink-2 text-pretty sm:mt-5">
-            Sentrune pairs infrastructure monitoring with AI incident
-            investigation and root cause analysis, then holds each production
-            change for human approval and verifies recovery across Linux
-            applications, services and infrastructure.
+          <p className="mt-4 max-w-[44rem] text-[clamp(1.03125rem,1.25vw,1.15rem)] leading-[1.6] tracking-[-0.008em] text-ink-2 text-pretty sm:mt-5">
+            Sentrune is an AI SRE that monitors applications and services
+            running on Linux servers. It investigates incidents, identifies
+            likely root causes, recommends evidence-backed fixes and verifies
+            recovery after human-approved actions.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-6">

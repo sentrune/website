@@ -5,30 +5,30 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const valuePillars = [
   {
     index: "01",
-    title: "Understand failures faster.",
-    body: "When a check fails, Edge captures bounded systemd, journald, socket, and HTTP diagnostics immediately so responders open an incident with host evidence instead of starting cold over SSH.",
-    tag: "Observed at detection · systemd, journald, sockets, HTTP",
+    title: "Start with the evidence.",
+    body: "When a monitored Linux service fails, Sentrune collects relevant logs, service state and health checks. Responders can start investigating without gathering every clue manually.",
+    tag: "Service status · Logs · Health checks",
     toneClass: "text-info",
   },
   {
     index: "02",
-    title: "Reduce investigation guesswork.",
-    body: "Observed probe output and AI reasoning never share an unlabeled surface. Every hypothesis cites exact diagnostic probes, states confidence, and records falsified causes.",
-    tag: "Cited AI inference · Falsified causes retained",
+    title: "See what the AI found—and why.",
+    body: "AI investigation connects a likely root cause to supporting evidence. Your team can review the findings and inspect alternative explanations.",
+    tag: "AI root cause analysis · Supporting evidence",
     toneClass: "text-warn",
   },
   {
     index: "03",
-    title: "Retain control of production changes.",
-    body: "A model recommendation is never authorization to act. Remediations are typed, allowlisted actions checked against policy and held until a distinct human approver signs a short-lived grant.",
-    tag: "Human approval gate · proposer != approver · No free-form shell",
+    title: "Approve changes before they run.",
+    body: "Sentrune proposes specific, policy-checked actions. An authorized team member must approve a production change before the Linux agent executes it.",
+    tag: "Scoped actions · Human approval",
     toneClass: "text-accent",
   },
   {
     index: "04",
-    title: "Verify outcomes using evidence.",
-    body: "A zero exit code does not prove a healthy service. Independent multi-pass checks confirm recovery across a stabilization window and keep failed checks open for operators.",
-    tag: "Multi-pass recovery proof · No automatic rollback claimed",
+    title: "Check that the service really recovered.",
+    body: "Fresh health checks confirm whether an approved action restored the service. If recovery checks fail, the incident stays open.",
+    tag: "Recovery verification · Incident history",
     toneClass: "text-ok",
   },
 ] as const;
@@ -41,12 +41,12 @@ export function EditorialPrinciples() {
         <div className="grid gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-end lg:gap-12">
           <SectionHeading
             eyebrow="Why Sentrune"
-            title="Move from raw alerts to governed recovery."
+            title="Know what failed. Decide what happens next."
           />
           <p className="lead max-w-xl lg:pb-1">
-            Most tools stop at symptom alerts or hide AI actions behind opaque
-            automation. Sentrune pairs evidence-grounded diagnosis with strict
-            human authority over production hosts.
+            Sentrune helps teams monitor and troubleshoot applications and
+            services running on Linux. When a check fails, AI investigates the
+            evidence and recommends a next step.
           </p>
         </div>
 

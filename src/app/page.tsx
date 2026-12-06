@@ -9,7 +9,7 @@ import { HomeFinalCTA } from "@/components/sections/HomeFinalCTA";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: { absolute: siteConfig.title },
+  title: { absolute: "Sentrune — AI SRE for Applications Running on Linux" },
   description: siteConfig.description,
   alternates: { canonical: "/" },
 };
@@ -38,7 +38,7 @@ const structuredData = {
       "@type": "SoftwareApplication",
       name: "Sentrune",
       applicationCategory: "BusinessApplication",
-      applicationSubCategory: "AI infrastructure engineering",
+      applicationSubCategory: siteConfig.positioning,
       operatingSystem: "Linux",
       description: siteConfig.description,
       featureList: [

@@ -7,37 +7,37 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const operatingPrinciples = [
   {
     index: "01",
-    title: "Tenant and workspace isolation",
+    title: "Keep workspaces separate.",
     description:
-      "Workspace identity is derived strictly from authenticated claims, never from client parameters. Cross-workspace access is refused across APIs, evidence storage, and tunnel routing.",
+      "Access to incidents, evidence and server connections follows authenticated workspace permissions.",
     detail: "Authenticated tenant claims · Isolated workspace scope",
   },
   {
     index: "02",
-    title: "Scoped read-only diagnostic access",
+    title: "Limit what AI can inspect.",
     description:
-      "Fixed probes inspect systemd units, journald excerpts, listening sockets, process state, and HTTP health endpoints. Output is size-capped, redacted, and treated as untrusted input.",
+      "Read-only diagnostic tools collect relevant host information with limits on access and output.",
     detail: "Bounded read-only probes · Redacted before modeling",
   },
   {
     index: "03",
-    title: "Human authorization and separation of duties",
+    title: "Require approval for production changes.",
     description:
-      "Role-based permissions separate observers, proposers, approvers, and workspace administrators. Proposers cannot approve their own remediation proposals.",
+      "Authorized people review proposed actions, and the person proposing a change cannot approve it.",
     detail: "proposer != approver · Short-lived HMAC grants",
   },
   {
     index: "04",
-    title: "Tamper-evident auditability",
+    title: "Know what happened and why.",
     description:
-      "An append-only, hash-chained record links incident detection, diagnostic snapshots, AI hypotheses, human approval decisions, execution output, and verification checks.",
+      "A tamper-evident record links the investigation, approval, execution and recovery checks.",
     detail: "Append-only ledger · End-to-end attribution",
   },
   {
     index: "05",
-    title: "Lightweight Linux host integration",
+    title: "Connect without opening inbound ports.",
     description:
-      "Edge installs as a compact Go-native systemd service that dials outbound TLS to Frontier. Sentrune requires no inbound host ports and never takes custody of your servers.",
+      "The lightweight Edge agent runs on your Linux servers and establishes outbound connections to Sentrune.",
     detail: "Go-native Linux agent · No inbound port for Sentrune",
   },
 ] as const;
@@ -49,9 +49,9 @@ export function OperatingPrinciples() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:self-start">
             <SectionHeading
-              eyebrow="Enterprise operating principles"
-              title="Built for teams accountable for uptime."
-              description="The governance model that protects production changes shapes every layer of tenancy, diagnostics, authorization, and audit."
+              eyebrow="Security and operational control"
+              title="Built for teams responsible for production."
+              description="Investigations stay within defined permissions. Production changes require approval, and every important decision is recorded for review."
             />
 
             <div className="mt-6 border-t border-line pt-5 sm:mt-7">
