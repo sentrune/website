@@ -28,7 +28,7 @@ export function Hero() {
                 aria-hidden="true"
                 className="live-dot inline-block size-1.5 rounded-full bg-accent"
               />
-              Autonomous AI infrastructure engineer
+              Autonomous AI Infrastructure Engineer
             </p>
             <h1 className="type-display mt-6">
               Your infrastructure deserves more than alerts.

@@ -53,6 +53,8 @@ const navIcons: Record<string, LucideIcon> = {
 const currentStage =
   incidentJourney.find((stage) => "current" in stage && stage.current) ??
   incidentJourney[0];
+const currentStageNumber =
+  incidentJourney.findIndex((stage) => stage.id === currentStage.id) + 1;
 
 function Fact({
   label,
@@ -161,6 +163,7 @@ export function HeroV2() {
   const [approvalHighlighted, setApprovalHighlighted] = useState(false);
   const baseId = useId();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const journeyToggleRef = useRef<HTMLButtonElement | null>(null);
   const sidePanelRef = useRef<HTMLElement | null>(null);
 
   const activeStage =
@@ -169,8 +172,13 @@ export function HeroV2() {
   const isCurrentStage = activeStage.id === currentStage.id;
 
   const selectStage = (id: string) => {
+    const wasExpanded = journeyOpen;
     setSelectedStageId(id);
     setJourneyOpen(false);
+    if (wasExpanded) {
+      // The selected button is about to be hidden with the disclosure.
+      window.requestAnimationFrame(() => journeyToggleRef.current?.focus());
+    }
   };
 
   const reviewApproval = () => {
@@ -226,7 +234,7 @@ export function HeroV2() {
               className="live-dot inline-block size-1.5 rounded-full bg-accent"
             />
             <span className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.09em] text-accent">
-              Autonomous AI infrastructure engineer
+              Autonomous AI Infrastructure Engineer
             </span>
             <span
               aria-hidden="true"
@@ -522,19 +530,23 @@ export function HeroV2() {
                         Incident journey
                       </p>
                       <p className="hidden text-[0.6875rem] text-console-ink-3 sm:block">
-                        5 / 7 · {currentStage.label}
+                        {currentStageNumber} / {incidentJourney.length} ·{" "}
+                        {currentStage.label}
                       </p>
                     </div>
 
                     <button
+                      ref={journeyToggleRef}
                       type="button"
                       aria-expanded={journeyOpen}
+                      aria-controls={`${baseId}-journey`}
                       onClick={() => setJourneyOpen(!journeyOpen)}
                       className="mt-2 flex w-full items-center gap-3 border-y border-console-line py-2.5 text-left sm:hidden"
                     >
                       <span className="min-w-0 flex-1">
                         <span className="block text-[0.6875rem] text-console-ink-3">
-                          Incident journey · 5 / 7
+                          Incident journey · {currentStageNumber} /{" "}
+                          {incidentJourney.length}
                         </span>
                         <span className="block text-[0.8125rem] font-medium text-console-ink">
                           {activeStage.label}
@@ -553,10 +565,12 @@ export function HeroV2() {
                     </button>
 
                     <ol
+                      id={`${baseId}-journey`}
                       aria-label="Incident journey"
                       className={cn(
                         "mt-2 overflow-hidden rounded-[8px] border border-console-line",
-                        journeyOpen ? "flex flex-col sm:flex-row" : "hidden sm:flex",
+                        journeyOpen ? "flex flex-col" : "hidden",
+                        "sm:grid sm:grid-cols-4 xl:flex xl:flex-row",
                       )}
                     >
                       {incidentJourney.map((stage, index) => {
@@ -565,7 +579,15 @@ export function HeroV2() {
                         return (
                           <li
                             key={stage.id}
-                            className="min-w-0 border-b border-console-line last:border-b-0 sm:flex-1 sm:border-b-0 sm:border-r sm:last:border-r-0"
+                            className={cn(
+                              "min-w-0 border-b border-console-line last:border-b-0",
+                              index >= 4 ? "sm:border-b-0" : "sm:border-b",
+                              index === 3 || index === 6
+                                ? "sm:border-r-0"
+                                : "sm:border-r",
+                              index === 6 && "sm:col-span-2",
+                              "xl:col-span-1 xl:flex-1 xl:border-b-0 xl:border-r xl:last:border-r-0",
+                            )}
                           >
                             <button
                               type="button"
@@ -593,7 +615,7 @@ export function HeroV2() {
                               </span>
                               <span
                                 className={cn(
-                                  "text-[0.75rem] font-medium leading-[1.25]",
+                                  "text-[0.8125rem] font-medium leading-[1.25]",
                                   selected
                                     ? "text-console-ink"
                                     : "text-console-ink-2",
@@ -601,7 +623,7 @@ export function HeroV2() {
                               >
                                 {stage.label}
                               </span>
-                              <span className="text-[0.6875rem] leading-[1.3] text-console-ink-3">
+                              <span className="text-[0.75rem] leading-[1.3] text-console-ink-3">
                                 {stage.status}
                               </span>
                             </button>
@@ -613,6 +635,7 @@ export function HeroV2() {
 
                   <div
                     aria-live="polite"
+                    aria-atomic="true"
                     className="mt-3 border-t border-console-line pt-3"
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -694,94 +717,97 @@ export function HeroV2() {
                       })}
                     </div>
 
-                    {view === "investigation" ? (
-                      <div
-                        id={`${baseId}-panel-investigation`}
-                        role="tabpanel"
-                        aria-labelledby={`${baseId}-tab-investigation`}
-                        className="mt-3.5 animate-fade"
-                      >
-                        <p className="text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-warn">
-                          {investigationReport.label}
-                        </p>
-                        <p className="mt-1 text-[0.875rem] leading-[1.55] text-console-ink-2">
-                          {investigationReport.summary}
-                        </p>
+                    <div
+                      id={`${baseId}-panel-investigation`}
+                      role="tabpanel"
+                      aria-labelledby={`${baseId}-tab-investigation`}
+                      tabIndex={0}
+                      hidden={view !== "investigation"}
+                      className="mt-3.5 animate-fade"
+                    >
+                      <p className="text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-warn">
+                        {investigationReport.label}
+                      </p>
+                      <p className="mt-1 text-[0.875rem] leading-[1.55] text-console-ink-2">
+                        {investigationReport.summary}
+                      </p>
 
-                        <div className="mt-3.5 border-t border-console-line pt-3">
-                          <p className="hidden text-[0.75rem] font-medium text-console-ink-2 sm:block">
-                            Evidence
-                          </p>
-                          <div className="hidden sm:block">
-                            <EvidenceList />
-                          </div>
-                          <details className="group sm:hidden">
-                            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[0.75rem] font-medium text-console-ink-2">
-                              Evidence · 3 observed probes
-                              <ChevronDown
-                                className="size-3.5 text-console-ink-3 transition-transform group-open:rotate-180"
-                                aria-hidden="true"
-                              />
-                            </summary>
-                            <EvidenceList />
-                          </details>
+                      <div className="mt-3.5 border-t border-console-line pt-3">
+                        <p className="hidden text-[0.75rem] font-medium text-console-ink-2 sm:block">
+                          Evidence
+                        </p>
+                        <div className="hidden sm:block">
+                          <EvidenceList />
                         </div>
-
-                        <p className="mt-2.5 text-[0.75rem] leading-[1.5] text-console-ink-3">
-                          {investigationReport.note}
-                        </p>
+                        <details className="group sm:hidden">
+                          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[0.75rem] font-medium text-console-ink-2">
+                            Evidence · {investigationReport.evidence.length}{" "}
+                            observed probes
+                            <ChevronDown
+                              className="size-3.5 text-console-ink-3 transition-transform group-open:rotate-180"
+                              aria-hidden="true"
+                            />
+                          </summary>
+                          <EvidenceList />
+                        </details>
                       </div>
-                    ) : (
-                      <div
-                        id={`${baseId}-panel-chat`}
-                        role="tabpanel"
-                        aria-labelledby={`${baseId}-tab-chat`}
-                        className="mt-3.5 animate-fade"
-                      >
-                        <div className="space-y-3">
-                          {incidentRoom.map((message) => (
-                            <div key={message.id} className="flex gap-2.5">
-                              <span
-                                className={cn(
-                                  "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full font-mono text-[0.625rem] font-semibold",
-                                  message.tone === "accent"
-                                    ? "bg-accent-soft text-accent"
-                                    : message.tone === "warn"
-                                      ? "bg-warn-soft text-warn"
-                                      : "bg-console-surface-2 text-console-ink-3",
-                                )}
-                              >
-                                {message.author.slice(0, 1)}
-                              </span>
-                              <div className="min-w-0">
-                                <p className="flex flex-wrap items-baseline gap-x-2 text-[0.6875rem] text-console-ink-3">
-                                  <span className="font-medium text-console-ink-2">
-                                    {message.author}
-                                  </span>
-                                  <time className="font-mono">
-                                    {message.at}
-                                  </time>
-                                </p>
-                                <p className="mt-0.5 text-[0.8125rem] leading-[1.5] text-console-ink-2">
-                                  {message.text}
-                                </p>
-                              </div>
+
+                      <p className="mt-2.5 text-[0.75rem] leading-[1.5] text-console-ink-3">
+                        {investigationReport.note}
+                      </p>
+                    </div>
+
+                    <div
+                      id={`${baseId}-panel-chat`}
+                      role="tabpanel"
+                      aria-labelledby={`${baseId}-tab-chat`}
+                      tabIndex={0}
+                      hidden={view !== "chat"}
+                      className="mt-3.5 animate-fade"
+                    >
+                      <div className="space-y-3">
+                        {incidentRoom.map((message) => (
+                          <div key={message.id} className="flex gap-2.5">
+                            <span
+                              className={cn(
+                                "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full font-mono text-[0.625rem] font-semibold",
+                                message.tone === "accent"
+                                  ? "bg-accent-soft text-accent"
+                                  : message.tone === "warn"
+                                    ? "bg-warn-soft text-warn"
+                                    : "bg-console-surface-2 text-console-ink-3",
+                              )}
+                            >
+                              {message.author.slice(0, 1)}
+                            </span>
+                            <div className="min-w-0">
+                              <p className="flex flex-wrap items-baseline gap-x-2 text-[0.6875rem] text-console-ink-3">
+                                <span className="font-medium text-console-ink-2">
+                                  {message.author}
+                                </span>
+                                <time className="font-mono">
+                                  {message.at}
+                                </time>
+                              </p>
+                              <p className="mt-0.5 text-[0.8125rem] leading-[1.5] text-console-ink-2">
+                                {message.text}
+                              </p>
                             </div>
-                          ))}
-                        </div>
-                        <p className="mt-3 border-t border-console-line pt-2 text-[0.75rem] text-console-ink-3">
-                          Illustrative incident-room conversation. No messages
-                          are sent.
-                        </p>
+                          </div>
+                        ))}
                       </div>
-                    )}
+                      <p className="mt-3 border-t border-console-line pt-2 text-[0.75rem] text-console-ink-3">
+                        Illustrative incident-room conversation. No messages
+                        are sent.
+                      </p>
+                    </div>
                   </div>
 
                   <aside
                     ref={sidePanelRef}
                     aria-labelledby={`${baseId}-remediation-heading`}
                     className={cn(
-                      "border-t border-console-line p-4 transition-shadow duration-[var(--dur-fast)] sm:p-5 lg:border-l lg:border-t-0",
+                      "border-t border-console-line p-4 pb-10 transition-shadow duration-[var(--dur-fast)] sm:p-5 sm:pb-10 lg:border-l lg:border-t-0 lg:pb-5",
                       approvalHighlighted &&
                         "ring-1 ring-inset ring-line-accent",
                     )}
@@ -886,7 +912,7 @@ export function HeroV2() {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-base via-base/70 to-transparent sm:h-14"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-base via-base/70 to-transparent sm:h-10 lg:h-14"
             />
             <div
               aria-hidden="true"

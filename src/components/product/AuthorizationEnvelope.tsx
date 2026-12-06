@@ -6,7 +6,8 @@ const envelope: ReadonlyArray<readonly [string, string]> = [
   ["action", "restart_systemd_service"],
   ["target", "web-edge-03 / nginx.service"],
   ["window", "14:34–14:39 UTC"],
-  ["approver", "org_admin"],
+  // Display label for the synthetic grant; the RBAC id is org_admin.
+  ["approver", "Workspace Admin"],
   ["rule", "proposer ≠ approver"],
 ];
 

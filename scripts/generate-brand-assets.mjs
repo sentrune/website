@@ -92,7 +92,7 @@ h1{position:absolute;left:64px;top:197px;max-width:910px;font-size:74px;line-hei
 <div class="grid"></div>
 <svg class="watermark" viewBox="136 129 235 254" fill="none" aria-hidden="true"><path d="${mark}" stroke="#0f1b18" stroke-width="52" stroke-linejoin="bevel" stroke-linecap="square"/></svg>
 <div class="brand"><svg viewBox="136 129 235 254" fill="none" aria-hidden="true"><path d="${mark}" stroke="#5ce0c3" stroke-width="52" stroke-linejoin="bevel" stroke-linecap="square"/></svg><span class="word">Sentrune</span></div>
-<div class="eyebrow">AUTONOMOUS AI INFRASTRUCTURE ENGINEER FOR LINUX</div>
+<div class="eyebrow">AUTONOMOUS AI INFRASTRUCTURE ENGINEER</div>
 <h1>Your infrastructure deserves more than alerts.</h1>
 <p class="sub">Detect incidents across Linux applications and services. Investigate with AI and evidence. Execute human-approved remediation. Verify recovery.</p>
 <div class="divider"></div>

@@ -4,12 +4,17 @@
    The incident is mid-loop: a typed proposal exists, nothing has been approved,
    executed or independently verified. */
 
+/* RBAC identifiers stay canonical; the sample console renders human labels. */
+const rbacRoleLabels = {
+  org_admin: "Workspace Admin",
+} as const;
+
 export const consoleOrg = {
   name: "Sentrune Demo",
-  subtitle: "Sentrune · org_admin",
+  subtitle: rbacRoleLabels.org_admin,
   workspace: "sentrune-demo",
   operator: "On-call responder",
-  operatorRole: "org_admin",
+  operatorRole: rbacRoleLabels.org_admin,
 } as const;
 
 export const consoleNavGroups = [
@@ -139,7 +144,7 @@ export const incidentJourney = [
 export const investigationReport = {
   label: "Probable root cause (AI hypothesis, not verified)",
   summary:
-    "Reload socket race on :443. The incoming worker exited while the previous worker was still draining. Configuration, TLS and disk are ruled out.",
+    "Reload socket race on :443. The incoming worker exited while the previous worker was still draining. Configuration, certificate and disk issues are ruled out.",
   evidence: [
     {
       step: 1,
@@ -158,6 +163,18 @@ export const investigationReport = {
       observedAt: "14:32:11",
       tool: "ss -tlnp sport = :443",
       output: "0 listeners on :443",
+    },
+    {
+      step: 4,
+      observedAt: "14:32:11",
+      tool: "df -h /var/lib/nginx",
+      output: "/dev/sda1 96G 41G 55G 43% /var",
+    },
+    {
+      step: 5,
+      observedAt: "14:32:12",
+      tool: "openssl x509 -in /etc/nginx/tls/prod-web-01.pem -noout -checkend 604800",
+      output: "certificate valid · 61 days remaining",
     },
   ],
   note:

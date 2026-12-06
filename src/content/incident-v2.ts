@@ -119,7 +119,7 @@ export const incidentStages: ReadonlyArray<{
     provenanceTone: "accent",
     facts: [
       ["Proposed action", "restart_systemd_service nginx.service"],
-      ["Separation rule", "org_admin required (proposer != approver)"],
+      ["Separation rule", "Workspace Admin required (proposer != approver)"],
       ["Grant scope", "5m window · nonce-bound · Edge-verified"],
     ],
   },
@@ -253,7 +253,7 @@ export const authorizeChecks = [
   },
   {
     label: "Separation of duties",
-    detail: "Awaiting org_admin approval; proposer cannot self-approve.",
+    detail: "Awaiting Workspace Admin approval; proposer cannot self-approve.",
     status: "Pending human",
   },
 ] as const;
