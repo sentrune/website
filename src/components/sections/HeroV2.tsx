@@ -233,14 +233,14 @@ export function HeroV2() {
             </span>
           </div>
 
-          <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(2.25rem,4.6vw,4.125rem)] font-[560] leading-[1.04] tracking-[-0.044em] text-ink text-balance sm:mt-5 sm:max-w-[22ch]">
+          <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(2.25rem,4.6vw,4.125rem)] font-[560] leading-[1.04] tracking-[-0.03em] text-ink text-balance sm:mt-5 sm:max-w-[22ch]">
             <span className="sm:whitespace-nowrap">
               Your infrastructure deserves
             </span>{" "}
             <span className="sm:whitespace-nowrap">more than alerts.</span>
           </h1>
 
-          <p className="mt-4 max-w-[38rem] text-[clamp(1.03125rem,1.25vw,1.15rem)] leading-[1.6] tracking-[-0.012em] text-ink-2 text-pretty sm:mt-5">
+          <p className="mt-4 max-w-[41rem] text-[clamp(1.03125rem,1.25vw,1.15rem)] leading-[1.6] tracking-[-0.008em] text-ink-2 text-pretty sm:mt-5">
             Sentrune pairs infrastructure monitoring with AI incident
             investigation and root cause analysis, then holds each production
             change for human approval and verifies recovery across Linux
@@ -273,7 +273,7 @@ export function HeroV2() {
           aria-label="Illustrative Sentrune Manager incident view with a remediation pending approval"
           aria-describedby={`${baseId}-demo-note`}
           data-nosnippet="true"
-          className="demo-ui relative mx-auto mt-7 w-full min-w-0 select-none animate-fade delay-3 sm:mt-10 lg:mt-11"
+          className="relative mx-auto mt-7 w-full min-w-0 select-none animate-fade delay-3 sm:mt-10 lg:mt-11"
         >
           <p id={`${baseId}-demo-note`} className="sr-only">
             Illustrative product demonstration using synthetic incident data.
@@ -288,17 +288,17 @@ export function HeroV2() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-[18%] top-0 h-px bg-[linear-gradient(to_right,transparent,var(--line-accent),transparent)]"
               />
-              <div className="grid min-w-[60rem] grid-cols-[9.5rem_minmax(0,1fr)] max-lg:-ml-4 sm:grid-cols-[10rem_minmax(0,1fr)] lg:min-w-0 lg:grid-cols-[10.5rem_minmax(0,1fr)]">
+              <div className="grid min-w-[60rem] grid-cols-[10.25rem_minmax(0,1fr)] max-lg:-ml-4 sm:grid-cols-[10.25rem_minmax(0,1fr)] lg:min-w-0 lg:grid-cols-[10.5rem_minmax(0,1fr)]">
                 <aside className="flex flex-col border-r border-console-line bg-console-bar/60 max-lg:pl-4">
                 <div className="flex items-center gap-2 border-b border-console-line px-3 py-3">
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-[7px] bg-accent-soft">
                     <LogoMark className="size-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[0.625rem] font-semibold tracking-[-0.01em] text-console-ink sm:text-[0.6875rem] lg:text-[0.75rem]">
+                    <p className="truncate text-[0.6875rem] font-semibold tracking-[-0.01em] text-console-ink sm:text-[0.75rem] lg:text-[0.75rem]">
                       {consoleOrg.name}
                     </p>
-                    <p className="truncate text-[0.625rem] text-console-ink-3">
+                    <p className="truncate text-[0.6875rem] text-console-ink-3">
                       {consoleOrg.subtitle}
                     </p>
                   </div>
@@ -353,7 +353,7 @@ export function HeroV2() {
                               <li key={item.id}>
                                 <div
                                   className={cn(
-                                    "relative flex min-h-8 items-center gap-2 rounded-[6px] px-2 text-[0.625rem] font-medium sm:text-[0.6875rem] lg:text-[0.75rem]",
+                                    "relative flex min-h-8 items-center gap-2 rounded-[6px] px-2 text-[0.6875rem] font-medium sm:text-[0.75rem] lg:text-[0.75rem]",
                                     active
                                       ? "bg-console-surface-2 font-medium text-console-ink"
                                       : "text-console-ink-3",
@@ -405,7 +405,7 @@ export function HeroV2() {
                     <ul className="space-y-0.5">
                       {consoleRecentChats.map((chat) => (
                         <li key={chat}>
-                          <div className="flex min-h-7 items-center gap-2 rounded-[6px] px-2 text-[0.625rem] text-console-ink-3 sm:text-[0.6875rem]">
+                          <div className="flex min-h-7 items-center gap-2 rounded-[6px] px-2 text-[0.6875rem] text-console-ink-3 sm:text-[0.75rem]">
                             <MessageSquare
                               className="size-3.5 shrink-0"
                               aria-hidden="true"
@@ -423,10 +423,10 @@ export function HeroV2() {
                     OR
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[0.625rem] font-medium text-console-ink-2 sm:text-[0.6875rem]">
+                    <p className="truncate text-[0.6875rem] font-medium text-console-ink-2 sm:text-[0.75rem]">
                       {consoleOrg.operator}
                     </p>
-                    <p className="truncate text-[0.625rem] text-console-ink-3">
+                    <p className="truncate text-[0.6875rem] text-console-ink-3">
                       {consoleOrg.operatorRole}
                     </p>
                   </div>
@@ -527,7 +527,7 @@ export function HeroV2() {
                       </p>
                     </div>
 
-                    <div className="mt-2 w-[9.5rem] max-w-full border-y border-console-line py-2.5 text-left sm:hidden">
+                    <div className="mt-2 w-[10.25rem] max-w-full border-y border-console-line py-2.5 text-left sm:hidden">
                       <span className="block text-[0.6875rem] text-console-ink-3">
                         Incident journey · {currentStageNumber} /{" "}
                         {incidentJourney.length}

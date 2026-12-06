@@ -12,7 +12,7 @@ failures, investigates probable causes with AI and helps teams execute approved,
 evidence-grounded remediation with independent recovery verification.
 
 **Visual direction:** premium technical editorial. Deep graphite surfaces,
-restrained cyan-teal accent, Instrument Sans display typography, JetBrains Mono
+restrained cyan-teal accent, Inter display typography, JetBrains Mono
 for evidence and infrastructure metadata. One light "paper" band is used to
 separate observed facts, hypotheses and authorization. The Sentrune rune is the
 only decorative brand motif.
@@ -58,22 +58,27 @@ add random accent hues, gradient text or glow orbs.
 
 ## 3. Typography
 
-- **Display/body:** Instrument Sans (variable, self-hosted via `next/font`).
+- **Display/body:** Inter (variable, self-hosted via `next/font`), with
+  `cv01`/`ss03` enabled for Linear-like UI shapes.
 - **Technical:** JetBrains Mono (variable), used for evidence, logs, identifiers,
   eyebrow labels and status dots. Never for long prose.
 
 | Class | Size | Use |
 | --- | --- | --- |
-| `.type-display` | `clamp(2.75rem, 5.6vw, 4.75rem)`, 1.0 line-height, -0.045em | Homepage hero |
-| `.type-page` | `clamp(2.5rem, 5vw, 4.1rem)` | Page hero `<h1>` |
-| `.type-section` | `clamp(1.9rem, 3.6vw, 3rem)` | Section `<h2>` |
-| `.type-subsection` | `clamp(1.35rem, 2.2vw, 1.7rem)` | Sub-sections, stage titles |
-| `.type-card` | `1.0625rem` / 560 | Card and row titles |
-| `.lead` | `clamp(1.0625rem, 1.45vw, 1.25rem)` | Section intros |
-| `.copy` | `0.9375rem` / 1.65 | Body copy |
-| `.eyebrow` | mono, 11px, uppercase, 0.16em | Section labels |
-| `.mono-label` | mono, 11px, uppercase, 0.08em | Field labels |
-| `.technical` | mono, 12px | Technical snippets |
+| `.type-display` | `clamp(2.25rem, 4.35vw, 4.125rem)`, 1.03 line-height, -0.03em | Homepage hero |
+| `.type-page` | `clamp(2.5rem, 4.8vw, 4.1rem)`, 1.03 line-height, -0.03em | Page hero `<h1>` |
+| `.type-section` | `clamp(2.125rem, 3.6vw, 3.25rem)`, 1.06 line-height, -0.028em | Section `<h2>` |
+| `.type-subsection` | `clamp(1.375rem, 2.1vw, 1.75rem)`, 1.2 line-height, -0.02em | Sub-sections, stage titles |
+| `.type-card` | `1.125rem` / 1.35 line-height, -0.012em | Card and row titles |
+| `.lead` | `clamp(1.125rem, 1.35vw, 1.25rem)` / 1.6 | Section intros |
+| `.copy` | `1rem` / 1.65 | Body copy |
+| `.eyebrow` | mono, 12px, uppercase, 0.11em | Section labels |
+| `.mono-label` | mono, 12px, uppercase, 0.06em | Field labels |
+| `.technical` | mono, 13px | Technical snippets |
+
+Inter already sets tightly, so heading tracking stays shallow: never tighter
+than -0.03em on display sizes, and UI labels use normal or -0.01em tracking.
+Product-console sidebar text stays at 11px minimum on mobile.
 
 Headings use `text-wrap: balance`; paragraphs use `text-pretty`. Numerals in
 comparisons use `tabular-nums`.

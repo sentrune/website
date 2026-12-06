@@ -15,7 +15,7 @@
     font-family: var(--font-text);
     font-size: 1rem;
     line-height: 1.6;
-    font-feature-settings: "ss01" 1, "cv05" 1;
+    font-feature-settings: "cv01" 1, "ss03" 1;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -71,7 +71,7 @@
     font-size: clamp(2.25rem, 4.35vw, 4.125rem);
     font-weight: 560;
     line-height: 1.03;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -80,7 +80,7 @@
     font-size: clamp(2.5rem, 4.8vw, 4.1rem);
     font-weight: 560;
     line-height: 1.03;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -89,7 +89,7 @@
     font-size: clamp(2.125rem, 3.6vw, 3.25rem);
     font-weight: 560;
     line-height: 1.06;
-    letter-spacing: -0.036em;
+    letter-spacing: -0.028em;
     text-wrap: balance;
   }
 
@@ -98,7 +98,7 @@
     font-size: clamp(1.375rem, 2.1vw, 1.75rem);
     font-weight: 560;
     line-height: 1.2;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -107,7 +107,7 @@
     font-size: 1.125rem;
     font-weight: 560;
     line-height: 1.35;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.012em;
   }
 
   .lead {
@@ -155,12 +155,6 @@
     line-height: 1.6;
     font-variant-ligatures: none;
     color: var(--ink-2);
-  }
-
-  /* Linear-like product UI face, scoped to the hero demo. */
-  .demo-ui {
-    font-family: var(--font-ui);
-    font-feature-settings: "cv01" 1, "ss03" 1;
   }
 
   .numeric {

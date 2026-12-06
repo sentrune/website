@@ -77,8 +77,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
   React Compiler for this site. Read the bundled Next 16 docs before using a new
   API: `node_modules/next/dist/docs/`.
 - Images must be static-export compatible. The OG image is `public/og.png`.
-- Fonts: Instrument Sans (display/body) and JetBrains Mono (technical labels),
-  loaded through `next/font/google`.
+- Fonts: Inter (display/body/UI) and JetBrains Mono (technical labels),
+  loaded through `next/font/google`. Inter uses `cv01`/`ss03`; keep display
+  tracking at -0.03em or looser.
 
 ### Design system
 
