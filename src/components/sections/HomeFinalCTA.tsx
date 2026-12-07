@@ -53,7 +53,7 @@ export function HomeFinalCTA() {
                   className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-b border-line pb-2.5 last:border-b-0 last:pb-0"
                 >
                   <dt className="text-ink-3">{label}</dt>
-                  <dd className="font-mono text-[0.8125rem] font-medium text-ink">
+                  <dd className="text-[0.8125rem] font-medium text-ink">
                     {value}
                   </dd>
                 </div>

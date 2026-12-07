@@ -211,16 +211,18 @@ export function HeroV2() {
 
           <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(2.25rem,4.6vw,4.125rem)] font-[560] leading-[1.04] tracking-[-0.03em] text-ink text-balance sm:mt-5 sm:max-w-[22ch]">
             <span className="sm:whitespace-nowrap">
-              Your infrastructure deserves
+              Investigate application failures.
             </span>{" "}
-            <span className="sm:whitespace-nowrap">more than alerts.</span>
+            <span className="sm:whitespace-nowrap">
+              Approve production fixes.
+            </span>
           </h1>
 
           <p className="mt-4 max-w-[44rem] text-[clamp(1.03125rem,1.25vw,1.15rem)] leading-[1.6] tracking-[-0.008em] text-ink-2 text-pretty sm:mt-5">
-            Sentrune is an AI SRE that monitors applications and services
-            running on Linux servers. It investigates incidents, identifies
-            likely root causes, recommends evidence-backed fixes and verifies
-            recovery after human-approved actions.
+            Sentrune is an AI SRE for applications and services running on
+            Linux. It monitors service health, investigates incidents, identifies
+            likely root causes and recommends evidence-backed fixes. Your team
+            approves production actions, and Sentrune verifies recovery.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-6">

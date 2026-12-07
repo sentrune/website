@@ -21,7 +21,7 @@ export type WorkflowStep = {
 export const workflowSteps: readonly WorkflowStep[] = [
   {
     id: "detect",
-    index: "01",
+    index: "1",
     label: "Detect",
     title: "A check fails, and an incident opens.",
     kind: "Deterministic",
@@ -39,7 +39,7 @@ export const workflowSteps: readonly WorkflowStep[] = [
   },
   {
     id: "evidence",
-    index: "02",
+    index: "2",
     label: "Evidence",
     title: "The Edge collects bounded, read-only evidence.",
     kind: "Observed",
@@ -57,7 +57,7 @@ export const workflowSteps: readonly WorkflowStep[] = [
   },
   {
     id: "investigate",
-    index: "03",
+    index: "3",
     label: "Investigate",
     title: "AI correlates the evidence and shows its work.",
     kind: "Inferred",
@@ -75,7 +75,7 @@ export const workflowSteps: readonly WorkflowStep[] = [
   },
   {
     id: "propose",
-    index: "04",
+    index: "4",
     label: "Propose",
     title: "A typed remediation proposal, not a shell command.",
     kind: "Proposed",
@@ -93,7 +93,7 @@ export const workflowSteps: readonly WorkflowStep[] = [
   },
   {
     id: "approve",
-    index: "05",
+    index: "5",
     label: "Approve",
     title: "A human authorizes a specific, bounded action.",
     kind: "Authorized",
@@ -111,7 +111,7 @@ export const workflowSteps: readonly WorkflowStep[] = [
   },
   {
     id: "execute",
-    index: "06",
+    index: "6",
     label: "Execute",
     title: "The Edge performs only the approved action.",
     kind: "Executed",
@@ -129,7 +129,7 @@ export const workflowSteps: readonly WorkflowStep[] = [
   },
   {
     id: "verify",
-    index: "07",
+    index: "7",
     label: "Verify",
     title: "Fresh evidence confirms recovery.",
     kind: "Verified",

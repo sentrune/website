@@ -28,38 +28,40 @@ export function EditorialPrinciples() {
   return (
     <Section tone="light" className="border-b border-line">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16">
-          <div className="min-w-0 lg:self-start lg:border-r lg:border-line lg:pr-16">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:gap-14">
+          <div className="min-w-0">
             <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-ink-3">
               Why Sentrune
             </p>
-            <h2 className="type-section mt-4">
+            <h2 className="type-section mt-3 max-w-[18ch]">
               Know what failed. Decide what happens next.
             </h2>
-            <p className="lead mt-5 max-w-xl">
-              Sentrune helps teams monitor and troubleshoot applications and
-              services running on Linux. When a check fails, AI investigates the
-              evidence and recommends a next step.
-            </p>
-            <div
-              aria-hidden="true"
-              className="mt-8 hidden h-px w-full bg-line lg:block"
-            />
           </div>
+          <p className="lead max-w-xl border-t border-line pt-4 lg:pb-1">
+            Sentrune helps teams monitor and troubleshoot applications and
+            services running on Linux. When a check fails, AI investigates the
+            evidence and recommends a next step.
+          </p>
+        </div>
 
-          <div className="min-w-0 divide-y divide-line border-t border-line lg:border-t-0">
-            {valuePillars.map((pillar) => (
-              <article key={pillar.title} className="min-w-0 py-6 first:pt-6 sm:py-8 lg:first:pt-0">
-                <h3 className="type-subsection text-ink">{pillar.title}</h3>
-                <p className="copy-lg mt-2.5 max-w-[36rem] text-ink-2">
-                  {pillar.body}
-                </p>
-                <p className="mt-3 font-mono text-[0.75rem] text-ink-3">
-                  {pillar.tag}
-                </p>
-              </article>
-            ))}
-          </div>
+        <div className="mt-10 grid border-t border-line sm:mt-12 md:grid-cols-2">
+          {valuePillars.map((pillar, idx) => (
+            <article
+              key={pillar.title}
+              className={[
+                "min-w-0 border-b border-line py-7 sm:py-8",
+                idx % 2 === 0 ? "md:border-r md:pr-10" : "md:pl-10",
+              ].join(" ")}
+            >
+              <h3 className="type-subsection text-ink">{pillar.title}</h3>
+              <p className="copy mt-3 max-w-[34rem] text-ink-2">
+                {pillar.body}
+              </p>
+              <p className="mt-4 font-mono text-[0.75rem] tracking-[0.01em] text-ink-3">
+                {pillar.tag}
+              </p>
+            </article>
+          ))}
         </div>
       </Container>
     </Section>

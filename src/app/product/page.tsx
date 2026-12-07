@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { InfrastructureTopology } from "@/components/product/InfrastructureTopology";
@@ -7,55 +8,101 @@ import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
-import { platformComponents } from "@/content/home";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Product architecture",
   description:
-    "Manager, Frontier and Edge run one governed incident loop across Linux applications, services and infrastructure, from AI incident investigation to human-approved remediation.",
+    "How Sentrune connects to customer-owned Linux hosts across Manager, Frontier and Edge: outbound TLS connectivity, workspace isolation, bounded diagnostics and execution boundaries.",
   path: "/product/",
-  ogTitle: "Manager, Frontier and Edge — the Sentrune product architecture",
+  ogTitle: "Sentrune product architecture — Manager, Frontier and Edge",
 });
 
-const outcomes = [
+const deploymentFacts = [
+  ["Host ownership", "Customer-owned Linux"],
+  ["Transport", "Outbound-only TLS"],
+  ["Inbound ports", "None required"],
+  ["Write execution", "Signed human approval"],
+] as const;
+
+const componentSpecs = [
   {
-    index: "01",
-    title: "Your estate becomes legible",
-    body: "Services, hosts, monitors and incidents share one workspace-scoped model instead of living across a dashboard, a runbook and someone's terminal history.",
+    name: "Manager",
+    role: "Control plane",
+    placement: "Sentrune cloud",
+    owns: "Identity, workspace policy, incident state, approval grants and the hash-chained audit ledger.",
+    boundary: "Never opens a shell on customer hosts.",
   },
   {
-    index: "02",
-    title: "Incidents arrive with evidence",
-    body: "The Edge collects bounded diagnostics at detection time. The investigation starts from probe output, not from a blank prompt and a hunch.",
+    name: "Frontier",
+    role: "Tunnel broker",
+    placement: "Sentrune cloud",
+    owns: "Authenticated TLS session brokering between Manager and connected Edge agents.",
+    boundary: "Never initiates inbound connections into customer networks.",
   },
   {
-    index: "03",
-    title: "Actions become proposals",
-    body: "Remediation is a typed, allowlisted action with scope and risk — reviewed by a human and signed before the Edge can execute it.",
-  },
-  {
-    index: "04",
-    title: "Recovery is demonstrated",
-    body: "Fresh probes confirm service state, port binding and error rate after execution. The loop closes on evidence, not on an exit code.",
+    name: "Edge",
+    role: "Linux agent",
+    placement: "Customer Linux host",
+    owns: "Allowlisted read-only probes, local policy checks, grant revalidation and restricted execution.",
+    boundary: "Never executes unapproved or free-form shell actions.",
   },
 ] as const;
 
-const snapshot = [
-  "Customer-owned Linux hosts",
-  "Outbound-only connectivity",
-  "Human-approved remediation",
-  "Evidence-based verification",
+const operationalBoundaries = [
+  {
+    title: "Bounded, redacted diagnostics",
+    body: "Fixed read-only probes return size-capped host state, journal excerpts, socket status and HTTP health checks. Configured secrets are redacted before analysis, and Sentrune does not ingest continuous metrics, logs or traces.",
+    spec: "Allowlisted probes · Capped payloads · Untrusted-output fencing",
+  },
+  {
+    title: "Outbound-only tunnel initiation",
+    body: "The Go-native Edge agent runs as a systemd service and dials outbound TLS to Frontier. Manager also connects out to Frontier, so customer firewalls never expose SSH or an inbound agent port.",
+    spec: "Outbound TLS · No inbound port · Single-use hashed enrollment",
+  },
+  {
+    title: "Workspace-isolated tenancy",
+    body: "Tenant identity comes from authenticated claims rather than client-supplied IDs. Hosts, incidents, diagnostic bundles, proposals and audit trails remain strictly partitioned by workspace.",
+    spec: "Authenticated claims · Workspace scope · Distinct operator roles",
+  },
+  {
+    title: "Investigation separate from execution",
+    body: "During the pilot, AI investigation runs in team-managed capacity over collected evidence. Any proposed host change requires a separate human approver and is revalidated by Edge immediately before execution.",
+    spec: "Pilot-managed investigation · proposer ≠ approver · 5m HMAC grant",
+  },
+] as const;
+
+const ownershipSplit = [
+  {
+    side: "Customer Linux estate",
+    subtitle: "Remains in your infrastructure",
+    items: [
+      "Application runtimes, systemd services, TLS keys and host filesystems",
+      "Edge binary running locally under explicit systemd and node constraints",
+      "Network perimeter with zero inbound ports opened for Sentrune",
+      "Human approval authority over every proposed production change",
+    ],
+  },
+  {
+    side: "Sentrune control plane",
+    subtitle: "Operates governance and coordination",
+    items: [
+      "Manager APIs, workspace RBAC, policy validation and approval workflows",
+      "Frontier tunnel broker terminating authenticated outbound sessions",
+      "Pilot-managed AI investigation and structured root-cause reporting",
+      "Append-only, hash-chained audit record linking evidence to outcomes",
+    ],
+  },
 ] as const;
 
 export default function ProductPage() {
   return (
     <>
       <PageHero
-        eyebrow="Product"
-        title="From a failed check to a verified fix, in one governed loop."
-        description="Sentrune runs as three components — Manager, Frontier and Edge — but you work with one connected incident: evidence, investigation, approval, execution and verification."
+        eyebrow="Product architecture"
+        title="Control plane governance. Customer-owned Linux execution."
+        description="Sentrune separates authority, connectivity and host execution across Manager, Frontier and Edge. Your applications remain on your Linux servers while investigations, policy checks and approvals stay scoped per workspace."
         actions={
           <>
             <Button href={siteConfig.links.earlyAccess}>
@@ -63,30 +110,26 @@ export default function ProductPage() {
               <ArrowRight className="size-4" aria-hidden="true" />
             </Button>
             <Button href="/how-it-works/" variant="secondary">
-              See the workflow
+              Walk through an incident
             </Button>
           </>
         }
         aside={
           <div className="rounded-[var(--radius-md)] border border-line bg-panel/70 p-5">
-            <p className="mono-label">At a glance</p>
-            <ul className="mt-4 space-y-3">
-              {snapshot.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-[0.8125rem] leading-[1.5] text-ink-2"
+            <p className="mono-label">Deployment profile</p>
+            <dl className="mt-4 divide-y divide-line">
+              {deploymentFacts.map(([label, value]) => (
+                <div
+                  key={label}
+                  className="flex items-baseline justify-between gap-4 py-2.5 first:pt-0 last:pb-0"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent"
-                  />
-                  {item}
-                </li>
+                  <dt className="text-[0.8125rem] text-ink-3">{label}</dt>
+                  <dd className="font-mono text-[0.75rem] font-medium text-ink">
+                    {value}
+                  </dd>
+                </div>
               ))}
-            </ul>
-            <p className="mt-4 border-t border-line pt-3 text-[0.75rem] leading-[1.55] text-ink-3">
-              The control plane decides. The Edge observes and enforces.
-            </p>
+            </dl>
           </div>
         }
       />
@@ -94,26 +137,33 @@ export default function ProductPage() {
       <Section className="border-b border-line">
         <Container>
           <SectionHeading
-            eyebrow="Architecture"
-            title="A control plane that decides. An agent that observes and enforces."
-            description="The split is deliberate. The Manager holds the authority, Frontier holds the connection, and the Edge holds the evidence. None of them is asked to do another component's job."
+            eyebrow="Component split"
+            title="Three components with strict boundaries."
+            description="Authority, transport and host observation are intentionally separated. No component holds permissions outside its role."
           />
 
-          <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line md:grid-cols-3">
-            {platformComponents.map((component, index) => (
-              <div key={component.name} className="bg-base p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <component.icon className="size-4 text-accent" aria-hidden="true" />
-                  <span className="font-mono text-[0.625rem] tabular-nums text-ink-3">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+          <div className="mt-10 grid divide-y divide-line overflow-hidden rounded-[var(--radius-md)] border border-line bg-base md:grid-cols-3 md:divide-x md:divide-y-0">
+            {componentSpecs.map((component) => (
+              <article key={component.name} className="flex flex-col justify-between p-6">
+                <div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h2 className="text-[1.125rem] font-[580] tracking-[-0.02em] text-ink">
+                      {component.name}
+                    </h2>
+                    <span className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-accent">
+                      {component.role}
+                    </span>
+                  </div>
+                  <p className="mt-1 font-mono text-[0.75rem] text-ink-3">
+                    Runs in: {component.placement}
+                  </p>
+                  <p className="copy mt-4">{component.owns}</p>
                 </div>
-                <h2 className="mt-5 text-[1.0625rem] font-[580] tracking-[-0.02em]">
-                  {component.name}
-                </h2>
-                <p className="mono-label mt-1">{component.role}</p>
-                <p className="copy mt-3">{component.description}</p>
-              </div>
+
+                <p className="mt-5 border-t border-line pt-3 font-mono text-[0.75rem] leading-[1.5] text-ink-3">
+                  {component.boundary}
+                </p>
+              </article>
             ))}
           </div>
 
@@ -126,68 +176,84 @@ export default function ProductPage() {
       <Section className="border-b border-line">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-            <div className="lg:sticky lg:top-24 lg:self-start">
+            <div className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:self-start">
               <SectionHeading
-                eyebrow="Outcomes"
-                title="Less archaeology. More recovery."
-                description="Sentrune is judged by whether an incident becomes easier to resolve — not by how much telemetry it can accumulate."
+                eyebrow="Data and trust boundaries"
+                title="What crosses the wire, and what stays on your host."
+                description="Sentrune integrates without broad telemetry ingestion or inbound network access. Every boundary is enforced in code across Manager and Edge."
               />
-              <p className="mt-6 max-w-md border-l border-line-accent pl-4 text-[0.8125rem] leading-[1.65] text-ink-2">
-                Sentrune is not a replacement for metrics, logs or paging. It is the
-                layer that turns a signal into evidence, a decision and a verified
-                outcome.
+              <p className="mt-6 max-w-md border-l-2 border-line-accent pl-4 text-[0.875rem] leading-[1.6] text-ink-2">
+                Sentrune does not replace your metrics, logging or alerting
+                tools. It connects to failing Linux services to collect bounded
+                evidence, investigate cause and govern approved fixes.
               </p>
             </div>
 
-            <ol className="divide-line">
-              {outcomes.map((outcome) => (
-                <li
-                  key={outcome.index}
-                  className="grid gap-3 py-6 first:pt-0 sm:grid-cols-[3rem_minmax(0,1fr)]"
+            <div className="divide-y divide-line border-t border-line lg:border-t-0">
+              {operationalBoundaries.map((item) => (
+                <article
+                  key={item.title}
+                  className="min-w-0 py-7 first:pt-6 lg:py-8 lg:first:pt-0"
                 >
-                  <span className="font-mono text-[0.625rem] text-accent">
-                    {outcome.index}
-                  </span>
-                  <div>
-                    <h2 className="type-card">{outcome.title}</h2>
-                    <p className="copy mt-2 max-w-xl">{outcome.body}</p>
-                  </div>
-                </li>
+                  <h3 className="type-subsection text-ink">{item.title}</h3>
+                  <p className="copy mt-2.5 max-w-xl">{item.body}</p>
+                  <p className="mt-3 font-mono text-[0.75rem] text-ink-3">
+                    {item.spec}
+                  </p>
+                </article>
               ))}
-            </ol>
+            </div>
           </div>
         </Container>
       </Section>
 
-      <Section className="border-b border-line">
+      <Section tone="surface" className="border-b border-line">
         <Container>
-          <div className="grid gap-10 rounded-[var(--radius-md)] border border-line bg-panel/50 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-8">
-            <div>
-              <p className="eyebrow">How it fits</p>
-              <h2 className="type-subsection mt-3">
-                Your servers stay yours. Sentrune keeps the thread.
-              </h2>
-              <p className="copy mt-2 max-w-2xl">
-                The Edge runs on your Linux hosts and needs no inbound port. The
-                Manager holds identity, policy, approvals and audit. You keep
-                ownership of the estate; the product keeps one accountable record of
-                what happened.
-              </p>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:gap-12">
+            <SectionHeading
+              eyebrow="Ownership model"
+              title="Clear separation between your estate and the control plane."
+            />
+            <div className="lg:justify-self-end lg:pb-1">
+              <Link
+                href="/security/"
+                className="inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent transition-colors duration-[var(--dur-fast)] hover:text-accent-strong"
+              >
+                Read the security model
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </div>
-            <Button href="/security/" variant="secondary">
-              Read the security model
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Button>
+          </div>
+
+          <div className="mt-10 grid divide-y divide-line overflow-hidden rounded-[var(--radius-md)] border border-line bg-base md:grid-cols-2 md:divide-x md:divide-y-0">
+            {ownershipSplit.map((col) => (
+              <div key={col.side} className="p-6 sm:p-8">
+                <p className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-accent">
+                  {col.subtitle}
+                </p>
+                <h3 className="type-subsection mt-2 text-ink">{col.side}</h3>
+                <ul className="mt-5 divide-y divide-line border-t border-line">
+                  {col.items.map((item) => (
+                    <li
+                      key={item}
+                      className="py-3 text-[0.9375rem] leading-[1.55] text-ink-2 last:pb-0"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </Container>
       </Section>
 
       <FinalCTA
-        eyebrow="Start small"
-        title="Bring one host. Validate one full loop."
-        description="A pilot starts with a synthetic failure in a non-production environment: evidence, investigation, proposal, approval, execution and verification. Production access comes after the loop is understood."
+        eyebrow="Pilot deployment"
+        title="Connect one non-production Linux host."
+        description="Start a guided pilot to test outbound Frontier connectivity, bounded Edge diagnostics and human-approved execution before onboarding production services."
         secondaryHref="/features/"
-        secondaryLabel="Explore capabilities"
+        secondaryLabel="Evaluate capabilities"
       />
     </>
   );

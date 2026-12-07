@@ -40,7 +40,7 @@ export function OperatingPrinciples() {
     <Section className="border-b border-line">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <div className="min-w-0 lg:self-start">
+          <div className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:self-start">
             <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-ink-3">
               Security and operational control
             </p>
@@ -78,7 +78,7 @@ export function OperatingPrinciples() {
                   {item.title}
                 </h3>
                 <p className="copy mt-2.5 max-w-2xl">{item.description}</p>
-                <p className="mt-2 font-mono text-[0.75rem] text-ink-3">
+                <p className="mt-2.5 font-mono text-[0.75rem] text-ink-3">
                   {item.detail}
                 </p>
               </li>

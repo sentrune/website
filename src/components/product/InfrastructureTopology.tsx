@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  BrainCircuit,
   Cable,
+  Cpu,
   Lock,
   Server,
   ServerCog,
@@ -21,8 +21,8 @@ function TopologyNode({ icon: Icon, name, detail, status = "neutral" }: NodeProp
     <div className="flex items-center gap-2.5 rounded-[var(--radius-sm)] border border-line bg-panel-2/50 px-3 py-2">
       <Icon className="size-3.5 text-accent" aria-hidden="true" />
       <div className="min-w-0 flex-1">
-        <p className="truncate font-mono text-[0.625rem] text-ink">{name}</p>
-        <p className="truncate text-[0.625rem] text-ink-3">{detail}</p>
+        <p className="truncate font-mono text-[0.75rem] text-ink">{name}</p>
+        <p className="truncate text-[0.6875rem] text-ink-3">{detail}</p>
       </div>
       <span
         aria-hidden="true"
@@ -38,7 +38,7 @@ export function InfrastructureTopology() {
   return (
     <figure className="overflow-hidden rounded-[var(--radius-md)] border border-line bg-panel shadow-[var(--shadow-panel)]">
       <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-        <span className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-3">
+        <span className="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ink-3">
           Connectivity model
         </span>
         <Badge tone="accent" dot>
@@ -62,7 +62,7 @@ export function InfrastructureTopology() {
                 detail="tunnel broker"
               />
               <TopologyNode
-                icon={BrainCircuit}
+                icon={Cpu}
                 name="Investigation worker"
                 detail="AI investigation"
               />
@@ -74,8 +74,8 @@ export function InfrastructureTopology() {
               aria-hidden="true"
               className="h-px w-8 border-t border-dashed border-line-strong sm:h-5 sm:w-px sm:border-l sm:border-t-0"
             />
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-base px-2 py-1 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-ink-3">
-              <Lock className="size-2.5 text-accent" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-base px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ink-3">
+              <Lock className="size-3 text-accent" aria-hidden="true" />
               Outbound TLS
             </span>
             <span
@@ -99,7 +99,7 @@ export function InfrastructureTopology() {
                 detail="Ubuntu 24.04 · Edge"
                 status="online"
               />
-              <div className="flex items-center gap-2 rounded-[var(--radius-sm)] border border-dashed border-line px-3 py-2 text-[0.625rem] text-ink-3">
+              <div className="flex items-center gap-2 rounded-[var(--radius-sm)] border border-dashed border-line px-3 py-2 text-[0.6875rem] text-ink-3">
                 <Cable className="size-3.5" aria-hidden="true" />
                 No inbound port for Sentrune
               </div>
@@ -108,7 +108,7 @@ export function InfrastructureTopology() {
         </div>
       </div>
 
-      <figcaption className="border-t border-line bg-base/40 px-4 py-2.5 text-[0.6875rem] text-ink-3">
+      <figcaption className="border-t border-line bg-base/40 px-4 py-2.5 text-[0.75rem] text-ink-3">
         Edge and Manager both dial out to Frontier. Hosts remain customer-owned; the
         console never executes a host command directly.
       </figcaption>

@@ -1,14 +1,13 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import {
   Check,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   LockKeyhole,
+  Pause,
+  Play,
   ShieldCheck,
-  Sparkles,
   Terminal,
   XCircle,
 } from "lucide-react";
@@ -45,19 +44,23 @@ function DetectArtifact() {
               <span className="text-console-ink-3">({item.delta})</span>
             </div>
             <div className="min-w-0">
-              <p
-                className={cn(
-                  "font-mono text-[0.8125rem] font-semibold",
-                  item.tone === "crit"
-                    ? "text-crit"
-                    : item.tone === "warn"
-                      ? "text-warn"
-                      : "text-info",
-                )}
-              >
-                {item.signal}
-              </p>
-              <p className="mt-0.5 text-[0.875rem] leading-[1.5] text-console-ink-2">
+              <div className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "size-1.5 shrink-0 rounded-full",
+                    item.tone === "crit"
+                      ? "bg-crit"
+                      : item.tone === "warn"
+                        ? "bg-warn"
+                        : "bg-info",
+                  )}
+                />
+                <p className="font-mono text-[0.8125rem] font-medium text-console-ink">
+                  {item.signal}
+                </p>
+              </div>
+              <p className="mt-0.5 pl-3.5 text-[0.8125rem] leading-[1.5] text-console-ink-3">
                 {item.detail}
               </p>
             </div>
@@ -97,10 +100,23 @@ function InvestigateArtifact() {
         <ol className="divide-y divide-console-line">
           {investigateProbes.map((item) => (
             <li key={item.id} className="py-2.5 first:pt-0 last:pb-0">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 text-console-ink-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 text-console-ink-3">
                 <span className="min-w-0 break-words">
-                  <span className="mr-2 font-semibold text-info">{item.id}</span>
-                  $ {item.cmd}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "mr-2 inline-block size-1.5 rounded-full align-middle",
+                      item.tone === "crit"
+                        ? "bg-crit"
+                        : item.tone === "warn"
+                          ? "bg-warn"
+                          : "bg-ok",
+                    )}
+                  />
+                  <span className="mr-2 font-medium text-console-ink-2">
+                    {item.id}
+                  </span>
+                  <span className="text-console-ink-2">$ {item.cmd}</span>
                 </span>
                 <span className="shrink-0 text-console-ink-3 numeric">
                   {item.at}
@@ -108,12 +124,10 @@ function InvestigateArtifact() {
               </div>
               <p
                 className={cn(
-                  "mt-1 break-words text-[0.8125rem] leading-[1.5]",
+                  "mt-1 break-words pl-3.5 text-[0.8125rem] leading-[1.5]",
                   item.tone === "crit"
-                    ? "text-crit"
-                    : item.tone === "warn"
-                      ? "text-warn"
-                      : "text-ok",
+                    ? "text-console-ink"
+                    : "text-console-ink-3",
                 )}
               >
                 {item.out}
@@ -126,15 +140,14 @@ function InvestigateArtifact() {
       {/* Falsification & retained hypothesis ledger */}
       <div className="px-4 py-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-2 font-mono text-[0.75rem] font-medium uppercase tracking-[0.07em] text-warn">
-            <Sparkles className="size-3.5" aria-hidden="true" />
+          <span className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.07em] text-console-ink">
             Hypothesis evaluation &amp; falsified causes
           </span>
-          <Badge tone="warn">Inferred 0.91</Badge>
+          <Badge tone="outline">Inferred 0.91</Badge>
         </div>
 
         <ul className="mt-3 divide-y divide-console-line border-t border-console-line text-[0.875rem]">
-          <li className="flex items-start justify-between gap-4 bg-warn-soft/70 px-3 py-2.5">
+          <li className="flex items-start justify-between gap-4 border-l-2 border-warn bg-console-surface/70 px-3.5 py-2.5">
             <div className="min-w-0">
               <p className="font-medium text-console-ink">
                 Socket drain race during reload on :443
@@ -218,7 +231,7 @@ function AuthorizeArtifact() {
         })}
       </ul>
 
-      <div className="bg-accent-soft/60 px-4 py-4 sm:px-6">
+      <div className="bg-console-surface/50 px-4 py-4 sm:px-6">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div className="min-w-0">
             <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.06em] text-accent">
@@ -279,7 +292,7 @@ function VerifyArtifact() {
           ].map((point) => (
             <div
               key={point.t}
-              className="border-t-2 border-ok pt-2 font-mono text-[0.75rem]"
+              className="border-t border-console-line-strong pt-2 font-mono text-[0.75rem]"
             >
               <p className="text-console-ink-3 numeric">{point.t}</p>
               <p className="mt-0.5 font-sans text-[0.8125rem] font-medium text-console-ink">
@@ -307,14 +320,14 @@ function VerifyArtifact() {
               <span className="text-[0.875rem] font-medium text-console-ink">
                 {row.metric}
               </span>
-              <span className="font-mono text-[0.8125rem] text-crit">
-                <span className="mr-1.5 text-console-ink-3 md:hidden">
+              <span className="font-mono text-[0.8125rem] text-console-ink-3">
+                <span className="mr-1.5 md:hidden">
                   Before:
                 </span>
                 {row.before}
               </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[0.8125rem] font-medium text-ok">
-                <Check className="size-3.5 shrink-0" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-[0.8125rem] font-medium text-console-ink">
+                <Check className="size-3.5 shrink-0 text-ok" aria-hidden="true" />
                 {row.after}
               </span>
               <span className="font-mono text-[0.75rem] text-console-ink-3 md:text-right numeric">
@@ -338,15 +351,49 @@ function VerifyArtifact() {
   );
 }
 
+const AUTO_ADVANCE_MS = 6000;
+
+function subscribeReducedMotion(onStoreChange: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  media.addEventListener("change", onStoreChange);
+  return () => media.removeEventListener("change", onStoreChange);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return false;
+}
+
 export function IncidentJourney() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+  const [isPausedByInteraction, setIsPausedByInteraction] = useState(false);
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot,
+  );
   const baseId = useId();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const active = incidentStages[activeIndex];
 
+  const isRunning = autoPlay && !prefersReducedMotion && !isPausedByInteraction;
+
+  useEffect(() => {
+    if (!isRunning) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % incidentStages.length);
+    }, AUTO_ADVANCE_MS);
+    return () => window.clearInterval(timer);
+  }, [isRunning]);
+
   const select = (index: number) => {
     const next = Math.max(0, Math.min(incidentStages.length - 1, index));
     setActiveIndex(next);
+    setAutoPlay(false);
     tabRefs.current[next]?.focus();
   };
 
@@ -377,20 +424,53 @@ export function IncidentJourney() {
     }
   };
 
+  const keyFact = active.facts[0];
+
   return (
-    <div>
-      {/* Architectural hairline stage selector (distinct from the Hero window) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[0.75rem] text-ink-3">
+    <div
+      onMouseEnter={() => setIsPausedByInteraction(true)}
+      onMouseLeave={() => setIsPausedByInteraction(false)}
+      onFocusCapture={() => setIsPausedByInteraction(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setIsPausedByInteraction(false);
+        }
+      }}
+    >
+      {/* Editorial controls & attribution outside the console frame */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 font-mono text-[0.75rem] text-ink-3">
         <span>
           Scenario:{" "}
           <strong className="font-medium text-ink">
             {syntheticIncidentMeta.id}
-          </strong>
-          , {syntheticIncidentMeta.host}, {syntheticIncidentMeta.service}
+          </strong>{" "}
+          · {syntheticIncidentMeta.host} · {syntheticIncidentMeta.service}
         </span>
-        <span>Illustrative example, synthetic data</span>
+
+        <div className="flex items-center gap-3">
+          <span>Illustrative example · synthetic data</span>
+          <button
+            type="button"
+            aria-pressed={autoPlay}
+            onClick={() => setAutoPlay((prev) => !prev)}
+            className="inline-flex min-h-7 items-center gap-1.5 rounded-[6px] border border-line-strong bg-panel px-2.5 py-1 font-mono text-[0.6875rem] font-medium text-ink-2 transition-colors duration-[var(--dur-fast)] hover:border-ink-3 hover:text-ink"
+          >
+            {autoPlay ? (
+              <>
+                <Pause className="size-3 text-accent" aria-hidden="true" />
+                Auto
+              </>
+            ) : (
+              <>
+                <Play className="size-3 text-ink-3" aria-hidden="true" />
+                Paused
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
+      {/* Hairline stage tabs on the page surface */}
       <div
         role="tablist"
         aria-label="Incident investigation stages"
@@ -411,20 +491,35 @@ export function IncidentJourney() {
               aria-selected={selected}
               aria-controls={`${baseId}-panel`}
               tabIndex={selected ? 0 : -1}
-              onClick={() => setActiveIndex(index)}
+              onClick={() => {
+                setActiveIndex(index);
+                setAutoPlay(false);
+              }}
               className={cn(
-                "group flex min-h-14 flex-col items-start justify-start border-t-2 pt-3 pb-2 text-left transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)]",
+                "relative flex min-h-14 flex-col items-start justify-start border-t-2 pt-3 pb-2 text-left transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)]",
                 selected
-                  ? "border-accent text-ink"
-                  : "border-line-strong text-ink-3 hover:border-ink-3 hover:text-ink-2",
+                  ? "border-line-strong text-ink"
+                  : "border-line text-ink-3 hover:border-ink-3 hover:text-ink-2",
               )}
             >
-              <span className="inline-flex items-baseline gap-2">
-                <span className="text-[1rem] font-semibold tracking-[-0.015em]">
-                  {stage.label}
+              {selected ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -top-0.5 h-0.5 overflow-hidden"
+                >
+                  <span
+                    key={`${stage.id}-${isRunning ? "run" : "stop"}`}
+                    className={cn(
+                      "block h-full w-full bg-accent",
+                      isRunning ? "animate-progress" : "",
+                    )}
+                  />
                 </span>
+              ) : null}
+              <span className="text-[1rem] font-semibold tracking-[-0.015em]">
+                {stage.label}
               </span>
-              <span className="mt-1 text-[0.8125rem] text-ink-3">
+              <span className="mt-0.5 text-[0.8125rem] text-ink-3">
                 {stage.shortStatus}
               </span>
             </button>
@@ -432,80 +527,60 @@ export function IncidentJourney() {
         })}
       </div>
 
-      {/* Open split-column deep dive: Editorial stage context + Single focused artifact */}
+      {/* Stage panel: editorial context outside, pure product UI inside */}
       <div
         role="tabpanel"
         id={`${baseId}-panel`}
         aria-labelledby={`${baseId}-tab-${active.id}`}
-        className="mt-6 sm:mt-8 lg:mt-10"
+        className="mt-6 sm:mt-8"
       >
         <p className="sr-only" aria-live="polite" aria-atomic="true">
-          {`Stage ${active.index} of 04: ${active.label}. ${active.headline}`}
+          {`Stage ${active.index} of 4: ${active.label}. ${active.headline}`}
         </p>
 
         <div
           key={active.id}
-          className="grid gap-6 animate-fade sm:gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-12"
+          className="grid gap-6 animate-fade sm:gap-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:items-start lg:gap-10"
         >
-          {/* Left column: Open editorial stage narrative */}
+          {/* Editorial narrative on the section background */}
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
               <Badge tone={active.provenanceTone} dot>
                 {active.provenanceLabel}
               </Badge>
               <span className="font-mono text-[0.75rem] text-ink-3 numeric">
-                Stage {active.index} of 04
+                Stage {active.index} of 4
               </span>
             </div>
-
-            <h3 className="type-subsection mt-3.5 text-ink">
+            <h3 className="type-subsection mt-3 text-ink">
               {active.headline}
             </h3>
-            <p className="copy-lg mt-3 text-ink-2">{active.summary}</p>
+            <p className="copy mt-2.5 text-ink-2">
+              {active.summary}
+            </p>
 
-            <dl className="mt-6 divide-y divide-line border-y border-line text-[0.875rem]">
-              {active.facts.map(([label, value]) => (
-                <div
-                  key={label}
-                  className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5"
-                >
-                  <dt className="text-ink-3">{label}</dt>
-                  <dd className="font-mono text-[0.8125rem] text-ink">
-                    {value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-6 flex items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
-                disabled={activeIndex === 0}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-[8px] border border-line-strong bg-panel px-3.5 font-mono text-[0.75rem] font-medium uppercase tracking-[0.06em] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:bg-panel-2 hover:text-ink disabled:pointer-events-none disabled:opacity-40"
-              >
-                <ChevronLeft className="size-4" aria-hidden="true" />
-                Previous
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveIndex((prev) =>
-                    Math.min(incidentStages.length - 1, prev + 1),
-                  )
-                }
-                disabled={activeIndex === incidentStages.length - 1}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-[8px] border border-line-strong bg-panel px-3.5 font-mono text-[0.75rem] font-medium uppercase tracking-[0.06em] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:bg-panel-2 hover:text-ink disabled:pointer-events-none disabled:opacity-40"
-              >
-                Next stage
-                <ChevronRight className="size-4" aria-hidden="true" />
-              </button>
-            </div>
+            {keyFact ? (
+              <div className="mt-5 border-t border-line pt-3">
+                <p className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ink-3">
+                  {keyFact[0]}
+                </p>
+                <p className="mt-1 font-mono text-[0.8125rem] text-ink">
+                  {keyFact[1]}
+                </p>
+              </div>
+            ) : null}
           </div>
 
-          {/* Right column: Single stage-specific technical record */}
-          <div className="min-w-0 overflow-hidden rounded-[var(--radius-md)] border border-console-line-strong bg-console-bg shadow-[var(--shadow-panel)]">
+          {/* Distinct product UI console window */}
+          <div
+            data-nosnippet="true"
+            aria-describedby={`${baseId}-demo-note`}
+            className="min-w-0 select-none overflow-hidden rounded-[var(--radius-lg)] border border-console-line-strong bg-console-bg shadow-[var(--shadow-panel)]"
+          >
+            <p id={`${baseId}-demo-note`} className="sr-only">
+              Illustrative product demonstration using synthetic incident data.
+              Not real customer data or live telemetry.
+            </p>
             {active.id === "detect" ? <DetectArtifact /> : null}
             {active.id === "investigate" ? <InvestigateArtifact /> : null}
             {active.id === "authorize" ? <AuthorizeArtifact /> : null}

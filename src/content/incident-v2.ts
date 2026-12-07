@@ -77,7 +77,7 @@ export const incidentStages: ReadonlyArray<{
 }> = [
   {
     id: "detect",
-    index: "01",
+    index: "1",
     label: "Detect",
     shortStatus: "Correlated failure",
     headline: "Correlate noisy symptoms into one scoped Linux incident",
@@ -93,7 +93,7 @@ export const incidentStages: ReadonlyArray<{
   },
   {
     id: "investigate",
-    index: "02",
+    index: "2",
     label: "Investigate",
     shortStatus: "Bounded probes",
     headline: "Gather bounded read-only probes and rule out false leads",
@@ -109,7 +109,7 @@ export const incidentStages: ReadonlyArray<{
   },
   {
     id: "authorize",
-    index: "03",
+    index: "3",
     label: "Authorize",
     shortStatus: "Signed human gate",
     headline: "Pause at a signed human approval boundary before any change",
@@ -125,7 +125,7 @@ export const incidentStages: ReadonlyArray<{
   },
   {
     id: "verify",
-    index: "04",
+    index: "4",
     label: "Verify",
     shortStatus: "Multi-pass check",
     headline: "Confirm sustained service health with fresh post-action probes",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, Lock, ScanSearch, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { AuthorizationEnvelope } from "@/components/product/AuthorizationEnvelope";
@@ -14,9 +14,9 @@ import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({
-  title: "How the incident loop works",
+  title: "How an incident investigation works",
   description:
-    "Walk through the Sentrune loop: detection, AI incident investigation, root cause analysis, governed remediation, human approval and independent recovery verification.",
+    "Follow a sample Linux service failure from detection to recovery: bounded Edge probes, AI root cause analysis, human approval validation and post-action verification criteria.",
   path: "/how-it-works/",
   ogTitle: "How Sentrune works — from failing check to verified recovery",
 });
@@ -42,55 +42,85 @@ const legend = [
     label: "Verified",
     description: "Fresh evidence that the service recovered.",
   },
-];
+] as const;
 
-const probes = [
+const probeSpecs = [
   {
     name: "systemd_status",
-    description: "Unit state, restart count and the last reload or exit.",
+    collects: "Unit active state, sub-state, restart count and recent reload/exit status.",
+    guardrail: "Single unit query · read-only",
   },
   {
     name: "journald_logs",
-    description: "A bounded journal excerpt around the failure window.",
+    collects: "Time-bounded journald excerpt around the detected failure window.",
+    guardrail: "Line & byte capped · redacted",
   },
   {
     name: "port_status",
-    description: "Listen state and connection result for a service port.",
+    collects: "Socket listen state and local TCP connect check for the configured port.",
+    guardrail: "Configured target port only",
   },
   {
     name: "process_health",
-    description: "Expected process presence and its relationship to the listener.",
+    collects: "Expected process presence and its mapping to the listening socket.",
+    guardrail: "Metadata only · no memory dump",
   },
   {
     name: "http_health",
-    description: "Status, latency and response shape for an exposed endpoint.",
+    collects: "HTTP status code, response latency and shape for a declared health endpoint.",
+    guardrail: "Local/configured endpoint · capped body",
   },
   {
     name: "app_log",
-    description: "A size-capped application log snippet, redacted where configured.",
+    collects: "Trailing lines from a declared application log file around the failure time.",
+    guardrail: "Allowlisted path · redacted · untrusted data",
   },
-];
+] as const;
 
-const verification = [
-  { label: "Service state", value: "systemctl is-active → active" },
-  { label: "Port binding", value: "port 8443 → listening" },
-  { label: "Error rate", value: "5xx → 0.3% across 5 min" },
-];
+const verificationCriteria = [
+  {
+    check: "Service state",
+    criterion: "systemctl is-active → active",
+    failureBehavior: "If inactive or flapping, incident stays open.",
+  },
+  {
+    check: "Port binding",
+    criterion: "port 8443 → LISTEN (expected PID)",
+    failureBehavior: "If unbound or refused, verification fails.",
+  },
+  {
+    check: "HTTP error rate",
+    criterion: "5xx < 1% across 5-minute window",
+    failureBehavior: "Single 200 response never closes the incident.",
+  },
+] as const;
 
-const recordRows = [
-  ["Risk", "low · reversible"],
-  ["Evidence", "systemd · port · journald"],
-  ["Required verification", "port 8443 · HTTP 5xx < 1%"],
-  ["Authorization", "signed · expiring"],
-];
+const validationMechanics = [
+  {
+    label: "Action allowlist",
+    value: "Typed actions only; free-form shell is disabled",
+  },
+  {
+    label: "Separation of duties",
+    value: "proposer ≠ approver; self-approval is rejected",
+  },
+  {
+    label: "Grant lifetime",
+    value: "Short-lived expiry; expired grants are refused, not refreshed",
+  },
+  {
+    label: "Execution validation",
+    value: "Edge revalidates signature, target unit, nonce and expiry locally",
+  },
+] as const;
 
 export default function HowItWorksPage() {
   return (
     <>
       <PageHero
         eyebrow="How it works"
-        title="Detection is the beginning. Verification closes the loop."
-        description="This is the full incident record: what the Edge observed, what the investigation inferred, what a human authorized, what executed, and what fresh evidence proved afterward."
+        title="What happens when a monitored service fails?"
+        description="Follow a sample application incident from detection to recovery. See the diagnostic evidence Sentrune collects, how AI investigates the likely cause, when a human must approve an action and how recovery is verified."
         actions={
           <>
             <Button href={siteConfig.links.earlyAccess}>
@@ -111,7 +141,7 @@ export default function HowItWorksPage() {
                   <Badge tone={item.tone} className="mt-0.5 shrink-0">
                     {item.label}
                   </Badge>
-                  <p className="text-[0.6875rem] leading-[1.5] text-ink-3">
+                  <p className="text-[0.75rem] leading-[1.5] text-ink-3">
                     {item.description}
                   </p>
                 </li>
@@ -121,17 +151,17 @@ export default function HowItWorksPage() {
         }
         meta={
           <nav aria-label="On this page">
-            <ul className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-3">
               {[
-                ["#stages", "Incident stages"],
-                ["#evidence", "Evidence probes"],
-                ["#approval", "Authorization"],
-                ["#verification", "Verification"],
+                ["#stages", "Incident walkthrough"],
+                ["#evidence", "Probe mechanics"],
+                ["#approval", "Approval validation"],
+                ["#verification", "Pass/fail criteria"],
               ].map(([href, label]) => (
                 <li key={href}>
                   <a
                     href={href}
-                    className="inline-flex min-h-6 items-center transition-colors hover:text-ink-2"
+                    className="inline-flex min-h-6 items-center transition-colors hover:text-ink"
                   >
                     {label}
                   </a>
@@ -145,9 +175,9 @@ export default function HowItWorksPage() {
       <Section id="stages" className="border-b border-line">
         <Container>
           <SectionHeading
-            eyebrow="The incident record"
+            eyebrow="Incident walkthrough · synthetic checkout-api failure"
             title="Seven stages. One accountable thread."
-            description="Each stage adds a different kind of evidence. The boundary between them is the point: an observation is not a hypothesis, and a proposal is not an authorization."
+            description="Each stage appends a distinct class of record. Observations are never mixed with model inferences, and a proposal never substitutes for human authorization."
           />
 
           <div className="mt-10 border-t border-line">
@@ -160,8 +190,8 @@ export default function HowItWorksPage() {
                   className="grid gap-6 border-b border-line py-9 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12"
                 >
                   <div>
-                    <span className="font-mono text-[0.625rem] tabular-nums text-accent">
-                      {step.index}
+                    <span className="font-mono text-[0.75rem] tabular-nums text-accent">
+                      Stage {step.index}
                     </span>
                     <h2 className="type-subsection mt-1.5">{step.label}</h2>
                     <Badge tone={kind.badge} className="mt-3">
@@ -177,13 +207,11 @@ export default function HowItWorksPage() {
 
                     <dl className="mt-5 grid gap-px overflow-hidden rounded-[var(--radius-sm)] border border-line bg-line sm:grid-cols-2">
                       {step.records.map((record) => (
-                        <div key={record.label} className="bg-base p-3">
-                          <dt className="mono-label">
-                            {record.label}
-                          </dt>
+                        <div key={record.label} className="bg-base p-3.5">
+                          <dt className="mono-label">{record.label}</dt>
                           <dd
                             className={cn(
-                              "mt-1.5 font-mono text-[0.6875rem]",
+                              "mt-1.5 font-mono text-[0.75rem]",
                               record.tone === "ok"
                                 ? "text-ok"
                                 : record.tone === "warn"
@@ -201,7 +229,7 @@ export default function HowItWorksPage() {
                       ))}
                     </dl>
 
-                    <p className="mt-4 max-w-2xl border-l border-line-accent pl-3.5 text-[0.75rem] leading-[1.6] text-ink-3">
+                    <p className="mt-4 max-w-2xl border-l-2 border-line-accent pl-3.5 text-[0.8125rem] leading-[1.6] text-ink-3">
                       {step.note}
                     </p>
                   </div>
@@ -215,29 +243,34 @@ export default function HowItWorksPage() {
       <Section id="evidence" className="border-b border-line">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-            <div>
+            <div className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:self-start">
               <SectionHeading
-                eyebrow="Evidence collection"
-                title="The investigation only knows what the Edge observed."
-                description="Probes are fixed and read-only. The agent returns bounded output with timestamps, and every claim in the investigation points back to one of these records."
+                eyebrow="Probe mechanics"
+                title="Fixed probes with explicit caps."
+                description="Edge does not run arbitrary shell commands during investigation. It executes a fixed set of read-only probes, tags every output with a timestamp, and redacts configured patterns before AI analysis."
               />
-              <p className="mt-6 max-w-md text-[0.75rem] leading-[1.6] text-ink-3">
-                Evidence is size-capped and redacted where configured. Tool output is
-                treated as untrusted data rather than instructions.
+              <p className="mt-6 max-w-md border-l-2 border-line pl-4 text-[0.8125rem] leading-[1.6] text-ink-3">
+                Probe output is fenced as untrusted host data so log contents
+                cannot alter agent instructions or grant permissions.
               </p>
             </div>
 
             <ul className="grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line sm:grid-cols-2">
-              {probes.map((probe) => (
-                <li key={probe.name} className="bg-base p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[0.6875rem] text-accent">
-                      {probe.name}
-                    </span>
-                    <Badge tone="outline">Read-only</Badge>
+              {probeSpecs.map((probe) => (
+                <li key={probe.name} className="flex flex-col justify-between bg-base p-5">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[0.75rem] font-medium text-accent">
+                        {probe.name}
+                      </span>
+                      <Badge tone="outline">Read-only</Badge>
+                    </div>
+                    <p className="mt-2.5 text-[0.875rem] leading-[1.55] text-ink-2">
+                      {probe.collects}
+                    </p>
                   </div>
-                  <p className="mt-2 text-[0.75rem] leading-[1.55] text-ink-3">
-                    {probe.description}
+                  <p className="mt-4 border-t border-line pt-2.5 font-mono text-[0.75rem] text-ink-3">
+                    {probe.guardrail}
                   </p>
                 </li>
               ))}
@@ -248,57 +281,38 @@ export default function HowItWorksPage() {
 
       <Section id="approval" className="border-b border-line">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-16">
             <div>
               <SectionHeading
-                eyebrow="Authorization"
-                title="The model can propose. Only a human can authorize."
-                description="A proposal is a typed record, not a shell command. Approval binds that record to a target and a time window, and the person who proposed it cannot sign it."
+                eyebrow="Decision mechanics"
+                title="How proposals are scoped, signed and revalidated."
+                description="Approval binds a specific typed action to one host, one unit and a short execution window. Higher-risk actions can require a second reviewer."
               />
 
-              <dl className="mt-8 divide-line">
-                {recordRows.map(([label, value]) => (
+              <dl className="mt-8 divide-y divide-line border-y border-line">
+                {validationMechanics.map((row) => (
                   <div
-                    key={label}
-                    className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[12rem_minmax(0,1fr)]"
+                    key={row.label}
+                    className="grid gap-1 py-3.5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-baseline sm:gap-4"
                   >
-                    <dt className="mono-label">{label}</dt>
-                    <dd className="font-mono text-[0.6875rem] text-ink-2">{value}</dd>
+                    <dt className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-3">
+                      {row.label}
+                    </dt>
+                    <dd className="text-[0.875rem] leading-[1.55] text-ink-2">
+                      {row.value}
+                    </dd>
                   </div>
                 ))}
               </dl>
-
-              <ul className="mt-6 space-y-2.5">
-                {[
-                  "Authorization is revalidated immediately before execution.",
-                  "Expired approvals are refused, not refreshed silently.",
-                  "Destructive actions can require a second signature.",
-                  "The console never runs a host command directly.",
-                ].map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2 text-[0.8125rem] leading-[1.55] text-ink-2"
-                  >
-                    <ShieldCheck
-                      className="mt-0.5 size-3.5 shrink-0 text-accent"
-                      aria-hidden="true"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
             </div>
 
             <div className="space-y-3">
               <AuthorizationEnvelope />
-              <div className="flex items-start gap-2.5 rounded-[var(--radius-sm)] border border-line bg-panel/60 p-4 text-[0.75rem] leading-[1.6] text-ink-3">
-                <Lock className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden="true" />
-                <p>
-                  Execution happens on the Edge, inside a restricted runner. The
-                  authorization envelope is illustrative; field names are simplified
-                  for this page.
-                </p>
-              </div>
+              <p className="rounded-[var(--radius-sm)] border border-line bg-panel/60 p-4 text-[0.75rem] leading-[1.6] text-ink-3">
+                Execution happens on the Edge inside a restricted runner; the
+                web console never executes host commands directly. The envelope
+                above is illustrative with simplified field names.
+              </p>
             </div>
           </div>
         </Container>
@@ -307,42 +321,44 @@ export default function HowItWorksPage() {
       <Section id="verification" className="border-b border-line">
         <Container>
           <SectionHeading
-            eyebrow="Verification"
-            title="A successful command is not a recovery."
-            description="Verification runs separately from execution and uses fresh probes. The incident only closes when the service state, port binding and error rate are all back inside the expected window."
+            eyebrow="Pass / fail criteria"
+            title="Exit code 0 does not close an incident."
+            description="Verification runs as an independent phase after execution using fresh probes across an observation window. Every declared check must pass before the incident can close."
           />
 
-          <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line md:grid-cols-3">
-            {verification.map((check) => (
-              <div key={check.label} className="flex items-start gap-3 bg-base p-5">
-                <ScanSearch className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden="true" />
+          <div className="mt-10 grid divide-y divide-line overflow-hidden rounded-[var(--radius-md)] border border-line bg-base md:grid-cols-3 md:divide-x md:divide-y-0">
+            {verificationCriteria.map((item) => (
+              <div key={item.check} className="flex flex-col justify-between p-6">
                 <div>
-                  <h3 className="text-[0.8125rem] font-semibold tracking-[-0.01em]">
-                    {check.label}
+                  <h3 className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">
+                    {item.check}
                   </h3>
-                  <p className="mt-1 font-mono text-[0.6875rem] text-ink-2">
-                    {check.value}
+                  <p className="mt-2 font-mono text-[0.8125rem] text-ok">
+                    {item.criterion}
                   </p>
                 </div>
+                <p className="mt-4 border-t border-line pt-3 text-[0.8125rem] leading-[1.5] text-ink-3">
+                  {item.failureBehavior}
+                </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-6 max-w-3xl border-l border-warn/50 pl-4">
-            <p className="text-[0.8125rem] leading-[1.65] text-ink-2">
-              If verification fails, the incident stays open for human review.
-              Sentrune does not claim automatic rollback.
+          <div className="mt-6 max-w-3xl border-l-2 border-warn/60 pl-4">
+            <p className="text-[0.875rem] leading-[1.6] text-ink-2">
+              If any verification pass fails, the incident remains open for
+              human review. Sentrune does not claim automatic rollback.
             </p>
           </div>
         </Container>
       </Section>
 
       <FinalCTA
-        eyebrow="See it end to end"
-        title="Walk the loop yourself on a synthetic incident."
-        description="The homepage walkthrough steps through the same seven records with a synthetic checkout-api failure. No live customer data is used anywhere on this site."
+        eyebrow="Next"
+        title="Compare with the interactive homepage demo."
+        description="Explore the interactive nginx.service incident example on our homepage, or use this page to inspect each stage of Sentrune's investigation and approval process. All examples use synthetic data."
         secondaryHref="/features/"
-        secondaryLabel="Explore capabilities"
+        secondaryLabel="Evaluate capabilities"
       />
     </>
   );

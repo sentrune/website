@@ -31,7 +31,7 @@ export function ArchitectureSection() {
         <div className="grid gap-6 border-b border-line pb-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-12 lg:pb-8">
           <div className="min-w-0">
             <h2 className="type-section max-w-[18ch]">
-              Your infrastructure stays yours.
+              Customer-owned hosts, outbound-only control.
             </h2>
             <p className="lead mt-5 max-w-2xl">
               Your applications and services stay on your Linux servers.
