@@ -115,12 +115,12 @@ export default function FeaturesPage() {
                     </p>
                   </div>
 
-                  <div className="mt-6 divide-y divide-line border-t border-line">
+                  <div className="mt-8 divide-y divide-line border-t border-line">
                     {groupFeatures.map((feature) => (
                       <article
                         key={feature.id}
                         id={feature.id}
-                        className="py-8"
+                        className="py-9 sm:py-10"
                       >
                         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-baseline lg:gap-8">
                           <div className="min-w-0">
@@ -142,8 +142,8 @@ export default function FeaturesPage() {
                           </p>
                         </div>
 
-                        <dl className="mt-5 grid divide-y divide-line overflow-hidden rounded-[var(--radius-sm)] border border-line bg-base sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                          <div className="p-4">
+                        <dl className="mt-6 grid gap-6 border-t border-line-subtle pt-5 sm:grid-cols-3 sm:gap-8">
+                          <div className="min-w-0">
                             <dt className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-3">
                               What it supports
                             </dt>
@@ -151,7 +151,7 @@ export default function FeaturesPage() {
                               {feature.supports}
                             </dd>
                           </div>
-                          <div className="p-4">
+                          <div className="min-w-0">
                             <dt className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-3">
                               Requirements
                             </dt>
@@ -159,7 +159,7 @@ export default function FeaturesPage() {
                               {feature.requires}
                             </dd>
                           </div>
-                          <div className="p-4">
+                          <div className="min-w-0">
                             <dt className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-3">
                               Current limits
                             </dt>

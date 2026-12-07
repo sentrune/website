@@ -30,10 +30,6 @@ function formatDate(date: string): string {
   return dateFormatter.format(new Date(`${date}T00:00:00Z`));
 }
 
-function getYear(date: string): string {
-  return date.slice(0, 4);
-}
-
 const entries = [...changelogEntries].sort((a, b) =>
   b.date.localeCompare(a.date),
 );
@@ -70,9 +66,6 @@ export default function ChangelogPage() {
                   >
                     {formatDate(entry.date)}
                   </time>
-                  <p className="mt-1 font-mono text-[0.75rem] text-ink-3">
-                    {getYear(entry.date)}
-                  </p>
                 </div>
 
                 <article className="min-w-0 max-w-2xl">

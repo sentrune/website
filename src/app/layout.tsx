@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollReset } from "@/components/layout/ScrollReset";
 import { siteConfig } from "@/config/site";
 import { THEME_INIT_SCRIPT, THEME_META_COLORS } from "@/lib/theme";
 import "./globals.css";
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
@@ -92,6 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="flex min-h-dvh flex-col overflow-x-clip bg-base font-sans text-ink antialiased">
+        <ScrollReset />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

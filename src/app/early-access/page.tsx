@@ -20,22 +20,22 @@ export const metadata: Metadata = pageMetadata({
 
 const pilotSteps = [
   {
-    index: "01",
+    index: "1",
     title: "Scope the evaluation",
     body: "Start with the services and failure modes you actually care about. The pilot workspace is sized around that question, not a generic tier.",
   },
   {
-    index: "02",
+    index: "2",
     title: "Install one Edge",
     body: "Deploy the Go agent on a Linux host. It dials outbound through Frontier and needs no inbound port or console-side host access.",
   },
   {
-    index: "03",
+    index: "3",
     title: "Validate the loop safely",
     body: "Reproduce a synthetic failure in a non-production environment and walk the evidence, investigation, proposal and approval records. Production write actions are not the first step.",
   },
   {
-    index: "04",
+    index: "4",
     title: "Review the loop together",
     body: "Inspect the evidence trail, the rejected hypotheses and the verification result with the team. Decide whether a production pilot makes sense.",
   },
@@ -127,8 +127,8 @@ export default function EarlyAccessPage() {
           <ol className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line md:grid-cols-2">
             {pilotSteps.map((step) => (
               <li key={step.index} className="bg-base p-6">
-                <span className="font-mono text-[0.625rem] text-accent">
-                  {step.index}
+                <span className="font-mono text-[0.75rem] text-accent">
+                  Step {step.index}
                 </span>
                 <h2 className="type-card mt-4">{step.title}</h2>
                 <p className="copy mt-2">{step.body}</p>

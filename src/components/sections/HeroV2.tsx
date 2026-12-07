@@ -209,11 +209,11 @@ export function HeroV2() {
             <span>Autonomous AI Infrastructure Engineer</span>
           </p>
 
-          <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(2.25rem,4.6vw,4.125rem)] font-[560] leading-[1.04] tracking-[-0.03em] text-ink text-balance sm:mt-5 sm:max-w-[22ch]">
-            <span className="sm:whitespace-nowrap">
+          <h1 className="mt-4 max-w-[18ch] font-display text-[clamp(2.25rem,4.6vw,4.125rem)] font-[560] leading-[1.04] tracking-[-0.03em] text-ink text-balance sm:mt-5 sm:max-w-[26ch] lg:max-w-none">
+            <span className="lg:whitespace-nowrap">
               Investigate application failures.
             </span>{" "}
-            <span className="sm:whitespace-nowrap">
+            <span className="lg:whitespace-nowrap">
               Approve production fixes.
             </span>
           </h1>

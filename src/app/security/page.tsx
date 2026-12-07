@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PageHero } from "@/components/sections/PageHero";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
@@ -34,41 +33,56 @@ const postureItems = [
 export default function SecurityPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Security"
-        title="Security controls for AI-driven infrastructure operations."
-        description="Sentrune separates AI investigation from production execution. Workspace permissions, scoped approvals and local Edge enforcement determine what the platform can access and which actions it can perform on your Linux servers."
-        actions={
-          <>
-            <Button href={siteConfig.links.earlyAccess}>
-              Request early access
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Button>
-            <Button href="/how-it-works/#approval" variant="secondary">
-              Inspect approval mechanics
-            </Button>
-          </>
-        }
-        aside={
-          <div className="rounded-[var(--radius-md)] border border-line bg-panel/70 p-5">
-            <p className="mono-label">Control posture</p>
-            <ul className="mt-4 divide-y divide-line">
-              {postureItems.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-baseline gap-2.5 py-2.5 text-[0.8125rem] leading-[1.5] text-ink-2 first:pt-0 last:pb-0"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 shrink-0 translate-y-[-1px] bg-accent"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+      <header className="border-b border-line bg-base">
+        <Container className="py-14 sm:py-18 lg:py-20">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-16">
+            <div className="min-w-0 animate-rise">
+              <p className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-3">
+                Sentrune / Trust &amp; Security
+              </p>
+              <h1 className="type-page mt-4 max-w-3xl">
+                Security controls for AI-driven infrastructure operations.
+              </h1>
+              <p className="lead mt-5 max-w-2xl">
+                Sentrune separates AI investigation from production execution.
+                Workspace permissions, scoped approvals and local Edge
+                enforcement determine what the platform can access and which
+                actions it can perform on your Linux servers.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button href={siteConfig.links.earlyAccess}>
+                  Request early access
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Button>
+                <Button href="/how-it-works/#approval" variant="secondary">
+                  Inspect approval mechanics
+                </Button>
+              </div>
+            </div>
+
+            <aside
+              aria-label="Control posture"
+              className="min-w-0 border-t border-line pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
+            >
+              <p className="mono-label">Control posture</p>
+              <ul className="mt-4 divide-y divide-line">
+                {postureItems.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-baseline gap-2.5 py-2.5 text-[0.875rem] leading-[1.5] text-ink-2 first:pt-0 last:pb-0"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 shrink-0 translate-y-[-1px] bg-accent"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </div>
-        }
-      />
+        </Container>
+      </header>
 
       <Section className="border-b border-line">
         <Container>
