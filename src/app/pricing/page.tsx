@@ -1,28 +1,27 @@
 import type { Metadata } from "next";
-import { ArrowRight, ChevronDown, Info } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
+import { publicAvailability } from "@/config/capabilities";
 import {
-  billingHierarchy,
   commercialNotes,
+  futurePricingModel,
   pilotIncludes,
-  pricingFacts,
   pricingFaq,
-  pricingTerms,
 } from "@/config/commercial";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Pricing and pilot terms",
+  title: "Pricing and pilot availability",
   description:
-    "Pilot terms and the planned pricing model for the autonomous AI infrastructure engineer. Commercial terms remain under design; no prices are invented.",
+    "Sentrune is currently available through guided pilot evaluations. Review what a one-host pilot includes and how the planned Company Account pricing model is structured.",
   path: "/pricing/",
-  ogTitle: "Sentrune pricing — pilot terms and the planned model",
+  ogTitle: "Pricing for Sentrune — guided pilot terms and planned model",
 });
 
 const faqSchema = {
@@ -35,44 +34,47 @@ const faqSchema = {
   })),
 };
 
+const statusRows = [
+  ["Availability", publicAvailability.pilotAccess],
+  ["Initial scope", publicAvailability.pilotScope],
+  ["Public signup", publicAvailability.publicSignup],
+  ["Commercial billing", publicAvailability.billing],
+] as const;
+
 export default function PricingPage() {
   return (
     <>
       <PageHero
         eyebrow="Pricing"
-        title="Pilot terms today. Public pricing when it's ready."
-        description="Commercial terms are still under design. This page explains what a scoped pilot includes and the planned Company Account → Workspaces structure — without inventing prices or entitlements."
+        title="Pricing for Sentrune"
+        description="Sentrune is currently available through guided pilot evaluations. Public plans and subscription prices haven't been announced. Explore what's included in a pilot and how usage-based pricing is expected to work."
         actions={
           <>
             <Button href={siteConfig.links.earlyAccess}>
-              Discuss a pilot
+              Request a pilot evaluation
               <ArrowRight className="size-4" aria-hidden="true" />
             </Button>
             <Button href="/product/" variant="secondary">
-              Explore the product
+              Explore product architecture
             </Button>
           </>
         }
         aside={
           <div className="rounded-[var(--radius-md)] border border-line bg-panel/70 p-5">
-            <div className="flex items-center gap-2">
-              <Info className="size-4 text-accent" aria-hidden="true" />
-              <p className="mono-label">Commercial principles</p>
-            </div>
-            <ul className="mt-4 space-y-3">
-              {pricingFacts.map((fact) => (
-                <li
-                  key={fact}
-                  className="flex items-start gap-2.5 text-[0.8125rem] leading-[1.5] text-ink-2"
+            <p className="mono-label">Current status</p>
+            <dl className="mt-4 divide-y divide-line">
+              {statusRows.map(([label, value]) => (
+                <div
+                  key={label}
+                  className="flex items-baseline justify-between gap-4 py-2.5 first:pt-0 last:pb-0"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent"
-                  />
-                  {fact}
-                </li>
+                  <dt className="text-[0.8125rem] text-ink-3">{label}</dt>
+                  <dd className="font-mono text-[0.75rem] font-medium text-ink">
+                    {value}
+                  </dd>
+                </div>
               ))}
-            </ul>
+            </dl>
             <p className="mt-4 border-t border-line pt-3 text-[0.75rem] leading-[1.55] text-ink-3">
               {commercialNotes.planned}
             </p>
@@ -83,21 +85,21 @@ export default function PricingPage() {
       <Section className="border-b border-line">
         <Container>
           <SectionHeading
-            eyebrow="Current pilot"
-            title="What a scoped pilot includes."
-            description="The pilot is intentionally constrained. It exists to validate the loop in a controlled evaluation, not to serve as a self-serve product tier."
+            eyebrow="Pilot details"
+            title="What a guided pilot includes."
+            description="Pricing is being finalized. Invitation-only pilot evaluations validate Sentrune on one non-production Linux host before broader rollout."
           />
 
-          <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line md:grid-cols-3">
+          <div className="mt-10 grid divide-y divide-line overflow-hidden rounded-[var(--radius-md)] border border-line bg-base md:grid-cols-3 md:divide-x md:divide-y-0">
             {pilotIncludes.map((item) => (
-              <div key={item.title} className="bg-base p-6">
-                <h2 className="type-card">{item.title}</h2>
-                <p className="copy mt-2">{item.body}</p>
+              <div key={item.title} className="p-6">
+                <h2 className="type-card text-ink">{item.title}</h2>
+                <p className="copy mt-2.5">{item.body}</p>
               </div>
             ))}
           </div>
 
-          <p className="mt-5 max-w-3xl text-[0.75rem] leading-[1.6] text-ink-3">
+          <p className="mt-5 max-w-3xl text-[0.8125rem] leading-[1.6] text-ink-3">
             {commercialNotes.pilotUsage}
           </p>
         </Container>
@@ -105,55 +107,34 @@ export default function PricingPage() {
 
       <Section className="border-b border-line">
         <Container>
-          <SectionHeading
-            eyebrow="Planned commercial model"
-            title="The shape of the model, before the numbers."
-            description="These are the commercial dimensions Sentrune is being designed around. They are directional, not a rate card."
-          />
-
-          <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line md:grid-cols-2">
-            {pricingTerms.map((term) => (
-              <div key={term.label} className="bg-base p-6">
-                <span className="grid size-8 place-items-center rounded-[6px] border border-line bg-panel text-accent">
-                  <term.icon className="size-4" aria-hidden="true" />
-                </span>
-                <h2 className="type-card mt-4">{term.label}</h2>
-                <p className="copy mt-2">{term.description}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section className="border-b border-line">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-            <div>
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+            <div className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:self-start">
               <SectionHeading
-                eyebrow="Planned billing hierarchy"
-                title="One Company Account, many workspaces."
-                description="The chosen future model attaches subscription and billing to a Company Account, with workspaces underneath for operational scope and usage."
+                eyebrow="Future pricing model"
+                title="Company Account billing with workspace-level usage."
+                description="When commercial plans launch, billing attaches to a Company Account while hosts, monitors and AI usage stay partitioned by workspace."
               />
-              <p className="mt-6 max-w-md text-[0.75rem] leading-[1.6] text-ink-3">
-                Billing is not implemented today. No subscription, invoice or
-                overage charge exists.
+              <p className="mt-6 max-w-md border-l-2 border-line pl-4 text-[0.8125rem] leading-[1.6] text-ink-3">
+                Billing, invoices and customer-facing BYO-AI workflows are not
+                available today. The structure on the right is directional, not
+                a rate card.
               </p>
             </div>
 
-            <ol className="grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line sm:grid-cols-2">
-              {billingHierarchy.map((level, index) => (
-                <li key={level.name} className="bg-base p-6">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[0.625rem] tabular-nums text-accent">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="mono-label">{level.role}</span>
-                  </div>
-                  <h2 className="type-card mt-4">{level.name}</h2>
-                  <p className="copy mt-2">{level.description}</p>
-                </li>
+            <div className="divide-y divide-line border-t border-line lg:border-t-0">
+              {futurePricingModel.map((item) => (
+                <article
+                  key={item.title}
+                  className="min-w-0 py-7 first:pt-6 lg:py-8 lg:first:pt-0"
+                >
+                  <h3 className="type-subsection text-ink">{item.title}</h3>
+                  <p className="copy mt-2.5 max-w-xl">{item.summary}</p>
+                  <p className="mt-3 font-mono text-[0.75rem] text-ink-3">
+                    {item.status}
+                  </p>
+                </article>
               ))}
-            </ol>
+            </div>
           </div>
         </Container>
       </Section>
@@ -163,7 +144,7 @@ export default function PricingPage() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
             <SectionHeading
               eyebrow="Questions"
-              title="Straight answers for a pilot-first product."
+              title="Common questions on pricing and pilot access."
               description="Commercial terms are still taking shape. These answers reflect what is true today."
             />
 
@@ -177,7 +158,7 @@ export default function PricingPage() {
                       aria-hidden="true"
                     />
                   </summary>
-                  <p className="max-w-2xl pb-5 pr-8 text-[0.8125rem] leading-[1.65] text-ink-2">
+                  <p className="max-w-2xl pb-5 pr-8 text-[0.875rem] leading-[1.6] text-ink-2">
                     {item.answer}
                   </p>
                 </details>
@@ -188,11 +169,11 @@ export default function PricingPage() {
       </Section>
 
       <FinalCTA
-        eyebrow="Pilot"
-        title="Talk terms in a pilot, not in a pricing table."
+        eyebrow="Pilot evaluation"
+        title="Request a pilot evaluation."
         description={commercialNotes.pilotCta}
         secondaryHref="/product/"
-        secondaryLabel="Explore the product"
+        secondaryLabel="Explore product architecture"
       />
 
       <script

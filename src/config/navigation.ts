@@ -9,7 +9,6 @@ export const primaryNavigation: readonly NavItem[] = [
   { label: "Features", href: "/features/" },
   { label: "Pricing", href: "/pricing/" },
   { label: "Security", href: "/security/" },
-  { label: "Changelog", href: "/changelog/" },
 ];
 
 export const footerNavigation: ReadonlyArray<{

@@ -31,7 +31,7 @@ export function ArchitectureSection() {
         <div className="grid gap-6 border-b border-line pb-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-12 lg:pb-8">
           <div className="min-w-0">
             <h2 className="type-section max-w-[18ch]">
-              Your infrastructure stays yours.
+              Customer-owned hosts, outbound-only control.
             </h2>
             <p className="lead mt-5 max-w-2xl">
               Your applications and services stay on your Linux servers.
@@ -65,7 +65,7 @@ export function ArchitectureSection() {
               <dt className="text-[1.125rem] font-semibold tracking-[-0.015em] text-ink">
                 {item.name}
               </dt>
-              <dd className="mt-0.5 text-[0.8125rem] text-ink-3 md:mt-0">
+              <dd className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-3 md:pt-0.5">
                 {item.role}
               </dd>
               <dd className="copy mt-1 max-w-2xl md:mt-0">{item.description}</dd>

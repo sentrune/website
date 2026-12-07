@@ -1,17 +1,4 @@
-import type { LucideIcon } from "lucide-react";
-import {
-  Activity,
-  BrainCircuit,
-  Cable,
-  CircleCheck,
-  FileSearch,
-  ScanSearch,
-  ScrollText,
-  ShieldCheck,
-  TerminalSquare,
-} from "lucide-react";
-
-export type FeatureGroupId = "observe" | "investigate" | "govern";
+export type FeatureGroupId = "monitoring" | "investigation" | "governance";
 
 export const featureGroups: ReadonlyArray<{
   id: FeatureGroupId;
@@ -19,22 +6,22 @@ export const featureGroups: ReadonlyArray<{
   description: string;
 }> = [
   {
-    id: "observe",
-    title: "Observe and detect",
+    id: "monitoring",
+    title: "Linux monitoring and diagnostics",
     description:
-      "Discover the estate, watch the right signals and collect bounded evidence when something fails.",
+      "How Sentrune discovers supported Linux services, detects failures deterministically and gathers bounded evidence.",
   },
   {
-    id: "investigate",
-    title: "Investigate and remediate",
+    id: "investigation",
+    title: "AI investigation and recovery verification",
     description:
-      "Turn evidence into a probable cause, a constrained proposal and a verified outcome.",
+      "How collected evidence is turned into cited root-cause analysis and verified after an approved fix.",
   },
   {
-    id: "govern",
-    title: "Govern and connect",
+    id: "governance",
+    title: "Remediation controls, audit and connectivity",
     description:
-      "Keep every action attributable and every host connection outbound-only.",
+      "How human approvals constrain host execution, link every decision to an audit trail and keep host connections outbound-only.",
   },
 ];
 
@@ -44,151 +31,152 @@ export type Feature = {
   group: FeatureGroupId;
   title: string;
   summary: string;
-  bullets: readonly string[];
-  detail: string;
-  icon: LucideIcon;
+  supports: string;
+  requires: string;
+  limits: string;
+  scope: string;
 };
 
 export const features: readonly Feature[] = [
   {
     id: "monitoring",
-    index: "01",
-    group: "observe",
+    index: "1",
+    group: "monitoring",
     title: "Infrastructure monitoring and service discovery",
     summary:
-      "Discover services on customer-owned Linux hosts and check them with host health signals, service state and direct probes. Sentrune collects bounded diagnostics; it does not replace your existing metrics, logging or tracing stack.",
-    bullets: [
-      "systemd units, listening ports, processes and HTTP endpoints",
-      "Bounded host health signals, service state and log excerpts through the Edge agent",
-      "Health checks scoped to a workspace and a monitored service",
-    ],
-    detail: "Edge probes · systemd · journald · ports · HTTP",
-    icon: Activity,
+      "Discovers Linux services on customer-owned hosts and tracks service state, listening ports, process presence and HTTP health endpoints.",
+    supports:
+      "systemd units, TCP listener checks, process checks and declared HTTP health probes.",
+    requires:
+      "Edge agent installed on each Linux host and enrolled into a Sentrune workspace.",
+    limits:
+      "Collects bounded diagnostics only; does not replace full-stack metrics, APM or log aggregation.",
+    scope: "systemd · ports · processes · HTTP",
   },
   {
     id: "detection",
-    index: "02",
-    group: "observe",
+    index: "2",
+    group: "monitoring",
     title: "Incident detection",
     summary:
-      "Failed probes open timestamped incidents with scope and severity. Detection stays deterministic, so the record of what happened does not depend on a model.",
-    bullets: [
-      "Rules-based health checks with recurrence and dependency context",
-      "Incident timeline tied to affected hosts and services",
-      "Deterministic detection separate from AI investigation",
-    ],
-    detail: "probe failures · correlation · incident record",
-    icon: ScanSearch,
+      "Correlates failing host and endpoint probes into a single timestamped, workspace-scoped incident instead of paging on every symptom.",
+    supports:
+      "Deterministic rules-based checks with recurrence tracking and host/service attribution.",
+    requires:
+      "Configured service health checks and active outbound reporting from Edge.",
+    limits:
+      "Detection is strictly rules-based and does not rely on model inference to open incidents.",
+    scope: "deterministic · correlated · workspace-scoped",
   },
   {
     id: "evidence",
-    index: "03",
-    group: "observe",
+    index: "3",
+    group: "monitoring",
     title: "Diagnostic evidence",
     summary:
-      "A bounded, read-only evidence set gives the investigation something real to work with — and gives the operator something inspectable to challenge.",
-    bullets: [
-      "systemd, journald, port, process, HTTP and application-log probes",
-      "Size-capped snippets, redaction and untrusted-output fencing",
-      "Every finding linked back to a probe and a timestamp",
-    ],
-    detail: "read-only probes · capped snippets · redaction",
-    icon: FileSearch,
+      "Captures a fixed, read-only diagnostic bundle at incident time so operators and AI start from timestamped probe output rather than guesswork.",
+    supports:
+      "systemd_status, journald_logs, port_status, process_health, http_health and app_log.",
+    requires:
+      "Declared unit names, ports, endpoints or allowlisted log paths for the monitored service.",
+    limits:
+      "Output is size-capped, redacted where configured and fenced as untrusted data; no arbitrary file reads.",
+    scope: "read-only · size-capped · redacted",
   },
   {
     id: "investigation",
-    index: "04",
-    group: "investigate",
+    index: "4",
+    group: "investigation",
     title: "Autonomous investigation",
     summary:
-      "An evidence-grounded AI incident investigation proposes a probable root cause, confirmed findings, rejected hypotheses and a confidence level. The reasoning trail is part of the incident.",
-    bullets: [
-      "Model investigation with explicit provenance labels",
-      "Confirmed findings and rejected hypotheses kept together",
-      "Deterministic fallback labelled separately from model output",
-    ],
-    detail: "confidence · provenance · rejected hypotheses",
-    icon: BrainCircuit,
-  },
-  {
-    id: "remediation",
-    index: "05",
-    group: "investigate",
-    title: "Governed remediation",
-    summary:
-      "Remediation is a typed proposal, not free-form shell. Allowlisted actions move through policy, human approval and a restricted execution path.",
-    bullets: [
-      "Allowlisted actions with target scope, risk and required verification",
-      "Signed authorization with proposer exclusion and expiry",
-      "Edge-enforced execution; the console never runs host commands",
-    ],
-    detail: "human approval · restricted runner · signed authorization",
-    icon: TerminalSquare,
+      "Evaluates collected probes to propose a probable root cause, retain supporting evidence and record ruled-out explanations with confidence.",
+    supports:
+      "Cited probe references, falsified causes, confidence level and deterministic fallback labeling.",
+    requires:
+      "A collected diagnostic bundle from Edge; pilot investigations are managed with the Sentrune team.",
+    limits:
+      "A model finding never authorizes host execution; BYO-AI and standalone shared workers are not available today.",
+    scope: "cited probes · falsified causes · pilot-managed",
   },
   {
     id: "verification",
-    index: "06",
-    group: "investigate",
+    index: "5",
+    group: "investigation",
     title: "Independent recovery verification",
     summary:
-      "A successful command is not treated as recovery. Fresh probes confirm service state, port binding and error rate across an observation window.",
-    bullets: [
-      "Separate verification stage after execution",
-      "Fresh evidence rather than the execution exit code",
-      "Unverified outcomes return the incident for human review",
-    ],
-    detail: "fresh probes · baseline window · separate stage",
-    icon: CircleCheck,
+      "Re-checks service state, port binding and HTTP health across an observation window after an action runs before marking recovery verified.",
+    supports:
+      "Multi-pass post-execution probes across unit status, socket state and endpoint error rates.",
+    requires:
+      "Declared verification criteria attached to the proposed remediation.",
+    limits:
+      "No automatic rollback is claimed; if any verification pass fails, the incident stays open for human review.",
+    scope: "multi-pass · fresh probes · no auto-rollback",
+  },
+  {
+    id: "remediation",
+    index: "6",
+    group: "governance",
+    title: "Governed remediation",
+    summary:
+      "Converts recommended fixes into typed, allowlisted proposals with explicit target scope and risk. Execution stays blocked until an authorized human approves.",
+    supports:
+      "Allowlisted typed actions (such as systemd service restarts) enforced inside Edge's restricted runner.",
+    requires:
+      "A distinct Workspace Admin or authorized approver signing a short-lived execution grant.",
+    limits:
+      "Free-form shell access is disabled; self-approval is refused and expired grants never auto-refresh.",
+    scope: "allowlisted actions · proposer ≠ approver · HMAC grant",
   },
   {
     id: "audit",
-    index: "07",
-    group: "govern",
+    index: "7",
+    group: "governance",
     title: "Audit and operational history",
     summary:
-      "Detection, evidence, approval, execution and verification are connected in an append-only record, so an incident can be reconstructed after the fact.",
-    bullets: [
-      "Tamper-evident, hash-chained audit entries",
-      "Operator identity and authorization attached to write actions",
-      "Incident history retained for review and postmortems",
-    ],
-    detail: "append-only · hash chain · operator attribution",
-    icon: ScrollText,
+      "Links detection signals, probe outputs, AI findings, human approvals, execution results and verification into one append-only record.",
+    supports:
+      "Tamper-evident, hash-chained audit entries with operator identity attached to every write decision.",
+    requires:
+      "Authenticated workspace identity and normal incident execution through Manager and Edge.",
+    limits:
+      "Covers Sentrune-monitored incidents and actions; does not ingest external terminal sessions.",
+    scope: "append-only · hash-chained · operator attribution",
   },
   {
     id: "connectivity",
-    index: "08",
-    group: "govern",
+    index: "8",
+    group: "governance",
     title: "Secure Edge connectivity",
     summary:
-      "A Go-native agent dials outbound through an authenticated tunnel broker. Customer hosts need no inbound port, and enrollment is short-lived and single-use.",
-    bullets: [
-      "Outbound-only TLS connection through Frontier",
-      "Single-use enrollment tokens stored as hashes",
-      "Policy enforced locally by the Edge during execution",
-    ],
-    detail: "outbound-only · single-use enrollment · Go agent",
-    icon: Cable,
+      "Connects customer-owned Linux hosts to Sentrune via a Go-native systemd agent that dials outbound through Frontier.",
+    supports:
+      "Outbound-only TLS sessions, single-use hashed enrollment tokens and Edge-side grant revalidation.",
+    requires:
+      "Outbound HTTPS/TLS connectivity from the Linux host to Frontier.",
+    limits:
+      "Supports Linux hosts running systemd; no inbound port or SSH credential is accepted or used.",
+    scope: "outbound TLS · zero inbound ports · Go systemd agent",
   },
 ];
 
 export const plannedFeatures = [
   {
-    icon: BrainCircuit,
     title: "Bring your own AI",
+    status: "In development · not in current pilot",
     description:
-      "Connect a preferred provider, key or worker instead of pilot-managed investigation capacity.",
+      "Connect a preferred model provider or workspace-scoped key instead of pilot-managed investigation capacity.",
   },
   {
-    icon: ShieldCheck,
     title: "Customer-owned execution",
+    status: "In development · not in current pilot",
     description:
-      "Run the investigation and execution workers inside infrastructure you control.",
+      "Run investigation and execution workers directly inside infrastructure your organization controls.",
   },
   {
-    icon: Activity,
     title: "Dedicated capacity",
+    status: "Planned · commercial model in design",
     description:
-      "Reserve execution and AI capacity for larger estates as the commercial model matures.",
+      "Reserve dedicated investigation and execution capacity for larger multi-workspace Linux estates.",
   },
 ] as const;

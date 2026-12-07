@@ -25,15 +25,7 @@ export function SectionHeading({
         className,
       )}
     >
-      {eyebrow ? (
-        <p className="eyebrow flex items-center gap-2.5">
-          <span
-            className={cn("h-px w-5 bg-accent/70", align === "center" && "hidden")}
-            aria-hidden="true"
-          />
-          {eyebrow}
-        </p>
-      ) : null}
+      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <h2 id={id} className={cn("type-section", eyebrow && "mt-4")}>
         {title}
       </h2>

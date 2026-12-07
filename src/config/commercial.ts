@@ -1,85 +1,36 @@
-import type { LucideIcon } from "lucide-react";
-import {
-  BrainCircuit,
-  Gauge,
-  KeyRound,
-  Layers,
-  ServerCog,
-  Waypoints,
-} from "lucide-react";
-
-export const billingHierarchy = [
-  {
-    name: "Company Account",
-    role: "Commercial owner",
-    description:
-      "The planned billing entity. A Company Account groups one or more workspaces and holds the commercial terms.",
-  },
-  {
-    name: "Workspaces",
-    role: "Operational scope",
-    description:
-      "Hosts, monitors and incidents. Usage is recorded per workspace under the Company Account.",
-  },
-] as const;
-
-export type PricingTerm = {
-  label: string;
-  description: string;
-  icon: LucideIcon;
-};
-
-export const pricingTerms: readonly PricingTerm[] = [
-  {
-    label: "Company Account subscription",
-    description:
-      "Commercial subscriptions are being designed around a Company Account that can group one or more workspaces. Packaging is still under design.",
-    icon: ServerCog,
-  },
-  {
-    label: "Included AI usage",
-    description:
-      "Usage is recorded per workspace and capped during the pilot. No invoice is issued, and commercial allowances will follow the Company Account hierarchy.",
-    icon: BrainCircuit,
-  },
-  {
-    label: "Additional AI usage",
-    description:
-      "Overage, workspace budgets and spend alerts are part of the planned Company Account model. No overage billing exists today.",
-    icon: Gauge,
-  },
-  {
-    label: "Bring your own AI",
-    description:
-      "Planned support for a customer-provided provider key or worker. The investigation layer is designed to stay provider-independent.",
-    icon: KeyRound,
-  },
-  {
-    label: "Pilot investigation capacity",
-    description:
-      "Pilot investigations are run by Sentrune in a managed environment. Standalone shared-worker capacity is not offered today.",
-    icon: Waypoints,
-  },
-  {
-    label: "Dedicated capacity",
-    description:
-      "Reserved AI and execution capacity for larger estates, planned as the commercial model matures.",
-    icon: Layers,
-  },
-];
-
 export const pilotIncludes = [
   {
-    title: "A scoped workspace",
-    body: "A deliberately small workspace for evaluating the loop: a handful of customer-owned hosts, monitored services and an investigation cap for the exercise.",
+    title: "One Linux host to start",
+    body: "Initial evaluation covers one customer-owned Linux host, declared service checks and a bounded investigation cap. Additional hosts can be discussed after the initial check.",
   },
   {
     title: "Guided onboarding",
-    body: "The Sentrune team provisions the workspace and works through the first incident with your operators. There is no self-serve signup.",
+    body: "The Sentrune team provisions your workspace and walks through the first incident with your operators. Self-serve signup is not open.",
   },
   {
-    title: "Safe evaluation",
-    body: "The full loop is exercised with synthetic incidents before any production write access is considered.",
+    title: "Team-managed investigation",
+    body: "Pilot investigations run in Sentrune-managed capacity over synthetic or non-production failures before any production write access is considered.",
+  },
+] as const;
+
+export const futurePricingModel = [
+  {
+    title: "Company Account → Workspaces",
+    summary:
+      "Commercial subscriptions attach to a Company Account that groups one or more operational workspaces. Usage is recorded per workspace, while billing sits at the Company Account level.",
+    status: "Planned hierarchy · billing not yet active",
+  },
+  {
+    title: "Included AI usage and budget caps",
+    summary:
+      "Workspaces track AI investigation usage against a defined allowance. When a cap is reached, new investigations pause rather than triggering silent charges.",
+    status: "Usage recorded in pilot · no invoices issued",
+  },
+  {
+    title: "Additional capacity and BYO AI",
+    summary:
+      "Opt-in overage alerts, bring-your-own AI provider keys, customer-owned workers and dedicated capacity are in development for larger Linux estates.",
+    status: "In development · not available in pilot",
   },
 ] as const;
 
@@ -87,46 +38,40 @@ export const pricingFaq = [
   {
     question: "Are prices available yet?",
     answer:
-      "No. Commercial terms are still under design, and this site does not publish prices, launch dates or entitlement guarantees.",
+      "No. Public plans and subscription prices have not been announced, and this site does not publish rates, launch dates or entitlement guarantees.",
   },
   {
     question: "Do I need my own AI provider key?",
     answer:
-      "Not in the pilot. Pilot investigations are run by Sentrune in a managed environment. Bring-your-own AI keys and workers are planned, not required today.",
+      "Not in the pilot. Pilot investigations are team-managed by Sentrune. Bring-your-own AI keys and customer-owned workers remain in development and are not yet customer-facing.",
   },
   {
     question: "Is there a free tier?",
     answer:
-      "No public free tier has been announced. Pilot workspaces are scoped individually with the Sentrune team.",
+      "No public free tier has been announced. Invitation-only pilot evaluations are scoped individually with the Sentrune team starting with one Linux host.",
   },
   {
-    question: "How is AI usage measured and billed?",
+    question: "How will AI usage be measured and billed?",
     answer:
-      "Usage is recorded per workspace. The planned commercial hierarchy is Company Account → Workspaces: the Company Account is the billing entity, and workspaces group hosts, monitors and incidents. Billing is not implemented today.",
+      "Usage is recorded per workspace under a Company Account → Workspaces hierarchy. The Company Account holds commercial terms while workspaces group hosts, monitors and incidents. Billing is not implemented for customers today.",
   },
   {
-    question: "What happens when a workspace reaches its cap?",
+    question: "What happens when a workspace reaches its investigation cap?",
     answer:
-      "Investigation is refused rather than silently billed. Opt-in overage and hard budget limits are planned for the commercial release.",
+      "Investigation is refused rather than silently billed. Opt-in overage and workspace budget controls are part of the planned commercial model.",
   },
   {
     question: "Can I sign up and start billing myself?",
     answer:
-      "No. Public registration, checkout and billing are not open. Pilot workspaces are provisioned directly with the team.",
+      "No. Public registration, checkout and commercial billing are not open. Pilot workspaces are provisioned directly with the Sentrune team.",
   },
-] as const;
-
-export const pricingFacts = [
-  "Prices are not published.",
-  "No checkout or billing is implemented.",
-  "Pilot workspaces are scoped with the team.",
 ] as const;
 
 export const commercialNotes = {
   planned:
-    "The commercial model is still under design. Nothing on this page is a quote or a contractual commitment.",
+    "Commercial pricing is still being finalized. Nothing on this page is a quote or a contractual commitment.",
   pilotUsage:
-    "AI usage is recorded per workspace and capped during the pilot. There is no checkout, invoice or overage billing.",
+    "Pilot AI usage is recorded per workspace and capped for the evaluation. No checkout, invoice or overage charge exists today.",
   pilotCta:
-    "Pilot workspaces are scoped directly with the team while public onboarding and billing are built.",
+    "Invitation-only pilot evaluations start with one non-production Linux host and guided onboarding with the Sentrune team.",
 } as const;

@@ -117,7 +117,7 @@ export function WorkflowStepper() {
           className="relative min-h-[24rem] p-5 sm:p-7 lg:p-8"
         >
           <p className="sr-only" aria-live="polite" aria-atomic="true">
-            {`Stage ${active.index} of 07: ${active.label}. ${active.title}`}
+            {`Stage ${active.index} of 7: ${active.label}. ${active.title}`}
           </p>
           <div key={active.id} className="animate-fade">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -126,7 +126,7 @@ export function WorkflowStepper() {
                   {kind.text}
                 </Badge>
                 <span className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-ink-3">
-                  {active.index} / 07 · Synthetic example
+                  {active.index} / 7 · Synthetic example
                 </span>
               </div>
               <span
