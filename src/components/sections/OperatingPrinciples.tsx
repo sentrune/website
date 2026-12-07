@@ -68,7 +68,7 @@ export function OperatingPrinciples() {
             </div>
           </div>
 
-          <ol className="divide-y divide-line border-t border-line lg:border-t-0">
+          <ol className="border-t border-line lg:border-t-0">
             {operatingPrinciples.map((item) => (
               <li
                 key={item.title}
@@ -78,7 +78,7 @@ export function OperatingPrinciples() {
                   {item.title}
                 </h3>
                 <p className="copy mt-2.5 max-w-2xl">{item.description}</p>
-                <p className="mt-2 font-mono text-[0.75rem] text-ink-3">
+                <p className="mt-2.5 border-t border-line-subtle pt-2 text-[0.8125rem] font-medium leading-[1.5] tracking-[0.01em] text-ink-3">
                   {item.detail}
                 </p>
               </li>

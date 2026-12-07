@@ -65,7 +65,7 @@ export function ArchitectureSection() {
               <dt className="text-[1.125rem] font-semibold tracking-[-0.015em] text-ink">
                 {item.name}
               </dt>
-              <dd className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-3 md:pt-0.5">
+              <dd className="mt-0.5 text-[0.8125rem] text-ink-3 md:mt-0">
                 {item.role}
               </dd>
               <dd className="copy mt-1 max-w-2xl md:mt-0">{item.description}</dd>

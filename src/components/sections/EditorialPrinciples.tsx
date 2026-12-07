@@ -47,14 +47,14 @@ export function EditorialPrinciples() {
             />
           </div>
 
-          <div className="min-w-0 divide-y divide-line border-t border-line lg:border-t-0">
+          <div className="min-w-0 border-t border-line lg:border-t-0">
             {valuePillars.map((pillar) => (
               <article key={pillar.title} className="min-w-0 py-6 first:pt-6 sm:py-8 lg:first:pt-0">
                 <h3 className="type-subsection text-ink">{pillar.title}</h3>
                 <p className="copy-lg mt-2.5 max-w-[36rem] text-ink-2">
                   {pillar.body}
                 </p>
-                <p className="mt-3 font-mono text-[0.75rem] text-ink-3">
+                <p className="mt-3 border-t border-line-subtle pt-2 text-[0.75rem] font-medium leading-[1.5] tracking-[0.02em] text-ink-3">
                   {pillar.tag}
                 </p>
               </article>
