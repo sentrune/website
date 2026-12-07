@@ -150,7 +150,7 @@ export const investigationReport = {
       step: 1,
       observedAt: "14:32:09",
       tool: "systemctl show nginx -p ActiveState,SubState,Result",
-      output: "ActiveState=failed · Result=exit-code",
+      output: "ActiveState=failed, Result=exit-code",
     },
     {
       step: 2,
@@ -174,7 +174,7 @@ export const investigationReport = {
       step: 5,
       observedAt: "14:32:12",
       tool: "openssl x509 -in /etc/nginx/tls/prod-web-01.pem -noout -checkend 604800",
-      output: "certificate valid · 61 days remaining",
+      output: "certificate valid, 61 days remaining",
     },
   ],
   note:

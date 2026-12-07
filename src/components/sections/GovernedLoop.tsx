@@ -1,4 +1,3 @@
-import { LockKeyhole } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { AuthorizationEnvelope } from "@/components/product/AuthorizationEnvelope";
@@ -62,7 +61,7 @@ export function GovernedLoop() {
             </h2>
           </div>
           <div className="min-w-0 border-t border-line pt-4 lg:pb-1">
-            <p className="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ink-3">
+            <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-ink-3">
               Governed AI remediation
             </p>
             <p className="lead mt-2 max-w-2xl">
@@ -73,17 +72,8 @@ export function GovernedLoop() {
           </div>
         </div>
 
-        <div className="mt-10 border-t-2 border-info pt-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-2">
-              Automated · Read-only
-            </span>
-            <span className="font-mono text-[0.75rem] text-ink-3">
-              Zero host mutation
-            </span>
-          </div>
-
-          <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
+        <div className="mt-10 border-t-2 border-info pt-5">
+          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
             {readOnlySteps.map((step, idx) => (
               <li
                 key={step.index}
@@ -111,33 +101,19 @@ export function GovernedLoop() {
         </div>
 
         <div className="mt-8 border-y border-line-accent bg-accent-soft/40 px-5 py-6 sm:px-8 sm:py-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line-accent bg-panel text-accent">
-              <LockKeyhole className="size-4" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-accent">
-                Human approval gate
-              </p>
-              <p className="type-subsection mt-1.5 max-w-[42rem] text-ink">
-                Separate approver role, workspace policy check, and signed 5m
-                grant.
-              </p>
-            </div>
+          <div className="min-w-0">
+            <p className="text-[0.8125rem] font-semibold tracking-[0.01em] text-accent">
+              Human approval gate
+            </p>
+            <p className="type-subsection mt-1.5 max-w-[42rem] text-ink">
+              Separate approver role, workspace policy check, and signed 5m
+              grant.
+            </p>
           </div>
         </div>
 
-        <div className="mt-8 border-t-2 border-ok pt-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-2">
-              Governed · Verified
-            </span>
-            <span className="font-mono text-[0.75rem] text-ink-3">
-              Scoped runner
-            </span>
-          </div>
-
-          <ol className="mt-4 grid gap-4 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line">
+        <div className="mt-8 border-t-2 border-ok pt-5">
+          <ol className="grid gap-4 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line">
             {governedSteps.map((step, idx) => (
               <li
                 key={step.index}

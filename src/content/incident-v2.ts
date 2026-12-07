@@ -8,11 +8,11 @@ export const syntheticIncidentMeta = {
   id: "INC-2481",
   workspace: "prod-eu-west",
   host: "web-edge-03",
-  os: "Ubuntu 24.04 LTS · systemd 255",
+  os: "Ubuntu 24.04 LTS, systemd 255",
   service: "nginx.service",
   detectedAt: "14:32:08 UTC",
   recoveredAt: "14:36:14 UTC",
-  edgeAgent: "sentrune-edge 0.9 · outbound TLS",
+  edgeAgent: "sentrune-edge 0.9, outbound TLS",
 } as const;
 
 export const heroObservedProbes = [
@@ -86,7 +86,7 @@ export const incidentStages: ReadonlyArray<{
     provenanceLabel: "Observed signal",
     provenanceTone: "info",
     facts: [
-      ["Host & OS", "web-edge-03 · Ubuntu 24.04 LTS"],
+      ["Host & OS", "web-edge-03, Ubuntu 24.04 LTS"],
       ["Agent transport", "Outbound TLS via Frontier (no inbound agent port)"],
       ["Host mutation", "None (deterministic observation)"],
     ],
@@ -120,7 +120,7 @@ export const incidentStages: ReadonlyArray<{
     facts: [
       ["Proposed action", "restart_systemd_service nginx.service"],
       ["Separation rule", "Workspace Admin required (proposer != approver)"],
-      ["Grant scope", "5m window · nonce-bound · Edge-verified"],
+      ["Grant scope", "5m window, nonce-bound, Edge-verified"],
     ],
   },
   {
@@ -176,7 +176,7 @@ export const investigateProbes = [
   {
     id: "E-01",
     cmd: "systemctl show nginx -p ActiveState,SubState,Result",
-    out: "ActiveState=failed · SubState=failed · Result=exit-code",
+    out: "ActiveState=failed, SubState=failed, Result=exit-code",
     at: "14:32:09Z",
     tone: "crit" as const,
   },
@@ -211,7 +211,7 @@ export const investigateProbes = [
   {
     id: "E-06",
     cmd: "df -Ph / /var/log",
-    out: "/ 31% used · /var/log 34% used (41G available)",
+    out: "/ 31% used; /var/log 34% used (41G available)",
     at: "14:32:12Z",
     tone: "ok" as const,
   },
@@ -263,24 +263,24 @@ export const verificationDeltas = [
     metric: "systemd unit state",
     before: "failed (exit 1)",
     after: "active (running)",
-    source: "systemctl is-active · 14:34:16Z",
+    source: "systemctl is-active, 14:34:16Z",
   },
   {
     metric: "TCP :443 socket",
     before: "0 listeners",
     after: "LISTEN (pid 19104)",
-    source: "ss -tlnp · 14:34:16Z",
+    source: "ss -tlnp, 14:34:16Z",
   },
   {
     metric: "HTTP /healthz probe",
     before: "502 Bad Gateway",
     after: "200 OK (14ms)",
-    source: "http_health · 14:34:18Z",
+    source: "http_health, 14:34:18Z",
   },
   {
     metric: "Multi-pass stability (120s)",
     before: "3/3 failing",
     after: "4/4 healthy (0 flaps)",
-    source: "recovery_verifier · 14:36:14Z",
+    source: "recovery_verifier, 14:36:14Z",
   },
 ] as const;

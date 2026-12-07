@@ -281,7 +281,7 @@ export function ArchitectureDiagram() {
                       />
                       <span className="truncate font-medium">{host.name}</span>
                       <span className="hidden text-console-ink-3 sm:inline">
-                        · {host.distro}
+                        , {host.distro}
                       </span>
                     </span>
                     <span className="text-[0.75rem] text-console-ink-2">

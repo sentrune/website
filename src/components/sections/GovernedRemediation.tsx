@@ -8,17 +8,17 @@ const steps = [
   {
     title: "Typed proposal",
     body: "The investigator proposes an allowlisted action with a target, a risk level and the checks required to call it successful.",
-    detail: "restart_systemd_service · prod-web-03",
+    detail: "restart_systemd_service, prod-web-03",
   },
   {
     title: "Policy check",
     body: "The Manager validates the action against workspace policy and the node's own constraints before a human is asked to decide.",
-    detail: "action allowlist · target scope",
+    detail: "action allowlist, target scope",
   },
   {
     title: "Human approval",
     body: "An authorized operator approves one action for one time window. The proposer cannot approve their own proposal.",
-    detail: "signed authorization · proposer excluded",
+    detail: "signed authorization, proposer excluded",
   },
   {
     title: "Restricted execution",
@@ -28,7 +28,7 @@ const steps = [
   {
     title: "Evidence-based verification",
     body: "A separate check confirms service state, port binding and error rate across an observation window. Exit code alone is not proof.",
-    detail: "fresh probes · baseline window",
+    detail: "fresh probes, baseline window",
   },
 ] as const;
 

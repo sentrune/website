@@ -5,22 +5,22 @@ const valuePillars = [
   {
     title: "Start with the evidence.",
     body: "When a monitored Linux service fails, Sentrune collects relevant logs, service state and health checks. Responders can start investigating without gathering every clue manually.",
-    tag: "Service status · Logs · Health checks",
+    tag: "Service status, logs, health checks",
   },
   {
     title: "See what the AI found—and why.",
-    body: "AI investigation connects a likely root cause to supporting evidence. Your team can review the findings and inspect alternative explanations.",
-    tag: "AI root cause analysis · Supporting evidence",
+    body: "Each proposed cause is tied to the host probes behind it, with confidence recorded and ruled-out explanations kept in the record.",
+    tag: "AI root cause analysis, supporting evidence",
   },
   {
     title: "Approve changes before they run.",
     body: "Sentrune proposes specific, policy-checked actions. An authorized team member must approve a production change before the Linux agent executes it.",
-    tag: "Scoped actions · Human approval",
+    tag: "Scoped actions, human approval",
   },
   {
     title: "Check that the service really recovered.",
     body: "Fresh health checks confirm whether an approved action restored the service. If recovery checks fail, the incident stays open.",
-    tag: "Recovery verification · Incident history",
+    tag: "Recovery verification, incident history",
   },
 ] as const;
 
@@ -30,7 +30,7 @@ export function EditorialPrinciples() {
       <Container>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16">
           <div className="min-w-0 lg:self-start lg:border-r lg:border-line lg:pr-16">
-            <p className="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ink-3">
+            <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-ink-3">
               Why Sentrune
             </p>
             <h2 className="type-section mt-4">
