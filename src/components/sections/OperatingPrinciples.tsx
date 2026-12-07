@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 
@@ -8,31 +7,31 @@ const operatingPrinciples = [
     title: "Keep workspaces separate.",
     description:
       "Access to incidents, evidence and server connections follows authenticated workspace permissions.",
-    detail: "Authenticated tenant claims · Isolated workspace scope",
+    detail: "Authenticated tenant claims, isolated workspace scope",
   },
   {
     title: "Limit what AI can inspect.",
     description:
       "Read-only diagnostic tools collect relevant host information with limits on access and output.",
-    detail: "Bounded read-only probes · Redacted before modeling",
+    detail: "Bounded read-only probes, redacted before modeling",
   },
   {
     title: "Require approval for production changes.",
     description:
       "Authorized people review proposed actions, and the person proposing a change cannot approve it.",
-    detail: "proposer != approver · Short-lived HMAC grants",
+    detail: "proposer != approver, short-lived HMAC grants",
   },
   {
     title: "Know what happened and why.",
     description:
       "A tamper-evident record links the investigation, approval, execution and recovery checks.",
-    detail: "Append-only ledger · End-to-end attribution",
+    detail: "Append-only ledger, end-to-end attribution",
   },
   {
     title: "Connect without opening inbound ports.",
     description:
       "The lightweight Edge agent runs on your Linux servers and establishes outbound connections to Sentrune.",
-    detail: "Go-native Linux agent · No inbound port for Sentrune",
+    detail: "Go-native Linux agent, no inbound port for Sentrune",
   },
 ] as const;
 
@@ -42,7 +41,7 @@ export function OperatingPrinciples() {
       <Container>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <div className="min-w-0 lg:self-start">
-            <p className="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ink-3">
+            <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-ink-3">
               Security and operational control
             </p>
             <h2 className="type-section mt-4 max-w-[18ch]">
@@ -65,7 +64,6 @@ export function OperatingPrinciples() {
                 className="mt-3.5 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent transition-colors duration-[var(--dur-fast)] hover:text-accent-strong"
               >
                 Read the full security model
-                <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
           </div>

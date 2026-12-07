@@ -10,7 +10,7 @@ export function IncidentShowcase() {
       <Container>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end lg:gap-14">
           <div className="min-w-0">
-            <p className="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ink-3">
+            <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-ink-3">
               AI incident investigation
             </p>
             <h2 className="type-section mt-4 max-w-[20ch]">

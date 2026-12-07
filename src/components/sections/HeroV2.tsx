@@ -3,7 +3,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import {
   ArrowDownRight,
-  ArrowRight,
   BellRing,
   Bot,
   BotMessageSquare,
@@ -128,12 +127,12 @@ function ApprovalFacts({ className }: { className?: string }) {
       <Fact
         className="col-span-2"
         label="Target"
-        value={`${governedRemediation.targetHost} · ${governedRemediation.targetUnit}`}
+        value={`${governedRemediation.targetHost}, ${governedRemediation.targetUnit}`}
       />
       <Fact
         className="col-span-2"
         label="Risk and blast radius"
-        value={`${governedRemediation.riskClass} · ${governedRemediation.blastRadius}`}
+        value={`${governedRemediation.riskClass}, ${governedRemediation.blastRadius}`}
       />
       <Fact
         label="Proposed at"
@@ -206,7 +205,7 @@ export function HeroV2() {
     <section className="relative overflow-hidden border-b border-line bg-base">
       <div className="container-x relative pb-8 pt-7 sm:pb-11 sm:pt-10 lg:pb-12 lg:pt-12">
         <div className="mx-auto flex max-w-[54rem] flex-col items-center text-center animate-rise">
-          <p className="font-mono text-[0.75rem] uppercase tracking-[0.09em] text-ink-3">
+          <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-ink-3">
             <span>Autonomous AI Infrastructure Engineer</span>
           </p>
 
@@ -227,10 +226,6 @@ export function HeroV2() {
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-6">
             <Button href={siteConfig.links.earlyAccess} size="lg">
               Request early access
-              <ArrowRight
-                className="size-4 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
             </Button>
             <Button
               href="#incident-experience"
@@ -238,10 +233,6 @@ export function HeroV2() {
               variant="secondary"
             >
               Explore an investigation
-              <ArrowDownRight
-                className="size-4 text-ink-3"
-                aria-hidden="true"
-              />
             </Button>
           </div>
         </div>
@@ -457,7 +448,7 @@ export function HeroV2() {
                       {consoleIncident.status}
                     </span>
                     <span className="text-[0.75rem] text-console-ink-3">
-                      #{consoleIncident.id} · {consoleIncident.rule}
+                      #{consoleIncident.id}, {consoleIncident.rule}
                     </span>
                   </div>
 
@@ -495,14 +486,14 @@ export function HeroV2() {
                         Incident journey
                       </p>
                       <p className="hidden text-[0.6875rem] text-console-ink-3 sm:block">
-                        {currentStageNumber} / {incidentJourney.length} ·{" "}
+                        Stage {currentStageNumber} of {incidentJourney.length}:{" "}
                         {currentStage.label}
                       </p>
                     </div>
 
                     <div className="mt-2 w-[10.25rem] max-w-full border-y border-console-line py-2.5 text-left sm:hidden">
                       <span className="block text-[0.6875rem] text-console-ink-3">
-                        Incident journey · {currentStageNumber} /{" "}
+                        Incident journey {currentStageNumber} of{" "}
                         {incidentJourney.length}
                       </span>
                       <span className="block text-[0.8125rem] font-medium text-console-ink">
@@ -585,7 +576,7 @@ export function HeroV2() {
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                       <p className="text-[0.8125rem] font-medium text-console-ink">
                         {isCurrentStage ? "Current stage" : "Inspecting"}:{" "}
-                        {activeStage.label} ·{" "}
+                        {activeStage.label} (
                         <span
                           className={cn(
                             isCurrentStage && activeStage.id === "approval"
@@ -595,6 +586,7 @@ export function HeroV2() {
                         >
                           {activeStage.status}
                         </span>
+                        )
                       </p>
                       {isCurrentStage && activeStage.id === "approval" ? (
                         <button
@@ -686,7 +678,7 @@ export function HeroV2() {
                         </div>
                         <details className="group sm:hidden">
                           <summary className="flex w-[11.5rem] max-w-full cursor-pointer list-none items-center justify-between gap-2 text-[0.6875rem] font-medium text-console-ink-2">
-                            Evidence · {investigationReport.evidence.length}{" "}
+                            Evidence: {investigationReport.evidence.length}{" "}
                             observed probes
                             <ChevronDown
                               className="size-3.5 text-console-ink-3 transition-transform group-open:rotate-180"
@@ -854,7 +846,7 @@ export function HeroV2() {
           </div>
 
           <figcaption className="mt-3 flex flex-col gap-1 border-t border-line px-0.5 pt-2.5 text-[0.75rem] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
-            <span>Illustrative example · synthetic data</span>
+            <span>Illustrative example, synthetic data</span>
             <span>Not live customer telemetry</span>
           </figcaption>
         </figure>

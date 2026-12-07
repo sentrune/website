@@ -29,7 +29,7 @@ function DetectArtifact() {
     <div className="divide-y divide-console-line">
       <div className="flex flex-wrap items-center justify-between gap-2 bg-console-bar px-4 py-3 sm:px-6">
         <span className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.07em] text-console-ink">
-          Correlated host signal timeline · {syntheticIncidentMeta.host}
+          Correlated host signal timeline, {syntheticIncidentMeta.host}
         </span>
         <Badge tone="info">4 signals -&gt; 1 incident</Badge>
       </div>
@@ -130,7 +130,7 @@ function InvestigateArtifact() {
             <Sparkles className="size-3.5" aria-hidden="true" />
             Hypothesis evaluation &amp; falsified causes
           </span>
-          <Badge tone="warn">Inferred · 0.91</Badge>
+          <Badge tone="warn">Inferred 0.91</Badge>
         </div>
 
         <ul className="mt-3 divide-y divide-console-line border-t border-console-line text-[0.875rem]">
@@ -165,7 +165,7 @@ function InvestigateArtifact() {
                 </div>
               </div>
               <span className="shrink-0 font-mono text-[0.75rem] text-console-ink-3">
-                Ruled out · {item.probe}
+                Ruled out: {item.probe}
               </span>
             </li>
           ))}
@@ -183,7 +183,7 @@ function AuthorizeArtifact() {
       <div className="flex flex-wrap items-center justify-between gap-2 bg-console-bar px-4 py-3 sm:px-6">
         <span className="inline-flex items-center gap-2 font-mono text-[0.75rem] font-medium uppercase tracking-[0.07em] text-console-ink">
           <LockKeyhole className="size-3.5 text-accent" aria-hidden="true" />
-          Proposal rmd-117 · Pre-execution policy checks
+          Proposal rmd-117, pre-execution policy checks
         </span>
         <Badge tone="accent" dot>
           Human gate
@@ -246,7 +246,7 @@ function AuthorizeArtifact() {
             <p>{`action: "restart_systemd_service" ("nginx.service")`}</p>
             <p>{`target_host: "web-edge-03" ("prod-eu-west")`}</p>
             <p>{`approver_role: "org_admin" (distinct from proposer)`}</p>
-            <p>{`expires_at: "2026-12-05T14:39:00Z" (5m · nonce-bound)`}</p>
+            <p>{`expires_at: "2026-12-05T14:39:00Z" (5m, nonce-bound)`}</p>
             <p>{`hmac_sha256: "a41f90c2...9c2e" (revalidated by Edge)`}</p>
           </div>
         ) : null}
@@ -261,7 +261,7 @@ function VerifyArtifact() {
       <div className="flex flex-wrap items-center justify-between gap-2 bg-console-bar px-4 py-3 sm:px-6">
         <span className="inline-flex items-center gap-2 font-mono text-[0.75rem] font-medium uppercase tracking-[0.07em] text-console-ink">
           <CheckCircle2 className="size-3.5 text-ok" aria-hidden="true" />
-          Post-action verification · 120s observation window
+          Post-action verification, 120s observation window
         </span>
         <Badge tone="ok" dot>
           Verified
@@ -385,10 +385,10 @@ export function IncidentJourney() {
           Scenario:{" "}
           <strong className="font-medium text-ink">
             {syntheticIncidentMeta.id}
-          </strong>{" "}
-          · {syntheticIncidentMeta.host} · {syntheticIncidentMeta.service}
+          </strong>
+          , {syntheticIncidentMeta.host}, {syntheticIncidentMeta.service}
         </span>
-        <span>Illustrative example · Synthetic data</span>
+        <span>Illustrative example, synthetic data</span>
       </div>
 
       <div
@@ -420,19 +420,11 @@ export function IncidentJourney() {
               )}
             >
               <span className="inline-flex items-baseline gap-2">
-                <span
-                  className={cn(
-                    "font-mono text-[0.75rem] font-medium numeric",
-                    selected ? "text-accent" : "text-ink-3",
-                  )}
-                >
-                  {stage.index}
-                </span>
                 <span className="text-[1rem] font-semibold tracking-[-0.015em]">
                   {stage.label}
                 </span>
               </span>
-              <span className="mt-1 font-mono text-[0.75rem] text-ink-3">
+              <span className="mt-1 text-[0.8125rem] text-ink-3">
                 {stage.shortStatus}
               </span>
             </button>

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { ArchitectureDiagram } from "@/components/product/ArchitectureDiagram";
@@ -41,7 +40,7 @@ export function ArchitectureSection() {
             </p>
           </div>
           <div className="lg:justify-self-end lg:pb-1">
-            <p className="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ink-3">
+            <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-ink-3">
               Infrastructure architecture
             </p>
             <Link
@@ -49,7 +48,6 @@ export function ArchitectureSection() {
               className="mt-3 inline-flex shrink-0 items-center gap-1.5 text-[0.9375rem] font-medium text-accent transition-colors duration-[var(--dur-fast)] hover:text-accent-strong"
             >
               Explore Sentrune&apos;s architecture
-              <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
