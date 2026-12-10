@@ -1,0 +1,100 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-11",
+  "note": "Shared semantic brand roles. Hex values are canonical roles, not a command to overwrite a product surface without contrast validation.",
+  "brand": {
+    "name": "Sentrune",
+    "product": "Autonomous AI infrastructure engineer",
+    "loop": ["detect", "evidence", "investigate", "propose", "approve", "execute", "verify"]
+  },
+  "accent": {
+    "dark": "#5ce0c3",
+    "light": "#0a6554",
+    "darkStrong": "#89f0d9",
+    "lightStrong": "#074f42",
+    "darkInk": "#041f19",
+    "lightInk": "#f4fffc"
+  },
+  "evidence": {
+    "observed": {
+      "meaning": "Probe output with a command and timestamp",
+      "dark": "#7ea9ff",
+      "light": "#224ca6"
+    },
+    "inferred": {
+      "meaning": "Model hypothesis with confidence and rejected alternatives",
+      "dark": "#ebb957",
+      "light": "#734703"
+    },
+    "authorized": {
+      "meaning": "Signed human decision for one action and window",
+      "dark": "#5ce0c3",
+      "light": "#0a6554"
+    },
+    "verified": {
+      "meaning": "Fresh evidence of recovery",
+      "dark": "#4ad49a",
+      "light": "#0a6641"
+    },
+    "failed": {
+      "meaning": "Service failure, rejection or critical state",
+      "dark": "#f27762",
+      "light": "#ac2e1a"
+    },
+    "notObserved": {
+      "meaning": "Unavailable, skipped or executed-but-unverified",
+      "dark": "#8d969c",
+      "light": "#515b61"
+    }
+  },
+  "typography": {
+    "marketing": {
+      "sans": "Inter",
+      "mono": "JetBrains Mono",
+      "displayWeight": 560,
+      "displayTracking": "-0.03em"
+    },
+    "console": {
+      "sans": "IBM Plex Sans",
+      "mono": "IBM Plex Mono",
+      "bodyPx": 14,
+      "densePx": 13,
+      "minimumMeaningfulPx": 11,
+      "exception": "Deliberate operational density; do not replace without a controlled comparison."
+    }
+  },
+  "radius": {
+    "marketing": {
+      "chip": 6,
+      "control": 9,
+      "panel": 13,
+      "largePanel": 18
+    },
+    "console": {
+      "smallControl": 6,
+      "control": 8,
+      "panel": 12,
+      "legacyLadder": [4, 8, 12, 16, 24, 32, 40]
+    }
+  },
+  "motion": {
+    "fastMs": 140,
+    "baseMs": 220,
+    "slowMs": 420,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "marketingRule": "CSS-first; one hero entrance; no scroll reveal.",
+    "consoleRule": "CSS transitions for state changes; no permanent motion."
+  },
+  "accessibility": {
+    "target": "WCAG 2.2 AA",
+    "normalTextContrast": 4.5,
+    "largeTextAndGraphicsContrast": 3.0,
+    "viewports": [360, 390, 768, 1024, 1440, 1920],
+    "reducedMotion": true,
+    "keyboardRequired": true
+  },
+  "productExceptions": {
+    "marketing": "Dark editorial default with a paper light band; Inter and JetBrains Mono.",
+    "console": "System light/dark; IBM Plex; dense operational controls; accent presets are personalization only."
+  }
+}

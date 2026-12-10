@@ -198,3 +198,43 @@ treat a single run as a stable score.
 
 Re-measure after meaningful visual or dependency changes; do not quote stale
 numbers.
+
+## 10. Brand foundation alignment (2026-12-11)
+
+The shared contract is `BRAND.md` and `brand.tokens.json`. This document remains
+the marketing implementation guide; the console keeps its own operational
+contract. The two surfaces share principles and semantic roles, not React
+components.
+
+- **One brand accent:** Sentrune teal. Marketing uses only this accent. The
+  console may expose Cobalt, Indigo and Graphite as personalization; they are
+  not additional brand identities.
+- **Evidence roles are stable:** observed (info), inferred (warn), authorized
+  (accent), verified (ok), failed (crit), not observed (neutral). Status colour
+  never follows a user-selected accent.
+- **Deliberate exception:** the console keeps IBM Plex Sans/Mono and a denser
+  type scale. Do not force marketing display sizes or editorial spacing onto
+  operational tables, timelines or forms.
+- **Synthetic product demonstrations remain labelled.** Keep
+  "Illustrative example · synthetic data" and do not present demos as live
+  telemetry.
+
+## 11. Visual asset and tooling rules
+
+- Prefer original static SVG and lightweight CSS over runtime animation
+  libraries. The diagram components (`ArchitectureDiagram`,
+  `InfrastructureTopology`, `IncidentJourney`, `AuthorizationEnvelope`) are the
+  approved visual language; extend them rather than adding generic SaaS art.
+- No scroll-reveal, parallax, autoplay, glow orbs, gradient text or decorative
+  backgrounds. Motion remains CSS-first.
+- Optional tools:
+  - **Haikei:** static SVG generation only; no runtime dependency.
+  - **React Bits:** at most one audited copy-paste effect if a concrete need
+    exists, with a reduced-motion and screen-reader fallback.
+  - **Magic UI:** reference only; never a second component system.
+  - Do not install GSAP, Rive or Three.js. **Motion** is an optional pilot only
+    for an interaction CSS and the product primitives cannot handle.
+- **RC Frontend Skill** is the shared workflow reference for evidence gates.
+  **Better Design** is used selectively for marketing art direction and layout
+  audits; its mandatory interaction kit and mono/tracked-caps slop rules are
+  waived as deliberate Sentrune choices.
