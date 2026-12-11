@@ -1,29 +1,21 @@
 export function TrustBoundaryMark() {
   return (
     <svg
-      viewBox="0 0 240 124"
+      viewBox="0 0 240 160"
       role="img"
       aria-labelledby="trust-boundary-title trust-boundary-desc"
       className="mx-auto h-auto w-full max-w-[320px]"
     >
       <title id="trust-boundary-title">Outbound-only trust boundary</title>
       <desc id="trust-boundary-desc">
-        Manager and Frontier run in the Sentrune cloud. Edge dials outbound TLS
-        from the customer Linux host. No inbound port is opened.
+        Manager governs policy and approval in the Sentrune cloud. Frontier
+        brokers authenticated outbound TLS. Edge runs on the customer Linux host
+        and opens no inbound port.
       </desc>
 
-      <rect
-        x="2"
-        y="2"
-        width="236"
-        height="38"
-        rx="6"
-        fill="var(--panel-2)"
-        stroke="var(--line)"
-      />
       <text
         x="12"
-        y="16"
+        y="12"
         fill="var(--ink-3)"
         fontFamily="var(--font-code)"
         fontSize="9"
@@ -31,40 +23,60 @@ export function TrustBoundaryMark() {
       >
         SENTRUNE CLOUD
       </text>
+
       <rect
         x="12"
-        y="22"
-        width="96"
-        height="12"
-        rx="3"
-        fill="var(--panel)"
+        y="18"
+        width="216"
+        height="30"
+        rx="4"
+        fill="var(--panel-2)"
         stroke="var(--line)"
       />
-      <text x="19" y="31" fill="var(--ink)" fontFamily="var(--font-code)" fontSize="9">
+      <text x="22" y="37" fill="var(--ink)" fontFamily="var(--font-code)" fontSize="10">
         Manager
       </text>
-      <rect
-        x="116"
-        y="22"
-        width="110"
-        height="12"
-        rx="3"
-        fill="var(--panel)"
-        stroke="var(--line)"
-      />
-      <text x="123" y="31" fill="var(--ink)" fontFamily="var(--font-code)" fontSize="9">
-        Frontier
+      <text
+        x="218"
+        y="37"
+        fill="var(--ink-3)"
+        fontFamily="var(--font-code)"
+        fontSize="9"
+        textAnchor="end"
+      >
+        control plane
       </text>
 
-      <path
-        d="M12 50H228"
-        stroke="var(--line-strong)"
-        strokeWidth="1"
-        strokeDasharray="3 3"
+      <path d="M30 48V56" stroke="var(--line-strong)" strokeWidth="1" />
+
+      <rect
+        x="12"
+        y="56"
+        width="216"
+        height="30"
+        rx="4"
+        fill="var(--accent-soft)"
+        stroke="var(--line-accent)"
       />
+      <text x="22" y="75" fill="var(--ink)" fontFamily="var(--font-code)" fontSize="10">
+        Frontier
+      </text>
+      <text
+        x="218"
+        y="75"
+        fill="var(--accent)"
+        fontFamily="var(--font-code)"
+        fontSize="9"
+        textAnchor="end"
+      >
+        tunnel broker
+      </text>
+
+      <path d="M12 94H70" stroke="var(--line-strong)" strokeWidth="1" strokeDasharray="3 3" />
+      <path d="M170 94H228" stroke="var(--line-strong)" strokeWidth="1" strokeDasharray="3 3" />
       <text
         x="120"
-        y="46"
+        y="97"
         fill="var(--ink-3)"
         fontFamily="var(--font-code)"
         fontSize="9"
@@ -75,54 +87,59 @@ export function TrustBoundaryMark() {
       </text>
 
       <path
-        d="M120 68V52"
+        d="M200 126V90"
         stroke="var(--accent)"
         strokeWidth="1.5"
         strokeDasharray="4 3"
       />
       <path
-        d="M116 56L120 51L124 56"
+        d="M194 96L200 89L206 96"
         stroke="var(--accent)"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <text x="128" y="61" fill="var(--accent)" fontFamily="var(--font-code)" fontSize="9">
+      <text
+        x="190"
+        y="112"
+        fill="var(--accent)"
+        fontFamily="var(--font-code)"
+        fontSize="9"
+        textAnchor="end"
+      >
         outbound TLS
       </text>
 
       <rect
-        x="2"
-        y="70"
-        width="236"
-        height="52"
-        rx="6"
-        fill="var(--panel)"
-        stroke="var(--line)"
-      />
-      <text
         x="12"
-        y="86"
-        fill="var(--ink-3)"
-        fontFamily="var(--font-code)"
-        fontSize="9"
-        letterSpacing=".08em"
-      >
-        CUSTOMER LINUX
-      </text>
-      <rect
-        x="12"
-        y="92"
-        width="112"
-        height="12"
-        rx="3"
+        y="126"
+        width="216"
+        height="30"
+        rx="4"
         fill="var(--panel-2)"
         stroke="var(--line)"
       />
-      <text x="19" y="101" fill="var(--ink)" fontFamily="var(--font-code)" fontSize="9">
+      <text x="22" y="141" fill="var(--ink)" fontFamily="var(--font-code)" fontSize="10">
         Edge
       </text>
-      <text x="132" y="101" fill="var(--ink-3)" fontFamily="var(--font-code)" fontSize="9">
+      <text
+        x="218"
+        y="141"
+        fill="var(--ink-3)"
+        fontFamily="var(--font-code)"
+        fontSize="9"
+        textAnchor="end"
+      >
+        customer Linux
+      </text>
+      <text
+        x="218"
+        y="152"
+        fill="var(--ink-3)"
+        fontFamily="var(--font-code)"
+        fontSize="9"
+        textAnchor="end"
+      >
         no inbound port
       </text>
     </svg>
