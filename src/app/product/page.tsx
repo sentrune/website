@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
-import { InfrastructureTopology } from "@/components/product/InfrastructureTopology";
+import { ArchitectureDiagram } from "@/components/product/ArchitectureDiagram";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
@@ -168,7 +168,7 @@ export default function ProductPage() {
           </div>
 
           <div className="mt-10">
-            <InfrastructureTopology />
+            <ArchitectureDiagram />
           </div>
         </Container>
       </Section>

@@ -107,7 +107,7 @@ comparisons use `tabular-nums`.
 | `FinalCTA` | `components/sections/FinalCTA.tsx` | `eyebrow`, `title`, `description`, `secondaryHref`, `secondaryLabel` |
 | `WorkflowStepper` | `components/product/WorkflowStepper.tsx` | no props; 7 client-side tabs driven by `content/workflow.ts` |
 | `IncidentConsole` | `components/product/IncidentConsole.tsx` | no props; synthetic incident figure |
-| `InfrastructureTopology` | `components/product/InfrastructureTopology.tsx` | no props; Manager/Frontier/Edge connection model |
+| `ArchitectureDiagram` | `components/product/ArchitectureDiagram.tsx` | no props; Manager/Frontier/Edge deployment topology |
 | `AuthorizationEnvelope` | `components/product/AuthorizationEnvelope.tsx` | `compact`; signed approval record |
 
 All page heroes use `PageHero`. All section headings use `SectionHeading`. No
@@ -223,8 +223,8 @@ components.
 
 - Prefer original static SVG and lightweight CSS over runtime animation
   libraries. The diagram components (`ArchitectureDiagram`,
-  `InfrastructureTopology`, `IncidentJourney`, `AuthorizationEnvelope`) are the
-  approved visual language; extend them rather than adding generic SaaS art.
+  `IncidentJourney`, `AuthorizationEnvelope`) are the approved visual language;
+  extend them rather than adding generic SaaS art.
 - No scroll-reveal, parallax, autoplay, glow orbs, gradient text or decorative
   backgrounds. Motion remains CSS-first.
 - Optional tools:
