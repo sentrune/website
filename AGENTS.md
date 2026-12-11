@@ -99,13 +99,17 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
   block into a rounded card.
 - Content lives in `src/content/*`; site/nav metadata in `src/config/*`.
   Keep page-specific prose in page files, shared data in content modules.
+- Page ownership: Homepage introduces the coordinated AI team; Product explains
+  the platform and architecture; How It Works owns the ten-stage workflow;
+  Features owns the capability reference. Do not re-expand one page into another.
 - The `/changelog/` page is the only public location for product-change history.
   Do not turn marketing pages back into a development status report.
 
 ### Client JS and motion
 
 - Default to Server Components. Client components are limited to navigation,
-  the mobile menu and the workflow stepper unless a new interaction requires it.
+  the mobile menu, the incident journey and the orchestration console unless a
+  new interaction requires it.
 - CSS-first motion. The only site-wide entrance is the hero's `animate-rise`.
   No scroll-reveal animations. Use Motion for React only if a stateful
   demonstration genuinely needs it.

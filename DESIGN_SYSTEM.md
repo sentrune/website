@@ -124,6 +124,7 @@ comparisons use `tabular-nums`.
 | `Badge` | `components/ui/Badge.tsx` | `tone: neutral \| accent \| ok \| warn \| crit \| info \| outline`, `dot` |
 | `FinalCTA` | `components/sections/FinalCTA.tsx` | `eyebrow`, `title`, `description`, `secondaryHref`, `secondaryLabel` |
 | `WorkflowStepper` | `components/product/WorkflowStepper.tsx` | no props; 7 client-side tabs driven by `content/workflow.ts` |
+| `OrchestrationConsole` | `components/product/OrchestrationConsole.tsx` | `initialStage?: number`; interactive coordinator run |
 | `IncidentConsole` | `components/product/IncidentConsole.tsx` | no props; synthetic incident figure |
 | `ArchitectureDiagram` | `components/product/ArchitectureDiagram.tsx` | no props; full Manager/Frontier/Edge deployment topology |
 | `ArchitectureMobileSummary` | `components/product/ArchitectureMobileSummary.tsx` | no props; compact SVG topology for below `lg` |
@@ -133,12 +134,24 @@ comparisons use `tabular-nums`.
 All page heroes use `PageHero`. All section headings use `SectionHeading`. No
 page re-implements the header, footer, button or section spacing.
 
+### Page ownership (2026-12-12)
+
+Four public pages, one job each. Do not copy a page's depth into another.
+
+| Page | Job | Must not duplicate |
+| --- | --- | --- |
+| `/` | Identity, coordinator/specialist signature demo, incident outcome, governed loop, compact trust model | Full probe mechanics, full architecture spec, capability catalogue |
+| `/product/` | Platform: coordinator plus specialist roster, critic/reviewer/verifier split, Manager/Frontier/Edge, boundaries, ownership | Ten-stage walkthrough, per-capability limits |
+| `/how-it-works/` | Ten-stage operational workflow: delegate, investigate, critique, propose, review, authorize, execute, verify | Architecture component specs, capability inventory |
+| `/features/` | Capability reference in four groups, including coordinator, specialists, critique, action review and connectivity | Narrative incident walkthrough, ownership model |
+
 ## 6. Motion
 
 - Durations: 140ms fast interactions, 220ms state changes, 420ms hero entrance.
 - Easing: `cubic-bezier(0.22, 1, 0.36, 1)`.
 - Only the hero uses a coordinated entrance (`animate-rise` + delays).
-- Workflow steps cross-fade with `animate-fade`; a status dot pulses.
+- Workflow steps and orchestration-console stages cross-fade with
+  `animate-fade`; the console never autoplays.
 - No scroll-triggered reveals, parallax, autoplay or `transition: all`.
 - `prefers-reduced-motion` disables entrance, pulse, smooth scroll and transitions.
 
@@ -219,6 +232,17 @@ treat a single run as a stable score.
 Re-measure after meaningful visual or dependency changes; do not quote stale
 numbers.
 
+### Multi-page re-measure (2026-12-12)
+
+Static export served with production cache headers, Lighthouse 13.
+
+- Home, Product, How It Works, Features (desktop): 100 performance, 100
+  accessibility, 100 best practices, 100 SEO.
+- Home mobile: 91 then 79 performance across two runs (LCP 3.1s / 3.4s, TBT
+  190ms / 510ms), accessibility/best practices/SEO 100. Report the measured
+  range; mobile performance is host-load sensitive.
+- Overflow 0 at 320/390/768/1024/1440/1920 in both themes on all four routes.
+
 ## 10. Brand foundation alignment (2026-12-11)
 
 The shared contract is `BRAND.md` and `brand.tokens.json`. This document remains
@@ -252,6 +276,7 @@ components.
 | Asset | Type | Source | Reuse |
 | --- | --- | --- | --- |
 | `HeroV2` console | Synthetic HTML product UI | `components/sections/HeroV2.tsx` | Homepage hero; labelled illustrative, inert below 1024px |
+| `OrchestrationConsole` | Interactive coordinator run | `components/product/OrchestrationConsole.tsx` | Homepage `#ai-team`; Product page (Route default) |
 | `IncidentJourney` | Interactive evidence sequence | `components/product/IncidentJourney.tsx` | Homepage; How It Works investigation sequence |
 | `ArchitectureDiagram` | Responsive topology | `components/product/ArchitectureDiagram.tsx` | Homepage, Product; stacks below `lg` |
 | `ArchitectureMobileSummary` / `TrustBoundaryMark` | Compact SVG boundary | `components/product/*` | Tablet/mobile reuse on Product/Security |

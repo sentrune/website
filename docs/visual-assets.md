@@ -28,6 +28,25 @@ no customer screenshots, credentials or live telemetry are used.
 - **Accessibility:** `figure` label + `sr-only` description, visible figcaption,
   keyboard-operable inner tabs, labelled controls.
 
+### Coordinated investigation console
+
+- **Purpose:** show a coordinator classifying an incident, dispatching three of
+  six read-only specialists, collecting cited evidence, passing a
+  critical-severity diagnosis through a critic and synthesizing one finding.
+- **Source type:** hand-authored React product UI over synthetic fixtures.
+- **Source file:** `src/components/product/OrchestrationConsole.tsx` +
+  `src/content/ai-team.ts`.
+- **Reuse:** homepage `#ai-team`; Product page (opens on the Route stage).
+- **Theme:** console tokens; verified dark and light.
+- **Responsive:** five-stage filmstrip (two columns below `sm`) above a
+  single-column panel; no horizontal overflow at 390.
+- **Accessibility:** labelled `figure` with `sr-only` description and visible
+  caption; roving-tab tablist with Arrow/Home/End, `aria-live` stage
+  announcement, no autoplay.
+- **Accuracy:** the roster mirrors the read-only specialist personas; the critic
+  is shown as critical-severity only; reviewer and verifier are deliberately
+  kept out of the investigation console because they govern later gates.
+
 ### Incident journey (four-stage case file)
 
 - **Purpose:** walk one incident from detection to verified recovery with real
