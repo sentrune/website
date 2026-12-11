@@ -126,7 +126,7 @@ export function ArchitectureDiagram() {
                           Investigation worker
                         </p>
                         <span className="font-mono text-[0.6875rem] text-console-ink-3">
-                          Pilot-managed
+                          Team-managed
                         </span>
                       </div>
                       <p className="mt-0.5 text-[0.8125rem] leading-[1.5] text-console-ink-2">

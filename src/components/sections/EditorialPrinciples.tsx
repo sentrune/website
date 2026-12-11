@@ -1,92 +1,107 @@
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
+import {
+  EvidenceGlyph,
+  type EvidenceRole,
+} from "@/components/product/EvidenceGlyphs";
 
-const valuePillars = [
+const evidencePillars: ReadonlyArray<{
+  index: string;
+  role: EvidenceRole;
+  roleLabel: string;
+  title: string;
+  body: string;
+  glyphClass: string;
+}> = [
   {
-    title: "Start with the evidence.",
-    body: "When a monitored Linux service fails, Sentrune collects relevant logs, service state and health checks. Responders can start investigating without gathering every clue manually.",
-    role: "Observed",
-    roleClass: "text-info",
-    dotClass: "bg-info",
-    tag: "Service status, logs, health checks",
+    index: "01",
+    role: "observed",
+    roleLabel: "Observed",
+    title: "The evidence comes first.",
+    body: "When a monitored Linux service fails, Sentrune collects logs, service state and health checks from your host and cites the command and timestamp behind each fact.",
+    glyphClass: "text-info",
   },
   {
-    title: "See what the AI found—and why.",
-    body: "Each proposed cause is tied to the host probes behind it, with confidence recorded and ruled-out explanations kept in the record.",
-    role: "Inferred",
-    roleClass: "text-warn",
-    dotClass: "bg-warn",
-    tag: "AI root cause analysis, supporting evidence",
+    index: "02",
+    role: "inferred",
+    roleLabel: "Inferred",
+    title: "Causes are explained, not guessed.",
+    body: "AI states a likely cause, records its confidence and keeps the explanations it ruled out—each tied to the probe that eliminated it.",
+    glyphClass: "text-warn",
   },
   {
-    title: "Approve changes before they run.",
-    body: "Sentrune proposes specific, policy-checked actions. An authorized team member must approve a production change before the Linux agent executes it.",
-    role: "Authorized",
-    roleClass: "text-accent",
-    dotClass: "bg-accent",
-    tag: "Scoped actions, human approval",
+    index: "03",
+    role: "authorized",
+    roleLabel: "Authorized",
+    title: "A person owns the change.",
+    body: "Proposed actions are policy-checked and scoped. An authorized teammate who did not propose the change must approve it before it runs.",
+    glyphClass: "text-accent",
   },
   {
-    title: "Check that the service really recovered.",
-    body: "Fresh health checks confirm whether an approved action restored the service. If recovery checks fail, the incident stays open.",
-    role: "Verified",
-    roleClass: "text-ok",
-    dotClass: "bg-ok",
-    tag: "Recovery verification, incident history",
+    index: "04",
+    role: "verified",
+    roleLabel: "Verified",
+    title: "Recovery is proven.",
+    body: "Fresh probes confirm the service actually recovered. If a check fails, the incident stays open—recovery is never assumed.",
+    glyphClass: "text-ok",
   },
+];
+
+const columnClasses = [
+  "sm:border-r sm:pr-8 lg:border-r lg:pl-0 lg:pr-7",
+  "sm:pl-8 lg:border-r lg:px-7",
+  "sm:border-r sm:pr-8 lg:border-r lg:px-7",
+  "sm:pl-8 lg:pl-7 lg:pr-0",
 ] as const;
 
 export function EditorialPrinciples() {
   return (
     <Section tone="light" className="border-b border-line">
       <Container>
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:gap-14">
-          <div className="min-w-0">
-            <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-ink-3">
-              Why Sentrune
-            </p>
-            <h2 className="type-section mt-3 max-w-[18ch]">
-              Know what failed. Decide what happens next.
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="min-w-0 lg:col-span-8">
+            <p className="eyebrow">Why Sentrune</p>
+            <h2 className="type-display mt-5 max-w-[22ch] text-ink">
+              Alerts tell you what broke. Sentrune shows what happened next.
             </h2>
           </div>
-          <p className="lead max-w-xl border-t border-line pt-4 lg:pb-1">
+          <p className="lead max-w-xl border-t border-line pt-4 lg:col-span-4 lg:border-t-0 lg:pb-1 lg:pt-0">
             Sentrune helps teams monitor and troubleshoot applications and
             services running on Linux. When a check fails, AI investigates the
             evidence and recommends a next step.
           </p>
         </div>
 
-        <div className="mt-10 grid border-t border-line sm:mt-12 md:grid-cols-2">
-          {valuePillars.map((pillar, idx) => (
+        <div className="mt-12 grid border-t border-line sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+          {evidencePillars.map((pillar, idx) => (
             <article
-              key={pillar.title}
+              key={pillar.role}
               className={[
-                "flex min-w-0 flex-col border-b border-line py-7 sm:py-8",
-                idx % 2 === 0 ? "md:border-r md:pr-10" : "md:pl-10",
+                "min-w-0 border-b border-line py-7 sm:py-8 lg:py-9",
+                columnClasses[idx],
               ].join(" ")}
             >
-              <h3 className="type-subsection text-ink">{pillar.title}</h3>
-              <p className="copy mt-3 max-w-[34rem] text-ink-2">
-                {pillar.body}
-              </p>
-              <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-4">
+              <div className="flex items-center justify-between gap-3">
                 <span
-                  className={`inline-flex items-center gap-1.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.09em] ${pillar.roleClass}`}
+                  className={`inline-flex size-9 items-center justify-center rounded-full border border-line-strong bg-panel ${pillar.glyphClass}`}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`size-1.5 rounded-full ${pillar.dotClass}`}
-                  />
-                  {pillar.role}
+                  <EvidenceGlyph role={pillar.role} className="size-4" />
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="hidden h-3 w-px bg-line-strong sm:block"
-                />
-                <span className="font-mono text-[0.75rem] tracking-[0.01em] text-ink-3">
-                  {pillar.tag}
+                <span className="font-mono text-[0.6875rem] tabular-nums text-ink-3">
+                  {pillar.index}
                 </span>
               </div>
+              <p
+                className={`mt-5 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.12em] ${pillar.glyphClass}`}
+              >
+                {pillar.roleLabel}
+              </p>
+              <h3 className="mt-2 text-[1.125rem] font-[570] leading-[1.3] tracking-[-0.018em] text-ink">
+                {pillar.title}
+              </h3>
+              <p className="mt-2.5 text-[0.9375rem] leading-[1.6] text-ink-2">
+                {pillar.body}
+              </p>
             </article>
           ))}
         </div>

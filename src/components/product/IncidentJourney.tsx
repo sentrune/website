@@ -437,45 +437,65 @@ export function IncidentJourney() {
         }
       }}
     >
-      {/* Editorial controls & attribution outside the console frame */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 font-mono text-[0.75rem] text-ink-3">
-        <span>
-          Scenario:{" "}
-          <strong className="font-medium text-ink">
-            {syntheticIncidentMeta.id}
-          </strong>{" "}
-          · {syntheticIncidentMeta.host} · {syntheticIncidentMeta.service}
-        </span>
-
-        <div className="flex items-center gap-3">
-          <span>Illustrative example · synthetic data</span>
-          <button
-            type="button"
-            aria-pressed={autoPlay}
-            onClick={() => setAutoPlay((prev) => !prev)}
-            className="inline-flex min-h-7 items-center gap-1.5 rounded-[6px] border border-line-strong bg-panel px-2.5 py-1 font-mono text-[0.6875rem] font-medium text-ink-2 transition-colors duration-[var(--dur-fast)] hover:border-ink-3 hover:text-ink"
-          >
-            {autoPlay ? (
-              <>
-                <Pause className="size-3 text-accent" aria-hidden="true" />
-                Auto
-              </>
-            ) : (
-              <>
-                <Play className="size-3 text-ink-3" aria-hidden="true" />
-                Paused
-              </>
-            )}
-          </button>
+      {/* Case-file header: operational metadata, then synthetic attribution */}
+      <div className="overflow-hidden rounded-[var(--radius-sm)] border border-line bg-panel/40">
+        <dl className="grid grid-cols-2 divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
+          {[
+            ["Incident", syntheticIncidentMeta.id],
+            ["Host", syntheticIncidentMeta.host],
+            ["Service", syntheticIncidentMeta.service],
+            [
+              "Incident span",
+              `${syntheticIncidentMeta.detectedAt.slice(0, 5)}–${syntheticIncidentMeta.recoveredAt.slice(0, 5)} UTC`,
+            ],
+          ].map(([label, value]) => (
+            <div key={label} className="min-w-0 px-4 py-3">
+              <dt className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
+                {label}
+              </dt>
+              <dd className="mt-0.5 truncate font-mono text-[0.8125rem] text-ink">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line px-4 py-2.5">
+          <span className="font-mono text-[0.6875rem] text-ink-3">
+            <span className="text-ink-2">Synthetic scenario</span> ·{" "}
+            {syntheticIncidentMeta.os} · {syntheticIncidentMeta.edgeAgent}
+          </span>
+          <div className="flex items-center gap-3">
+            <span className="hidden font-mono text-[0.6875rem] text-ink-3 sm:inline">
+              Illustrative example · synthetic data
+            </span>
+            <button
+              type="button"
+              aria-pressed={autoPlay}
+              onClick={() => setAutoPlay((prev) => !prev)}
+              className="inline-flex min-h-7 items-center gap-1.5 rounded-[6px] border border-line-strong bg-panel px-2.5 py-1 font-mono text-[0.6875rem] font-medium text-ink-2 transition-colors duration-[var(--dur-fast)] hover:border-ink-3 hover:text-ink"
+            >
+              {autoPlay ? (
+                <>
+                  <Pause className="size-3 text-accent" aria-hidden="true" />
+                  Auto
+                </>
+              ) : (
+                <>
+                  <Play className="size-3 text-ink-3" aria-hidden="true" />
+                  Paused
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Hairline stage tabs on the page surface */}
+      {/* Hairline stage filmstrip on the page surface */}
       <div
         role="tablist"
         aria-label="Incident investigation stages"
         onKeyDown={onKeyDown}
-        className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4 sm:gap-x-6"
+        className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4 sm:gap-x-6"
       >
         {incidentStages.map((stage, index) => {
           const selected = index === activeIndex;
@@ -496,7 +516,7 @@ export function IncidentJourney() {
                 setAutoPlay(false);
               }}
               className={cn(
-                "relative flex min-h-14 flex-col items-start justify-start border-t-2 pt-3 pb-2 text-left transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)]",
+                "relative flex min-h-[4.75rem] flex-col items-start justify-start border-t-2 pt-3 pb-2 text-left transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)]",
                 selected
                   ? "border-line-strong text-ink"
                   : "border-line text-ink-3 hover:border-ink-3 hover:text-ink-2",
@@ -516,7 +536,17 @@ export function IncidentJourney() {
                   />
                 </span>
               ) : null}
-              <span className="text-[1rem] font-semibold tracking-[-0.015em]">
+              <span className="flex items-center gap-2 font-mono text-[0.6875rem] tabular-nums tracking-[0.08em]">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "size-1.5 rounded-full",
+                    selected ? "bg-accent" : "bg-ink-3/40",
+                  )}
+                />
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="mt-1 text-[1.0625rem] font-semibold tracking-[-0.018em]">
                 {stage.label}
               </span>
               <span className="mt-0.5 text-[0.8125rem] text-ink-3">
@@ -532,7 +562,7 @@ export function IncidentJourney() {
         role="tabpanel"
         id={`${baseId}-panel`}
         aria-labelledby={`${baseId}-tab-${active.id}`}
-        className="mt-6 sm:mt-8"
+        className="mt-8 sm:mt-10"
       >
         <p className="sr-only" aria-live="polite" aria-atomic="true">
           {`Stage ${active.index} of 4: ${active.label}. ${active.headline}`}
@@ -540,7 +570,7 @@ export function IncidentJourney() {
 
         <div
           key={active.id}
-          className="grid gap-6 animate-fade sm:gap-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:items-start lg:gap-10"
+          className="grid gap-6 animate-fade sm:gap-8 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)] lg:items-start lg:gap-12"
         >
           {/* Editorial narrative on the section background */}
           <div className="min-w-0">
@@ -575,7 +605,7 @@ export function IncidentJourney() {
           <div
             data-nosnippet="true"
             aria-describedby={`${baseId}-demo-note`}
-            className="min-w-0 select-none overflow-hidden rounded-[var(--radius-lg)] border border-console-line-strong bg-console-bg shadow-[var(--shadow-panel)]"
+            className="min-w-0 select-none overflow-hidden rounded-[var(--radius-md)] border border-console-line-strong bg-console-bg shadow-[var(--shadow-panel)]"
           >
             <p id={`${baseId}-demo-note`} className="sr-only">
               Illustrative product demonstration using synthetic incident data.

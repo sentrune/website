@@ -12,7 +12,7 @@ export const syntheticIncidentMeta = {
   service: "nginx.service",
   detectedAt: "14:32:08 UTC",
   recoveredAt: "14:36:14 UTC",
-  edgeAgent: "sentrune-edge 0.9, outbound TLS",
+  edgeAgent: "sentrune-edge, outbound TLS",
 } as const;
 
 export const heroObservedProbes = [
@@ -175,7 +175,7 @@ export const detectTimeline = [
 export const investigateProbes = [
   {
     id: "E-01",
-    cmd: "systemctl show nginx -p ActiveState,SubState,Result",
+    cmd: "systemctl show -p ActiveState -p SubState -p Result nginx.service",
     out: "ActiveState=failed, SubState=failed, Result=exit-code",
     at: "14:32:09Z",
     tone: "crit" as const,

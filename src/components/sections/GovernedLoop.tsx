@@ -1,6 +1,7 @@
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { AuthorizationEnvelope } from "@/components/product/AuthorizationEnvelope";
+import { ApprovalBoundary } from "@/components/product/ApprovalBoundary";
 
 function ReadOnlyGlyph() {
   return (
@@ -22,49 +23,6 @@ function ReadOnlyGlyph() {
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ApprovalGateGlyph() {
-  return (
-    <svg
-      viewBox="0 0 28 28"
-      fill="none"
-      aria-hidden="true"
-      className="size-7 shrink-0 text-accent"
-    >
-      <rect
-        x="2"
-        y="2"
-        width="24"
-        height="24"
-        rx="6"
-        stroke="currentColor"
-        strokeOpacity="0.35"
-        strokeWidth="1.25"
-      />
-      <path
-        d="M9.5 13V10.5a4.5 4.5 0 0 1 9 0V13"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <rect
-        x="7.5"
-        y="13"
-        width="13"
-        height="8.5"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M14 16v2.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
       />
     </svg>
   );
@@ -137,43 +95,59 @@ const governedSteps = [
 ] as const;
 
 const boundaries = [
-  "Allowlisted typed actions only; no arbitrary shell is exposed to the model.",
-  "Proposer and approver are distinct identities; self-approval is refused.",
-  "Nonce-bound, time-limited HMAC grants are revalidated by Edge before execution.",
-  "No automatic rollback is claimed; failed verification leaves the incident open.",
+  {
+    index: "01",
+    title: "Typed actions only",
+    detail:
+      "Allowlisted typed actions only; no arbitrary shell is exposed to the model.",
+  },
+  {
+    index: "02",
+    title: "Separation of duties",
+    detail:
+      "Proposer and approver are distinct identities; self-approval is refused.",
+  },
+  {
+    index: "03",
+    title: "Short-lived grants",
+    detail:
+      "Nonce-bound, time-limited HMAC grants are revalidated by Edge before execution.",
+  },
+  {
+    index: "04",
+    title: "Failed checks stay open",
+    detail:
+      "No automatic rollback is claimed; failed verification leaves the incident open.",
+  },
 ] as const;
 
 export function GovernedLoop() {
   return (
     <Section className="border-b border-line">
       <Container>
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-12">
-          <div className="min-w-0">
-            <h2 className="type-section max-w-[20ch]">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="min-w-0 lg:col-span-7">
+            <p className="eyebrow">Governed AI remediation</p>
+            <h2 className="type-section mt-5 max-w-[20ch]">
               Nothing changes on a host without human approval.
             </h2>
           </div>
-          <div className="min-w-0 border-t border-line pt-4 lg:pb-1">
-            <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-ink-3">
-              Governed AI remediation
-            </p>
-            <p className="lead mt-2 max-w-2xl">
-              Sentrune investigates incidents without changing your servers.
-              When it recommends a supported fix, the platform checks its scope
-              and policy before asking an authorized team member to approve it.
-            </p>
-          </div>
+          <p className="lead max-w-xl border-t border-line pt-4 lg:col-span-5 lg:border-t-0 lg:pb-1 lg:pt-0">
+            Sentrune investigates incidents without changing your servers. When
+            it recommends a supported fix, the platform checks its scope and
+            policy before asking an authorized team member to approve it.
+          </p>
         </div>
 
-        <div className="mt-10">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
+        <div className="mt-12">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
             <div className="flex items-center gap-2.5">
               <ReadOnlyGlyph />
-              <span className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-info">
-                Read-only phase
+              <span className="font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-info">
+                Read-only investigation
               </span>
             </div>
-            <span className="font-mono text-[0.75rem] text-ink-3">
+            <span className="font-mono text-[0.6875rem] text-ink-3">
               Zero host mutation
             </span>
           </div>
@@ -184,7 +158,7 @@ export function GovernedLoop() {
                 key={step.index}
                 className={[
                   "relative min-w-0 lg:pt-5",
-                  "lg:px-5",
+                  "lg:px-6",
                   idx === 0 ? "lg:pl-0" : "",
                   idx === readOnlySteps.length - 1 ? "lg:pr-0" : "",
                 ].join(" ")}
@@ -193,14 +167,14 @@ export function GovernedLoop() {
                   aria-hidden="true"
                   className={[
                     "hidden size-2 rounded-full border border-info bg-base lg:absolute lg:-top-[5px] lg:block",
-                    idx === 0 ? "lg:left-0" : "lg:left-5",
+                    idx === 0 ? "lg:left-0" : "lg:left-6",
                   ].join(" ")}
                 />
                 <div className="flex items-baseline gap-2">
-                  <span className="font-mono text-[0.75rem] text-ink-3 numeric">
+                  <span className="font-mono text-[0.75rem] tabular-nums text-ink-3">
                     {step.index}
                   </span>
-                  <span className="text-[1rem] font-semibold text-ink">
+                  <span className="text-[1.0625rem] font-semibold text-ink">
                     {step.name}
                   </span>
                 </div>
@@ -212,32 +186,52 @@ export function GovernedLoop() {
           </ol>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 border-y border-line-accent bg-panel/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div className="flex min-w-0 items-center gap-3.5">
-            <ApprovalGateGlyph />
+        <div className="relative mt-10 overflow-hidden border-y border-line-accent bg-panel/70 px-5 py-6 sm:px-8 lg:mt-12">
+          <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)_13rem] lg:items-center lg:gap-10">
+            <ApprovalBoundary className="h-auto w-full max-w-[15rem] text-accent" />
             <div className="min-w-0">
-              <p className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-accent">
-                Human approval gate
+              <p className="eyebrow">Human approval gate</p>
+              <p className="type-subsection mt-2 max-w-[26ch] text-ink">
+                The model proposes. A person authorizes. Edge executes.
               </p>
-              <p className="mt-0.5 text-[0.9375rem] font-medium text-ink">
-                Execution blocks until an authorized teammate signs the proposal.
+              <p className="copy mt-2 max-w-xl">
+                Diagnostic investigation stays read-only. A policy-checked
+                proposal crosses this boundary only after a distinct, authorized
+                teammate signs a short-lived grant.
               </p>
             </div>
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-4 font-mono text-[0.75rem] lg:grid-cols-1 lg:border-t-0 lg:pt-0">
+              <div>
+                <dt className="text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
+                  Proposer
+                </dt>
+                <dd className="mt-0.5 text-ink">Investigation worker</dd>
+              </div>
+              <div>
+                <dt className="text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
+                  Approver
+                </dt>
+                <dd className="mt-0.5 text-ink">Workspace Admin</dd>
+              </div>
+              <div className="col-span-2 lg:col-span-1">
+                <dt className="text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
+                  Grant
+                </dt>
+                <dd className="mt-0.5 text-accent">5m · nonce · HMAC</dd>
+              </div>
+            </dl>
           </div>
-          <p className="shrink-0 font-mono text-[0.75rem] text-ink-2">
-            proposer ≠ approver · 5m HMAC grant
-          </p>
         </div>
 
-        <div className="mt-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
+        <div className="mt-10">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
             <div className="flex items-center gap-2.5">
               <VerifiedExecutionGlyph />
-              <span className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ok">
-                Governed execution phase
+              <span className="font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ok">
+                Governed execution
               </span>
             </div>
-            <span className="font-mono text-[0.75rem] text-ink-3">
+            <span className="font-mono text-[0.6875rem] text-ink-3">
               Edge-verified authorization
             </span>
           </div>
@@ -261,10 +255,10 @@ export function GovernedLoop() {
                   ].join(" ")}
                 />
                 <div className="flex items-baseline gap-2">
-                  <span className="font-mono text-[0.75rem] text-ink-3 numeric">
+                  <span className="font-mono text-[0.75rem] tabular-nums text-ink-3">
                     {step.index}
                   </span>
-                  <span className="text-[1rem] font-semibold text-ink">
+                  <span className="text-[1.0625rem] font-semibold text-ink">
                     {step.name}
                   </span>
                 </div>
@@ -276,8 +270,8 @@ export function GovernedLoop() {
           </ol>
         </div>
 
-        <div className="mt-10 grid gap-8 border-t border-line pt-8 sm:gap-10 sm:pt-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-14">
-          <div className="min-w-0">
+        <div className="mt-12 grid gap-10 border-t border-line pt-10 lg:grid-cols-12 lg:gap-14">
+          <div className="min-w-0 lg:col-span-7">
             <h3 className="type-subsection">
               Safety rules enforced by the platform
             </h3>
@@ -287,29 +281,36 @@ export function GovernedLoop() {
               by the platform and Edge agent—not left to the AI model to decide.
             </p>
 
-            <ul className="mt-5 divide-y divide-line border-y border-line">
+            <dl className="mt-6 grid gap-x-8 border-t border-line sm:grid-cols-2">
               {boundaries.map((rule) => (
-                <li
-                  key={rule}
-                  className="flex items-baseline gap-3 py-3 text-[0.9375rem] leading-[1.55] text-ink-2"
+                <div
+                  key={rule.index}
+                  className="min-w-0 border-b border-line py-5"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 shrink-0 translate-y-[-1px] bg-accent"
-                  />
-                  <span>{rule}</span>
-                </li>
+                  <dt className="flex items-baseline gap-2.5">
+                    <span className="font-mono text-[0.6875rem] tabular-nums text-ink-3">
+                      {rule.index}
+                    </span>
+                    <span className="text-[1rem] font-semibold text-ink">
+                      {rule.title}
+                    </span>
+                  </dt>
+                  <dd className="mt-1.5 text-[0.9375rem] leading-[1.55] text-ink-2">
+                    {rule.detail}
+                  </dd>
+                </div>
               ))}
-            </ul>
+            </dl>
 
             <p className="mt-5 text-[0.875rem] leading-[1.55] text-ink-3">
-              Pilot investigations are team-managed over bounded Linux
-              diagnostics; unsupervised remediation and full-stack APM tracing
-              are not claimed.
+              Investigations use bounded Linux diagnostics. Unsupervised
+              remediation and full-stack APM tracing are not claimed.
             </p>
           </div>
 
-          <AuthorizationEnvelope compact />
+          <div className="lg:col-span-5">
+            <AuthorizationEnvelope compact />
+          </div>
         </div>
       </Container>
     </Section>

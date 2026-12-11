@@ -10,9 +10,9 @@ const rbacRoleLabels = {
 } as const;
 
 export const consoleOrg = {
-  name: "Sentrune Demo",
+  name: "Sentrune",
   subtitle: rbacRoleLabels.org_admin,
-  workspace: "sentrune-demo",
+  workspace: "prod-eu-west",
   operator: "On-call responder",
   operatorRole: rbacRoleLabels.org_admin,
 } as const;
@@ -71,19 +71,19 @@ export const consoleNavGroups = [
 
 export const consoleRecentChats = [
   "Diagnose #2481",
-  "Review proposal 1042",
-  "Verify prod-web-01",
+  "Review rmd-117",
+  "Verify web-edge-03",
   "Inspect #2476",
-  "Review approval 1038",
+  "Approval 9014",
 ] as const;
 
 export const consoleIncident = {
   id: "2481",
   severity: "critical",
   status: "open",
-  title: "HTTPS worker exited during reload on prod-web-01",
+  title: "HTTPS worker exited during reload on web-edge-03",
   rule: "nginx.service",
-  server: "prod-web-01",
+  server: "web-edge-03",
   firedAt: "14:31:52 UTC",
   occurrences: 4,
 } as const;
@@ -149,32 +149,38 @@ export const investigationReport = {
     {
       step: 1,
       observedAt: "14:32:09",
-      tool: "systemctl show nginx -p ActiveState,SubState,Result",
-      output: "ActiveState=failed, Result=exit-code",
+      tool: "systemctl show -p ActiveState -p SubState -p Result nginx.service",
+      output: "ActiveState=failed, SubState=failed, Result=exit-code",
     },
     {
       step: 2,
+      observedAt: "14:32:09",
+      tool: "journalctl -u nginx -n 4 --no-pager",
+      output: "bind() to 0.0.0.0:443 failed (98: Address already in use)",
+    },
+    {
+      step: 3,
       observedAt: "14:32:10",
       tool: "nginx -t",
       output: "configuration syntax is ok",
     },
     {
-      step: 3,
+      step: 4,
       observedAt: "14:32:11",
       tool: "ss -tlnp sport = :443",
       output: "0 listeners on :443",
     },
     {
-      step: 4,
+      step: 5,
       observedAt: "14:32:11",
-      tool: "df -h /var/lib/nginx",
-      output: "/dev/sda1 96G 41G 55G 43% /var",
+      tool: "openssl x509 -enddate -noout -in /etc/nginx/tls/server.crt",
+      output: "notAfter=Feb 07 2027 GMT, 64 days remaining",
     },
     {
-      step: 5,
+      step: 6,
       observedAt: "14:32:12",
-      tool: "openssl x509 -in /etc/nginx/tls/prod-web-01.pem -noout -checkend 604800",
-      output: "certificate valid, 61 days remaining",
+      tool: "df -Ph / /var/log",
+      output: "/ 31% used, /var/log 34% used",
     },
   ],
   note:
@@ -186,15 +192,15 @@ export const governedRemediation = {
   proposalStatus: "Pending approval",
   approvalStatus: "Pending",
   decision: "Awaiting administrator decision",
-  proposalId: "1042",
+  proposalId: "rmd-117",
   approvalId: "9014",
   workspace: consoleOrg.workspace,
-  targetHost: "prod-web-01",
+  targetHost: "web-edge-03",
   targetUnit: "nginx.service",
   riskClass: "medium",
   blastRadius: "one service",
   proposedAt: "14:32:12 UTC",
-  expiresAt: "14:37:12 UTC",
+  expiresAt: "14:39:12 UTC",
   maintenanceWindow: "Not configured on this proposal",
   signers: "None recorded",
   verification: "No independent verification record",
@@ -210,7 +216,7 @@ export const incidentRoom = [
     role: "Manager",
     at: "14:32:08",
     tone: "accent" as const,
-    text: "Incident #2481 correlated. Evidence recorded from prod-web-01.",
+    text: "Incident #2481 correlated. Evidence recorded from web-edge-03.",
   },
   {
     id: "m2",
@@ -218,7 +224,7 @@ export const incidentRoom = [
     role: "Investigator",
     at: "14:32:12",
     tone: "warn" as const,
-    text: "Probable root cause: reload socket race on :443. Proposal 1042 is prepared for approval.",
+    text: "Probable root cause: reload socket race on :443. Proposal rmd-117 is prepared for approval.",
   },
   {
     id: "m3",

@@ -54,6 +54,25 @@ const currentStage =
 const currentStageNumber =
   incidentJourney.findIndex((stage) => stage.id === currentStage.id) + 1;
 
+const heroRail = [
+  {
+    label: "Where it runs",
+    body: "Your Linux infrastructure. Your workloads stay on your servers.",
+  },
+  {
+    label: "How it investigates",
+    body: "Read-only diagnostics. Evidence-backed AI root cause analysis.",
+  },
+  {
+    label: "Who controls changes",
+    body: "Your team approves every production change.",
+  },
+  {
+    label: "How recovery is confirmed",
+    body: "Fresh health checks verify recovery after remediation.",
+  },
+] as const;
+
 function Fact({
   label,
   value,
@@ -203,48 +222,88 @@ export function HeroV2() {
 
   return (
     <section className="relative overflow-hidden border-b border-line bg-base">
-      <div className="container-x relative pb-8 pt-7 sm:pb-11 sm:pt-10 lg:pb-12 lg:pt-12">
-        <div className="mx-auto flex max-w-[54rem] flex-col items-center text-center animate-rise">
-          <p className="text-[0.8125rem] font-medium tracking-[0.01em] text-ink-3">
-            <span>Autonomous AI Infrastructure Engineer</span>
-          </p>
+      <div className="container-x relative pb-10 pt-9 sm:pt-12 lg:pb-14 lg:pt-16">
+        <div className="grid min-w-0 gap-y-8 animate-rise lg:grid-cols-12 lg:gap-x-10">
+          <div className="min-w-0 lg:col-span-9">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p className="mono-label text-ink-2">
+                Autonomous AI Infrastructure Engineer
+              </p>
+              <span
+                aria-hidden="true"
+                className="hidden h-3 w-px bg-line-strong sm:block"
+              />
+              <p className="mono-label">AI SRE · Linux</p>
+            </div>
 
-          <h1 className="mt-4 max-w-[18ch] font-display text-[clamp(2.25rem,4.6vw,4.125rem)] font-[560] leading-[1.04] tracking-[-0.03em] text-ink text-balance sm:mt-5 sm:max-w-[26ch] lg:max-w-none">
-            <span className="block sm:inline lg:whitespace-nowrap">
-              Investigate application failures.
-            </span>{" "}
-            <span className="block sm:inline lg:whitespace-nowrap">
-              Approve production fixes.
-            </span>
-          </h1>
+            <h1 className="type-hero mt-6 text-ink">
+              <span className="block">Investigate failures.</span>
+              <span className="block">
+                <span className="block sm:inline">Approve</span>{" "}
+                <span className="block sm:inline">production fixes.</span>
+              </span>
+              <span className="block text-ink-3">Verify recovery.</span>
+            </h1>
 
-          <p className="mt-4 max-w-[44rem] text-[clamp(1.03125rem,1.25vw,1.15rem)] leading-[1.6] tracking-[-0.008em] text-ink-2 text-balance sm:mt-5">
-            Sentrune is an AI SRE for applications and services running on
-            Linux. It monitors service health, investigates incidents, identifies
-            likely root causes and recommends evidence-backed fixes. Your team
-            approves production actions, and Sentrune verifies recovery.
-          </p>
+            <p className="lead mt-6 max-w-[38rem]">
+              Sentrune is an AI SRE for applications and services running on
+              Linux. It monitors service health, investigates incidents,
+              identifies likely root causes and recommends evidence-backed
+              fixes. Your team approves production actions, and Sentrune
+              verifies recovery.
+            </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-6">
-            <Button href={siteConfig.links.earlyAccess} size="lg">
-              Request early access
-            </Button>
-            <Button
-              href="#incident-experience"
-              size="lg"
-              variant="secondary"
-            >
-              Explore an investigation
-            </Button>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Button href={siteConfig.links.earlyAccess} size="lg">
+                Request early access
+              </Button>
+              <Button
+                href="#incident-experience"
+                size="lg"
+                variant="secondary"
+              >
+                Explore an investigation
+              </Button>
+            </div>
           </div>
+
+          <aside
+            aria-label="Sentrune at a glance"
+            className="flex min-w-0 flex-col border-t border-line pt-4 lg:col-span-3 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
+          >
+            <p className="mono-label">At a glance</p>
+            <dl className="mt-2 grid sm:grid-cols-2 sm:gap-x-8 lg:flex lg:flex-1 lg:flex-col lg:justify-between">
+              {heroRail.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="border-t border-line py-3 lg:border-t-0 lg:border-b lg:py-3 lg:last:border-b-0"
+                >
+                  <dt className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-ink-3">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1 text-[0.875rem] leading-[1.5] text-ink">
+                    {fact.body}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
         </div>
 
-        <figure
-          aria-label="Illustrative Sentrune Manager incident view with a remediation pending approval"
-          aria-describedby={`${baseId}-demo-note`}
-          data-nosnippet="true"
-          className="relative mx-auto mt-7 w-full min-w-0 select-none animate-fade delay-3 sm:mt-10 lg:mt-11"
-        >
+        <div className="mt-10 lg:mt-14">
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-1 border-b border-line pb-2.5">
+            <p className="mono-label text-ink-2">
+              Manager interface · incident INC-2481
+            </p>
+            <p className="mono-label">Illustrative example · synthetic data</p>
+          </div>
+
+          <figure
+            aria-label="Illustrative Sentrune Manager incident view with a remediation pending approval"
+            aria-describedby={`${baseId}-demo-note`}
+            data-nosnippet="true"
+            className="relative mx-auto w-full min-w-0 select-none animate-fade delay-3"
+          >
           <p id={`${baseId}-demo-note`} className="sr-only">
             Illustrative product demonstration using synthetic incident data.
             Not real customer data or live telemetry.
@@ -848,10 +907,11 @@ export function HeroV2() {
           </div>
 
           <figcaption className="mt-3 flex flex-col gap-1 border-t border-line px-0.5 pt-2.5 text-[0.75rem] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
-            <span>Illustrative example, synthetic data</span>
+            <span>Manager view · remediation pending human approval</span>
             <span>Not live customer telemetry</span>
           </figcaption>
-        </figure>
+          </figure>
+        </div>
       </div>
     </section>
   );
