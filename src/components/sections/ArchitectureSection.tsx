@@ -65,12 +65,15 @@ export function ArchitectureSection() {
             {responsibilities.map((item) => (
               <div
                 key={item.name}
-                className="grid gap-1.5 border-b border-line py-5 md:grid-cols-[2.5rem_8rem_9rem_minmax(0,1fr)] md:items-baseline md:gap-5 md:py-6"
+                className="grid gap-1.5 border-b border-line py-5 md:grid-cols-[8rem_9rem_minmax(0,1fr)] md:items-baseline md:gap-5 md:py-6"
               >
-                <span className="hidden font-mono text-[0.75rem] tabular-nums text-ink-3 md:block">
-                  {item.index}
-                </span>
                 <dt className="text-[1.125rem] font-semibold tracking-[-0.018em] text-ink">
+                  <span
+                    aria-hidden="true"
+                    className="mr-3 hidden font-mono text-[0.75rem] font-normal tabular-nums text-ink-3 md:inline"
+                  >
+                    {item.index}
+                  </span>
                   {item.name}
                 </dt>
                 <dd className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-3 md:pt-0.5">
