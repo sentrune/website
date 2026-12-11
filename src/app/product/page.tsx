@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { ArchitectureDiagram } from "@/components/product/ArchitectureDiagram";
+import { ArchitectureMobileSummary } from "@/components/product/ArchitectureMobileSummary";
+import { TrustBoundaryMark } from "@/components/product/TrustBoundaryMark";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
@@ -116,7 +118,8 @@ export default function ProductPage() {
         }
         aside={
           <div className="rounded-[var(--radius-md)] border border-line bg-panel/70 p-5">
-            <p className="mono-label">Deployment profile</p>
+            <TrustBoundaryMark />
+            <p className="mono-label mt-5">Deployment profile</p>
             <dl className="mt-4 divide-y divide-line">
               {deploymentFacts.map(([label, value]) => (
                 <div
@@ -168,7 +171,12 @@ export default function ProductPage() {
           </div>
 
           <div className="mt-10">
-            <ArchitectureDiagram />
+            <div className="lg:hidden">
+              <ArchitectureMobileSummary />
+            </div>
+            <div className="hidden lg:block">
+              <ArchitectureDiagram />
+            </div>
           </div>
         </Container>
       </Section>
