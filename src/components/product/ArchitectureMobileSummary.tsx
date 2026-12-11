@@ -1,6 +1,6 @@
 export function ArchitectureMobileSummary() {
   return (
-    <figure className="overflow-hidden rounded-[var(--radius-md)] border border-line bg-panel shadow-[var(--shadow-panel)]">
+    <figure className="mx-auto w-full max-w-[36rem] overflow-hidden rounded-[var(--radius-md)] border border-line bg-panel shadow-[var(--shadow-panel)]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
         <span className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.08em] text-ink">
           Manager, Frontier &amp; Edge
@@ -102,19 +102,19 @@ export function ArchitectureMobileSummary() {
         />
 
         <path
-          d="M96 144V78"
+          d="M180 144V78"
           stroke="var(--accent)"
           strokeWidth="1.5"
           strokeDasharray="5 4"
         />
         <path
-          d="M90 84L96 77L102 84"
+          d="M174 84L180 77L186 84"
           stroke="var(--accent)"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <text x="108" y="126" fill="var(--accent)" fontFamily="var(--font-code)" fontSize="9">
+        <text x="192" y="114" fill="var(--accent)" fontFamily="var(--font-code)" fontSize="9">
           outbound TLS only
         </text>
         <text

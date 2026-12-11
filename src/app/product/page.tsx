@@ -117,7 +117,7 @@ export default function ProductPage() {
           </>
         }
         aside={
-          <div className="rounded-[var(--radius-md)] border border-line bg-panel/70 p-5">
+          <div className="mx-auto w-full max-w-md rounded-[var(--radius-md)] border border-line bg-panel/70 p-5">
             <TrustBoundaryMark />
             <p className="mono-label mt-5">Deployment profile</p>
             <dl className="mt-4 divide-y divide-line">

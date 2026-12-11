@@ -4,7 +4,7 @@ export function TrustBoundaryMark() {
       viewBox="0 0 240 124"
       role="img"
       aria-labelledby="trust-boundary-title trust-boundary-desc"
-      className="h-auto w-full"
+      className="mx-auto h-auto w-full max-w-[320px]"
     >
       <title id="trust-boundary-title">Outbound-only trust boundary</title>
       <desc id="trust-boundary-desc">
