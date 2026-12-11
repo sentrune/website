@@ -58,9 +58,9 @@ must validate contrast on its own surfaces before adopting a value.
 
 ## Typography
 
-- **Marketing:** Inter for display, body and UI; JetBrains Mono for technical
+- **Marketing:** Geist Sans for display, body and UI; Geist Mono for technical
   labels, evidence, identifiers and timestamps. Display tracking never tighter
-  than -0.03em.
+  than -0.036em. The OFL notice is kept in `docs/licenses/geist-OFL.txt`.
 - **Console:** IBM Plex Sans and IBM Plex Mono remain the operational type
   family. This is a deliberate density and legibility exception, not drift.
   Do not change it without a controlled side-by-side comparison covering dense
@@ -116,7 +116,7 @@ Status colours must remain fixed regardless of the selected accent.
 
 | Area | Marketing | Console |
 | --- | --- | --- |
-| Type family | Inter + JetBrains Mono | IBM Plex Sans + IBM Plex Mono |
+| Type family | Geist Sans + Geist Mono | IBM Plex Sans + IBM Plex Mono |
 | Default theme | Dark editorial with a paper light band | System preference, full light/dark |
 | Density | Generous editorial rhythm | Dense operational controls |
 | Radius | 6/9/13/18px | 6/8/12px common; larger legacy ladder to reduce |

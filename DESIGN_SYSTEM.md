@@ -12,7 +12,7 @@ failures, investigates probable causes with AI and helps teams execute approved,
 evidence-grounded remediation with independent recovery verification.
 
 **Visual direction:** premium technical editorial. Deep graphite surfaces,
-restrained cyan-teal accent, Inter display typography, JetBrains Mono
+restrained cyan-teal accent, Geist Sans display typography, Geist Mono
 for evidence and infrastructure metadata. One light "paper" band is used to
 separate observed facts, hypotheses and authorization. The Sentrune rune is the
 only decorative brand motif.
@@ -25,7 +25,7 @@ not templates.
 
 - **Concept:** a precisely typeset engineering field report: large evidence-led product
   demonstrations inside asymmetric editorial grids, hairline rules, one teal accent and
-  technical metadata in JetBrains Mono.
+  technical metadata in Geist Mono.
 - **Signature motifs:** the evidence-role vocabulary (observed, inferred, authorized,
   verified) reused as semantic metadata; the synthetic Manager console; the
   Manager/Frontier/Edge topology; the signed authorization envelope.
@@ -73,26 +73,29 @@ add random accent hues, gradient text or glow orbs.
 
 ## 3. Typography
 
-- **Display/body:** Inter (variable, self-hosted via `next/font`), with
-  `cv01`/`ss03` enabled for Linear-like UI shapes.
-- **Technical:** JetBrains Mono (variable), used for evidence, logs, identifiers,
+- **Display/body:** Geist Sans (variable, official `geist` package,
+  self-hosted through `next/font`). Use weight 480–600; no Inter stylistic sets.
+- **Technical:** Geist Mono (variable), used for evidence, logs, identifiers,
   eyebrow labels and status dots. Never for long prose.
 
 | Class | Size | Use |
 | --- | --- | --- |
-| `.type-display` | `clamp(2.25rem, 4.35vw, 4.125rem)`, 1.03 line-height, -0.03em | Homepage hero |
-| `.type-page` | `clamp(2.5rem, 4.8vw, 4.1rem)`, 1.03 line-height, -0.03em | Page hero `<h1>` |
-| `.type-section` | `clamp(2.125rem, 3.6vw, 3.25rem)`, 1.06 line-height, -0.028em | Section `<h2>` |
-| `.type-subsection` | `clamp(1.375rem, 2.1vw, 1.75rem)`, 1.2 line-height, -0.02em | Sub-sections, stage titles |
-| `.type-card` | `1.125rem` / 1.35 line-height, -0.012em | Card and row titles |
-| `.lead` | `clamp(1.125rem, 1.35vw, 1.25rem)` / 1.6 | Section intros |
-| `.copy` | `1rem` / 1.65 | Body copy |
-| `.eyebrow` | mono, 12px, uppercase, 0.11em | Section labels |
-| `.mono-label` | mono, 12px, uppercase, 0.06em | Field labels |
-| `.technical` | mono, 13px | Technical snippets |
+| `.type-hero` | `clamp(2rem, 5.8vw, 4.5rem)`, 0.99 line-height, -0.036em | Homepage `<h1>` |
+| `.type-display` | `clamp(2.35rem, 4.2vw, 3.75rem)`, 1.02 line-height, -0.034em | Statement headings |
+| `.type-page` | `clamp(2.5rem, 4.6vw, 4.25rem)`, 1.02 line-height, -0.034em | Page hero `<h1>` |
+| `.type-section` | `clamp(2rem, 3.3vw, 3.05rem)`, 1.04 line-height, -0.028em | Section `<h2>` |
+| `.type-subsection` | `clamp(1.3125rem, 1.85vw, 1.625rem)`, 1.18 line-height, -0.021em | Sub-sections, stage titles |
+| `.type-card` | `1.0625rem` / 1.35 line-height, -0.014em | Card and row titles |
+| `.type-index` | `clamp(2.25rem, 2.8vw, 2.625rem)`, tabular | Editorial indexes |
+| `.lead` | `clamp(1.0625rem, 1.25vw, 1.1875rem)` / 1.62 | Section intros |
+| `.copy` | `1rem` / 1.66 | Body copy |
+| `.eyebrow` | mono, 11px, uppercase, 0.12em | Section labels |
+| `.mono-label` | mono, 11px, uppercase, 0.12em | Field labels |
+| `.technical` | mono, 12.5px | Technical snippets |
 
-Inter already sets tightly, so heading tracking stays shallow: never tighter
-than -0.03em on display sizes, and UI labels use normal or -0.01em tracking.
+Geist's counters stay open, so display tracking floors at -0.036em; UI labels
+use normal tracking. The mobile hero uses a deliberate `Approve` /
+`production fixes.` break rather than a scaled-down desktop canvas.
 Product-console sidebar text stays at 11px minimum on mobile.
 
 Headings use `text-wrap: balance`; paragraphs use `text-pretty`. Numerals in
