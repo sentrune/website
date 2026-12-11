@@ -96,6 +96,20 @@ function InvestigateArtifact() {
         <Badge tone="info">Observed facts</Badge>
       </div>
 
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-console-line bg-console-surface/40 px-4 py-2.5 font-mono text-[0.6875rem] text-console-ink-3 sm:px-6">
+        <span className="text-console-ink-2">Specialists dispatched:</span>
+        <span>
+          <span className="text-accent">Operations</span> · unit state
+        </span>
+        <span>
+          <span className="text-accent">Network</span> · socket &amp; TLS
+        </span>
+        <span>
+          <span className="text-accent">Investigator</span> · causal chain
+        </span>
+        <span>SRE · compute · storage not dispatched</span>
+      </div>
+
       <div className="bg-console-code px-4 py-3.5 font-mono text-[0.75rem] sm:px-6">
         <ol className="divide-y divide-console-line">
           {investigateProbes.map((item) => (

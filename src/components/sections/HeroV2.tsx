@@ -247,10 +247,10 @@ export function HeroV2() {
 
             <p className="lead mt-6 max-w-[38rem]">
               Sentrune is an AI SRE for applications and services running on
-              Linux. It monitors service health, investigates incidents,
-              identifies likely root causes and recommends evidence-backed
-              fixes. Your team approves production actions, and Sentrune
-              verifies recovery.
+              Linux. It monitors service health, then dispatches specialist
+              agents to investigate failures and identify likely root causes.
+              Your team approves every production action; Sentrune verifies
+              recovery.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">

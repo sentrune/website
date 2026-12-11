@@ -24,8 +24,9 @@ export function IncidentShowcase() {
           </div>
           <p className="lead max-w-xl border-t border-line pt-4 lg:col-span-5 lg:border-t-0 lg:pb-1 lg:pt-0">
             Explore a sample Linux service failure from the first correlated
-            signal through AI root cause analysis, a signed human approval and
-            post-action recovery checks. Review the evidence at each step.
+            signal through coordinator-led AI investigation, a signed human
+            approval and post-action recovery checks. Review the evidence at
+            each step.
           </p>
         </div>
 

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { HeroV2 } from "@/components/sections/HeroV2";
+import { AITeamSection } from "@/components/sections/AITeamSection";
 import { IncidentShowcase } from "@/components/sections/IncidentShowcase";
-import { EditorialPrinciples } from "@/components/sections/EditorialPrinciples";
 import { GovernedLoop } from "@/components/sections/GovernedLoop";
 import { ArchitectureSection } from "@/components/sections/ArchitectureSection";
-import { OperatingPrinciples } from "@/components/sections/OperatingPrinciples";
 import { HomeFinalCTA } from "@/components/sections/HomeFinalCTA";
 import { siteConfig } from "@/config/site";
 
@@ -58,11 +57,10 @@ export default function HomePage() {
   return (
     <>
       <HeroV2 />
-      <EditorialPrinciples />
+      <AITeamSection />
       <IncidentShowcase />
       <GovernedLoop />
       <ArchitectureSection />
-      <OperatingPrinciples />
       <HomeFinalCTA />
       <script
         type="application/ld+json"

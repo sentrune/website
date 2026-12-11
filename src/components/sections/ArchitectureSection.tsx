@@ -3,27 +3,24 @@ import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { ArchitectureDiagram } from "@/components/product/ArchitectureDiagram";
 
-const responsibilities = [
+const layers = [
   {
     index: "01",
     name: "Manager",
     role: "Control plane",
-    description:
-      "Manages workspaces, investigations, policies, approvals and audit records without direct shell access to your servers.",
+    line: "Identity, workspace policy, approvals and audit. Never opens a shell on your hosts.",
   },
   {
     index: "02",
     name: "Frontier",
     role: "Tunnel broker",
-    description:
-      "Connects Sentrune and your Linux agents through secure outbound connections. No inbound agent port is required.",
+    line: "Authenticated outbound TLS sessions. No inbound agent port is required.",
   },
   {
     index: "03",
     name: "Edge",
     role: "Linux agent",
-    description:
-      "Runs on your Linux server, collects diagnostic evidence and checks authorization before executing an approved action.",
+    line: "Bounded read-only probes on your host; executes only an approved action.",
   },
 ] as const;
 
@@ -57,34 +54,23 @@ export function ArchitectureSection() {
           <ArchitectureDiagram />
         </div>
 
-        <div className="mt-10 grid gap-6 border-t border-line pt-6 lg:grid-cols-12 lg:gap-10">
-          <p className="mono-label lg:col-span-3 lg:pt-4">
-            Component responsibilities
-          </p>
-          <dl className="min-w-0 lg:col-span-9">
-            {responsibilities.map((item) => (
-              <div
-                key={item.name}
-                className="grid gap-1.5 border-b border-line py-5 md:grid-cols-[8rem_9rem_minmax(0,1fr)] md:items-baseline md:gap-5 md:py-6"
-              >
-                <dt className="text-[1.125rem] font-semibold tracking-[-0.018em] text-ink">
-                  <span
-                    aria-hidden="true"
-                    className="mr-3 hidden font-mono text-[0.75rem] font-normal tabular-nums text-ink-3 md:inline"
-                  >
-                    {item.index}
-                  </span>
-                  {item.name}
-                </dt>
-                <dd className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-3 md:pt-0.5">
-                  {item.role}
-                </dd>
-                <dd className="copy mt-1 max-w-2xl md:mt-0">
-                  {item.description}
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <div className="mt-8 grid gap-x-8 border-t border-line sm:grid-cols-3">
+          {layers.map((layer) => (
+            <div
+              key={layer.name}
+              className="min-w-0 border-b border-line py-4 last:border-b-0 sm:border-b-0"
+            >
+              <p className="mono-label">
+                {layer.index} · {layer.role}
+              </p>
+              <p className="mt-1 text-[1.0625rem] font-semibold tracking-[-0.014em] text-ink">
+                {layer.name}
+              </p>
+              <p className="mt-1 max-w-xs text-[0.875rem] leading-[1.5] text-ink-2">
+                {layer.line}
+              </p>
+            </div>
+          ))}
         </div>
       </Container>
     </Section>

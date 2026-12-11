@@ -195,9 +195,9 @@ export function GovernedLoop() {
                 The model proposes. A person authorizes. Edge executes.
               </p>
               <p className="copy mt-2 max-w-xl">
-                Diagnostic investigation stays read-only. A policy-checked
-                proposal crosses this boundary only after a distinct, authorized
-                teammate signs a short-lived grant.
+                Diagnostic investigation stays read-only. A separate reviewer
+                checks the action, target, blast radius and rollback before a
+                distinct, authorized teammate signs a short-lived grant.
               </p>
             </div>
             <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-4 font-mono text-[0.75rem] lg:grid-cols-1 lg:border-t-0 lg:pt-0">
@@ -213,7 +213,13 @@ export function GovernedLoop() {
                 </dt>
                 <dd className="mt-0.5 text-ink">Workspace Admin</dd>
               </div>
-              <div className="col-span-2 lg:col-span-1">
+              <div>
+                <dt className="text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
+                  Independent review
+                </dt>
+                <dd className="mt-0.5 text-ink">Reviewer · scope + safety</dd>
+              </div>
+              <div>
                 <dt className="text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
                   Grant
                 </dt>
@@ -302,7 +308,13 @@ export function GovernedLoop() {
               ))}
             </dl>
 
-            <p className="mt-5 text-[0.875rem] leading-[1.55] text-ink-3">
+            <p className="mt-5 max-w-xl text-[0.875rem] leading-[1.55] text-ink-2">
+              The critic audits a diagnosis, the reviewer checks a proposed
+              action and a verifier confirms recovery. Each is a separate role,
+              and none of them authorizes execution.
+            </p>
+
+            <p className="mt-3 text-[0.875rem] leading-[1.55] text-ink-3">
               Investigations use bounded Linux diagnostics. Unsupervised
               remediation and full-stack APM tracing are not claimed.
             </p>
