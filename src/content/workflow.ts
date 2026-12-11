@@ -1,4 +1,12 @@
-export type WorkflowTone = "observed" | "inferred" | "authorized" | "system" | "verified";
+export type WorkflowTone =
+  | "observed"
+  | "inferred"
+  | "coordinated"
+  | "critiqued"
+  | "authorized"
+  | "system"
+  | "reviewed"
+  | "verified";
 
 export type WorkflowRecord = {
   label: string;
@@ -27,12 +35,12 @@ export const workflowSteps: readonly WorkflowStep[] = [
     kind: "Deterministic",
     tone: "system",
     summary:
-      "Health probes on the Edge notice that checkout-api is no longer serving. Detection is rules-based and timestamped — no model is needed to know that something is wrong.",
+      "Health probes on the Edge notice that nginx is no longer serving HTTPS. Detection is rules-based and timestamped — no model is needed to know that something is wrong.",
     records: [
-      { label: "Monitor", value: "checkout-api · HTTPS" },
+      { label: "Monitor", value: "nginx · HTTPS :443" },
       { label: "Failed probes", value: "3 consecutive", tone: "crit" },
       { label: "Detected", value: "14:32:08 UTC" },
-      { label: "Host", value: "prod-web-03" },
+      { label: "Host", value: "web-edge-03" },
     ],
     note:
       "Detection stays deterministic. A recurrence or dependency is linked to the incident before investigation starts.",
@@ -45,79 +53,133 @@ export const workflowSteps: readonly WorkflowStep[] = [
     kind: "Observed",
     tone: "observed",
     summary:
-      "The agent runs a fixed set of diagnostic probes on the node: systemd status, journald logs, port state, process health, HTTP response and application log snippets.",
+      "The agent runs a fixed set of diagnostic probes on the node: unit state, journald excerpt, configuration test, socket state, certificate expiry and filesystem pressure.",
     records: [
-      { label: "systemd_status", value: "failed", tone: "crit" },
-      { label: "port_status :8443", value: "connection refused", tone: "crit" },
-      { label: "journald_logs", value: "exit code 1 at 14:31:52" },
-      { label: "process_health", value: "no listener", tone: "crit" },
+      { label: "systemd_status", value: "failed · exit 1", tone: "crit" },
+      { label: "port_status :443", value: "connection refused", tone: "crit" },
+      { label: "journald_logs", value: "reload at 14:31:52" },
+      { label: "process_health", value: "no listener" },
     ],
     note:
       "Evidence is size-capped, redacted where configured and treated as untrusted data. Collected facts are separated from model reasoning.",
   },
   {
-    id: "investigate",
+    id: "delegate",
     index: "3",
+    label: "Delegate",
+    title: "The coordinator dispatches only the specialists it needs.",
+    kind: "Coordinated",
+    tone: "coordinated",
+    summary:
+      "The coordinator classifies the incident as a service failure on one host. Operations and network specialists are relevant to a service that stopped listening; the investigator leads causal correlation. Compute, storage and SRE are not dispatched.",
+    records: [
+      { label: "Classification", value: "Service failure · single host" },
+      { label: "Dispatched", value: "Operations · Network · Investigator", tone: "accent" },
+      { label: "Not dispatched", value: "Compute · Storage · SRE" },
+      { label: "Tools", value: "Read-only specialist allowlist" },
+    ],
+    note:
+      "Delegation is conditional. The roster is not a fixed team that runs on every incident, and no specialist can widen its own tool access.",
+  },
+  {
+    id: "investigate",
+    index: "4",
     label: "Investigate",
-    title: "AI correlates the evidence and shows its work.",
+    title: "Specialist findings return to one causal chain.",
     kind: "Inferred",
     tone: "inferred",
     summary:
-      "The investigation returns confirmed findings, rejected hypotheses, a probable root cause and a confidence score — with every claim attached to the evidence that supports it.",
+      "Each specialist returns findings with evidence identifiers. The coordinator reconciles them into a probable root cause, rejected alternatives and a confidence score — with every claim attached to the evidence that supports it.",
     records: [
-      { label: "Likely cause", value: "worker exited after unit reload", tone: "accent" },
-      { label: "Rejected", value: "memory exhaustion — no pressure" },
-      { label: "Confidence", value: "0.92" },
-      { label: "Provenance", value: "Autonomous Model Investigation" },
+      { label: "OPS-1", value: "worker exited after reload", tone: "warn" },
+      { label: "NET-1", value: ":443 free · certificate valid" },
+      { label: "Likely cause", value: "reload dropped the listener", tone: "accent" },
+      { label: "Confidence", value: "0.91" },
     ],
     note:
-      "Deterministic fallback results are labelled separately from model investigations. A hypothesis is never presented as a confirmed fact.",
+      "A hypothesis is never presented as a confirmed fact. Deterministic fallback results are labelled separately from model investigation.",
+  },
+  {
+    id: "critique",
+    index: "5",
+    label: "Critique",
+    title: "A critic audits a critical-severity diagnosis.",
+    kind: "Audited",
+    tone: "critiqued",
+    summary:
+      "After root-cause analysis, critical-severity incidents receive a critic pass. The critic checks the causal chain against the evidence already supplied, challenges unsupported conclusions and reports evidence gaps without querying external systems.",
+    records: [
+      { label: "Trigger", value: "Severity ≥ critical" },
+      { label: "Verdict", value: "Supported by supplied evidence", tone: "ok" },
+      { label: "Evidence gaps", value: "None severe" },
+      { label: "Access", value: "Read-only · no external queries" },
+    ],
+    note:
+      "The critic reviews diagnosis quality, not the proposed change. It cannot fetch new host data or authorize anything.",
   },
   {
     id: "propose",
-    index: "4",
+    index: "6",
     label: "Propose",
     title: "A typed remediation proposal, not a shell command.",
     kind: "Proposed",
     tone: "inferred",
     summary:
-      "The proposal names an allowlisted action, a target, a risk level and the evidence it depends on. Free-form shell execution is not part of the model's output surface.",
+      "The proposal names an allowlisted action, a target, a risk level and the recovery checks it depends on. Free-form shell execution is not part of the model's output surface.",
     records: [
       { label: "Action", value: "restart_systemd_service", tone: "accent" },
-      { label: "Target", value: "checkout-api @ prod-web-03" },
+      { label: "Target", value: "nginx.service @ web-edge-03" },
       { label: "Risk", value: "low · reversible", tone: "ok" },
       { label: "Required check", value: "port + HTTP verification" },
     ],
     note:
-      "Proposals are schema-validated and checked against node policy before they can be approved.",
+      "Proposals are schema-validated and checked against node policy before they can be reviewed or approved.",
+  },
+  {
+    id: "review",
+    index: "7",
+    label: "Review",
+    title: "A separate reviewer checks scope and safety.",
+    kind: "Reviewed",
+    tone: "reviewed",
+    summary:
+      "Before a change can enter human approval, a reviewer verifies that the action is minimal, the target is exact, the blast radius is acceptable and rollback or fail-closed consequences are understood. A reject blocks both approval and execution.",
+    records: [
+      { label: "Reviewer", value: "Separate from proposer and critic" },
+      { label: "Decision", value: "Approve to human approval", tone: "ok" },
+      { label: "Blast radius", value: "One unit · one host" },
+      { label: "Bypass", value: "Never · human gate still required" },
+    ],
+    note:
+      "Reviewer approval permits the proposal to enter human approval. It is not human approval and it cannot execute the change.",
   },
   {
     id: "approve",
-    index: "5",
+    index: "8",
     label: "Approve",
     title: "A human authorizes a specific, bounded action.",
     kind: "Authorized",
     tone: "authorized",
     summary:
-      "An authorized operator reviews the evidence and the proposal. The proposer cannot approve their own action, and the authorization is scoped to one target and one time window.",
+      "An authorized operator reviews the evidence and the proposal. The proposer cannot approve their own action, and the authorization is scoped to one target and one short time window.",
     records: [
       { label: "Approver", value: "org_admin", tone: "accent" },
       { label: "Separation", value: "proposer ≠ approver" },
-      { label: "Authorization", value: "hashed · signed" },
-      { label: "Expires", value: "14:47 UTC" },
+      { label: "Authorization", value: "hashed · signed", tone: "accent" },
+      { label: "Expires", value: "14:39 UTC" },
     ],
     note:
-      "Authorization is revalidated immediately before execution. Expired or mismatched approvals are refused.",
+      "Authorization is revalidated immediately before execution. Expired or mismatched approvals are refused, not refreshed.",
   },
   {
     id: "execute",
-    index: "6",
+    index: "9",
     label: "Execute",
-    title: "The Edge performs only the approved action.",
+    title: "The Edge performs only the approved repair.",
     kind: "Executed",
     tone: "system",
     summary:
-      "The control plane never runs host commands. The Edge verifies the signed authorization, then runs the allowlisted action inside its restricted execution environment.",
+      "The control plane never runs host commands. The Edge verifies the signed authorization, then runs the allowlisted action inside its restricted execution environment. Verification is a separate phase.",
     records: [
       { label: "Runner", value: "restricted node runner" },
       { label: "Action", value: "restart_systemd_service", tone: "accent" },
@@ -125,25 +187,25 @@ export const workflowSteps: readonly WorkflowStep[] = [
       { label: "Result", value: "exit 0", tone: "ok" },
     ],
     note:
-      "Execution is restricted to the approved action and target. The result is recorded before verification begins.",
+      "Execution is restricted to the approved action and target. The result is recorded before any recovery claim is made.",
   },
   {
     id: "verify",
-    index: "7",
+    index: "10",
     label: "Verify",
-    title: "Fresh evidence confirms recovery.",
+    title: "A separate verifier confirms recovery.",
     kind: "Verified",
     tone: "verified",
     summary:
-      "A separate check confirms that the service is active, the port is listening and the error rate has returned to baseline across an observation window.",
+      "A verifier worker re-checks service state, port binding and endpoint health across an observation window. It can only verify: it cannot restart, roll back or mutate the host.",
     records: [
       { label: "systemctl is-active", value: "active", tone: "ok" },
-      { label: "Port 8443", value: "listening", tone: "ok" },
-      { label: "5xx rate", value: "0.3%", tone: "ok" },
-      { label: "Window", value: "5 min observation" },
+      { label: "Port 443", value: "LISTEN · expected PID", tone: "ok" },
+      { label: "/healthz", value: "200 across 4 passes", tone: "ok" },
+      { label: "Window", value: "120s observation" },
     ],
     note:
-      "A successful command is not accepted as proof of recovery. Verification is evidence-based, and the full loop is added to the audit history.",
+      "A successful command is not accepted as proof of recovery. If any pass fails, the incident stays open for human review; automatic rollback is not claimed.",
   },
 ] as const;
 
@@ -153,7 +215,10 @@ export const workflowKindTone: Record<
 > = {
   observed: { badge: "info", text: "Observed" },
   inferred: { badge: "warn", text: "Inferred" },
+  coordinated: { badge: "info", text: "Coordinated" },
+  critiqued: { badge: "warn", text: "Audited" },
   authorized: { badge: "accent", text: "Authorized" },
   system: { badge: "neutral", text: "System" },
+  reviewed: { badge: "info", text: "Reviewed" },
   verified: { badge: "ok", text: "Verified" },
 };

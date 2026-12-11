@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { ArchitectureDiagram } from "@/components/product/ArchitectureDiagram";
 import { ArchitectureMobileSummary } from "@/components/product/ArchitectureMobileSummary";
+import { OrchestrationConsole } from "@/components/product/OrchestrationConsole";
 import { TrustBoundaryMark } from "@/components/product/TrustBoundaryMark";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Section } from "@/components/ui/Section";
@@ -12,13 +13,14 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
+import { specialistRoster } from "@/content/ai-team";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Product architecture",
+  title: "AI SRE platform and architecture",
   description:
-    "How Sentrune connects to customer-owned Linux hosts across Manager, Frontier and Edge: outbound TLS connectivity, workspace isolation, bounded diagnostics and execution boundaries.",
+    "How Sentrune coordinates specialist AI agents for Linux incident investigation, and how Manager, Frontier and Edge enforce bounded diagnostics, workspace isolation and human-approved execution.",
   path: "/product/",
-  ogTitle: "Sentrune product architecture — Manager, Frontier and Edge",
+  ogTitle: "Sentrune platform — coordinated AI investigation on customer-owned Linux",
 });
 
 const deploymentFacts = [
@@ -75,6 +77,27 @@ const operationalBoundaries = [
   },
 ] as const;
 
+const qualityGates = [
+  {
+    role: "Critic",
+    scope: "Diagnosis",
+    detail:
+      "Audits root-cause conclusions against supplied evidence for critical-severity investigations.",
+  },
+  {
+    role: "Reviewer",
+    scope: "Proposed change",
+    detail:
+      "Checks action type, exact target, blast radius and rollback before human approval.",
+  },
+  {
+    role: "Verifier",
+    scope: "Recovery",
+    detail:
+      "Re-runs health checks after execution. It cannot mutate a host or roll back on its own.",
+  },
+] as const;
+
 const ownershipSplit = [
   {
     side: "Customer Linux estate",
@@ -102,9 +125,9 @@ export default function ProductPage() {
   return (
     <>
       <PageHero
-        eyebrow="Product architecture"
-        title="Control plane governance. Customer-owned Linux execution."
-        description="Sentrune separates authority, connectivity and host execution across Manager, Frontier and Edge. Your applications remain on your Linux servers while investigations, policy checks and approvals stay scoped per workspace."
+        eyebrow="Product platform"
+        title="An AI engineering team for your Linux estate."
+        description="Sentrune pairs a coordinator with specialist AI agents to investigate application and service failures. Manager, Frontier and Edge keep the work evidence-bound, scoped per workspace and executed only on your own hosts."
         actions={
           <>
             <Button href={siteConfig.links.earlyAccess}>
@@ -136,6 +159,88 @@ export default function ProductPage() {
           </div>
         }
       />
+
+      <Section id="ai-team" className="border-b border-line">
+        <Container>
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <div className="min-w-0 lg:col-span-7">
+              <SectionHeading
+                eyebrow="Coordinated investigation"
+                title="One coordinator. Only the specialists an incident needs."
+                description="The coordinator receives the incident, classifies the operational domain and dispatches specialist agents when delegation is useful. It then reconciles their read-only findings into one evidence-backed investigation instead of a set of disconnected agent opinions."
+              />
+            </div>
+            <div className="min-w-0 lg:col-span-5 lg:pb-1">
+              <p className="copy max-w-md border-t border-line pt-4 lg:border-t-0 lg:pt-0">
+                Not every incident wakes every specialist. An nginx failure may
+                involve operations, network and causal investigation; it does not
+                require the storage agent. All specialist tools are read-only.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-10 sm:mt-12">
+            <OrchestrationConsole initialStage={1} />
+          </div>
+
+          <div className="mt-10 border-t border-line pt-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="mono-label">Specialist roster</p>
+              <p className="font-mono text-[0.6875rem] text-ink-3">
+                Selected by domain · read-only tools
+              </p>
+            </div>
+            <dl className="mt-4 grid gap-x-10 sm:grid-cols-2">
+              {specialistRoster.map((specialist, index) => (
+                <div
+                  key={specialist.id}
+                  className="min-w-0 border-b border-line py-4"
+                >
+                  <dt className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                    <span className="font-mono text-[0.6875rem] tabular-nums text-ink-3">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[1rem] font-semibold tracking-[-0.012em] text-ink">
+                      {specialist.name}
+                    </span>
+                    <span className="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-accent">
+                      {specialist.domain}
+                    </span>
+                  </dt>
+                  <dd className="mt-1.5 max-w-md text-[0.875rem] leading-[1.55] text-ink-2">
+                    {specialist.focus}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
+            {qualityGates.map((gate) => (
+              <div key={gate.role} className="min-w-0">
+                <p className="mono-label">
+                  {gate.role} · {gate.scope}
+                </p>
+                <p className="mt-1.5 max-w-sm text-[0.875rem] leading-[1.55] text-ink-2">
+                  {gate.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-6 text-[0.875rem] leading-[1.55] text-ink-3">
+            Diagnosis, change review and recovery verification are separate
+            responsibilities. None of them authorizes production execution.{" "}
+            <Link
+              href="/how-it-works/"
+              className="font-medium text-accent transition-colors duration-[var(--dur-fast)] hover:text-accent-strong"
+            >
+              Follow an incident through every gate
+            </Link>
+            .
+          </p>
+        </Container>
+      </Section>
 
       <Section className="border-b border-line">
         <Container>

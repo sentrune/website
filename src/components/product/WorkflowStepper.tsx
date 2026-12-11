@@ -10,7 +10,10 @@ const toneText = {
   observed: "text-info",
   inferred: "text-warn",
   authorized: "text-accent",
+  coordinated: "text-info",
+  critiqued: "text-warn",
   system: "text-ink-2",
+  reviewed: "text-info",
   verified: "text-ok",
 } as const;
 

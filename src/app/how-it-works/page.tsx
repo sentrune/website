@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = pageMetadata({
   title: "How an incident investigation works",
   description:
-    "Follow a sample Linux service failure from detection to recovery: bounded Edge probes, AI root cause analysis, human approval validation and post-action verification criteria.",
+    "Follow a sample Linux service failure from detection to recovery: bounded probes, coordinator-led specialist investigation, critic and reviewer checks, human approval and independent verification.",
   path: "/how-it-works/",
   ogTitle: "How Sentrune works — from failing check to verified recovery",
 });
@@ -85,13 +85,41 @@ const verificationCriteria = [
   },
   {
     check: "Port binding",
-    criterion: "port 8443 → LISTEN (expected PID)",
+    criterion: "port 443 → LISTEN (expected PID)",
     failureBehavior: "If unbound or refused, verification fails.",
   },
   {
     check: "HTTP error rate",
     criterion: "5xx < 1% across 5-minute window",
     failureBehavior: "Single 200 response never closes the incident.",
+  },
+] as const;
+
+const operationalRoles = [
+  {
+    role: "Coordinator",
+    scope: "Orchestration",
+    detail: "Classifies the incident and dispatches the specialists it needs.",
+  },
+  {
+    role: "Specialists",
+    scope: "Read-only evidence",
+    detail: "Six domain agents investigate and return cited findings.",
+  },
+  {
+    role: "Critic",
+    scope: "Diagnosis audit",
+    detail: "Challenges critical-severity conclusions and evidence gaps.",
+  },
+  {
+    role: "Reviewer",
+    scope: "Change safety",
+    detail: "Checks a proposed action before it reaches human approval.",
+  },
+  {
+    role: "Verifier",
+    scope: "Recovery",
+    detail: "Confirms recovery from fresh checks; it cannot mutate.",
   },
 ] as const;
 
@@ -120,7 +148,7 @@ export default function HowItWorksPage() {
       <PageHero
         eyebrow="How it works"
         title="What happens when a monitored service fails?"
-        description="Follow a sample application incident from detection to recovery. See the diagnostic evidence Sentrune collects, how AI investigates the likely cause, when a human must approve an action and how recovery is verified."
+        description="Follow a sample application incident from detection to recovery. See which specialist agents investigate, how a critic and reviewer check the work, when a human must approve an action and how a separate verifier confirms recovery."
         actions={
           <>
             <Button href={siteConfig.links.earlyAccess}>
@@ -172,12 +200,58 @@ export default function HowItWorksPage() {
         }
       />
 
+      <div id="workflow-roles" className="border-b border-line bg-base-raised/50">
+        <Container>
+          <div className="flex flex-col gap-1 border-b border-line py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <p className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
+              Operational chain
+            </p>
+            <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ink">
+              {["Monitor", "Investigate", "Remediate", "Govern", "Verify", "Operate"].map(
+                (step, index, chain) => (
+                  <span key={step} className="inline-flex items-center gap-1.5">
+                    {step}
+                    {index < chain.length - 1 ? (
+                      <span aria-hidden="true" className="text-accent">
+                        →
+                      </span>
+                    ) : null}
+                  </span>
+                ),
+              )}
+            </p>
+          </div>
+          <dl className="grid gap-x-8 gap-y-5 py-6 sm:grid-cols-2 lg:grid-cols-5">
+            {operationalRoles.map((role) => (
+              <div key={role.role} className="min-w-0">
+                <dt className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                  <span className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">
+                    {role.role}
+                  </span>
+                  <span className="font-mono text-[0.625rem] uppercase tracking-[0.08em] text-accent">
+                    {role.scope}
+                  </span>
+                </dt>
+                <dd className="mt-1 text-[0.8125rem] leading-[1.5] text-ink-3">
+                  {role.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="sr-only">
+            The coordinator, specialist agents, critic, reviewer and verifier
+            are separate responsibilities. Only an authorized human can approve
+            a production change.
+          </p>
+        </Container>
+      </div>
+
       <Section id="stages" className="border-b border-line">
         <Container>
           <SectionHeading
-            eyebrow="Incident walkthrough · synthetic checkout-api failure"
-            title="Seven stages. One accountable thread."
-            description="Each stage appends a distinct class of record. Observations are never mixed with model inferences, and a proposal never substitutes for human authorization."
+            eyebrow="Incident walkthrough · synthetic nginx failure on web-edge-03"
+            title="Ten stages. One accountable thread."
+            description="Each stage appends a distinct class of record. The coordinator, specialists, critic, reviewer and verifier have separate jobs, and a proposal never substitutes for human authorization."
           />
 
           <div className="mt-10 border-t border-line">
@@ -323,7 +397,7 @@ export default function HowItWorksPage() {
           <SectionHeading
             eyebrow="Pass / fail criteria"
             title="Exit code 0 does not close an incident."
-            description="Verification runs as an independent phase after execution using fresh probes across an observation window. Every declared check must pass before the incident can close."
+            description="Verification runs as an independent phase after execution using fresh probes across an observation window. A separate verifier worker performs the checks and cannot mutate the host. Every declared check must pass before the incident can close."
           />
 
           <div className="mt-10 grid divide-y divide-line overflow-hidden rounded-[var(--radius-md)] border border-line bg-base md:grid-cols-3 md:divide-x md:divide-y-0">

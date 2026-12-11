@@ -13,15 +13,15 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Capabilities and Linux support",
   description:
-    "Explore Sentrune's monitoring, bounded diagnostics, AI root cause analysis, governed remediation, audit and outbound Edge connectivity for Linux applications and services.",
+    "Explore Sentrune's Linux monitoring, coordinated AI investigation by specialist agents, diagnosis critique, governed remediation, independent verification and outbound Edge connectivity.",
   path: "/features/",
   ogTitle: "Sentrune capabilities — Linux monitoring, AI investigation and governance",
 });
 
 const scopeSummary = [
   ["Target estate", "Linux hosts (systemd)"],
-  ["Diagnostics", "6 fixed read-only probes"],
-  ["Pilot investigations", "Team-managed"],
+  ["Specialist domains", "6 · read-only"],
+  ["Diagnostics", "6 fixed probes"],
   ["Host changes", "Human approval required"],
 ] as const;
 
@@ -31,7 +31,7 @@ export default function FeaturesPage() {
       <PageHero
         eyebrow="Capabilities"
         title="Monitor services. Investigate failures. Control remediation."
-        description="Explore Sentrune's monitoring, AI investigation, root cause analysis and remediation capabilities for applications and services running on Linux. See what each feature does, what evidence it uses and which actions require human approval."
+        description="Explore Sentrune's monitoring, coordinated AI investigation and governed remediation capabilities for applications and services running on Linux. See what each capability does, what evidence it uses and which actions require human approval."
         actions={
           <>
             <Button href={siteConfig.links.earlyAccess}>
@@ -214,7 +214,7 @@ export default function FeaturesPage() {
       <FinalCTA
         eyebrow="Next"
         title="See these capabilities on a sample failure trace."
-        description="Walk through the synthetic checkout-api incident stage by stage, including bounded probe outputs, approval validation and recovery criteria, or request a guided pilot."
+        description="Walk through the synthetic nginx incident stage by stage, including bounded probe outputs, review and approval validation and recovery criteria, or request a guided pilot."
         secondaryHref="/how-it-works/"
         secondaryLabel="Walk through an incident"
       />

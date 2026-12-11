@@ -1,4 +1,8 @@
-export type FeatureGroupId = "monitoring" | "investigation" | "governance";
+export type FeatureGroupId =
+  | "monitoring"
+  | "investigation"
+  | "governance"
+  | "operations";
 
 export const featureGroups: ReadonlyArray<{
   id: FeatureGroupId;
@@ -7,21 +11,27 @@ export const featureGroups: ReadonlyArray<{
 }> = [
   {
     id: "monitoring",
-    title: "Linux monitoring and diagnostics",
+    title: "Monitoring and incident intake",
     description:
       "How Sentrune discovers supported Linux services, detects failures deterministically and gathers bounded evidence.",
   },
   {
     id: "investigation",
-    title: "AI investigation and recovery verification",
+    title: "Coordinated AI investigation",
     description:
-      "How collected evidence is turned into cited root-cause analysis and verified after an approved fix.",
+      "How a coordinator and specialist agents turn evidence into a critiqued root cause, and how recovery is verified.",
   },
   {
     id: "governance",
-    title: "Remediation controls, audit and connectivity",
+    title: "Governed remediation and audit",
     description:
-      "How human approvals constrain host execution, link every decision to an audit trail and keep host connections outbound-only.",
+      "How a proposal is safety-reviewed, approved by a human, executed on your host and recorded without granting the model production authority.",
+  },
+  {
+    id: "operations",
+    title: "Linux operations and connectivity",
+    description:
+      "How the Edge agent connects outbound, what it can observe on your host and what stays inside your infrastructure.",
   },
 ];
 
@@ -87,35 +97,65 @@ export const features: readonly Feature[] = [
     id: "investigation",
     index: "4",
     group: "investigation",
-    title: "Autonomous investigation",
+    title: "Coordinated investigation",
     summary:
-      "Evaluates collected probes to propose a probable root cause, retain supporting evidence and record ruled-out explanations with confidence.",
+      "A default AI coordinator classifies the incident, decides when specialist delegation is useful, dispatches agents through a controlled tool surface and reconciles their findings into one investigation.",
     supports:
-      "Cited probe references, falsified causes, confidence level and deterministic fallback labeling.",
+      "Conditional delegation by operational domain, evidence handoff between agents and a single coordinated synthesis.",
     requires:
-      "A collected diagnostic bundle from Edge; pilot investigations are managed with the Sentrune team.",
+      "An open incident and a collected diagnostic bundle from Edge.",
     limits:
-      "A model finding never authorizes host execution; BYO-AI and standalone shared workers are not available today.",
-    scope: "cited probes · falsified causes · pilot-managed",
+      "The coordinator cannot approve or execute a host change, and not every specialist runs on every incident.",
+    scope: "conditional routing · one synthesis · read-only tools",
+  },
+  {
+    id: "specialists",
+    index: "5",
+    group: "investigation",
+    title: "Specialist diagnostic agents",
+    summary:
+      "Six specialist personas cover causality, reliability, services, compute, network and storage, each working with a constrained read-only tool set.",
+    supports:
+      "Incident investigator, SRE and observability, operations, compute, network and storage specialists selected by domain.",
+    requires:
+      "Evidence relevant to the specialist's domain; the coordinator chooses which agents to dispatch.",
+    limits:
+      "Specialists cannot mutate hosts, widen their permissions or query outside their allowlisted tools.",
+    scope: "6 domains · read-only · domain-selected",
+  },
+  {
+    id: "critique",
+    index: "6",
+    group: "investigation",
+    title: "Diagnosis critique",
+    summary:
+      "For critical-severity investigations, a critic audits root-cause conclusions and the causal chain against the evidence already supplied.",
+    supports:
+      "Supported or unsupported verdicts, challenged causal claims and evidence-gap reporting.",
+    requires:
+      "A completed root-cause analysis and the incident evidence bundle; invoked for critical severity.",
+    limits:
+      "Read-only and evidence-bounded; the critic cannot fetch new host data or review proposed changes.",
+    scope: "critical severity · read-only audit",
   },
   {
     id: "verification",
-    index: "5",
+    index: "7",
     group: "investigation",
     title: "Independent recovery verification",
     summary:
-      "Re-checks service state, port binding and HTTP health across an observation window after an action runs before marking recovery verified.",
+      "A separate verifier re-checks service state, port binding and HTTP health across an observation window after an action runs before marking recovery verified.",
     supports:
       "Multi-pass post-execution probes across unit status, socket state and endpoint error rates.",
     requires:
       "Declared verification criteria attached to the proposed remediation.",
     limits:
-      "No automatic rollback is claimed; if any verification pass fails, the incident stays open for human review.",
+      "The verifier can only verify; it cannot mutate, roll back or close an incident whose checks fail.",
     scope: "multi-pass · fresh probes · no auto-rollback",
   },
   {
     id: "remediation",
-    index: "6",
+    index: "8",
     group: "governance",
     title: "Governed remediation",
     summary:
@@ -129,12 +169,27 @@ export const features: readonly Feature[] = [
     scope: "allowlisted actions · proposer ≠ approver · HMAC grant",
   },
   {
+    id: "action-review",
+    index: "9",
+    group: "governance",
+    title: "Second-pass action review",
+    summary:
+      "Before a proposed change enters human approval, a separate reviewer checks the evidence behind it, the exact target, the blast radius and the rollback or fail-closed consequence.",
+    supports:
+      "Approve-to-human-approval or reject decisions on higher-risk changes, with reasons and evidence references.",
+    requires:
+      "A typed proposal plus root-cause and critic context; runs before human approval or execution.",
+    limits:
+      "Reviewer approval never bypasses the human gate, and the reviewer cannot execute a change.",
+    scope: "reviewer ≠ critic · human gate preserved",
+  },
+  {
     id: "audit",
-    index: "7",
+    index: "10",
     group: "governance",
     title: "Audit and operational history",
     summary:
-      "Links detection signals, probe outputs, AI findings, human approvals, execution results and verification into one append-only record.",
+      "Links detection signals, probe outputs, agent findings, human approvals, execution results and verification into one append-only record.",
     supports:
       "Tamper-evident, hash-chained audit entries with operator identity attached to every write decision.",
     requires:
@@ -145,8 +200,8 @@ export const features: readonly Feature[] = [
   },
   {
     id: "connectivity",
-    index: "8",
-    group: "governance",
+    index: "11",
+    group: "operations",
     title: "Secure Edge connectivity",
     summary:
       "Connects customer-owned Linux hosts to Sentrune via a Go-native systemd agent that dials outbound through Frontier.",
