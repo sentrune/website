@@ -5,21 +5,33 @@ const valuePillars = [
   {
     title: "Start with the evidence.",
     body: "When a monitored Linux service fails, Sentrune collects relevant logs, service state and health checks. Responders can start investigating without gathering every clue manually.",
+    role: "Observed",
+    roleClass: "text-info",
+    dotClass: "bg-info",
     tag: "Service status, logs, health checks",
   },
   {
     title: "See what the AI found—and why.",
     body: "Each proposed cause is tied to the host probes behind it, with confidence recorded and ruled-out explanations kept in the record.",
+    role: "Inferred",
+    roleClass: "text-warn",
+    dotClass: "bg-warn",
     tag: "AI root cause analysis, supporting evidence",
   },
   {
     title: "Approve changes before they run.",
     body: "Sentrune proposes specific, policy-checked actions. An authorized team member must approve a production change before the Linux agent executes it.",
+    role: "Authorized",
+    roleClass: "text-accent",
+    dotClass: "bg-accent",
     tag: "Scoped actions, human approval",
   },
   {
     title: "Check that the service really recovered.",
     body: "Fresh health checks confirm whether an approved action restored the service. If recovery checks fail, the incident stays open.",
+    role: "Verified",
+    roleClass: "text-ok",
+    dotClass: "bg-ok",
     tag: "Recovery verification, incident history",
   },
 ] as const;
@@ -49,7 +61,7 @@ export function EditorialPrinciples() {
             <article
               key={pillar.title}
               className={[
-                "min-w-0 border-b border-line py-7 sm:py-8",
+                "flex min-w-0 flex-col border-b border-line py-7 sm:py-8",
                 idx % 2 === 0 ? "md:border-r md:pr-10" : "md:pl-10",
               ].join(" ")}
             >
@@ -57,9 +69,24 @@ export function EditorialPrinciples() {
               <p className="copy mt-3 max-w-[34rem] text-ink-2">
                 {pillar.body}
               </p>
-              <p className="mt-4 font-mono text-[0.75rem] tracking-[0.01em] text-ink-3">
-                {pillar.tag}
-              </p>
+              <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-4">
+                <span
+                  className={`inline-flex items-center gap-1.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.09em] ${pillar.roleClass}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`size-1.5 rounded-full ${pillar.dotClass}`}
+                  />
+                  {pillar.role}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-3 w-px bg-line-strong sm:block"
+                />
+                <span className="font-mono text-[0.75rem] tracking-[0.01em] text-ink-3">
+                  {pillar.tag}
+                </span>
+              </div>
             </article>
           ))}
         </div>

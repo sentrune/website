@@ -210,15 +210,15 @@ export function HeroV2() {
           </p>
 
           <h1 className="mt-4 max-w-[18ch] font-display text-[clamp(2.25rem,4.6vw,4.125rem)] font-[560] leading-[1.04] tracking-[-0.03em] text-ink text-balance sm:mt-5 sm:max-w-[26ch] lg:max-w-none">
-            <span className="lg:whitespace-nowrap">
+            <span className="block sm:inline lg:whitespace-nowrap">
               Investigate application failures.
             </span>{" "}
-            <span className="lg:whitespace-nowrap">
+            <span className="block sm:inline lg:whitespace-nowrap">
               Approve production fixes.
             </span>
           </h1>
 
-          <p className="mt-4 max-w-[44rem] text-[clamp(1.03125rem,1.25vw,1.15rem)] leading-[1.6] tracking-[-0.008em] text-ink-2 text-pretty sm:mt-5">
+          <p className="mt-4 max-w-[44rem] text-[clamp(1.03125rem,1.25vw,1.15rem)] leading-[1.6] tracking-[-0.008em] text-ink-2 text-balance sm:mt-5">
             Sentrune is an AI SRE for applications and services running on
             Linux. It monitors service health, investigates incidents, identifies
             likely root causes and recommends evidence-backed fixes. Your team

@@ -21,6 +21,21 @@ only decorative brand motif.
 incident.io and Sentry (authentic operational storytelling). These are references,
 not templates.
 
+### Direction record: Editorial Technical (2026-12-11)
+
+- **Concept:** a precisely typeset engineering field report: large evidence-led product
+  demonstrations inside asymmetric editorial grids, hairline rules, one teal accent and
+  technical metadata in JetBrains Mono.
+- **Signature motifs:** the evidence-role vocabulary (observed, inferred, authorized,
+  verified) reused as semantic metadata; the synthetic Manager console; the
+  Manager/Frontier/Edge topology; the signed authorization envelope.
+- **Rejected:** aurora/glass gradients, cyberpunk/3D scene-building, generic bento card
+  collages and decorative network wallpaper. Each would obscure the evidence chain or
+  fake product depth the marketing site does not have.
+- **Mobile interpretation:** the console is deliberately cropped like a product surface
+  (not reflowed into a fake mobile dashboard) and made inert below 1024px; editorial
+  headline blocks break on sentence boundaries below 640px.
+
 ## 2. Colour tokens
 
 Semantic tokens only. Components never use raw hex values.
@@ -228,6 +243,22 @@ components.
   `ArchitectureMobileSummary`, `TrustBoundaryMark`, `IncidentJourney`,
   `AuthorizationEnvelope`) are the approved visual language; extend them rather
   than adding generic SaaS art.
+
+### Visual asset inventory
+
+| Asset | Type | Source | Reuse |
+| --- | --- | --- | --- |
+| `HeroV2` console | Synthetic HTML product UI | `components/sections/HeroV2.tsx` | Homepage hero; labelled illustrative, inert below 1024px |
+| `IncidentJourney` | Interactive evidence sequence | `components/product/IncidentJourney.tsx` | Homepage; How It Works investigation sequence |
+| `ArchitectureDiagram` | Responsive topology | `components/product/ArchitectureDiagram.tsx` | Homepage, Product; stacks below `lg` |
+| `ArchitectureMobileSummary` / `TrustBoundaryMark` | Compact SVG boundary | `components/product/*` | Tablet/mobile reuse on Product/Security |
+| `AuthorizationEnvelope` | Signed approval record | `components/product/AuthorizationEnvelope.tsx` | Governed Loop; Security page |
+| Evidence-role metadata | Text + semantic dot | `components/sections/EditorialPrinciples.tsx` | Any section explaining observed/inferred/authorized/verified |
+| Sentrune rune | Brand SVG | `components/layout/Logo.tsx` | Header, footer, low-opacity CTA watermark |
+
+All illustrations are static SVG/HTML with `aria-hidden` decoration or real
+figure captions; none depend on raster images, WebGL or generated art.
+
 - No scroll-reveal, parallax, autoplay, glow orbs, gradient text or decorative
   backgrounds. Motion remains CSS-first.
 - Optional tools:
