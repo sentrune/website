@@ -25,9 +25,9 @@ export const footerNavigation: ReadonlyArray<{
     ],
   },
   {
-    title: "Get started",
+    title: "Platform",
     items: [
-      { label: "Request early access", href: "/early-access/" },
+      { label: "Explore the platform", href: "/product/" },
       { label: "Pricing model", href: "/pricing/" },
     ],
   },

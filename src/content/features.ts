@@ -13,25 +13,25 @@ export const featureGroups: ReadonlyArray<{
     id: "monitoring",
     title: "Monitoring and incident intake",
     description:
-      "How Sentrune discovers supported Linux services, detects failures deterministically and gathers bounded evidence.",
+      "How Sentrune discovers supported Linux services, detects failures deterministically and gathers a bounded evidence bundle.",
   },
   {
     id: "investigation",
     title: "Coordinated AI investigation",
     description:
-      "How a coordinator and specialist agents turn evidence into a critiqued root cause, and how recovery is verified.",
+      "How a coordinator and specialist agents turn evidence into one cited root cause, and how critical diagnoses receive an independent critique.",
   },
   {
     id: "governance",
-    title: "Governed remediation and audit",
+    title: "Governed remediation",
     description:
-      "How a proposal is safety-reviewed, approved by a human, executed on your host and recorded without granting the model production authority.",
+      "How a typed proposal is safety-reviewed, signed by a human, revalidated on the host and verified after execution.",
   },
   {
     id: "operations",
     title: "Linux operations and connectivity",
     description:
-      "How the Edge agent connects outbound, what it can observe on your host and what stays inside your infrastructure.",
+      "What the Edge agent can observe on a customer-owned host, and how it connects without opening an inbound port.",
   },
 ];
 
@@ -49,189 +49,258 @@ export type Feature = {
 
 export const features: readonly Feature[] = [
   {
-    id: "monitoring",
-    index: "1",
+    id: "service-discovery",
+    index: "01",
     group: "monitoring",
-    title: "Infrastructure monitoring and service discovery",
+    title: "Service discovery and monitoring",
     summary:
-      "Discovers Linux services on customer-owned hosts and tracks service state, listening ports, process presence and HTTP health endpoints.",
+      "Discovers the Linux services declared in a workspace and tracks service state, listening ports, process presence and HTTP health endpoints.",
     supports:
-      "systemd units, TCP listener checks, process checks and declared HTTP health probes.",
+      "systemd unit state, TCP listener checks, process checks and declared HTTP health probes.",
     requires:
-      "Edge agent installed on each Linux host and enrolled into a Sentrune workspace.",
+      "Edge installed on each Linux host and enrolled into a Sentrune workspace.",
     limits:
-      "Collects bounded diagnostics only; does not replace full-stack metrics, APM or log aggregation.",
-    scope: "systemd · ports · processes · HTTP",
+      "Bounded diagnostics only; Sentrune is not a replacement for APM, metrics or log aggregation.",
+    scope: "systemd · listeners · processes · HTTP",
   },
   {
     id: "detection",
-    index: "2",
+    index: "02",
     group: "monitoring",
-    title: "Incident detection",
+    title: "Health checks and incident detection",
     summary:
-      "Correlates failing host and endpoint probes into a single timestamped, workspace-scoped incident instead of paging on every symptom.",
+      "Correlates failing host and endpoint checks into a single timestamped, workspace-scoped incident instead of paging on every symptom.",
     supports:
-      "Deterministic rules-based checks with recurrence tracking and host/service attribution.",
+      "Deterministic, rules-based checks with recurrence tracking and host and service attribution.",
     requires:
       "Configured service health checks and active outbound reporting from Edge.",
     limits:
-      "Detection is strictly rules-based and does not rely on model inference to open incidents.",
+      "Detection is rules-based; model inference never opens an incident.",
     scope: "deterministic · correlated · workspace-scoped",
   },
   {
     id: "evidence",
-    index: "3",
+    index: "03",
     group: "monitoring",
-    title: "Diagnostic evidence",
+    title: "Diagnostic evidence collection",
     summary:
-      "Captures a fixed, read-only diagnostic bundle at incident time so operators and AI start from timestamped probe output rather than guesswork.",
+      "Captures a fixed, read-only diagnostic bundle at incident time so operators and agents start from timestamped probe output rather than guesswork.",
     supports:
-      "systemd_status, journald_logs, port_status, process_health, http_health and app_log.",
+      "systemd status, journald excerpts, socket state, process health, HTTP health and declared application log excerpts.",
     requires:
       "Declared unit names, ports, endpoints or allowlisted log paths for the monitored service.",
     limits:
-      "Output is size-capped, redacted where configured and fenced as untrusted data; no arbitrary file reads.",
+      "Size-capped, redacted where configured and fenced as untrusted data; no arbitrary file reads.",
     scope: "read-only · size-capped · redacted",
   },
   {
-    id: "investigation",
-    index: "4",
+    id: "coordination",
+    index: "04",
     group: "investigation",
-    title: "Coordinated investigation",
+    title: "AI coordinator and conditional delegation",
     summary:
-      "A default AI coordinator classifies the incident, decides when specialist delegation is useful, dispatches agents through a controlled tool surface and reconciles their findings into one investigation.",
+      "A coordinator classifies the incident, decides when specialist delegation is useful, dispatches agents through a controlled tool surface and reconciles the returned findings.",
     supports:
-      "Conditional delegation by operational domain, evidence handoff between agents and a single coordinated synthesis.",
+      "Domain-based routing, evidence handoff between agents and one coordinated synthesis.",
     requires:
-      "An open incident and a collected diagnostic bundle from Edge.",
+      "An open incident and a collected evidence bundle from Edge.",
     limits:
-      "The coordinator cannot approve or execute a host change, and not every specialist runs on every incident.",
-    scope: "conditional routing · one synthesis · read-only tools",
+      "The coordinator cannot approve or execute a host change, and does not fan out to every specialist.",
+    scope: "classification · conditional routing · one synthesis",
   },
   {
     id: "specialists",
-    index: "5",
+    index: "05",
     group: "investigation",
     title: "Specialist diagnostic agents",
     summary:
-      "Six specialist personas cover causality, reliability, services, compute, network and storage, each working with a constrained read-only tool set.",
+      "Six specialist domains cover causality, reliability, services, compute, network and storage, each working with a constrained, read-only tool set.",
     supports:
-      "Incident investigator, SRE and observability, operations, compute, network and storage specialists selected by domain.",
+      "Incident investigator, SRE and observability, operations, compute, network and storage specialists.",
     requires:
-      "Evidence relevant to the specialist's domain; the coordinator chooses which agents to dispatch.",
+      "Evidence relevant to the specialist’s domain; the coordinator chooses which agents to dispatch.",
     limits:
-      "Specialists cannot mutate hosts, widen their permissions or query outside their allowlisted tools.",
+      "Specialists cannot mutate hosts, widen permissions or query outside their allowlisted tools.",
     scope: "6 domains · read-only · domain-selected",
   },
   {
     id: "critique",
-    index: "6",
+    index: "06",
     group: "investigation",
-    title: "Diagnosis critique",
+    title: "Evidence synthesis and diagnosis critique",
     summary:
-      "For critical-severity investigations, a critic audits root-cause conclusions and the causal chain against the evidence already supplied.",
+      "The coordinator attaches every claim to an evidence identifier and rules out plausible alternatives. Critical-severity diagnoses also receive a critic audit of the causal chain.",
     supports:
-      "Supported or unsupported verdicts, challenged causal claims and evidence-gap reporting.",
+      "Cited root cause, rejected hypotheses, confidence reporting and supported-or-unsupported critic verdicts.",
     requires:
-      "A completed root-cause analysis and the incident evidence bundle; invoked for critical severity.",
+      "A completed root-cause analysis and the incident evidence bundle.",
     limits:
-      "Read-only and evidence-bounded; the critic cannot fetch new host data or review proposed changes.",
-    scope: "critical severity · read-only audit",
+      "The critic cannot fetch new host data or review a proposed change; it audits diagnosis quality only.",
+    scope: "cited findings · critic on critical severity",
+  },
+  {
+    id: "history",
+    index: "07",
+    group: "investigation",
+    title: "Incident history",
+    summary:
+      "Keeps the detection signal, evidence, investigation, proposal, approval, execution and verification attached to one incident record for later review.",
+    supports:
+      "A chronological, workspace-scoped incident timeline with links to the evidence behind each conclusion.",
+    requires:
+      "Authenticated workspace identity and normal investigation through Manager.",
+    limits:
+      "Covers Sentrune-monitored incidents; it does not ingest external terminal sessions or third-party alert history.",
+    scope: "timeline · evidence links · workspace scope",
+  },
+  {
+    id: "proposals",
+    index: "08",
+    group: "governance",
+    title: "Typed remediation proposals",
+    summary:
+      "Converts a recommended fix into an allowlisted action with an explicit target, risk level and the recovery checks it depends on.",
+    supports:
+      "Typed actions such as restarting a systemd service, scoped to one host and one unit.",
+    requires:
+      "An evidence-backed diagnosis and workspace policy that permits the action.",
+    limits:
+      "Free-form shell is not part of the proposal surface; proposals are schema-validated before review.",
+    scope: "allowlisted actions · exact target · risk stated",
+  },
+  {
+    id: "action-review",
+    index: "09",
+    group: "governance",
+    title: "Second-pass action review",
+    summary:
+      "Before human approval, a separate reviewer checks the evidence behind the proposal, the exact target, the blast radius and the rollback or fail-closed consequence.",
+    supports:
+      "Approve-to-human-approval or reject decisions on higher-risk changes, with reasons and evidence references.",
+    requires:
+      "A typed proposal plus root-cause and critic context.",
+    limits:
+      "Reviewer approval never bypasses the human gate, and the reviewer cannot execute a change.",
+    scope: "reviewer ≠ critic · human gate preserved",
+  },
+  {
+    id: "authorization",
+    index: "10",
+    group: "governance",
+    title: "Human authorization",
+    summary:
+      "An authorized Workspace Admin reviews the evidence and proposal, then signs a grant for one action, one target and a short execution window.",
+    requires:
+      "A distinct authenticated approver; the proposal author cannot approve their own action.",
+    supports:
+      "A scoped, signed and time-bound grant that is refused when expired or mismatched.",
+    limits:
+      "No model recommendation is authorization. Expired grants are refused, never refreshed.",
+    scope: "proposer ≠ approver · short-lived grant",
+  },
+  {
+    id: "execution",
+    index: "11",
+    group: "governance",
+    title: "Restricted execution on Edge",
+    summary:
+      "Edge revalidates the signature, target, nonce and expiry locally, then runs only the approved action inside its restricted runner.",
+    supports:
+      "One approved action on one target, with the result recorded before any recovery claim is made.",
+    requires:
+      "A valid human-signed grant and a supported action for the target host.",
+    limits:
+      "No free-form commands, no additional actions and no automatic rollback.",
+    scope: "local revalidation · one action · no free-form shell",
   },
   {
     id: "verification",
-    index: "7",
-    group: "investigation",
+    index: "12",
+    group: "governance",
     title: "Independent recovery verification",
     summary:
-      "A separate verifier re-checks service state, port binding and HTTP health across an observation window after an action runs before marking recovery verified.",
+      "A separate verifier re-checks service state, port binding and HTTP health across an observation window before recovery is marked verified.",
     supports:
       "Multi-pass post-execution probes across unit status, socket state and endpoint error rates.",
     requires:
       "Declared verification criteria attached to the proposed remediation.",
     limits:
       "The verifier can only verify; it cannot mutate, roll back or close an incident whose checks fail.",
-    scope: "multi-pass · fresh probes · no auto-rollback",
-  },
-  {
-    id: "remediation",
-    index: "8",
-    group: "governance",
-    title: "Governed remediation",
-    summary:
-      "Converts recommended fixes into typed, allowlisted proposals with explicit target scope and risk. Execution stays blocked until an authorized human approves.",
-    supports:
-      "Allowlisted typed actions (such as systemd service restarts) enforced inside Edge's restricted runner.",
-    requires:
-      "A distinct Workspace Admin or authorized approver signing a short-lived execution grant.",
-    limits:
-      "Free-form shell access is disabled; self-approval is refused and expired grants never auto-refresh.",
-    scope: "allowlisted actions · proposer ≠ approver · HMAC grant",
-  },
-  {
-    id: "action-review",
-    index: "9",
-    group: "governance",
-    title: "Second-pass action review",
-    summary:
-      "Before a proposed change enters human approval, a separate reviewer checks the evidence behind it, the exact target, the blast radius and the rollback or fail-closed consequence.",
-    supports:
-      "Approve-to-human-approval or reject decisions on higher-risk changes, with reasons and evidence references.",
-    requires:
-      "A typed proposal plus root-cause and critic context; runs before human approval or execution.",
-    limits:
-      "Reviewer approval never bypasses the human gate, and the reviewer cannot execute a change.",
-    scope: "reviewer ≠ critic · human gate preserved",
+    scope: "multi-pass · fresh probes · no rollback",
   },
   {
     id: "audit",
-    index: "10",
+    index: "13",
     group: "governance",
     title: "Audit and operational history",
     summary:
-      "Links detection signals, probe outputs, agent findings, human approvals, execution results and verification into one append-only record.",
+      "Links detection, probe output, agent findings, human approvals, execution results and verification into one append-only record.",
     supports:
-      "Tamper-evident, hash-chained audit entries with operator identity attached to every write decision.",
+      "Tamper-evident, hash-chained entries with operator identity attached to every write decision.",
     requires:
       "Authenticated workspace identity and normal incident execution through Manager and Edge.",
     limits:
-      "Covers Sentrune-monitored incidents and actions; does not ingest external terminal sessions.",
-    scope: "append-only · hash-chained · operator attribution",
+      "Covers Sentrune-monitored incidents and actions; it does not ingest external terminal sessions.",
+    scope: "append-only · hash-chained · attribution",
+  },
+  {
+    id: "edge-agent",
+    index: "14",
+    group: "operations",
+    title: "Linux Edge agent",
+    summary:
+      "A Go-native agent runs as a systemd service on customer-owned Linux hosts and keeps local policy and execution checks on the host.",
+    supports:
+      "systemd operation, local grant revalidation and a restricted action runner.",
+    requires:
+      "A Linux host running systemd and outbound HTTPS/TLS connectivity.",
+    limits:
+      "No inbound port is opened, and no SSH credential is accepted or used.",
+    scope: "Go · systemd · outbound TLS",
+  },
+  {
+    id: "service-inspection",
+    index: "15",
+    group: "operations",
+    title: "systemd, process and listener inspection",
+    summary:
+      "Read-only probes report unit state, recent journal entries, expected process presence and whether the declared port is listening.",
+    supports:
+      "Unit active state and sub-state, restart counts, bounded journal excerpts, process presence and socket state.",
+    requires:
+      "Declared unit names, ports and expected processes for each monitored service.",
+    limits:
+      "Queries the declared unit and port only; no arbitrary command execution or memory dumps.",
+    scope: "units · journal · PIDs · sockets",
+  },
+  {
+    id: "infrastructure-probes",
+    index: "16",
+    group: "operations",
+    title: "Storage, network and HTTP diagnostics",
+    summary:
+      "Additional probes cover filesystem pressure, certificate validity and declared HTTP health endpoints around the failure window.",
+    supports:
+      "Filesystem capacity and inode pressure, certificate expiry, TCP reachability and HTTP status, latency and response shape.",
+    requires:
+      "Configured mount points, ports and health endpoints for the monitored service.",
+    limits:
+      "No packet capture, full filesystem scan or external synthetic monitoring.",
+    scope: "capacity · TLS validity · endpoint health",
   },
   {
     id: "connectivity",
-    index: "11",
+    index: "17",
     group: "operations",
-    title: "Secure Edge connectivity",
+    title: "Secure outbound connectivity",
     summary:
-      "Connects customer-owned Linux hosts to Sentrune via a Go-native systemd agent that dials outbound through Frontier.",
+      "Edge connects to Sentrune through Frontier using outbound-only TLS sessions and single-use hashed enrollment.",
     supports:
-      "Outbound-only TLS sessions, single-use hashed enrollment tokens and Edge-side grant revalidation.",
+      "Authenticated outbound sessions, single-use enrollment tokens and Edge-side grant revalidation.",
     requires:
       "Outbound HTTPS/TLS connectivity from the Linux host to Frontier.",
     limits:
-      "Supports Linux hosts running systemd; no inbound port or SSH credential is accepted or used.",
-    scope: "outbound TLS · zero inbound ports · Go systemd agent",
+      "Customer firewalls need no inbound port or agent listener; customer networks are never dialed into.",
+    scope: "zero inbound ports · single-use enrollment",
   },
 ];
-
-export const plannedFeatures = [
-  {
-    title: "Bring your own AI",
-    status: "In development · not in current pilot",
-    description:
-      "Connect a preferred model provider or workspace-scoped key instead of pilot-managed investigation capacity.",
-  },
-  {
-    title: "Customer-owned execution",
-    status: "In development · not in current pilot",
-    description:
-      "Run investigation and execution workers directly inside infrastructure your organization controls.",
-  },
-  {
-    title: "Dedicated capacity",
-    status: "Planned · commercial model in design",
-    description:
-      "Reserve dedicated investigation and execution capacity for larger multi-workspace Linux estates.",
-  },
-] as const;

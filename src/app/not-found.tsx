@@ -45,10 +45,10 @@ export default function NotFound() {
           Sentrune / error surface
         </p>
         <Link
-          href="/early-access/"
+          href="/product/"
           className="mt-2 w-fit text-[0.8125rem] text-accent transition-colors hover:text-accent-strong"
         >
-          Request early access instead
+          Explore the platform instead
         </Link>
       </div>
     </section>

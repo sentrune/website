@@ -131,12 +131,12 @@ export function MobileNavigation() {
             ) : null}
 
             <Button
-              href={siteConfig.links.earlyAccess}
+              href="/product/"
               onClick={() => setOpen(false)}
               size="lg"
               className="mt-5 w-full"
             >
-              Request early access
+              Explore the platform
             </Button>
           </div>
         </div>

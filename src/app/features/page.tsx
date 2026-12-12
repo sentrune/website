@@ -1,223 +1,196 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
-import { PageHero } from "@/components/sections/PageHero";
-import { FinalCTA } from "@/components/sections/FinalCTA";
-import { Section } from "@/components/ui/Section";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Masthead } from "@/components/pages/Masthead";
+import { PageCTA } from "@/components/pages/PageCTA";
 import { Button } from "@/components/ui/Button";
-import { featureGroups, features, plannedFeatures } from "@/content/features";
-import { siteConfig } from "@/config/site";
+import { featureGroups, features } from "@/content/features";
 import { pageMetadata } from "@/lib/seo";
+import "./../pages.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Capabilities and Linux support",
+  title: "Capabilities",
   description:
-    "Explore Sentrune's Linux monitoring, coordinated AI investigation by specialist agents, diagnosis critique, governed remediation, independent verification and outbound Edge connectivity.",
+    "A capability reference for Sentrune on Linux: service monitoring, bounded diagnostic probes, coordinated AI investigation, governed remediation, independent verification, audit history and outbound Edge connectivity.",
   path: "/features/",
-  ogTitle: "Sentrune capabilities — Linux monitoring, AI investigation and governance",
+  ogTitle:
+    "Sentrune capabilities — monitoring, AI investigation and governed remediation",
 });
 
-const scopeSummary = [
-  ["Target estate", "Linux hosts (systemd)"],
+const scopeFacts = [
+  ["Target estate", "Linux hosts · systemd"],
   ["Specialist domains", "6 · read-only"],
-  ["Diagnostics", "6 fixed probes"],
+  ["Fixed probes", "6 diagnostic checks"],
   ["Host changes", "Human approval required"],
+  ["Audit record", "Hash-chained · append-only"],
 ] as const;
 
 export default function FeaturesPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="Capabilities"
-        title="Monitor services. Investigate failures. Control remediation."
-        description="Explore Sentrune's monitoring, coordinated AI investigation and governed remediation capabilities for applications and services running on Linux. See what each capability does, what evidence it uses and which actions require human approval."
+    <div className="pg">
+      <Masthead
+        eyebrow="Capabilities · Linux estate"
+        title="The capability reference."
+        lead="What Sentrune observes on a Linux host, how it investigates with specialist agents, and what it will never do without human authorization. Each entry states what the capability supports, what it requires and the limits enforced today."
         actions={
           <>
-            <Button href={siteConfig.links.earlyAccess}>
-              Request early access
+            <Button href="/product/" size="lg">
+              Explore the platform
               <ArrowRight className="size-4" aria-hidden="true" />
             </Button>
-            <Button href="/how-it-works/" variant="secondary">
-              Walk through an incident
+            <Button href="/how-it-works/" size="lg" variant="secondary">
+              Follow an incident
             </Button>
           </>
         }
         aside={
-          <div className="rounded-[var(--radius-md)] border border-line bg-panel/70 p-5">
-            <p className="mono-label">Current scope</p>
-            <dl className="mt-4 divide-y divide-line">
-              {scopeSummary.map(([label, value]) => (
-                <div
-                  key={label}
-                  className="flex items-baseline justify-between gap-4 py-2.5 first:pt-0 last:pb-0"
-                >
-                  <dt className="text-[0.8125rem] text-ink-3">{label}</dt>
-                  <dd className="font-mono text-[0.75rem] font-medium text-ink">
-                    {value}
-                  </dd>
+          <div>
+            <p className="pg-aside-label">Scope of this reference</p>
+            <dl className="pg-facts">
+              {scopeFacts.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
                 </div>
               ))}
             </dl>
+            <p className="pg-aside-note">
+              Sentrune monitors services you declare. It does not replace APM,
+              log aggregation or synthetic uptime monitoring.
+            </p>
           </div>
         }
-        meta={
-          <nav aria-label="Capability groups">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-3">
-              {featureGroups.map((group) => (
+        rail={
+          <ol className="pg-index-strip" aria-label="Capability groups">
+            {featureGroups.map((group, index) => {
+              const count = features.filter(
+                (feature) => feature.group === group.id,
+              ).length;
+              return (
                 <li key={group.id}>
-                  <a
-                    href={`#${group.id}`}
-                    className="inline-flex min-h-6 items-center transition-colors hover:text-ink"
-                  >
-                    {group.title}
+                  <a href={`#${group.id}`}>
+                    <span className="n">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <b>{group.title}</b>
+                    <em>
+                      {count} {count === 1 ? "capability" : "capabilities"}
+                    </em>
                   </a>
                 </li>
-              ))}
-              <li>
-                <a
-                  href="#direction"
-                  className="inline-flex min-h-6 items-center transition-colors hover:text-ink"
-                >
-                  In development
-                </a>
-              </li>
-            </ul>
-          </nav>
+              );
+            })}
+          </ol>
         }
       />
 
-      <Section className="border-b border-line">
-        <Container>
-          <SectionHeading
-            eyebrow="Capability reference"
-            title="What Sentrune supports, requires and bounds today."
-            description="Each capability below lists what it supports in the current Linux pilot, what it requires on your host, and the limits enforced by the platform."
-          />
-
-          <div className="mt-12 space-y-16">
-            {featureGroups.map((group) => {
-              const groupFeatures = features.filter(
-                (feature) => feature.group === group.id,
-              );
-              return (
-                <section
-                  key={group.id}
-                  id={group.id}
-                  aria-labelledby={`${group.id}-heading`}
-                >
-                  <div className="grid gap-3 border-t-2 border-line-strong pt-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
-                    <h2 id={`${group.id}-heading`} className="type-card text-ink">
-                      {group.title}
-                    </h2>
-                    <p className="max-w-2xl text-[0.9375rem] leading-[1.6] text-ink-2">
-                      {group.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-8 divide-y divide-line border-t border-line">
-                    {groupFeatures.map((feature) => (
-                      <article
-                        key={feature.id}
-                        id={feature.id}
-                        className="py-9 sm:py-10"
-                      >
-                        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-baseline lg:gap-8">
-                          <div className="min-w-0">
-                            <div className="flex items-baseline gap-2.5">
-                              <span className="font-mono text-[0.75rem] tabular-nums text-accent">
-                                {feature.index}.
-                              </span>
-                              <h3 className="type-subsection text-ink">
-                                {feature.title}
-                              </h3>
-                            </div>
-                            <p className="copy mt-2 max-w-3xl">
-                              {feature.summary}
-                            </p>
-                          </div>
-
-                          <p className="shrink-0 font-mono text-[0.75rem] text-ink-3">
-                            {feature.scope}
-                          </p>
-                        </div>
-
-                        <dl className="mt-6 grid gap-6 border-t border-line-subtle pt-5 sm:grid-cols-3 sm:gap-8">
-                          <div className="min-w-0">
-                            <dt className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-3">
-                              What it supports
-                            </dt>
-                            <dd className="mt-1.5 text-[0.875rem] leading-[1.55] text-ink-2">
-                              {feature.supports}
-                            </dd>
-                          </div>
-                          <div className="min-w-0">
-                            <dt className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-3">
-                              Requirements
-                            </dt>
-                            <dd className="mt-1.5 text-[0.875rem] leading-[1.55] text-ink-2">
-                              {feature.requires}
-                            </dd>
-                          </div>
-                          <div className="min-w-0">
-                            <dt className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-3">
-                              Current limits
-                            </dt>
-                            <dd className="mt-1.5 text-[0.875rem] leading-[1.55] text-ink-2">
-                              {feature.limits}
-                            </dd>
-                          </div>
-                        </dl>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              );
-            })}
-          </div>
-        </Container>
-      </Section>
-
-      <Section id="direction" tone="surface" className="border-b border-line">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-            <div className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:self-start">
-              <SectionHeading
-                eyebrow="In development"
-                title="Portable workers and model choice."
-                description="Pilot investigations are currently team-managed, and standalone shared workers are not offered. The capabilities on the right are in development and not yet customer-facing."
-              />
+      <section className="pg-sec" aria-labelledby="reference-title">
+        <div className="pg-wrap">
+          <div className="pg-sec-grid">
+            <div className="pg-index" aria-hidden="true">
+              <b>01</b>
+              Reference
             </div>
+            <div className="pg-sec-body">
+              <div className="pg-head">
+                <h2 className="pg-h2" id="reference-title">
+                  What Sentrune supports, requires and bounds today.
+                </h2>
+                <p className="pg-lead">
+                  The reference is grouped by operational job. Requirements are
+                  stated so a Linux estate can be assessed before anything is
+                  connected; limits are stated so a capability is never mistaken
+                  for something broader.
+                </p>
+              </div>
 
-            <ul className="grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line sm:grid-cols-3">
-              {plannedFeatures.map((item) => (
-                <li
-                  key={item.title}
-                  className="flex flex-col justify-between bg-base p-5"
-                >
-                  <div>
-                    <h3 className="type-card text-ink">{item.title}</h3>
-                    <p className="copy mt-2 text-[0.875rem]">
-                      {item.description}
-                    </p>
-                  </div>
-                  <p className="mt-4 border-t border-line pt-2.5 font-mono text-[0.75rem] text-ink-3">
-                    {item.status}
-                  </p>
-                </li>
-              ))}
-            </ul>
+              <div className="pg-caps-body">
+                {featureGroups.map((group, groupIndex) => {
+                  const groupFeatures = features.filter(
+                    (feature) => feature.group === group.id,
+                  );
+                  return (
+                    <section
+                      key={group.id}
+                      id={group.id}
+                      className="pg-group"
+                      aria-labelledby={`${group.id}-title`}
+                    >
+                      <div className="pg-group-head">
+                        <span className="pg-group-num" aria-hidden="true">
+                          {String(groupIndex + 1).padStart(2, "0")}
+                        </span>
+                        <h2 id={`${group.id}-title`}>{group.title}</h2>
+                        <p>{group.description}</p>
+                      </div>
+
+                      <div className="pg-caps">
+                        {groupFeatures.map((feature) => (
+                          <article
+                            key={feature.id}
+                            id={feature.id}
+                            className="pg-cap"
+                          >
+                            <div className="pg-cap-head">
+                              <div className="pg-cap-title">
+                                <span className="n" aria-hidden="true">
+                                  {feature.index}
+                                </span>
+                                <h3>{feature.title}</h3>
+                              </div>
+                              <p className="pg-cap-summary">
+                                {feature.summary}
+                              </p>
+                              <span className="pg-cap-scope">
+                                {feature.scope}
+                              </span>
+                            </div>
+
+                            <dl className="pg-cap-defs">
+                              <div>
+                                <dt>Supports</dt>
+                                <dd>{feature.supports}</dd>
+                              </div>
+                              <div>
+                                <dt>Requires</dt>
+                                <dd>{feature.requires}</dd>
+                              </div>
+                              <div>
+                                <dt>Current limits</dt>
+                                <dd>{feature.limits}</dd>
+                              </div>
+                            </dl>
+                          </article>
+                        ))}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
+
+              <div className="pg-caps-close">
+                <h2>What this reference does not claim.</h2>
+                <p>
+                  Sentrune is not a metrics, logging or tracing platform, and it
+                  does not ingest a continuous telemetry stream. It opens no
+                  inbound port into your network, and it does not execute an
+                  unapproved or free-form shell action. Recovery is only marked
+                  verified when fresh probes pass.
+                </p>
+              </div>
+            </div>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <FinalCTA
-        eyebrow="Next"
-        title="See these capabilities on a sample failure trace."
-        description="Walk through the synthetic nginx incident stage by stage, including bounded probe outputs, review and approval validation and recovery criteria, or request a guided pilot."
-        secondaryHref="/how-it-works/"
-        secondaryLabel="Walk through an incident"
+      <PageCTA
+        eyebrow="Capabilities"
+        title="Every capability has a boundary."
+        description="Follow a synthetic incident to see the capabilities work together, or explore how the platform keeps read-only investigation separate from human-authorized execution."
+        primaryHref="/how-it-works/"
+        primaryLabel="Follow an incident"
+        secondaryHref="/product/"
+        secondaryLabel="Explore the platform"
       />
-    </>
+    </div>
   );
 }

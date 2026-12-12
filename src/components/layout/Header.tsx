@@ -45,18 +45,18 @@ export function Header() {
           {siteConfig.links.docs || siteConfig.links.app ? (
             <span className="mx-1 h-4 w-px bg-line-strong" aria-hidden="true" />
           ) : null}
-          <Button href={siteConfig.links.earlyAccess} size="sm">
-            Request early access
+          <Button href="/product/" size="sm">
+            Explore the platform
           </Button>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
           <Button
-            href={siteConfig.links.earlyAccess}
+            href="/product/"
             size="sm"
             className="hidden sm:inline-flex"
           >
-            Early access
+            Platform
           </Button>
           <MobileNavigation />
         </div>
