@@ -70,8 +70,16 @@
     sans-serif;
   --font-code: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 
-  --container: 1280px;
-  --gutter: clamp(1.25rem, 4vw, 2rem);
+  --container: 1360px;
+  --display-size: clamp(2.45rem, 6vw, 5.8rem);
+  --title-size: clamp(2.15rem, 4.3vw, 4.35rem);
+  --lead-size: clamp(1rem, 1.42vw, 1.25rem);
+  --story-space: clamp(4rem, 8vw, 8rem);
+  --frame-radius: 1.125rem;
+  --control-radius: 0.5rem;
+  --frame-shadow: 0 26px 80px rgb(0 0 0 / 0.24);
+  --signal-grid: color-mix(in srgb, var(--accent) 13%, transparent);
+  --gutter: clamp(1rem, 3.1vw, 2.5rem);
   --section-y: clamp(3.25rem, 6.8vw, 5.75rem);
   --section-y-tight: clamp(2.5rem, 4.8vw, 4.25rem);
   --header-h: 4rem;

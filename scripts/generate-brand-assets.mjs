@@ -2,9 +2,8 @@
 /**
  * Regenerates the OG image and favicon from the existing brand mark.
  *
- * Requires:
- *   - `pnpm build` first, so the Inter and JetBrains Mono files exist
- *     in out/_next/static/media.
+ * Requires a completed pnpm build so exported font files exist
+ * in out/_next/static/media.
  *   - External Playwright + Chromium (the same tooling used for site QA). This
  *     is intentionally not a project dependency.
  *

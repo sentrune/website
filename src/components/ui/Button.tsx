@@ -13,13 +13,13 @@ const variantClasses: Record<Variant, string> = {
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "h-9 gap-1.5 rounded-[2px] px-3.5 text-[0.875rem]",
-  md: "h-11 gap-2 rounded-[2px] px-4 text-[0.9375rem]",
-  lg: "h-12 gap-2.5 rounded-[2px] px-6 text-[0.9375rem]",
+  sm: "h-9 gap-1.5 rounded-[var(--control-radius)] px-3.5 text-[0.875rem]",
+  md: "h-11 gap-2 rounded-[var(--control-radius)] px-4 text-[0.9375rem]",
+  lg: "h-12 gap-2.5 rounded-[var(--control-radius)] px-6 text-[0.9375rem]",
 };
 
 const baseClasses =
-  "group inline-flex select-none items-center justify-center whitespace-nowrap font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] disabled:pointer-events-none disabled:opacity-50";
+  "group inline-flex select-none items-center justify-center text-center font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] disabled:pointer-events-none disabled:opacity-50";
 
 type SharedProps = {
   variant?: Variant;

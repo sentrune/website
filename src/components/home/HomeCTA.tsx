@@ -1,24 +1,15 @@
+import { ArrowRight } from "lucide-react";
+import { LogoMark } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/Button";
 
 export function HomeCTA() {
   return (
-    <section className="hp-cta hp-on-dark" aria-labelledby="home-cta-title">
-      <div className="hp-wrap">
-        <span className="hp-eyebrow">AI infrastructure engineering</span>
-        <h2 id="home-cta-title">
-          Give your infrastructure an AI engineering team.
-        </h2>
-        <p>
-          Investigate service failures with specialist AI agents, keep production
-          changes under your control and verify recovery with fresh evidence.
-        </p>
-        <div className="hp-actions">
-          <Button href="/product/" size="lg">
-            Explore the platform
-          </Button>
-          <Button href="/how-it-works/" size="lg" variant="secondary">
-            See how it works
-          </Button>
+    <section className="astra-home-cta" aria-labelledby="home-cta-title">
+      <div className="container-x">
+        <div className="astra-home-cta-inner">
+          <LogoMark />
+          <h2 className="astra-title" id="home-cta-title">Explore Sentrune through an incident.</h2>
+          <Button href="/product/#workbench" size="lg">Open the workbench <ArrowRight size={16} aria-hidden="true" /></Button>
         </div>
       </div>
     </section>

@@ -84,38 +84,44 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ### Design system
 
-- All colour, type, spacing, radius, shadow and motion tokens live in
-  `src/styles/tokens.css`; base/type utilities live in `src/app/globals.css`.
-  Use semantic utilities (`bg-base`, `text-ink-2`, `border-line`, `text-accent`)
-  rather than raw hex values.
-- One controlled accent: steel cobalt. Amber is reserved for a pending human
-  gate, so approval never looks like an authorized action. Operational colours
-  `ok`, `warn`, `crit` and `info` remain reserved for status.
-- Use the real Sentrune rune mark (monochrome accent), not a new logo.
-- Layout primitives: `Container`, `Section`, `SectionHeading`, `PageHero`,
-  `Button`, `Badge`, `Card`, `FinalCTA`.
-- Reuse `WorkflowStepper`, `IncidentConsole`, `InfrastructureTopology` and
-  `AuthorizationEnvelope`; do not fork copies.
-- Maximum content width 1200px, 64px header, 13px card radius. Do not turn every
-  block into a rounded card.
-- Content lives in `src/content/*`; site/nav metadata in `src/config/*`.
-  Keep page-specific prose in page files, shared data in content modules.
-- Page ownership: Homepage introduces the coordinated AI team; Product explains
-  the platform and architecture; How It Works owns the ten-stage workflow;
-  Features owns the capability reference. Do not re-expand one page into another.
-- The `/changelog/` page is the only public location for product-change history.
+- The current marketing design authority is docs/astra-design.md. The active
+  implementation lives in src/styles/tokens.css, src/app/globals.css, page
+  stylesheets and their React components. Superseded visual authorities have
+  been removed. Files under docs/reference-designs/ provide context for design
+  research and attribution.
+- The palette pairs warm-neutral paper with graphite surfaces in complete light
+  and dark themes. Steel cobalt is the controlled brand accent. Amber marks a
+  pending human gate. Operational ok, warn, crit and info colors communicate
+  state and remain independent of the brand accent.
+- Use the established Sentrune rune mark. Geist Sans serves display, body and
+  interface text. Geist Mono is for identifiers, commands, timestamps and other
+  concise technical details.
+- Design tokens are centralized in src/styles/tokens.css. Base typography,
+  shared containers and focus behavior live in src/app/globals.css. Page-specific
+  composition belongs with its page CSS. The fluid container currently tops out
+  at 1360px and the shared header is 64px high. Treat tokens as the source of
+  truth instead of duplicating values.
+- Keep page compositions distinct. The homepage owns product value, specialist
+  coordination and the short architecture introduction. Product owns Manager,
+  Frontier, Edge, platform boundaries and the interactive workbench. How It
+  Works owns the complete incident journey and recovery outcomes. Features owns
+  capability discovery, requirements and limits.
+- Reuse existing incident, authorization and verification surfaces where they
+  fit. Inspect current components before creating alternatives. Do not force
+  all content into cards or a repeated section template.
+- The /changelog/ page is the only public location for product-change history.
   Do not turn marketing pages back into a development status report.
 
 ### Client JS and motion
 
-- Default to Server Components. Client components are limited to navigation,
-  the mobile menu, the incident journey and the orchestration console unless a
-  new interaction requires it.
-- CSS-first motion. The only site-wide entrance is the hero's `animate-rise`.
-  No scroll-reveal animations. Use Motion for React only if a stateful
-  demonstration genuinely needs it.
-- Respect `prefers-reduced-motion`; animate transform/opacity, never
-  `transition: all`.
+- Default to Server Components. Keep client behavior scoped to real interactions
+  such as navigation, theme selection, the Product workbench, the incident
+  journey and capability search/filtering.
+- Prefer CSS-first motion. Every motion effect must respect
+  prefers-reduced-motion. Avoid avoidable layout animation and transition: all.
+- Keep interactive state shareable where useful. Product workbench tabs use the
+  view query parameter; capability search and job filters use q and job. Preserve
+  keyboard navigation and browser back/forward behavior.
 
 ### Accessibility and quality
 

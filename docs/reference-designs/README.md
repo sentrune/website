@@ -1,18 +1,24 @@
 # Reference design analyses
 
-These files are third-party analyses from the
-[`VoltAgent/awesome-design-md`](https://github.com/VoltAgent/awesome-design-md)
-collection, copied for read-only design research.
+This directory separates the active Sentrune design authority from external
+research notes. The referenced companies did not publish or endorse these
+independent analyses. Their trademarks and assets remain with their owners.
 
-- `databricks.md` — composition, band rhythm and display scale reference.
-- `hashicorp.md` — infrastructure surface and technical-density reference.
+## Active Astra 3 craft references
 
-Keep each file's `analyzedBy` and `license` frontmatter lines intact. These are
-independent analyses, not official design-system specifications, and they grant
-no rights to the referenced companies' trademarks or assets. Do not copy their
-complete palettes, fonts, logos or compositions into the product.
+- linear.md — application surface scale and clarity.
+- vercel.md — Geist hierarchy and restrained whitespace.
+- stripe.md — secondary reference for section-to-section composition.
+- Plane and Twenty were reviewed as live products and repositories. Their
+  operational patterns informed Sentrune-specific information architecture.
 
-The Sentrune interpretation is documented in `SENTRUNE_DESIGN.md` and
-`docs/visual-direction-v3.md`. Local reference analyses supplied by the owner
-(`LINEAR_DESIGN.md`, `VERCEL_DESIGN.md`, `STRIPE_DESIGN.md`) remain at the repo
-root.
+## Historical community analyses
+
+- databricks.md — previously evaluated band rhythm and display scale.
+- hashicorp.md — previously evaluated infrastructure surfaces and technical
+  density.
+
+These analyses provide historical context for Astra 3. Preserve their
+VoltAgent attribution and license metadata. The Sentrune adaptation is documented
+in ../astra-design.md. Owner-supplied analyses retain their original contents and
+metadata when reorganized here.

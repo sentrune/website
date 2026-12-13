@@ -97,18 +97,22 @@ src/
   components/
     layout/            Header, Navigation, MobileNavigation, Footer, Logo
     ui/                Container, Section, SectionHeading, Button, Badge, Card
-    sections/          Homepage and reusable page sections
-    product/           IncidentConsole, WorkflowStepper, Topology, Envelope
+    home/              Homepage storytelling and product presentations
+    pages/             Shared platform map, workbench and stage composition
+    product/           Product architecture and interactive surfaces
+    surfaces/          Incident, authorization and verification presentations
+    sections/          Shared and historical marketing sections
   config/              site, navigation, public availability facts, commercial model
   content/             workflow, features, home, security and changelog data
   lib/                 cn() and page metadata helper
   styles/              tokens.css, animations.css
 scripts/preview.mjs    local static preview server (not production)
-docs/                  this guide
+docs/                  design authority, references and this guide
+  astra-design.md      active marketing design authority
+  reference-designs/   measured research notes, not product specifications
 .github/workflows/ci.yml  lint and static build checks
 public/og.png          static Open Graph image (1200×630)
 src/app/icon.svg       Sentrune rune app icon / README mark
-DESIGN_SYSTEM.md       implemented design system
 ```
 
 ## Content rules
@@ -147,14 +151,15 @@ canonical/Open Graph tags and internal links.
 Run Lighthouse against a static server with production cache headers. Measure
 on an idle host: performance varies widely with concurrent local services.
 
-Last measured on 2026-12-05:
+Historical measurement from 2026-12-05:
 
 - `pnpm lint` clean; `pnpm build` clean static export; TypeScript strict passes.
 - Playwright: 36 page/width combinations, no horizontal overflow, no broken
   internal links, exactly one `<h1>` per page, labelled links and buttons.
 - Lighthouse: all eight public routes scored 100 for accessibility, best
-  practices and SEO. Performance varied 63–95 under local load; CLS 0. Re-run
-  rather than quoting a fixed performance score.
+  practices and SEO in that historical run. Performance varied 63–95 under local
+  load; CLS 0. These are not Astra 3 results. Astra 3 Lighthouse measurements
+  are deferred until the requested optimization pass is complete.
 
 ## CI and delivery
 
@@ -165,7 +170,7 @@ open a pull request without explicit owner authorization.
 ## Brand assets
 
 - `src/app/icon.svg` is the Sentrune rune app icon, adapted to the site's
-  cyan-teal accent. Its rune geometry matches the core product mark.
+  steel-cobalt accent. Its rune geometry matches the core product mark.
 - `src/app/favicon.ico` is the multi-size browser fallback, generated from the
   same `icon.svg` rune with a transparent background.
 - `public/og.png` is the live 1200×630 Open Graph image using the same rune and

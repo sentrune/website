@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
 import { Navigation } from "@/components/layout/Navigation";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
@@ -24,7 +24,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-base/95 backdrop-blur-md">
       <div className="container-x flex h-16 items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-6">
+        <div className="flex min-w-0 items-center gap-8">
           <Link
             href="/"
             aria-label="Sentrune home"
@@ -48,6 +48,7 @@ export function Header() {
           ) : null}
           <Button href="/product/" size="sm">
             Explore platform
+            <ArrowRight className="size-3.5" aria-hidden="true" />
           </Button>
         </div>
 

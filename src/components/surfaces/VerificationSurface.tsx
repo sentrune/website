@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Check, CircleSlash, GitCommitHorizontal, RefreshCw } from "lucide-react";
 import { SurfaceShell } from "./SurfaceShell";
 import {
@@ -12,6 +13,7 @@ export function VerificationSurface({
   state?: SurfaceVerificationState;
   className?: string;
 }) {
+  const id = useId();
   const record = surfaceVerification[state];
 
   return (
@@ -37,9 +39,9 @@ export function VerificationSurface({
       </div>
 
       <div className="sf-verify-grid">
-        <section className="sf-panel" aria-labelledby="sf-checks-title">
+        <section className="sf-panel" aria-labelledby={`${id}-sf-checks-title`}>
           <div className="sf-panel-head">
-            <h4 id="sf-checks-title">
+            <h4 id={`${id}-sf-checks-title`}>
               <RefreshCw className="sf-ico" aria-hidden="true" />
               Fresh post-execution checks
             </h4>
@@ -60,16 +62,16 @@ export function VerificationSurface({
           </ul>
         </section>
 
-        <section className="sf-panel sf-closure" data-tone={record.closure.tone} aria-labelledby="sf-closure-title">
+        <section className="sf-panel sf-closure" data-tone={record.closure.tone} aria-labelledby={`${id}-sf-closure-title`}>
           <span className="sf-kicker">Closure rule</span>
-          <h4 id="sf-closure-title">{record.closure.title}</h4>
+          <h4 id={`${id}-sf-closure-title`}>{record.closure.title}</h4>
           <p>{record.closure.detail}</p>
         </section>
       </div>
 
-      <section className="sf-panel" aria-labelledby="sf-passes-title">
+      <section className="sf-panel" aria-labelledby={`${id}-sf-passes-title`}>
         <div className="sf-panel-head">
-          <h4 id="sf-passes-title">Pass record · 120-second window</h4>
+          <h4 id={`${id}-sf-passes-title`}>Pass record · 120-second window</h4>
           <span className="sf-mono-note">fresh probes · no host mutation</span>
         </div>
         <table className="sf-passes">
@@ -101,9 +103,9 @@ export function VerificationSurface({
         </table>
       </section>
 
-      <section className="sf-panel sf-audit" aria-labelledby="sf-audit-title">
+      <section className="sf-panel sf-audit" aria-labelledby={`${id}-sf-audit-title`}>
         <div className="sf-panel-head">
-          <h4 id="sf-audit-title">
+          <h4 id={`${id}-sf-audit-title`}>
             <GitCommitHorizontal className="sf-ico" aria-hidden="true" />
             Hash-chained audit
           </h4>

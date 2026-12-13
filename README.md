@@ -191,7 +191,7 @@ rules and QA — lives in [docs/development.md](docs/development.md).
   [`src/config/capabilities.ts`](src/config/capabilities.ts); commercial
   assumptions live in [`src/config/commercial.ts`](src/config/commercial.ts).
 - Design and implementation conventions are documented in
-  [`AGENTS.md`](AGENTS.md) and [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
+  [`AGENTS.md`](AGENTS.md) and [`docs/astra-design.md`](docs/astra-design.md).
 
 CI runs ESLint and the static build on pushes to `main` and pull requests. No
 deployment is performed by this repository.

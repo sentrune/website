@@ -48,7 +48,7 @@ const sidebar: ReadonlyArray<{ label: string; items: readonly SideItem[] }> = [
 ];
 
 export function ManagerWindow() {
-  const evidence = investigateProbes;
+  const evidence = investigateProbes.slice(0, 4);
 
   return (
     <div className="hp-console">
@@ -60,10 +60,6 @@ export function ManagerWindow() {
         <span className="hp-console-crumb">
           {consoleOrg.workspace} <span>/</span> Operations <span>/</span> Incidents{" "}
           <b>#{syntheticIncidentMeta.id.replace("INC-", "")}</b>
-        </span>
-        <span className="hp-console-search">
-          Search workspace
-          <kbd>⌘K</kbd>
         </span>
         <span className="hp-count">
           <i aria-hidden="true" />1 incident
@@ -125,7 +121,7 @@ export function ManagerWindow() {
             <span className="hp-chip crit">Critical</span>
             <span className="hp-chip">Open</span>
             <span>
-              #{syntheticIncidentMeta.id} · {syntheticIncidentMeta.service}
+              {syntheticIncidentMeta.id} · {syntheticIncidentMeta.service}
             </span>
           </div>
 
@@ -169,10 +165,10 @@ export function ManagerWindow() {
             <div>
               <div className="hp-tabs">
                 <b>Investigation &amp; remediation</b>
-                <span>Interactive chat</span>
+
               </div>
               <div className="hp-rca">
-                <span className="hp-rca-label">{investigationReport.label}</span>
+                <span className="hp-rca-label">Likely cause · AI hypothesis</span>
                 <p>
                   {investigationReport.summary.split(". ").slice(0, 1).join(". ")}
                   .{" "}

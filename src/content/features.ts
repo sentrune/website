@@ -7,29 +7,34 @@ export type FeatureGroupId =
 export const featureGroups: ReadonlyArray<{
   id: FeatureGroupId;
   title: string;
+  shortTitle: string;
   description: string;
 }> = [
   {
     id: "monitoring",
     title: "Monitoring and incident intake",
+    shortTitle: "Monitoring",
     description:
       "How Sentrune discovers supported Linux services, detects failures deterministically and gathers a bounded evidence bundle.",
   },
   {
     id: "investigation",
     title: "Coordinated AI investigation",
+    shortTitle: "Investigation",
     description:
-      "How a coordinator and specialist agents turn evidence into one cited root cause, and how critical diagnoses receive an independent critique.",
+      "A coordinator and specialists turn evidence into a cited hypothesis, with critique for applicable critical cases.",
   },
   {
     id: "governance",
-    title: "Governed remediation",
+    title: "Governed remediation and verification",
+    shortTitle: "Remediation",
     description:
       "How a typed proposal is safety-reviewed, signed by a human, revalidated on the host and verified after execution.",
   },
   {
     id: "operations",
     title: "Linux operations and connectivity",
+    shortTitle: "Linux operations",
     description:
       "What the Edge agent can observe on a customer-owned host, and how it connects without opening an inbound port.",
   },
@@ -129,14 +134,14 @@ export const features: readonly Feature[] = [
     group: "investigation",
     title: "Evidence synthesis and diagnosis critique",
     summary:
-      "The coordinator attaches every claim to an evidence identifier and rules out plausible alternatives. Critical-severity diagnoses also receive a critic audit of the causal chain.",
+      "The coordinator attaches every claim to an evidence identifier and rules out plausible alternatives. Applicable critical-severity diagnoses receive a critic audit of the causal chain.",
     supports:
       "Cited root cause, rejected hypotheses, confidence reporting and supported-or-unsupported critic verdicts.",
     requires:
       "A completed root-cause analysis and the incident evidence bundle.",
     limits:
       "The critic cannot fetch new host data or review a proposed change; it audits diagnosis quality only.",
-    scope: "cited findings · critic on critical severity",
+    scope: "cited findings · critic for eligible critical cases",
   },
   {
     id: "history",
@@ -221,7 +226,7 @@ export const features: readonly Feature[] = [
     summary:
       "A separate verifier re-checks service state, port binding and HTTP health across an observation window before recovery is marked verified.",
     supports:
-      "Multi-pass post-execution probes across unit status, socket state and endpoint error rates.",
+      "Multi-pass post-execution probes across unit status, socket state and declared HTTP health checks.",
     requires:
       "Declared verification criteria attached to the proposed remediation.",
     limits:

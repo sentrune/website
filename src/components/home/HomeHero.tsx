@@ -1,83 +1,45 @@
+import Link from "next/link";
+import { ArrowRight, PanelsTopLeft } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { IncidentSurface } from "@/components/surfaces/IncidentSurface";
-
-const values = [
-  {
-    label: "Where it runs",
-    detail: "Your Linux hosts. Your workloads stay in your infrastructure.",
-  },
-  {
-    label: "How it investigates",
-    detail: "Read-only diagnostics and coordinated specialist investigation.",
-  },
-  {
-    label: "Who controls changes",
-    detail: "Your team authorizes every production change.",
-  },
-  {
-    label: "How recovery is confirmed",
-    detail: "Fresh health checks verify recovery after execution.",
-  },
-] as const;
+import { ManagerWindow } from "@/components/home/ManagerWindow";
 
 export function HomeHero() {
   return (
-    <section className="hp-hero" aria-labelledby="home-title">
-      <div className="hp-wrap">
-        <div className="hp-hero-grid">
-          <div className="hp-hero-copy">
-            <span className="hp-eyebrow">
-              Autonomous AI infrastructure engineer · AI SRE
-            </span>
-
-            <h1 className="hp-h1" id="home-title">
-              <span>Investigate failures.</span>{" "}
-              <span>Approve production fixes.</span>{" "}
-              <span className="dim">Verify recovery.</span>
-            </h1>
-
-            <p className="hp-lead">
+    <section className="astra-home-hero" aria-labelledby="home-title">
+      <div className="container-x">
+        <div className="astra-hero-copy">
+          <p className="astra-label">Autonomous AI infrastructure engineer · AI SRE</p>
+          <h1 id="home-title" className="astra-display">
+            Investigate failures. Approve production fixes. <span>Verify recovery.</span>
+          </h1>
+          <div className="astra-hero-intro">
+            <p className="astra-lead">
               Sentrune monitors applications and services running on Linux,
               coordinates specialist AI agents to investigate failures and
               identify likely root causes. Your team authorizes production
-              changes; Sentrune verifies recovery.
+              changes. Sentrune verifies recovery.
             </p>
-
             <div className="hp-actions">
               <Button href="/product/" size="lg">
-                Explore the platform
+                Explore the platform <ArrowRight aria-hidden="true" size={16} />
               </Button>
               <Button href="/how-it-works/" size="lg" variant="secondary">
                 See how it works
               </Button>
             </div>
           </div>
-
-          <div className="hp-hero-console">
-            <div className="hp-console-label">
-              <span>
-                <b>Manager</b> · incident INC-2481
-              </span>
-              <span>Synthetic</span>
-            </div>
-            <div className="hp-console-window">
-              <h2 className="sr-only">Incident workbench</h2>
-              <IncidentSurface />
-            </div>
-          </div>
         </div>
-
-        <dl className="hp-values">
-          {values.map((item, index) => (
-            <div className="hp-value" key={item.label}>
-              <em aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </em>
-              <dt>{item.label}</dt>
-              <dd>{item.detail}</dd>
-            </div>
-          ))}
-        </dl>
+        <figure className="astra-hero-frame">
+          <figcaption>
+            <span><PanelsTopLeft size={15} aria-hidden="true" /> Manager incident workspace</span>
+            <span>Illustrative example · synthetic data</span>
+          </figcaption>
+          <div className="astra-manager"><ManagerWindow /></div>
+        </figure>
+        <div className="astra-frame-foot">
+          <span>Investigation record <code>INC-2481</code></span>
+          <Link href="/product/#workbench">Open the product workbench <ArrowRight size={15} aria-hidden="true" /></Link>
+        </div>
       </div>
     </section>
   );

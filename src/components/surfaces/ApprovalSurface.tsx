@@ -1,8 +1,10 @@
+import { useId } from "react";
 import { Fingerprint, Lock, ShieldCheck } from "lucide-react";
 import { SurfaceShell } from "./SurfaceShell";
 import { surfaceApproval } from "@/content/product-surfaces";
 
 export function ApprovalSurface({ className }: { className?: string }) {
+  const id = useId();
   const approval = surfaceApproval;
 
   return (
@@ -23,9 +25,9 @@ export function ApprovalSurface({ className }: { className?: string }) {
       </div>
 
       <div className="sf-envelope-grid">
-        <section className="sf-panel sf-envelope" aria-labelledby="sf-envelope-title">
+        <section className="sf-panel sf-envelope" aria-labelledby={`${id}-sf-envelope-title`}>
           <div className="sf-panel-head">
-            <h4 id="sf-envelope-title">
+            <h4 id={`${id}-sf-envelope-title`}>
               <Fingerprint className="sf-ico" aria-hidden="true" />
               Authorization envelope
             </h4>
@@ -58,9 +60,9 @@ export function ApprovalSurface({ className }: { className?: string }) {
           </div>
         </section>
 
-        <section className="sf-panel sf-chain" aria-labelledby="sf-chain-title">
+        <section className="sf-panel sf-chain" aria-labelledby={`${id}-sf-chain-title`}>
           <div className="sf-panel-head">
-            <h4 id="sf-chain-title">
+            <h4 id={`${id}-sf-chain-title`}>
               <ShieldCheck className="sf-ico" aria-hidden="true" />
               Authority chain
             </h4>
@@ -88,8 +90,8 @@ export function ApprovalSurface({ className }: { className?: string }) {
       </div>
 
       <div className="sf-appr-bottom">
-        <section className="sf-panel sf-verify-req" aria-labelledby="sf-verify-req-title">
-          <h4 id="sf-verify-req-title">Verification required after execution</h4>
+        <section className="sf-panel sf-verify-req" aria-labelledby={`${id}-sf-verify-req-title`}>
+          <h4 id={`${id}-sf-verify-req-title`}>Verification required after execution</h4>
           <dl className="sf-sep">
             {approval.verification.map(([label, value]) => (
               <div key={label}>
@@ -100,8 +102,8 @@ export function ApprovalSurface({ className }: { className?: string }) {
           </dl>
         </section>
 
-        <section className="sf-panel sf-sep-panel" aria-labelledby="sf-sep-title">
-          <h4 id="sf-sep-title">Five distinct actors, never one</h4>
+        <section className="sf-panel sf-sep-panel" aria-labelledby={`${id}-sf-sep-title`}>
+          <h4 id={`${id}-sf-sep-title`}>Five distinct actors, never one</h4>
           <dl className="sf-sep">
             {approval.separation.map(([label, value]) => (
               <div key={label}>

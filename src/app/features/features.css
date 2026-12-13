@@ -1,0 +1,414 @@
+.capabilities {
+  --cap-space: clamp(3.5rem, 8vw, 8rem);
+  --cap-gap: clamp(1.5rem, 4vw, 4.5rem);
+}
+
+.capabilities-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--cap-gap);
+  align-items: center;
+  padding-block: var(--cap-space);
+}
+
+.capabilities-hero h1 {
+  max-inline-size: 15ch;
+  margin-block: 1rem;
+  text-wrap: balance;
+}
+
+.capabilities-hero p:last-child {
+  max-inline-size: 48ch;
+  color: var(--ink-2);
+}
+
+.capabilities-observations {
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding: clamp(1rem, 3.5vw, 2.75rem);
+  min-block-size: clamp(16rem, 24vw, 22rem);
+  border: 1px solid var(--line-accent);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle, var(--line-accent) 1px, transparent 1px) 0 0 / 1rem 1rem,
+    var(--accent-soft);
+}
+
+.capabilities-observations figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--base-raised);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.capabilities-observations svg,
+.capabilities-group-heading svg,
+.capabilities-search svg,
+.capabilities-entry summary svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  flex: none;
+  stroke-width: 1.65;
+}
+
+.capabilities-observations figcaption svg {
+  color: var(--accent);
+}
+
+.capabilities-observations ul {
+  display: grid;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--panel);
+  box-shadow: var(--shadow-panel);
+}
+
+.capabilities-observations li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+}
+
+.capabilities-observations li + li {
+  border-top: 1px solid var(--line);
+}
+
+.capabilities-observations b {
+  font-weight: 550;
+}
+
+.capabilities-observation-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.capabilities-observation-source {
+  color: var(--ink-2);
+  font: 0.75rem var(--font-code);
+}
+
+.capabilities-browser {
+  padding-block: clamp(2.75rem, 6vw, 6rem);
+  border-block: 1px solid var(--line);
+  background: var(--base-raised);
+}
+
+.capabilities-toolbar {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-block: 1.5rem 2rem;
+}
+
+.capabilities-search {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  padding-inline: 0.875rem 0.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--ink-2);
+}
+
+.capabilities-search:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.capabilities-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding-block: 0.5rem;
+  padding-inline-end: 0.5rem;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.capabilities-search input:focus-visible {
+  outline: none;
+}
+
+.capabilities-search input::placeholder {
+  color: var(--ink-2);
+}
+
+.capabilities-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.capabilities-search button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.capabilities-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.capabilities-filters button,
+.capabilities-empty button {
+  min-height: 2.75rem;
+  padding: 0.5rem clamp(0.625rem, 1vw, 0.875rem);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.capabilities button,
+.capabilities summary {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.capabilities button:hover {
+  background: var(--panel-2);
+  color: var(--ink);
+}
+
+.capabilities-filters button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.capabilities-count {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.capabilities-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-block-start: 2rem;
+}
+
+.capabilities-groups:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.capabilities-group {
+  min-width: 0;
+  scroll-margin-top: calc(var(--header-h) + 1.25rem);
+}
+
+.capabilities-group-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding-block: 1.25rem;
+  border-block-start: 2px solid var(--line-accent);
+}
+
+.capabilities-group-heading > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--line-accent);
+  border-radius: var(--radius-md);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.capabilities-group-heading h3 {
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.capabilities-group-heading p {
+  margin-block-start: 0.625rem;
+  max-inline-size: 52ch;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.capabilities-entry {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  scroll-margin-top: calc(var(--header-h) + 1.25rem);
+}
+
+.capabilities-entry + .capabilities-entry {
+  margin-block-start: 0.5rem;
+}
+
+.capabilities-entry:target,
+.capabilities-entry[open] {
+  border-color: var(--line-accent);
+}
+
+.capabilities-entry summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  list-style: none;
+  padding: clamp(0.875rem, 1.7vw, 1.25rem);
+  border-radius: inherit;
+}
+
+.capabilities-entry summary:hover {
+  background: var(--panel-2);
+}
+
+.capabilities-entry summary::-webkit-details-marker {
+  display: none;
+}
+
+.capabilities-entry summary > span {
+  display: grid;
+  min-width: 0;
+  gap: 0.375rem;
+}
+
+.capabilities-entry strong {
+  font-size: 1rem;
+  font-weight: 620;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.capabilities-entry summary span span {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.capabilities-entry summary svg {
+  margin-block-start: 0.125rem;
+  color: var(--accent);
+}
+
+.capabilities-entry[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.capabilities-entry dl {
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(0.875rem, 1.7vw, 1.25rem);
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.capabilities-entry dl > div {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.capabilities-entry dt {
+  color: var(--ink);
+  font-weight: 560;
+}
+
+.capabilities-empty {
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+.capabilities-empty h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.capabilities-empty p,
+.capabilities-next p {
+  margin-block: 0.625rem 1rem;
+  color: var(--ink-2);
+}
+
+.capabilities-next-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding-block: clamp(2.75rem, 7vw, 6rem);
+}
+
+.capabilities-next p {
+  margin-block-end: 0;
+}
+
+.capabilities-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+@media (max-width: 63.99rem) {
+  .capabilities-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 48rem) {
+  .capabilities-hero,
+  .capabilities-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .capabilities-hero {
+    padding-block: 2.75rem;
+  }
+
+  .capabilities-hero h1 {
+    text-wrap: pretty;
+  }
+
+  .capabilities-observations {
+    min-block-size: 0;
+  }
+}
+
+@media (max-width: 26rem) {
+  .capabilities-entry dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+}

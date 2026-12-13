@@ -280,3 +280,23 @@
   background: var(--base);
   color: var(--ink);
 }
+
+/* Shared marketing typography. Page layouts set their own text measures. */
+.astra-display,
+.astra-title {
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+}
+
+.astra-display { font-size: var(--display-size); line-height: 1; }
+.astra-title { font-size: var(--title-size); line-height: 1.06; }
+.astra-lead { color: var(--ink-2); font-size: var(--lead-size); line-height: 1.55; text-wrap: pretty; }
+.astra-label {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

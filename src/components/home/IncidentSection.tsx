@@ -1,35 +1,28 @@
-import { IncidentExplorer } from "@/components/home/IncidentExplorer";
+import Link from "next/link";
+import { ArrowRight, Check, FileSearch } from "lucide-react";
+import { surfaceIncident } from "@/content/product-surfaces";
 
 export function IncidentSection() {
   return (
-    <section className="hp-section" aria-labelledby="incident-title">
-      <div className="hp-wrap">
-        <div className="hp-sec-grid">
-          <div className="hp-index">
-            <b>03</b>
-            Investigation
-          </div>
-          <div>
-            <div className="hp-head">
-              <h2 className="hp-h2" id="incident-title">
-                From a failing service to a verified recovery.
-              </h2>
-              <p className="hp-lead">
-                Follow one application incident as Edge collects diagnostic
-                evidence, specialist agents investigate the cause, your team
-                authorizes a scoped fix and fresh checks confirm recovery.
-              </p>
-            </div>
-
-            <div className="hp-inst-label" style={{ marginTop: 28 }}>
-              <span>
-                <b>INC-2481</b> · 14:31:52 → 14:36:14 UTC
-              </span>
-              <span>Illustrative case · synthetic data</span>
-            </div>
-            <IncidentExplorer />
-          </div>
+    <section className="astra-home-section astra-outcome" aria-labelledby="incident-title">
+      <div className="container-x astra-outcome-grid">
+        <div className="astra-home-heading">
+          <p className="astra-label">From evidence to outcome</p>
+          <h2 className="astra-title" id="incident-title">See what failed. Know when it’s back.</h2>
+          <p className="astra-lead">The investigation cites the probes behind its diagnosis. After an approved fix, fresh service, listener and HTTP checks establish whether recovery holds.</p>
+          <Link href="/how-it-works/" className="astra-text-link">Follow incident INC-2481 <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
+        <figure className="astra-outcome-record">
+          <figcaption><code>{surfaceIncident.displayId}</code><span>Illustrative example · synthetic data</span></figcaption>
+          <div className="astra-record-stop">
+            <FileSearch aria-hidden="true" size={20} />
+            <div><p>AI hypothesis</p><h3>{surfaceIncident.diagnosis.title}</h3><span>The reload log showed a bind error. A later probe showed no listener. Together, they support a reload race as the likely cause.</span></div>
+          </div>
+          <div className="astra-record-stop astra-record-stop-ok">
+            <Check aria-hidden="true" size={20} />
+            <div><p>Recovery verified</p><h3>HTTPS serving again</h3><span>Service active · port 443 listening · HTTP 200</span></div>
+          </div>
+        </figure>
       </div>
     </section>
   );

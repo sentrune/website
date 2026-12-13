@@ -1,8 +1,10 @@
+import { useId } from "react";
 import { ArrowRight, ShieldCheck, Terminal } from "lucide-react";
 import { SurfaceShell } from "./SurfaceShell";
 import { surfaceIncident } from "@/content/product-surfaces";
 
 export function IncidentSurface({ className }: { className?: string }) {
+  const id = useId();
   const incident = surfaceIncident;
 
   return (
@@ -52,7 +54,7 @@ export function IncidentSurface({ className }: { className?: string }) {
 
       <div className="sf-inc-grid">
         <div className="sf-inc-main">
-          <section className="sf-panel sf-diagnosis" aria-labelledby="sf-diagnosis-title">
+          <section className="sf-panel sf-diagnosis" aria-labelledby={`${id}-sf-diagnosis-title`}>
             <div className="sf-panel-head">
               <span className="sf-kicker">
                 <SparkMark /> {incident.diagnosis.label}
@@ -61,7 +63,7 @@ export function IncidentSurface({ className }: { className?: string }) {
                 confidence {incident.diagnosis.confidence}
               </span>
             </div>
-            <h4 id="sf-diagnosis-title">{incident.diagnosis.title}</h4>
+            <h4 id={`${id}-sf-diagnosis-title`}>{incident.diagnosis.title}</h4>
             <p>{incident.diagnosis.summary}</p>
             <div className="sf-cite-row">
               <span className="sf-cite">{incident.diagnosis.citation}</span>
@@ -69,9 +71,9 @@ export function IncidentSurface({ className }: { className?: string }) {
             </div>
           </section>
 
-          <section className="sf-panel" aria-labelledby="sf-evidence-title">
+          <section className="sf-panel" aria-labelledby={`${id}-sf-evidence-title`}>
             <div className="sf-panel-head">
-              <h4 id="sf-evidence-title">
+              <h4 id={`${id}-sf-evidence-title`}>
                 <Terminal className="sf-ico" aria-hidden="true" />
                 Evidence bundle
               </h4>
@@ -91,9 +93,9 @@ export function IncidentSurface({ className }: { className?: string }) {
             </ol>
           </section>
 
-          <section className="sf-panel" aria-labelledby="sf-timeline-title">
+          <section className="sf-panel" aria-labelledby={`${id}-sf-timeline-title`}>
             <div className="sf-panel-head">
-              <h4 id="sf-timeline-title">Recorded timeline</h4>
+              <h4 id={`${id}-sf-timeline-title`}>Recorded timeline</h4>
               <span className="sf-mono-note">14:31:52 → 14:32:12 UTC</span>
             </div>
             <ol className="sf-timeline">
@@ -110,8 +112,8 @@ export function IncidentSurface({ className }: { className?: string }) {
         </div>
 
         <aside className="sf-inc-aside" aria-label="Incident facts and proposal">
-          <section className="sf-panel" aria-labelledby="sf-facts-title">
-            <h4 id="sf-facts-title" className="sf-aside-title">
+          <section className="sf-panel" aria-labelledby={`${id}-sf-facts-title`}>
+            <h4 id={`${id}-sf-facts-title`} className="sf-aside-title">
               Incident facts
             </h4>
             <dl className="sf-facts">
@@ -124,9 +126,9 @@ export function IncidentSurface({ className }: { className?: string }) {
             </dl>
           </section>
 
-          <section className="sf-panel sf-proposal" aria-labelledby="sf-proposal-title">
+          <section className="sf-panel sf-proposal" aria-labelledby={`${id}-sf-proposal-title`}>
             <div className="sf-panel-head">
-              <h4 id="sf-proposal-title">Proposal {incident.proposal.id}</h4>
+              <h4 id={`${id}-sf-proposal-title`}>Proposal {incident.proposal.id}</h4>
               <span className="sf-status warn">Pending</span>
             </div>
             <dl className="sf-facts">

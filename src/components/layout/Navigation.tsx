@@ -21,7 +21,7 @@ export function Navigation() {
                 className={cn(
                   "relative inline-flex h-8 items-center whitespace-nowrap rounded-[6px] px-2.5 text-[0.875rem] font-medium transition-colors duration-[var(--dur-fast)]",
                   active
-                    ? "text-ink"
+                    ? "bg-panel-2 text-ink"
                     : "text-ink-2 hover:bg-panel-2 hover:text-ink",
                 )}
               >
@@ -29,7 +29,7 @@ export function Navigation() {
                 {active ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-2.5 -bottom-[15px] h-px bg-accent"
+                    className="absolute inset-x-2.5 bottom-0 h-px bg-accent"
                   />
                 ) : null}
               </Link>
