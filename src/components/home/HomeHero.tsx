@@ -10,7 +10,8 @@ export function HomeHero() {
         <div className="astra-hero-copy">
           <p className="astra-label">Autonomous AI infrastructure engineer</p>
           <h1 id="home-title" className="astra-display">
-            <span>AI investigates.</span> <span>You approve.</span> <span>Sentrune verifies.</span>
+            <span>AI investigates. You approve.</span>{" "}
+            <span>Sentrune verifies.</span>
           </h1>
           <div className="astra-hero-intro">
             <p className="astra-lead">

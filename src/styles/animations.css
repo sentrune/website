@@ -4,7 +4,7 @@
 @keyframes sentrune-rise {
   from {
     opacity: 0.96;
-    transform: translate3d(0, 8px, 0);
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
@@ -81,24 +81,25 @@
   animation: sentrune-progress 6s linear both;
 }
 
-/* Shared disclosure and selection feedback. Native controls own the state. */
+/* Shared disclosure and selection feedback. Native controls own the state.
+   Kept within Linear's crisp <= 200ms interaction envelope. */
 :root {
-  --panel-ms: 300;
+  --panel-ms: 200;
   --panel-duration: calc(var(--panel-ms) * 1ms);
-  --panel-ease: cubic-bezier(.32, .08, .24, 1);
+  --panel-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes sentrune-panel-in {
-  from { opacity: .65; }
+  from { opacity: 0.72; }
   to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   :where(summary, [role="tab"], [aria-pressed], .motion-step) {
     transition:
-      color var(--dur-base) var(--panel-ease),
-      background-color var(--dur-base) var(--panel-ease),
-      border-color var(--dur-base) var(--panel-ease);
+      color 160ms var(--panel-ease),
+      background-color 160ms var(--panel-ease),
+      border-color 160ms var(--panel-ease);
   }
 
   :where(summary > svg) {
@@ -107,7 +108,7 @@
 
   /* Animate the innermost panel once when tab sets are nested. */
   :where([role="tabpanel"], .motion-panel):not([hidden]):not(:has([role="tabpanel"])) {
-    animation: sentrune-panel-in var(--dur-base) ease-in-out;
+    animation: sentrune-panel-in 180ms var(--panel-ease);
   }
 
   @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
@@ -118,7 +119,7 @@
       opacity: 0;
       transition:
         block-size var(--panel-duration) var(--panel-ease),
-        opacity var(--panel-duration) ease-in-out,
+        opacity var(--panel-duration) var(--panel-ease),
         content-visibility var(--panel-duration) allow-discrete;
     }
 
@@ -130,7 +131,7 @@
 
   @supports not (selector(details::details-content) and (interpolate-size: allow-keywords)) {
     details[open] > :not(summary) {
-      animation: sentrune-panel-in var(--dur-base) ease-in-out;
+      animation: sentrune-panel-in 180ms var(--panel-ease);
     }
   }
 }
