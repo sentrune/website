@@ -13,20 +13,17 @@ export function HomeHero() {
             <span>AI investigates. You approve.</span>{" "}
             <span>Sentrune verifies.</span>
           </h1>
-          <div className="astra-hero-intro">
-            <p className="astra-lead">
-              Sentrune discovers and continuously monitors Linux services,
-              supports interactive and autonomous AI investigations and verifies
-              recovery after dual-approved changes.
-            </p>
-            <div className="hp-actions">
-              <Button href="/product/" size="lg">
-                Explore platform <ArrowRight aria-hidden="true" size={16} />
-              </Button>
-              <Button href="/how-it-works/" size="lg" variant="secondary">
-                How it works
-              </Button>
-            </div>
+          <p className="astra-lead">
+            Sentrune monitors Linux services, runs interactive or autonomous AI
+            investigations and verifies recovery after dual-approved changes.
+          </p>
+          <div className="hp-actions">
+            <Button href="/product/" size="lg">
+              Explore platform <ArrowRight aria-hidden="true" size={16} />
+            </Button>
+            <Button href="/how-it-works/" size="lg" variant="secondary">
+              How it works
+            </Button>
           </div>
         </div>
         <figure className="astra-hero-figure">
