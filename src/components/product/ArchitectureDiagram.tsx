@@ -70,7 +70,7 @@ export function ArchitectureDiagram() {
               {/* On desktop (lg), Frontier sits first so it aligns horizontally with Edge across the bridge.
                   On mobile/tablet (<lg), Frontier sits last right above the upward tunnel bridge. */}
               <div className="mt-4 flex flex-col">
-                <div className="order-last mt-2 rounded-[var(--radius-xs)] border-l-2 border-accent bg-accent-soft px-3.5 py-3 lg:order-first lg:mt-0 lg:mb-3">
+                <div className="order-last mt-2 rounded-[var(--radius-xs)] bg-accent-soft px-3.5 py-3 lg:order-first lg:mt-0 lg:mb-3">
                   <div className="flex items-start gap-2.5">
                     <Waypoints
                       className="mt-0.5 size-4 shrink-0 text-accent"
@@ -244,7 +244,7 @@ export function ArchitectureDiagram() {
               </p>
 
               {/* Prominent Sentrune Edge architectural layer */}
-              <div className="mt-4 rounded-[var(--radius-xs)] border-l-2 border-ok bg-ok-soft px-3.5 py-3">
+              <div className="mt-4 rounded-[var(--radius-xs)] bg-ok-soft px-3.5 py-3">
                 <div className="flex items-start gap-2.5">
                   <ShieldCheck
                     className="mt-0.5 size-4 shrink-0 text-ok"

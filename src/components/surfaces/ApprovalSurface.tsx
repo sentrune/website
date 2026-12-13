@@ -12,7 +12,7 @@ export function ApprovalSurface({ className }: { className?: string }) {
       active="approvals"
       crumbs={["Operations", "Approvals", `#${approval.id}`]}
       className={className}
-      caption="Illustrative authorization envelope. No signature, grant or execution is recorded; the sample cannot approve or run anything."
+      caption="Illustrative authorization envelope. This sample cannot authorize or run an action."
     >
       <div className="sf-appr-head">
         <div className="sf-inc-meta">
@@ -34,17 +34,6 @@ export function ApprovalSurface({ className }: { className?: string }) {
             <span className="sf-mono-note">{approval.proposalId}</span>
           </div>
 
-          <dl className="sf-envelope-facts">
-            {approval.envelope.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd className={value.startsWith("restart_") || value.startsWith("sha256:") ? "sf-code" : undefined}>
-                  {value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
           <div className="sf-signature">
             <div>
               <span>Workspace Admin signature</span>
@@ -58,6 +47,17 @@ export function ApprovalSurface({ className }: { className?: string }) {
               </span>
             </div>
           </div>
+
+          <dl className="sf-envelope-facts">
+            {approval.envelope.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd className={value.startsWith("restart_") || value.startsWith("sha256:") ? "sf-code" : undefined}>
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section className="sf-panel sf-chain" aria-labelledby={`${id}-sf-chain-title`}>
@@ -89,36 +89,34 @@ export function ApprovalSurface({ className }: { className?: string }) {
         </section>
       </div>
 
-      <div className="sf-appr-bottom">
-        <section className="sf-panel sf-verify-req" aria-labelledby={`${id}-sf-verify-req-title`}>
-          <h4 id={`${id}-sf-verify-req-title`}>Verification required after execution</h4>
-          <dl className="sf-sep">
-            {approval.verification.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+      <details className="sf-panel sf-more">
+        <summary>Verification requirements and separation of duties</summary>
+        <div className="sf-appr-bottom">
+          <section className="sf-panel sf-verify-req" aria-labelledby={`${id}-sf-verify-req-title`}>
+            <h4 id={`${id}-sf-verify-req-title`}>Verification required after execution</h4>
+            <dl className="sf-sep">
+              {approval.verification.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
 
-        <section className="sf-panel sf-sep-panel" aria-labelledby={`${id}-sf-sep-title`}>
-          <h4 id={`${id}-sf-sep-title`}>Five distinct actors, never one</h4>
-          <dl className="sf-sep">
-            {approval.separation.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      </div>
-
-      <p className="sf-appr-foot">
-        Sign-off and execution are separate records. This sample is waiting for
-        a human decision; no action can be dispatched from it.
-      </p>
+          <section className="sf-panel sf-sep-panel" aria-labelledby={`${id}-sf-sep-title`}>
+            <h4 id={`${id}-sf-sep-title`}>Who can act</h4>
+            <dl className="sf-sep">
+              {approval.separation.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </div>
+      </details>
     </SurfaceShell>
   );
 }

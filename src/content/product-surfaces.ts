@@ -59,9 +59,7 @@ export const surfaceIncident = {
     confidence: "0.91",
     summary:
       "The incoming worker exited while the previous worker was still draining. Configuration, certificate and disk causes are ruled out by recorded probes.",
-    citation: "INV-1 · OPS-1 · NET-1",
-    caution:
-      "A diagnosis is not authorization to act. Execution is blocked until a human signs the proposal.",
+    citation: "INV-1 · E-02 / OPS-1 · E-01 / NET-1 · E-04",
   },
   evidence: [
     {
@@ -141,7 +139,7 @@ export const surfaceApproval = {
   kind: "Remediation approval",
   title: "Restart nginx.service on web-edge-03",
   subtitle:
-    "Prepared by the investigation worker from recorded evidence. No signature has been recorded.",
+    "The reviewer checked the proposal. Only a human approver can authorize this action for the specified window.",
   envelope: [
     ["Action", "restart_systemd_service"],
     ["Exact target", "web-edge-03 · nginx.service"],
@@ -181,7 +179,7 @@ export const surfaceApproval = {
     },
     {
       actor: "Edge execution",
-      detail: "Revalidates the signed grant locally before acting.",
+      detail: "Checks the signed grant, target and expiry locally before acting.",
       state: "blocked",
       tone: "crit",
     },
@@ -243,7 +241,7 @@ export const surfaceVerification = {
     closure: {
       title: "Recovery verified. The incident is still open.",
       detail:
-        "A separate verifier recorded fresh evidence. An operator still confirms closure; verification does not close the incident on its own.",
+        "A separate verifier recorded fresh evidence. An operator must still confirm closure.",
       tone: "ok",
     },
     audit: [
@@ -261,7 +259,7 @@ export const surfaceVerification = {
     tone: "crit",
     title: "nginx.service did not pass every recovery check",
     subtitle:
-      "3 of 5 passes completed. Pass 4 returned 502 from /healthz; the record stays open.",
+      "The first three passes succeeded. Pass 4 returned HTTP 502 from /healthz.",
     completedAt: "14:35:44 UTC",
     checks: failedChecks,
     passes: [
@@ -272,7 +270,7 @@ export const surfaceVerification = {
       ["05", "14:36:14Z", "—", "not run", "skipped"],
     ],
     closure: {
-      title: "One failed pass is enough. Nothing is quietly closed.",
+      title: "Verification failed. The incident stays open.",
       detail:
         "The execution result and every pass remain attached to the incident. An operator decides whether to investigate further or propose another scoped action.",
       tone: "crit",

@@ -81,6 +81,60 @@
   animation: sentrune-progress 6s linear both;
 }
 
+/* Shared disclosure and selection feedback. Native controls own the state. */
+:root {
+  --panel-ms: 300;
+  --panel-duration: calc(var(--panel-ms) * 1ms);
+  --panel-ease: cubic-bezier(.32, .08, .24, 1);
+}
+
+@keyframes sentrune-panel-in {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(summary, [role="tab"], [aria-pressed], .motion-step) {
+    transition:
+      color var(--dur-base) var(--panel-ease),
+      background-color var(--dur-base) var(--panel-ease),
+      border-color var(--dur-base) var(--panel-ease);
+  }
+
+  :where(summary > svg) {
+    transition: transform var(--panel-duration) var(--panel-ease);
+  }
+
+  /* Animate the innermost panel once when tab sets are nested. */
+  :where([role="tabpanel"], .motion-panel):not([hidden]):not(:has([role="tabpanel"])) {
+    animation: sentrune-panel-in var(--dur-base) ease-in-out;
+  }
+
+  @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size var(--panel-duration) var(--panel-ease),
+        opacity var(--panel-duration) ease-in-out,
+        content-visibility var(--panel-duration) allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+
+  @supports not (selector(details::details-content) and (interpolate-size: allow-keywords)) {
+    details[open] > :not(summary) {
+      animation: sentrune-panel-in var(--dur-base) ease-in-out;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-rise,
   .animate-fade,

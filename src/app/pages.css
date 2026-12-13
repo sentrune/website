@@ -404,7 +404,6 @@
 
 .plat-map-node.accent {
   background: var(--ins-panel-2);
-  box-shadow: inset 2px 0 0 var(--ins-accent);
 }
 
 .plat-map-link {
@@ -726,7 +725,6 @@
 
 .pg-topo-node.accent {
   background: var(--ins-panel-2);
-  box-shadow: inset 2px 0 0 var(--ins-accent);
 }
 
 .pg-topo-node em {
@@ -912,7 +910,6 @@
   margin-inline: -10px;
   padding-inline: 10px;
   background: var(--warn-soft);
-  border-left: 2px solid var(--warn);
   border-bottom-color: transparent;
 }
 
@@ -1281,8 +1278,6 @@
 .pg-stage-note {
   margin-top: 12px;
   max-width: 66ch;
-  border-left: 2px solid var(--pg-line-2);
-  padding-left: 12px;
   font-size: 0.8125rem;
   line-height: 1.6;
   color: var(--pg-ink-3);
@@ -1341,7 +1336,6 @@
 }
 
 .pg-roles tr[data-human="true"] td:first-child {
-  box-shadow: inset 2px 0 0 var(--warn);
   padding-left: 10px;
 }
 

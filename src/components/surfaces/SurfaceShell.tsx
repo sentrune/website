@@ -6,7 +6,6 @@ import {
   LayoutDashboard,
   Network,
   ScrollText,
-  Search,
   Server,
   ShieldCheck,
   Siren,
@@ -37,7 +36,7 @@ type SurfaceShellProps = {
 };
 
 /* A static, labelled application frame. It mirrors the authenticated console's
-   chrome but exposes no fake controls: navigation and search are rendered as
+   chrome but exposes no fake controls: navigation is rendered as
    display text, not links or inputs. */
 export function SurfaceShell({
   active,
@@ -45,7 +44,7 @@ export function SurfaceShell({
   children,
   caption,
   className,
-  stateLabel = "state 14:32:12 UTC",
+  stateLabel = "awaiting approval",
 }: SurfaceShellProps) {
   return (
     <figure className={cn("sf", className)}>
@@ -60,9 +59,6 @@ export function SurfaceShell({
             <LogoMark decorative />
             <b>Sentrune</b>
           </span>
-          <span className="sf-mobile-ctx" aria-hidden="true">
-            {surfaceOrg.workspace}
-          </span>
           <nav className="sf-crumbs" aria-label="Sample application breadcrumb">
             {crumbs.map((crumb, index) => (
               <span key={`${crumb}-${index}`}>
@@ -75,11 +71,6 @@ export function SurfaceShell({
               </span>
             ))}
           </nav>
-          <span className="sf-search" aria-hidden="true">
-            <Search className="size-3.5" />
-            Search workspace
-            <kbd>⌘P</kbd>
-          </span>
           <span className="sf-topcounts" aria-hidden="true">
             <span className="crit">1 incident</span>
             <span className="warn">1 approval</span>

@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { ArrowRight, ShieldCheck, Terminal } from "lucide-react";
+import { ShieldCheck, Terminal } from "lucide-react";
 import { SurfaceShell } from "./SurfaceShell";
 import { surfaceIncident } from "@/content/product-surfaces";
 
@@ -57,7 +57,7 @@ export function IncidentSurface({ className }: { className?: string }) {
           <section className="sf-panel sf-diagnosis" aria-labelledby={`${id}-sf-diagnosis-title`}>
             <div className="sf-panel-head">
               <span className="sf-kicker">
-                <SparkMark /> {incident.diagnosis.label}
+                {incident.diagnosis.label}
               </span>
               <span className="sf-confidence">
                 confidence {incident.diagnosis.confidence}
@@ -67,7 +67,6 @@ export function IncidentSurface({ className }: { className?: string }) {
             <p>{incident.diagnosis.summary}</p>
             <div className="sf-cite-row">
               <span className="sf-cite">{incident.diagnosis.citation}</span>
-              <span className="sf-caution">{incident.diagnosis.caution}</span>
             </div>
           </section>
 
@@ -80,24 +79,18 @@ export function IncidentSurface({ className }: { className?: string }) {
               <span className="sf-mono-note">6 read-only probes · capped output</span>
             </div>
             <ol className="sf-evidence">
-              {incident.evidence.map((row) => (
-                <li key={row.id} data-tone={row.tone}>
-                  <span className="sf-ev-id">{row.id}</span>
-                  <span className="sf-ev-body">
-                    <code>{row.probe}</code>
-                    <span>{row.output}</span>
-                  </span>
-                  <time>{row.at}</time>
-                </li>
-              ))}
+              {incident.evidence.filter((row) => row.tone !== "ok").map(renderProbe)}
             </ol>
+            <details>
+              <summary>Configuration, certificate and disk checks</summary>
+              <ol className="sf-evidence">
+                {incident.evidence.filter((row) => row.tone === "ok").map(renderProbe)}
+              </ol>
+            </details>
           </section>
 
-          <section className="sf-panel" aria-labelledby={`${id}-sf-timeline-title`}>
-            <div className="sf-panel-head">
-              <h4 id={`${id}-sf-timeline-title`}>Recorded timeline</h4>
-              <span className="sf-mono-note">14:31:52 → 14:32:12 UTC</span>
-            </div>
+          <details className="sf-panel">
+            <summary>Recorded timeline · {incident.timeline.length} events</summary>
             <ol className="sf-timeline">
               {incident.timeline.map(([at, label, detail, tone]) => (
                 <li key={at} data-tone={tone}>
@@ -108,24 +101,10 @@ export function IncidentSurface({ className }: { className?: string }) {
                 </li>
               ))}
             </ol>
-          </section>
+          </details>
         </div>
 
         <aside className="sf-inc-aside" aria-label="Incident facts and proposal">
-          <section className="sf-panel" aria-labelledby={`${id}-sf-facts-title`}>
-            <h4 id={`${id}-sf-facts-title`} className="sf-aside-title">
-              Incident facts
-            </h4>
-            <dl className="sf-facts">
-              {incident.facts.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
           <section className="sf-panel sf-proposal" aria-labelledby={`${id}-sf-proposal-title`}>
             <div className="sf-panel-head">
               <h4 id={`${id}-sf-proposal-title`}>Proposal {incident.proposal.id}</h4>
@@ -147,7 +126,7 @@ export function IncidentSurface({ className }: { className?: string }) {
                 </dd>
               </div>
               <div>
-                <dt>Grant expires</dt>
+                <dt>Proposal expires</dt>
                 <dd>{incident.proposal.expires}</dd>
               </div>
             </dl>
@@ -155,29 +134,37 @@ export function IncidentSurface({ className }: { className?: string }) {
               <ShieldCheck aria-hidden="true" />
               <span>
                 <b>{incident.proposal.state}</b>
-                <em>{incident.proposal.grant}. Execution is not dispatched.</em>
+                <em>Reviewer checked scope and risk. Edge is blocked until a Workspace Admin signs this action.</em>
               </span>
             </div>
-            <p className="sf-panel-foot">
-              <ArrowRight aria-hidden="true" />
-              A model recommendation is never authorization to act.
-            </p>
           </section>
 
-          <div className="sf-human-note">
-            <span>Human gate</span>
-            <b>The proposer cannot approve this change.</b>
-            <p>
-              A separate reviewer checked scope and blast radius. A Workspace
-              Admin must still sign one action and one window.
-            </p>
-          </div>
+          <details className="sf-panel">
+            <summary>Incident facts</summary>
+            <dl className="sf-facts">
+              {incident.facts.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
         </aside>
       </div>
     </SurfaceShell>
   );
 }
 
-function SparkMark() {
-  return <span className="sf-spark" aria-hidden="true" />;
+function renderProbe(row: typeof surfaceIncident.evidence[number]) {
+  return (
+    <li key={row.id} data-tone={row.tone}>
+      <span className="sf-ev-id">{row.id}</span>
+      <span className="sf-ev-body">
+        <code>{row.probe}</code>
+        <span>{row.output}</span>
+      </span>
+      <time>{row.at}</time>
+    </li>
+  );
 }

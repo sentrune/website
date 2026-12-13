@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Activity, ArrowRight, Globe2, Network, ServerCog } from "lucide-react";
+import { Activity, ArrowRight, Network, ServerCog, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { pageMetadata } from "@/lib/seo";
+import { featureGroups, features } from "@/content/features";
 import { CapabilityBrowser } from "./CapabilityBrowser";
 import "./features.css";
 
@@ -14,11 +15,12 @@ export const metadata: Metadata = pageMetadata({
     "Sentrune capabilities — monitoring, AI investigation and governed remediation",
 });
 
-const observations = [
-  { label: "Service state", detail: "systemd", Icon: ServerCog },
-  { label: "Listener socket", detail: "TCP", Icon: Network },
-  { label: "Endpoint health", detail: "HTTP", Icon: Globe2 },
-];
+const icons = {
+  monitoring: Activity,
+  investigation: Network,
+  governance: ShieldCheck,
+  operations: ServerCog,
+};
 
 export default function FeaturesPage() {
   return (
@@ -34,22 +36,19 @@ export default function FeaturesPage() {
             and verify recovery. Check the requirements and limits for your estate.
           </p>
         </div>
-        <figure className="capabilities-observations">
-          <figcaption>
-            <Activity aria-hidden="true" /> Signals from a monitored service
-          </figcaption>
-          <ul>
-            {observations.map(({ label, detail, Icon }) => (
-              <li key={detail}>
-                <span className="capabilities-observation-icon">
-                  <Icon aria-hidden="true" />
-                </span>
-                <b>{label}</b>
-                <span className="capabilities-observation-source" translate="no">{detail}</span>
-              </li>
-            ))}
-          </ul>
-        </figure>
+        <nav className="capabilities-index" aria-label="Browse capability groups">
+          {featureGroups.map((group) => {
+            const Icon = icons[group.id];
+            const count = features.filter((entry) => entry.group === group.id).length;
+            return (
+              <a key={group.id} href={"?job=" + group.id + "#catalogue"}>
+                <Icon aria-hidden="true" />
+                <span>{group.title}<small>{count} capabilities</small></span>
+                <ArrowRight aria-hidden="true" />
+              </a>
+            );
+          })}
+        </nav>
       </section>
 
       <CapabilityBrowser />

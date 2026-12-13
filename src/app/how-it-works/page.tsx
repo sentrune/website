@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Activity, ArrowDown, ArrowRight, Check, CircleAlert, LockKeyhole, ScanLine, Server, Split } from "lucide-react";
+import { Activity, ArrowDown, ArrowRight, Check, CircleAlert, LockKeyhole, ScanLine, Server } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { surfaceIncident, surfaceVerification } from "@/content/product-surfaces";
 import { pageMetadata } from "@/lib/seo";
@@ -78,7 +78,6 @@ export default function HowItWorksPage() {
             <h2 className="astra-title" id="failure-title">The next check decides the outcome.</h2>
             <p className="astra-lead">After the approved restart, the verifier checks the systemd unit, the port 443 listener and <code translate="no">/healthz</code>. A successful command exit only confirms that the restart ran.</p>
           </div>
-          <div className={styles.fork} aria-hidden="true"><Split size={24} /></div>
           <p className={styles.outcomeCaption}>Illustrative example · synthetic data · two possible outcomes for {surfaceIncident.displayId}</p>
           <div className={styles.branches}>
             {(["verified", "failed"] as const).map((status) => {
@@ -91,6 +90,11 @@ export default function HowItWorksPage() {
                     <h3>{verified ? "Recovery verified" : "Verification failed"}</h3>
                   </div>
                   <p>{outcome.subtitle}</p>
+                  <dl className={styles.outcomeChecks}>
+                    {outcome.checks.slice(0, 3).map(([name, value, tone]) => (
+                      <div key={name}><dt>{name}</dt><dd data-tone={tone}>{value}</dd></div>
+                    ))}
+                  </dl>
                   <ol aria-label="Verification passes">
                     {outcome.passes.map(([pass, time, , health, result]) => (
                       <li key={pass} data-result={result}>

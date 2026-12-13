@@ -73,7 +73,7 @@ export function CapabilityBrowser() {
   }
 
   return (
-    <section className="capabilities-browser" aria-labelledby="capability-browser-title">
+    <section id="catalogue" className="capabilities-browser" aria-labelledby="capability-browser-title">
       <div className="container-x">
         <noscript><style>{".capabilities-toolbar { display: none !important; }"}</style></noscript>
         <h2 className="astra-title" id="capability-browser-title">Find a capability</h2>
@@ -139,31 +139,33 @@ export function CapabilityBrowser() {
                       <p>{group.description}</p>
                     </div>
                   </header>
-                  {entries.map(({ feature }) => (
-                    <details className="capabilities-entry" id={feature.id} key={feature.id}>
-                      <summary>
-                        <span>
-                          <strong>{feature.title}</strong>
-                          <span>{feature.summary}</span>
-                        </span>
-                        <ChevronDown aria-hidden="true" />
-                      </summary>
-                      <dl>
-                        <div>
-                          <dt>Supports</dt>
-                          <dd>{feature.supports}</dd>
-                        </div>
-                        <div>
-                          <dt>Requires</dt>
-                          <dd>{feature.requires}</dd>
-                        </div>
-                        <div>
-                          <dt>Limits</dt>
-                          <dd>{feature.limits}</dd>
-                        </div>
-                      </dl>
-                    </details>
-                  ))}
+                  <div className="capabilities-entries">
+                    {entries.map(({ feature }) => (
+                      <details className="capabilities-entry" id={feature.id} key={feature.id}>
+                        <summary>
+                          <span>
+                            <strong>{feature.title}</strong>
+                            <span>{feature.summary}</span>
+                          </span>
+                          <ChevronDown aria-hidden="true" />
+                        </summary>
+                        <dl>
+                          <div>
+                            <dt>Supports</dt>
+                            <dd>{feature.supports}</dd>
+                          </div>
+                          <div>
+                            <dt>Requires</dt>
+                            <dd>{feature.requires}</dd>
+                          </div>
+                          <div>
+                            <dt>Limits</dt>
+                            <dd>{feature.limits}</dd>
+                          </div>
+                        </dl>
+                      </details>
+                    ))}
+                  </div>
                 </section>
               );
             })}

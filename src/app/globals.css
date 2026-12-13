@@ -36,6 +36,12 @@
     color: var(--selection-ink);
   }
 
+  :where(a, button, summary) {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: var(--accent-soft);
+    scroll-margin-top: calc(var(--header-h) + .75rem);
+  }
+
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;

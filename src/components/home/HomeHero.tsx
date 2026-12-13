@@ -10,7 +10,7 @@ export function HomeHero() {
         <div className="astra-hero-copy">
           <p className="astra-label">Autonomous AI infrastructure engineer · AI SRE</p>
           <h1 id="home-title" className="astra-display">
-            Investigate failures. Approve production fixes. <span>Verify recovery.</span>
+            <span>Investigate failures.</span> <span>Approve production fixes.</span> <span>Verify recovery.</span>
           </h1>
           <div className="astra-hero-intro">
             <p className="astra-lead">

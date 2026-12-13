@@ -1,14 +1,23 @@
-import { Activity, GitBranch, Network, Server, ShieldCheck } from "lucide-react";
-import { coordinatorRunMeta, dispatchedSpecialists, specialistRoster } from "@/content/ai-team";
+import { GitBranch, ShieldCheck } from "lucide-react";
+import { coordinatorRunMeta } from "@/content/ai-team";
+import { surfaceIncident } from "@/content/product-surfaces";
+import { WorkbenchTabs } from "@/components/pages/WorkbenchTabs";
 
-const routed = [
-  { name: "Incident investigator", finding: "Reload preceded the worker exit", evidence: "INV-1", Icon: Activity },
-  { name: "Operations", finding: "nginx.service failed with exit code 1", evidence: "OPS-1", Icon: Server },
-  { name: "Network", finding: "No listener remained on port 443", evidence: "NET-1", Icon: Network },
-];
+function finding(id: string, label: string, hint: string, title: string, probe: typeof surfaceIncident.evidence[number]) {
+  return {
+    id, label, hint,
+    content: (
+      <div className="astra-finding">
+        <span>Evidence returned · <code>{probe.id}</code></span>
+        <h3>{title}</h3>
+        <div translate="no"><code>{probe.probe}</code><samp>{probe.output}</samp></div>
+      </div>
+    ),
+  };
+}
 
 export function SpecialistSection() {
-  const held = specialistRoster.filter((specialist) => !dispatchedSpecialists.includes(specialist.id));
+  const probes = surfaceIncident.evidence;
   return (
     <section className="astra-home-section astra-team" aria-labelledby="specialists-title">
       <div className="container-x">
@@ -19,19 +28,33 @@ export function SpecialistSection() {
         </div>
         <figure className="astra-routing">
           <figcaption><code>{coordinatorRunMeta.runId} / {coordinatorRunMeta.incidentId}</code><span>Illustrative example · synthetic data</span></figcaption>
-          <div className="astra-coordinator"><GitBranch size={20} aria-hidden="true" /><div><strong>Coordinator</strong><span>Scoped to nginx.service on web-edge-03</span></div></div>
-          <div className="astra-fan" aria-hidden="true" />
-          <div className="astra-routed">
-            {routed.map(({ name, finding, evidence, Icon }) => (
-              <div className="astra-specialist" key={name}>
-                <div><Icon size={21} aria-hidden="true" /><code>{evidence}</code></div>
-                <strong>{name}</strong><p>{finding}</p>
-              </div>
-            ))}
+          <div className="astra-coordinator">
+            <GitBranch aria-hidden="true" />
+            <div><strong>Coordinator</strong><p>Critical HTTPS failure on one host. Investigate the reload, service state and listener.</p></div>
+            <code>{coordinatorRunMeta.host}</code>
           </div>
-          <div className="astra-fan astra-fan-in" aria-hidden="true" />
-          <div className="astra-coordinator"><ShieldCheck size={20} aria-hidden="true" /><div><strong>Critic review</strong><span>Checks conclusions against evidence in this critical incident</span></div></div>
-          <p className="astra-held">Not dispatched in this run <span>{held.map((specialist) => specialist.name).join(" · ")}</span></p>
+          <WorkbenchTabs
+            label="Specialist findings"
+            queryKey="specialist"
+            variant="specialists"
+            panels={[
+              finding("investigator", "Investigator", "INV-1", "The worker exited during reload", probes[1]),
+              finding("ops", "Operations", "OPS-1", "The nginx unit failed", probes[0]),
+              finding("network", "Network", "NET-1", "Port 443 had no listener", probes[3]),
+            ]}
+          />
+          <details>
+            <summary>Not dispatched (3)</summary>
+            <dl>
+              <div><dt>SRE &amp; observability</dt><dd>The failure was isolated to one service.</dd></div>
+              <div><dt>Compute</dt><dd>No CPU or memory pressure signal prompted a probe.</dd></div>
+              <div><dt>Storage</dt><dd>Filesystem checks showed space available on both mounts.</dd></div>
+            </dl>
+          </details>
+          <div className="astra-synthesis">
+            <div><strong>Coordinator synthesis</strong><p>The bind error, failed unit and missing listener point to a reload race on port 443.</p></div>
+            <div><strong><ShieldCheck aria-hidden="true" size={18} /> Critic review</strong><p>Diagnosis supported by INV-1, OPS-1 and NET-1.</p></div>
+          </div>
         </figure>
       </div>
     </section>

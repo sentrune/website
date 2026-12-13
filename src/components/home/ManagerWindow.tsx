@@ -1,23 +1,6 @@
 import { LogoMark } from "@/components/layout/Logo";
-import {
-  consoleOrg,
-  governedRemediation,
-  investigationReport,
-} from "@/content/hero-incident";
-import {
-  investigateProbes,
-  syntheticIncidentMeta,
-} from "@/content/incident-v2";
-
-const journey = [
-  ["01", "Detection", "Recorded", "done"],
-  ["02", "Evidence", "Recorded", "done"],
-  ["03", "Investigation", "Reported", "done"],
-  ["04", "Proposal", "Recorded", "done"],
-  ["05", "Approval", "Pending", "current"],
-  ["06", "Execution", "Not run", ""],
-  ["07", "Verification", "Not run", ""],
-] as const;
+import { consoleOrg, governedRemediation } from "@/content/hero-incident";
+import { surfaceIncident as incident } from "@/content/product-surfaces";
 
 type SideItem = {
   label: string;
@@ -48,8 +31,6 @@ const sidebar: ReadonlyArray<{ label: string; items: readonly SideItem[] }> = [
 ];
 
 export function ManagerWindow() {
-  const evidence = investigateProbes.slice(0, 4);
-
   return (
     <div className="hp-console">
       <div className="hp-console-bar">
@@ -59,7 +40,7 @@ export function ManagerWindow() {
         </span>
         <span className="hp-console-crumb">
           {consoleOrg.workspace} <span>/</span> Operations <span>/</span> Incidents{" "}
-          <b>#{syntheticIncidentMeta.id.replace("INC-", "")}</b>
+          <b>#{incident.id}</b>
         </span>
         <span className="hp-count">
           <i aria-hidden="true" />1 incident
@@ -121,20 +102,20 @@ export function ManagerWindow() {
             <span className="hp-chip crit">Critical</span>
             <span className="hp-chip">Open</span>
             <span>
-              {syntheticIncidentMeta.id} · {syntheticIncidentMeta.service}
+              {incident.displayId} · {incident.service}
             </span>
           </div>
 
           <div>
             <h2 className="hp-inc-title">
-              HTTPS worker exited during reload on {syntheticIncidentMeta.host}
+              {incident.title}
             </h2>
             <div className="hp-inc-sub">
               <span>
-                Server <b>{syntheticIncidentMeta.host}</b>
+                Server <b>{incident.host}</b>
               </span>
               <span>
-                Fired <b>{syntheticIncidentMeta.detectedAt}</b>
+                Detected <b>{incident.detectedAt}</b>
               </span>
               <span>
                 Workspace <b>{consoleOrg.workspace}</b>
@@ -149,7 +130,7 @@ export function ManagerWindow() {
           </div>
 
           <div className="hp-journey">
-            {journey.map(([index, label, status, state]) => (
+            {incident.journey.map(([index, label, status, state]) => (
               <div key={index} className={`hp-step ${state}`}>
                 <em>
                   <i aria-hidden="true" />
@@ -163,74 +144,42 @@ export function ManagerWindow() {
 
           <div className="hp-inc-grid">
             <div>
-              <div className="hp-tabs">
-                <b>Investigation &amp; remediation</b>
-
-              </div>
               <div className="hp-rca">
-                <span className="hp-rca-label">Likely cause · AI hypothesis</span>
-                <p>
-                  {investigationReport.summary.split(". ").slice(0, 1).join(". ")}
-                  .{" "}
-                  <span>
-                    Configuration, certificate and disk issues are ruled out.
-                  </span>
-                </p>
+                <span>Likely cause · AI hypothesis</span>
+                <h3>{incident.diagnosis.title}</h3>
+                <p>The new nginx worker tried to bind port 443 while the previous worker was still draining.</p>
               </div>
-              <div className="hp-evidence">
-                {evidence.map((probe, index) => (
-                  <div className="hp-ev-row" key={probe.id}>
-                    <span className="n">{index + 1}</span>
-                    <span className="st">Observed</span>
-                    <div>
-                      <code>{probe.cmd}</code>
-                      <small className={probe.tone === "crit" ? "hot" : ""}>
-                        {probe.out}
-                      </small>
-                    </div>
+              <dl className="hp-findings">
+                <div><dt>Investigator</dt><dd>Reload preceded worker exit</dd></div>
+                <div><dt>Operations</dt><dd>nginx.service failed · exit 1</dd></div>
+                <div><dt>Network</dt><dd>No listener on port 443</dd></div>
+              </dl>
+              <details>
+                <summary>Probe outputs and logs ({incident.evidence.length})</summary>
+                {incident.evidence.map((probe) => (
+                  <div className="hp-probe-output" key={probe.id} translate="no">
+                    <code>{probe.id} · {probe.probe}</code>
+                    <span>{probe.output}</span>
                   </div>
                 ))}
-              </div>
+              </details>
             </div>
-
             <aside className="hp-aside">
-              <span className="hp-aside-head">
-                <i aria-hidden="true" />
-                Governed remediation
-              </span>
-              <span className="hp-aside-title">{governedRemediation.action}</span>
-              <div className="hp-kv">
-                <span>Proposal</span>
-                <b className="warn">{governedRemediation.proposalStatus}</b>
-                <span>Approval</span>
-                <b className="warn">{governedRemediation.approvalStatus}</b>
-              </div>
-              <div className="hp-await">
-                <i aria-hidden="true" />
-                {governedRemediation.decision}
-              </div>
-              <div className="hp-kv">
-                <span>Proposal ID</span>
-                <b>{governedRemediation.proposalId}</b>
-                <span>Target</span>
-                <b>
-                  {governedRemediation.targetHost} ·{" "}
-                  {governedRemediation.targetUnit}
-                </b>
-                <span>Risk</span>
-                <b>Medium · {governedRemediation.blastRadius}</b>
-                <span>Expires</span>
-                <b>{governedRemediation.expiresAt}</b>
-                <span>Signers</span>
-                <b>{governedRemediation.signers}</b>
-                <span>Authorization</span>
-                <b>{governedRemediation.authorizationHash}</b>
-                <span>Maintenance window</span>
-                <b>{governedRemediation.maintenanceWindow}</b>
-              </div>
-              <p className="hp-aside-note">
-                A recorded decision does not prove execution or recovery.
-              </p>
+              <span>Proposal {incident.proposal.id}</span>
+              <h3>Restart {incident.service}</h3>
+              <p>On {incident.host} · one service</p>
+              <strong>{incident.proposal.state}</strong>
+              <p>Reviewer checked scope and risk. Edge cannot execute without a signed grant.</p>
+              <details>
+                <summary>Authorization details</summary>
+                <dl>
+                  <div><dt>Action</dt><dd translate="no">{incident.proposal.action}</dd></div>
+                  <div><dt>Risk</dt><dd>{incident.proposal.risk}</dd></div>
+                  <div><dt>Expires</dt><dd>{incident.proposal.expires}</dd></div>
+                  <div><dt>Signers</dt><dd>{governedRemediation.signers}</dd></div>
+                  <div><dt>Window</dt><dd>{governedRemediation.maintenanceWindow}</dd></div>
+                </dl>
+              </details>
             </aside>
           </div>
         </div>

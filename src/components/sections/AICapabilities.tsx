@@ -28,7 +28,7 @@ export function AICapabilities() {
           ))}
         </div>
 
-        <figure className="mt-10 max-w-3xl border-l-2 border-accent pl-5">
+        <figure className="mt-10 max-w-3xl">
           <blockquote className="text-[1.125rem] font-medium leading-[1.45] tracking-[-0.02em] text-ink sm:text-[1.3125rem]">
             A model&apos;s recommendation is not authorization to act.
           </blockquote>

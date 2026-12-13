@@ -114,7 +114,7 @@ export default function PricingPage() {
                 title="Company Account billing with workspace-level usage."
                 description="When commercial plans launch, billing attaches to a Company Account while hosts, monitors and AI usage stay partitioned by workspace."
               />
-              <p className="mt-6 max-w-md border-l-2 border-line pl-4 text-[0.8125rem] leading-[1.6] text-ink-3">
+              <p className="mt-6 max-w-md text-[0.8125rem] leading-[1.6] text-ink-3">
                 Billing, invoices and customer-facing BYO-AI workflows are not
                 available today. The structure on the right is directional, not
                 a rate card.

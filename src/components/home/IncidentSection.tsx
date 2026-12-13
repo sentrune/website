@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, Check, FileSearch } from "lucide-react";
-import { surfaceIncident } from "@/content/product-surfaces";
+import { ArrowRight, CircleCheck } from "lucide-react";
+import { surfaceIncident, surfaceVerification } from "@/content/product-surfaces";
 
 export function IncidentSection() {
+  const result = surfaceVerification.verified;
   return (
     <section className="astra-home-section astra-outcome" aria-labelledby="incident-title">
       <div className="container-x astra-outcome-grid">
@@ -14,13 +15,27 @@ export function IncidentSection() {
         </div>
         <figure className="astra-outcome-record">
           <figcaption><code>{surfaceIncident.displayId}</code><span>Illustrative example · synthetic data</span></figcaption>
-          <div className="astra-record-stop">
-            <FileSearch aria-hidden="true" size={20} />
-            <div><p>AI hypothesis</p><h3>{surfaceIncident.diagnosis.title}</h3><span>The reload log showed a bind error. A later probe showed no listener. Together, they support a reload race as the likely cause.</span></div>
+          <div className="astra-record-head">
+            <strong>{surfaceIncident.service}</strong>
+            <span><CircleCheck size={15} aria-hidden="true" /> Recovery verified</span>
           </div>
-          <div className="astra-record-stop astra-record-stop-ok">
-            <Check aria-hidden="true" size={20} />
-            <div><p>Recovery verified</p><h3>HTTPS serving again</h3><span>Service active · port 443 listening · HTTP 200</span></div>
+          <dl className="astra-record-fields">
+            <div><dt>Host</dt><dd><code>{surfaceIncident.host}</code></dd></div>
+            <div><dt>AI hypothesis</dt><dd>{surfaceIncident.diagnosis.title}</dd></div>
+            <div><dt>Action</dt><dd>Approved restart · <code>{surfaceIncident.proposal.id}</code></dd></div>
+          </dl>
+          <table className="astra-delta">
+            <caption className="sr-only">Observed state before and after the approved restart</caption>
+            <thead><tr><th>Probe</th><th>Before</th><th>Verified</th></tr></thead>
+            <tbody>
+              {result.checks.slice(0, 3).map(([name, value], index) => (
+                <tr key={name}><th scope="row">{name}</th><td>{["failed", "unbound", "502"][index]}</td><td>{value}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="astra-record-footer">
+            <span>{result.passes.length} of 5 passes · 120 s</span>
+            <time>{result.completedAt}</time>
           </div>
         </figure>
       </div>

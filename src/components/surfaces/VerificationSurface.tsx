@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Check, CircleSlash, GitCommitHorizontal, RefreshCw } from "lucide-react";
+import { Check, CircleAlert, CircleSlash, RefreshCw } from "lucide-react";
 import { SurfaceShell } from "./SurfaceShell";
 import {
   surfaceVerification,
@@ -53,7 +53,7 @@ export function VerificationSurface({
             {record.checks.map(([label, value, tone]) => (
               <li key={label} data-tone={tone}>
                 <span className="sf-check-ico" aria-hidden="true">
-                  {tone === "crit" ? <CircleSlash /> : <Check />}
+                  {tone === "crit" ? <CircleSlash /> : tone === "warn" ? <CircleAlert /> : <Check />}
                 </span>
                 <span className="sf-check-label">{label}</span>
                 <span className="sf-check-value">{value}</span>
@@ -63,17 +63,14 @@ export function VerificationSurface({
         </section>
 
         <section className="sf-panel sf-closure" data-tone={record.closure.tone} aria-labelledby={`${id}-sf-closure-title`}>
-          <span className="sf-kicker">Closure rule</span>
+          <span className="sf-kicker">Edge restart completed</span>
           <h4 id={`${id}-sf-closure-title`}>{record.closure.title}</h4>
           <p>{record.closure.detail}</p>
         </section>
       </div>
 
-      <section className="sf-panel" aria-labelledby={`${id}-sf-passes-title`}>
-        <div className="sf-panel-head">
-          <h4 id={`${id}-sf-passes-title`}>Pass record · 120-second window</h4>
-          <span className="sf-mono-note">fresh probes · no host mutation</span>
-        </div>
+      <details className="sf-panel sf-more">
+        <summary>Pass record · 120-second window</summary>
         <table className="sf-passes">
           <caption className="sr-only">
             Verification passes with timestamps and results
@@ -101,16 +98,10 @@ export function VerificationSurface({
             ))}
           </tbody>
         </table>
-      </section>
+      </details>
 
-      <section className="sf-panel sf-audit" aria-labelledby={`${id}-sf-audit-title`}>
-        <div className="sf-panel-head">
-          <h4 id={`${id}-sf-audit-title`}>
-            <GitCommitHorizontal className="sf-ico" aria-hidden="true" />
-            Hash-chained audit
-          </h4>
-          <span className="sf-mono-note">append-only · operator attributed</span>
-        </div>
+      <details className="sf-panel sf-audit">
+        <summary>Hash-chained audit · {record.audit.length} entries</summary>
         <ol>
           {record.audit.map(([id, action, actor, at, hash]) => (
             <li key={id}>
@@ -123,7 +114,7 @@ export function VerificationSurface({
             </li>
           ))}
         </ol>
-      </section>
+      </details>
 
       <p className="sf-appr-foot">
         The verifier is read-only. It never restarts a unit, rolls back a change

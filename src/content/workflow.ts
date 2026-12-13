@@ -91,7 +91,7 @@ export const workflowSteps: readonly WorkflowStep[] = [
     summary:
       "Each specialist returns findings with evidence identifiers. The coordinator reconciles them into a probable root cause, rejected alternatives and a confidence score — with every claim attached to the evidence that supports it.",
     records: [
-      { label: "OPS-1", value: "worker exited after reload", tone: "warn" },
+      { label: "OPS-1", value: "nginx.service failed · exit 1", tone: "warn" },
       { label: "NET-1", value: ":443 free · certificate valid" },
       { label: "Likely cause", value: "reload dropped the listener", tone: "accent" },
       { label: "Confidence", value: "0.91" },
@@ -143,15 +143,15 @@ export const workflowSteps: readonly WorkflowStep[] = [
     kind: "Reviewed",
     tone: "reviewed",
     summary:
-      "Before a change can enter human approval, a reviewer verifies that the action is minimal, the target is exact, the blast radius is acceptable and rollback or fail-closed consequences are understood. A reject blocks both approval and execution.",
+      "Before a change can enter human approval, a reviewer verifies that the action is minimal, the target is exact, the blast radius is acceptable and rollback or fail-closed consequences are understood. A rejection stops the proposal.",
     records: [
       { label: "Reviewer", value: "Separate from proposer and critic" },
-      { label: "Decision", value: "Approve to human approval", tone: "ok" },
+      { label: "Decision", value: "Forward for human approval", tone: "ok" },
       { label: "Blast radius", value: "One unit · one host" },
       { label: "Bypass", value: "Never · human gate still required" },
     ],
     note:
-      "Reviewer approval permits the proposal to enter human approval. It is not human approval and it cannot execute the change.",
+      "The reviewer can reject the proposal or send it to a human approver. Only the human approver can authorize execution.",
   },
   {
     id: "approve",

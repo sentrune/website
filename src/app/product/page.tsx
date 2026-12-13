@@ -49,28 +49,20 @@ const scopes = [
 function ArchitectureMap() {
   return (
     <figure className="product-map">
-      <div className="product-map-legend">
-        <span><Cloud aria-hidden="true" /> Sentrune cloud</span>
-        <span><Server aria-hidden="true" /> Your Linux infrastructure</span>
-      </div>
       <div className="product-map-grid">
+        <span className="product-zone"><Cloud aria-hidden="true" /> Sentrune cloud</span>
+        <span className="product-zone product-zone-host"><Server aria-hidden="true" /> Your Linux host</span>
         {components.map(({ name, role, description, Icon }) => (
           <div className="product-map-node" data-node={name.toLowerCase()} key={name}>
-            <div className="product-map-device" aria-hidden="true">
-              <div className="product-map-device-face"><Icon /></div>
-              <div className="product-map-device-rack"><i /><i /><i /></div>
-            </div>
-            <div className="product-map-node-copy">
-              <span>{role}</span>
-              <h2>{name}</h2>
-              <p>{description}</p>
-            </div>
+            <div className="product-map-device"><Icon aria-hidden="true" /><h2>{name}</h2></div>
+            <strong>{role}</strong>
+            <p>{description}</p>
           </div>
         ))}
-        <div className="product-map-link product-map-link-out" aria-hidden="true"><ArrowRight /></div>
-        <div className="product-map-link product-map-link-in" aria-hidden="true"><ArrowRight /></div>
+        <ArrowRight className="product-connect" aria-hidden="true" />
+        <ArrowRight className="product-connect product-outbound" aria-hidden="true" />
       </div>
-      <figcaption><LockKeyhole aria-hidden="true" /> Authenticated outbound transport. Application workloads stay on your hosts.</figcaption>
+      <figcaption><LockKeyhole aria-hidden="true" /> Edge opens the authenticated tunnel to Frontier. Your host needs no inbound port.</figcaption>
     </figure>
   );
 }

@@ -54,7 +54,7 @@ export function MobileNavigation() {
         aria-controls={open ? panelId : undefined}
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex size-9 items-center justify-center rounded-[7px] border border-line bg-panel/60 text-ink-2 transition-colors duration-[var(--dur-fast)] hover:border-line-strong hover:text-ink"
+        className="inline-flex size-11 items-center justify-center rounded-[7px] border border-line bg-panel/60 text-ink-2 transition-colors duration-[var(--dur-fast)] hover:border-line-strong hover:text-ink"
       >
         {open ? (
           <X className="size-4" aria-hidden="true" />
@@ -67,7 +67,7 @@ export function MobileNavigation() {
         <div
           ref={panelRef}
           id={panelId}
-          className="animate-fade absolute inset-x-0 top-full border-b border-line bg-base/98 shadow-[var(--shadow-float)] backdrop-blur-xl"
+          className="animate-fade absolute inset-x-0 top-full border-b border-line bg-base shadow-[var(--shadow-float)] max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain"
         >
           <div className="container-x py-5">
             <nav aria-label="Mobile">

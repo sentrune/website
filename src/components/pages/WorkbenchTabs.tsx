@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { usePanelTransition } from "./usePanelTransition";
 
 export type WorkbenchPanel = {
   id: string;
@@ -32,7 +33,7 @@ export function WorkbenchTabs({
   panels: readonly [WorkbenchPanel, ...WorkbenchPanel[]];
   label: string;
   queryKey: string;
-  variant?: "workbench" | "outcomes";
+  variant?: "workbench" | "outcomes" | "specialists";
 }) {
   const selection = useSyncExternalStore(
     subscribeToSelection,
@@ -40,6 +41,7 @@ export function WorkbenchTabs({
     serverSelection,
   );
   const activeIndex = Math.max(0, panels.findIndex((panel) => panel.id === selection));
+  const { frame, captureHeight } = usePanelTransition(activeIndex);
   const baseId = useId();
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -47,6 +49,7 @@ export function WorkbenchTabs({
     const next = (index + panels.length) % panels.length;
     const url = new URL(window.location.href);
     if (next !== activeIndex) {
+      captureHeight();
       url.searchParams.set(queryKey, panels[next].id);
       window.history.pushState(null, "", url);
       window.dispatchEvent(new Event(workbenchChange));
@@ -55,7 +58,10 @@ export function WorkbenchTabs({
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
     const indexes: Record<string, number> = {
+      ArrowDown: activeIndex + 1,
+      ArrowUp: activeIndex - 1,
       ArrowRight: activeIndex + 1,
       ArrowLeft: activeIndex - 1,
       Home: 0,
@@ -68,7 +74,7 @@ export function WorkbenchTabs({
   }
 
   return (
-    <div className={`product-tabs product-tabs-${variant}`}>
+    <div ref={frame} className={`product-tabs product-tabs-${variant}`}>
       <div className="product-tabs-list" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
         {panels.map((panel, index) => (
           <button

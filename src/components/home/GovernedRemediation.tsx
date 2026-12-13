@@ -1,16 +1,28 @@
 import Link from "next/link";
-import { ArrowRight, LockKeyhole, ScanLine, UserCheck } from "lucide-react";
-import { governedRemediation } from "@/content/hero-incident";
+import { ArrowRight, LockKeyhole } from "lucide-react";
+import { surfaceIncident } from "@/content/product-surfaces";
 
 export function GovernedRemediation() {
+  const { proposal } = surfaceIncident;
   return (
     <section className="astra-home-section astra-governance" aria-labelledby="governance-title">
       <div className="container-x astra-gov-grid">
         <figure className="astra-gate">
-          <figcaption><code>{governedRemediation.proposalId}</code><span>Illustrative example · synthetic data</span></figcaption>
-          <div className="astra-gate-row"><ScanLine size={22} aria-hidden="true" /><div><strong>Scoped action</strong><code>{governedRemediation.targetUnit} / {governedRemediation.targetHost}</code></div></div>
-          <div className="astra-gate-row astra-gate-pending"><UserCheck size={22} aria-hidden="true" /><div><strong>Awaiting human approval</strong><span>One service · one host · time-limited grant</span></div></div>
-          <div className="astra-gate-row"><LockKeyhole size={22} aria-hidden="true" /><div><strong>Execution blocked</strong><span>Edge requires a valid scoped authorization</span></div></div>
+          <figcaption><code>{proposal.id}</code><span>Illustrative example · synthetic data</span></figcaption>
+          <div className="astra-record-head">
+            <strong>Restart {surfaceIncident.service}</strong>
+            <span>{proposal.state}</span>
+          </div>
+          <dl className="astra-record-fields">
+            <div><dt>Host</dt><dd><code>{surfaceIncident.host}</code></dd></div>
+            <div><dt>Action</dt><dd><code>{proposal.action}</code></dd></div>
+            <div><dt>Reviewer</dt><dd>Scope and risk checked</dd></div>
+            <div><dt>Expires</dt><dd><time>{proposal.expires}</time></dd></div>
+            <div><dt>Signed grant</dt><dd>Not issued</dd></div>
+          </dl>
+          <div className="astra-record-footer">
+            <span><LockKeyhole size={14} aria-hidden="true" /> Edge execution blocked</span>
+          </div>
         </figure>
         <div className="astra-home-heading">
           <p className="astra-label">Governed remediation</p>

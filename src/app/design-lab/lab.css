@@ -541,7 +541,6 @@ body:has([data-lab-root]) > footer {
 .la-side-item.active {
   background: var(--la-panel-2);
   color: var(--la-ink);
-  box-shadow: inset 2px 0 0 var(--la-accent);
 }
 
 .la-side-item b {
@@ -732,8 +731,7 @@ body:has([data-lab-root]) > footer {
   margin-top: 14px;
   padding: 12px 14px;
   border: 1px solid var(--la-line);
-  border-left: 2px solid var(--la-warn);
-  border-radius: 0 6px 6px 0;
+  border-radius: 6px;
   background: var(--la-panel-2);
 }
 
@@ -1025,7 +1023,6 @@ body:has([data-lab-root]) > footer {
   background: var(--la-panel);
   border-color: var(--la-line-2);
   color: var(--la-ink);
-  box-shadow: inset 2px 0 0 var(--la-accent);
 }
 
 .la-stage-btn em {
@@ -2071,7 +2068,6 @@ body:has([data-lab-root]) > footer {
 .lb-console-side a.on {
   background: var(--lb-inst-3);
   color: var(--lb-inst-ink);
-  box-shadow: inset 2px 0 0 var(--lb-accent);
 }
 
 .lb-console-side a b {
@@ -2175,7 +2171,6 @@ body:has([data-lab-root]) > footer {
 .lb-hypothesis {
   margin-top: 18px;
   border: 1px solid color-mix(in oklab, var(--lb-warn) 32%, var(--lb-inst-rule));
-  border-left: 2px solid var(--lb-warn);
   background: color-mix(in oklab, var(--lb-warn) 6%, var(--lb-inst-2));
   padding: 12px 14px;
 }
