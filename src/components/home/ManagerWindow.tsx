@@ -129,13 +129,29 @@ export function ManagerWindow() {
           </div>
 
           <ol className="hp-journey" aria-label="Incident stages">
-            {incident.journey.map(([index, label, status, state]) => (
-              <li key={index} data-state={state || "todo"}>
-                <em>{index}</em>
-                <b>{label}</b>
-                <span>{status}</span>
-              </li>
-            ))}
+            {incident.journey.map(([index, label, status, state]) => {
+              const stepState = state || "todo";
+              const showStatus =
+                stepState === "current" || status === "blocked";
+              return (
+                <li
+                  key={index}
+                  data-state={stepState}
+                  title={`${index} ${label} — ${status}`}
+                >
+                  <span className="hp-journey-node">
+                    <b>{label}</b>
+                    {showStatus ? (
+                      <span className="hp-journey-status">{status}</span>
+                    ) : (
+                      <em className="sr-only">
+                        {index}, {status}
+                      </em>
+                    )}
+                  </span>
+                </li>
+              );
+            })}
           </ol>
 
           <div className="hp-inc-grid">

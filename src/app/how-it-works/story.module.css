@@ -76,6 +76,30 @@
   color: var(--ink-3);
 }
 
+@keyframes signal-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px transparent;
+  }
+}
+
+.signalLiveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  animation: signal-ring 2.8s var(--ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signalLiveDot {
+    animation: none;
+  }
+}
+
 .signal ol {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -89,9 +113,9 @@
   position: relative;
   display: grid;
   align-content: start;
-  gap: 0.35rem;
-  padding: 0.95rem 0.75rem 0 0;
-  border-top: 1px solid var(--line-strong);
+  gap: 0.22rem;
+  padding: 0.85rem 0.75rem 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--event-color) 42%, var(--line));
 }
 
 .signal li[data-signal="crit"] {
@@ -117,10 +141,34 @@
   background: var(--event-color);
 }
 
-.signal li span {
+.signal li[data-signal="ok"]::before {
+  animation: signal-ring 2.8s var(--ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal li[data-signal="ok"]::before {
+    animation: none;
+  }
+}
+
+.signalTime {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.signalTime span {
   color: var(--ink-3);
-  font: 0.75rem var(--font-code);
+  font: 0.71875rem var(--font-code);
   font-variant-numeric: tabular-nums;
+}
+
+.signalTime em {
+  font-style: normal;
+  font: 0.65625rem var(--font-code);
+  font-variant-numeric: tabular-nums;
+  color: var(--event-color);
+  opacity: 0.9;
 }
 
 .signal li b {
@@ -128,6 +176,11 @@
   font-weight: 590;
   line-height: 1.25;
   color: var(--ink);
+}
+
+.signal li small {
+  font: 0.71875rem var(--font-code);
+  color: var(--ink-3);
 }
 
 /* ---------- shared split head ---------- */
@@ -816,9 +869,9 @@
   }
   .signal li {
     border: 0;
-    border-left: 1px solid var(--line-strong);
-    padding: 0 0 1rem 1rem;
-    gap: 0.15rem;
+    border-left: 1px solid color-mix(in srgb, var(--event-color) 42%, var(--line));
+    padding: 0 0 1.05rem 1rem;
+    gap: 0.2rem;
   }
   .signal li:last-child {
     padding-bottom: 0;

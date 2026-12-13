@@ -332,87 +332,117 @@
   color: var(--hi-ink-2);
 }
 
-/* Hairline node-and-rule journey strip (Linear/Opskeeper precision) */
+/* Single-row connected incident lifecycle strip (Linear precision) */
 .hp-journey {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0;
-  padding: 10px 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
   border-bottom: 1px solid var(--hi-line);
 }
 
 .hp-journey li {
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
-  padding: 8px 8px 6px 0;
-  border-top: 1px solid var(--hi-line);
+  white-space: nowrap;
 }
 
-.hp-journey li::before {
+.hp-journey li:not(:last-child) {
+  flex: 1 1 auto;
+}
+
+.hp-journey li:not(:last-child)::after {
   content: "";
-  position: absolute;
-  top: -3.5px;
-  left: 0;
+  flex: 1 1 8px;
+  min-width: 8px;
+  height: 1px;
+  background: var(--hi-line-2);
+}
+
+.hp-journey li[data-state="done"]:not(:last-child)::after {
+  background: color-mix(in srgb, var(--hi-ok) 45%, transparent);
+}
+
+.hp-journey li[data-state="current"]:not(:last-child)::after {
+  height: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--hi-warn) 45%, var(--hi-line));
+  background: transparent;
+}
+
+.hp-journey-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hp-journey-node::before {
+  content: "";
+  flex: none;
   width: 6px;
   height: 6px;
   border: 1px solid var(--hi-ink-3);
   border-radius: 50%;
-  background: var(--hi-bg);
+  background: transparent;
 }
 
-.hp-journey li[data-state="done"] {
-  border-top-color: color-mix(in srgb, var(--hi-ok) 40%, transparent);
-}
-
-.hp-journey li[data-state="done"]::before {
+.hp-journey li[data-state="done"] .hp-journey-node::before {
   border-color: var(--hi-ok);
   background: var(--hi-ok);
 }
 
-.hp-journey li[data-state="current"] {
-  border-top-color: var(--hi-warn);
+.hp-journey li[data-state="current"] .hp-journey-node {
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--hi-warn) 38%, transparent);
+  border-radius: var(--radius-xs);
+  background: var(--hi-warn-soft);
 }
 
-.hp-journey li[data-state="current"]::before {
+@keyframes hp-gate-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--hi-warn) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px transparent;
+  }
+}
+
+.hp-journey li[data-state="current"] .hp-journey-node::before {
   border-color: var(--hi-warn);
   background: var(--hi-warn);
-  box-shadow: 0 0 0 3px var(--hi-warn-soft);
+  animation: hp-gate-pulse 2.8s var(--ease-out) infinite;
 }
 
-.hp-journey em {
-  display: block;
-  font-style: normal;
-  font-family: var(--font-code);
-  font-size: 0.59375rem;
-  color: var(--hi-ink-3);
+@media (prefers-reduced-motion: reduce) {
+  .hp-journey li[data-state="current"] .hp-journey-node::before {
+    animation: none;
+  }
 }
 
 .hp-journey b {
-  display: block;
-  margin-top: 2px;
   font-size: 0.71875rem;
-  font-weight: 580;
+  font-weight: 560;
   color: var(--hi-ink-2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.hp-journey span {
-  display: block;
-  margin-top: 1px;
+.hp-journey-status {
+  font-family: var(--font-code);
   font-size: 0.625rem;
   color: var(--hi-ink-3);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.hp-journey li[data-state="todo"] b {
+  color: var(--hi-ink-3);
 }
 
 .hp-journey li[data-state="current"] b {
   color: var(--hi-ink);
+  font-weight: 600;
 }
 
-.hp-journey li[data-state="current"] span {
+.hp-journey li[data-state="current"] .hp-journey-status {
   color: var(--hi-warn);
   font-weight: 550;
 }
@@ -1769,6 +1799,20 @@
   background: var(--base-raised);
 }
 
+.arch-vector-wrap {
+  display: none;
+}
+
+@media (min-width: 56.25rem) {
+  .arch-vector-wrap {
+    display: block;
+    margin-top: clamp(1.75rem, 3.2vw, 2.5rem);
+  }
+  .arch-vector-wrap + .astra-stack {
+    margin-top: 1.25rem;
+  }
+}
+
 .astra-stack {
   margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
   display: grid;
@@ -1898,11 +1942,14 @@
   .hp-side {
     display: none;
   }
-  .hp-journey li {
-    padding: 8px 6px 6px 0;
+  .hp-journey {
+    gap: 5px;
   }
-  .hp-journey span {
-    white-space: normal;
+  .hp-journey li {
+    gap: 5px;
+  }
+  .hp-journey li:not([data-state="current"]) .hp-journey-status {
+    display: none;
   }
   .astra-routing-top,
   .astra-outcome-body {

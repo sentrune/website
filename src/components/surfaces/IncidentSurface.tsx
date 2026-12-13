@@ -43,13 +43,28 @@ export function IncidentSurface({ className }: { className?: string }) {
       </div>
 
       <ol className="sf-journey" aria-label="Incident stages">
-        {incident.journey.map(([number, label, status, state]) => (
-          <li key={label} data-state={state || "todo"}>
-            <em>{number}</em>
-            <b>{label}</b>
-            <span>{status}</span>
-          </li>
-        ))}
+        {incident.journey.map(([number, label, status, state]) => {
+          const stepState = state || "todo";
+          const showStatus = stepState === "current" || status === "blocked";
+          return (
+            <li
+              key={label}
+              data-state={stepState}
+              title={`${number} ${label} — ${status}`}
+            >
+              <span className="sf-journey-node">
+                <b>{label}</b>
+                {showStatus ? (
+                  <span className="sf-journey-status">{status}</span>
+                ) : (
+                  <em className="sr-only">
+                    {number}, {status}
+                  </em>
+                )}
+              </span>
+            </li>
+          );
+        })}
       </ol>
 
       <div className="sf-inc-grid">

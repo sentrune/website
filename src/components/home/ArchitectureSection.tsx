@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Cable, Network, Server } from "lucide-react";
+import { DeploymentBoundaryVector } from "@/components/vectors/DeploymentBoundaryVector";
 
 const components = [
   {
@@ -56,6 +57,8 @@ export function ArchitectureSection() {
             </Link>
           </div>
         </div>
+
+        <DeploymentBoundaryVector />
 
         <ol className="astra-stack" aria-label="Sentrune deployment components">
           {components.map(({ Icon, zone, name, description, spec, ...rest }) => (

@@ -1,0 +1,253 @@
+/* Shared restrained technical vector diagrams (SVG + CSS keyframes only).
+   All animated layers honor prefers-reduced-motion and pause offscreen. */
+
+@keyframes sv-flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sv-flow-reverse {
+  from {
+    stroke-dashoffset: -100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sv-surface {
+  display: block;
+}
+
+.sec-chain-vector {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .sec-chain-vector {
+    display: block;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--base) 70%, transparent);
+  }
+}
+
+.wf-duties-vector {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .wf-duties-vector {
+    display: block;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    margin-bottom: -1rem;
+  }
+}
+
+.sv-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sv-zone-box {
+  fill: color-mix(in srgb, var(--panel) 55%, transparent);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.sv-zone-control {
+  fill: color-mix(in srgb, var(--base-raised) 72%, transparent);
+}
+
+.sv-boundary {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.sv-node {
+  fill: var(--panel);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.sv-node-accent {
+  stroke: var(--line-accent);
+  fill: color-mix(in srgb, var(--accent) 6%, var(--panel));
+}
+
+.sv-node-alert {
+  stroke: color-mix(in srgb, var(--crit) 42%, var(--line));
+}
+
+.sv-node-warn {
+  stroke: color-mix(in srgb, var(--warn) 55%, var(--line));
+  fill: var(--warn-soft);
+}
+
+.sv-node-ok {
+  stroke: color-mix(in srgb, var(--ok) 48%, var(--line));
+  fill: color-mix(in srgb, var(--ok) 6%, var(--panel));
+}
+
+.sv-kicker {
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--ink-3);
+}
+
+.sv-kicker-accent {
+  fill: var(--accent);
+}
+
+.sv-kicker-ok {
+  fill: var(--ok);
+}
+
+.sv-title-sm {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.sv-mono {
+  font-family: var(--font-code);
+  font-size: 10.5px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.sv-mono-muted {
+  font-family: var(--font-code);
+  font-size: 10.5px;
+  fill: var(--ink-3);
+}
+
+.sv-meta {
+  font-family: var(--font-code);
+  font-size: 9.5px;
+  fill: var(--ink-3);
+}
+
+.sv-meta-accent {
+  fill: var(--accent);
+}
+
+.sv-dot-ok { fill: var(--ok); }
+.sv-dot-warn { fill: var(--warn); }
+.sv-dot-crit { fill: var(--crit); }
+.sv-dot-accent { fill: var(--accent); }
+.sv-dot-muted { fill: var(--ink-3); opacity: 0.55; }
+
+.sv-muted-group {
+  opacity: 0.58;
+}
+
+.sv-track {
+  stroke: var(--line-accent);
+  stroke-width: 1.2;
+}
+
+.sv-track-muted {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.sv-track-inactive {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 2.5 3;
+}
+
+.sv-track-warn {
+  stroke: color-mix(in srgb, var(--warn) 48%, transparent);
+  stroke-width: 1.15;
+}
+
+.sv-arrow {
+  stroke: var(--accent);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sv-pulse,
+.sv-pulse-subtle,
+.sv-pulse-warn,
+.sv-pulse-reverse {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 18 82;
+  stroke-dashoffset: 100;
+}
+
+.sv-pulse {
+  stroke: var(--accent);
+  stroke-width: 1.85;
+}
+
+.sv-pulse-reverse {
+  stroke: var(--accent);
+  stroke-width: 1.85;
+  stroke-dashoffset: -100;
+}
+
+.sv-pulse-subtle {
+  stroke: var(--ink-2);
+  stroke-width: 1.35;
+  opacity: 0.7;
+}
+
+.sv-pulse-warn {
+  stroke: var(--warn);
+  stroke-width: 1.65;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sv-pulse {
+    animation: sv-flow 3.6s linear infinite;
+  }
+  .sv-pulse-reverse {
+    animation: sv-flow-reverse 3.6s linear infinite;
+  }
+  .sv-pulse-subtle {
+    animation: sv-flow 3.2s linear infinite;
+  }
+  .sv-pulse-warn {
+    animation: sv-flow 4s linear infinite;
+  }
+  .sv-delay-1 {
+    animation-delay: -1.1s;
+  }
+  .sv-delay-2 {
+    animation-delay: -2.1s;
+  }
+  .sv-delay-3 {
+    animation-delay: -0.7s;
+  }
+}
+
+.sv-surface[data-paused="true"] .sv-pulse,
+.sv-surface[data-paused="true"] .sv-pulse-reverse,
+.sv-surface[data-paused="true"] .sv-pulse-subtle,
+.sv-surface[data-paused="true"] .sv-pulse-warn {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-pulse,
+  .sv-pulse-reverse,
+  .sv-pulse-subtle,
+  .sv-pulse-warn {
+    display: none;
+  }
+}

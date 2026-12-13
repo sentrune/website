@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { surfaceIncident, surfaceVerification } from "@/content/product-surfaces";
 import { pageMetadata } from "@/lib/seo";
+import { SeparationOfDutiesVector } from "@/components/vectors/WorkflowVectors";
 import { IncidentStages } from "./IncidentStages";
 import styles from "./story.module.css";
 
@@ -75,28 +76,45 @@ export default function HowItWorksPage() {
           <figure className={styles.signal}>
             <figcaption>
               <span>
+                <span className={styles.signalLiveDot} aria-hidden="true" />
                 <Server size={15} aria-hidden="true" />
                 <strong translate="no">{surfaceIncident.service}</strong> ·{" "}
                 <code translate="no">{surfaceIncident.host}</code>
               </span>
-              <span>Synthetic sample</span>
+              <span>resolved 4m 06s · Synthetic sample</span>
             </figcaption>
             <ol aria-label="Incident milestones">
               <li data-signal="crit">
-                <span>{surfaceIncident.detectedAt}</span>
+                <div className={styles.signalTime}>
+                  <span>{surfaceIncident.detectedAt}</span>
+                  <em>+0s</em>
+                </div>
                 <b>HTTPS check fails</b>
+                <small>:443 socket bind · TLS probe</small>
               </li>
               <li>
-                <span>14:33:26 UTC</span>
+                <div className={styles.signalTime}>
+                  <span>14:33:26 UTC</span>
+                  <em>+1m 18s</em>
+                </div>
                 <b>Investigation recorded</b>
+                <small>Coordinator · cited findings</small>
               </li>
               <li data-signal="approval">
-                <span>14:33:48 UTC</span>
+                <div className={styles.signalTime}>
+                  <span>14:33:48 UTC</span>
+                  <em>+1m 40s</em>
+                </div>
                 <b>Human approval signed</b>
+                <small>2× Workspace Admin grant</small>
               </li>
               <li data-signal="ok">
-                <span>{surfaceVerification.verified.completedAt}</span>
+                <div className={styles.signalTime}>
+                  <span>{surfaceVerification.verified.completedAt}</span>
+                  <em>+4m 06s</em>
+                </div>
                 <b>Recovery evidence recorded</b>
+                <small>systemd active · /healthz OK</small>
               </li>
             </ol>
           </figure>
@@ -133,6 +151,7 @@ export default function HowItWorksPage() {
           <h2 className="astra-title" id="approval-record-title">
             Each handoff changes who can act.
           </h2>
+          <SeparationOfDutiesVector />
           <ol className={styles.boundaries}>
             {boundaries.map(({ index, scope, title, icon: Icon, body }) => (
               <li key={title}>

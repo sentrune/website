@@ -5,6 +5,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { AuditHashChainVector } from "@/components/vectors/SecurityVectors";
 import { Button } from "@/components/ui/Button";
 import {
   auditVerificationSample,
@@ -183,6 +184,8 @@ export default function SecurityPage() {
                 {auditVerificationSample.chain.scope}
               </span>
             </div>
+
+            <AuditHashChainVector />
 
             <div className="overflow-x-auto">
               <table className="w-full min-w-[38rem] border-collapse text-left text-[0.8125rem]">

@@ -28,6 +28,10 @@ import { CollaborationSection } from "@/components/product/CollaborationSection"
 import { IncidentSurface } from "@/components/surfaces/IncidentSurface";
 import { ApprovalSurface } from "@/components/surfaces/ApprovalSurface";
 import { VerificationSurface } from "@/components/surfaces/VerificationSurface";
+import {
+  OutboundTunnelConnector,
+  SpecialistRoutingConnector,
+} from "@/components/vectors/ProductVectors";
 import { Button } from "@/components/ui/Button";
 import { pageMetadata } from "@/lib/seo";
 import "./product.css";
@@ -127,11 +131,13 @@ function ArchitectureMap() {
         ))}
 
         <div className="product-connect" aria-hidden="true">
-          <ArrowRight size={16} />
+          <OutboundTunnelConnector direction="right" />
+          <ArrowRight size={16} className="product-connect-static" />
           <span>outbound TLS</span>
         </div>
         <div className="product-connect product-outbound" aria-hidden="true">
-          <ArrowLeft size={16} />
+          <OutboundTunnelConnector direction="left" />
+          <ArrowLeft size={16} className="product-connect-static" />
           <span>outbound TLS</span>
         </div>
       </div>
@@ -271,6 +277,7 @@ export default function ProductPage() {
             <span>Coordinator</span>
             <code>read-only dispatch</code>
           </div>
+          <SpecialistRoutingConnector />
           <div className="product-routing-branches" aria-hidden="true">
             <span />
             <span />

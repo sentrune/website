@@ -516,85 +516,118 @@
 }
 
 /* ---------- incident journey ---------- */
-.sf-journey {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0;
-  padding: 11px 0 12px;
+@keyframes sf-gate-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--warn) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px transparent;
+  }
+}
+
+.sf ol.sf-journey {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
   border-bottom: 1px solid var(--sf-line);
-  counter-reset: journey;
 }
 
 .sf-journey li {
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
-  padding: 7px 8px 0 0;
-  border-top: 1px solid var(--sf-line);
+  white-space: nowrap;
 }
 
-.sf-journey li::before {
+.sf-journey li:not(:last-child) {
+  flex: 1 1 auto;
+}
+
+.sf-journey li:not(:last-child)::after {
   content: "";
-  position: absolute;
-  top: -3px;
-  left: 0;
-  width: 5px;
-  height: 5px;
+  flex: 1 1 8px;
+  min-width: 8px;
+  height: 1px;
+  background: var(--sf-line-2);
+}
+
+.sf-journey li[data-state="done"]:not(:last-child)::after {
+  background: color-mix(in srgb, var(--ok) 45%, transparent);
+}
+
+.sf-journey li[data-state="current"]:not(:last-child)::after {
+  height: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--warn) 45%, var(--sf-line));
+  background: transparent;
+}
+
+.sf-journey-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sf-journey-node::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
   border: 1px solid var(--sf-ink-3);
   border-radius: 50%;
-  background: var(--sf-bg);
+  background: transparent;
 }
 
-.sf-journey li[data-state="done"] {
-  border-top-color: color-mix(in srgb, var(--ok) 32%, transparent);
-}
-
-.sf-journey li[data-state="done"]::before {
+.sf-journey li[data-state="done"] .sf-journey-node::before {
   border-color: var(--sf-ok);
   background: var(--sf-ok);
 }
 
-.sf-journey li[data-state="current"] {
-  border-top-color: var(--sf-warn);
+.sf-journey li[data-state="current"] .sf-journey-node {
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent);
+  border-radius: var(--radius-xs);
+  background: var(--warn-soft);
 }
 
-.sf-journey li[data-state="current"]::before {
+.sf-journey li[data-state="current"] .sf-journey-node::before {
   border-color: var(--sf-warn);
   background: var(--sf-warn);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 32%, transparent);
+  animation: sf-gate-pulse 2.8s var(--ease-out) infinite;
 }
 
-.sf-journey em {
-  display: block;
-  font-family: var(--font-code);
-  font-size: .65rem;
-  font-style: normal;
-  color: var(--sf-ink-3);
+@media (prefers-reduced-motion: reduce) {
+  .sf-journey li[data-state="current"] .sf-journey-node::before {
+    animation: none;
+  }
 }
 
 .sf-journey b {
-  display: block;
-  margin-top: 1px;
-  overflow: hidden;
-  font-size: .78rem;
-  font-weight: 600;
+  font-size: 0.71875rem;
+  font-weight: 560;
   color: var(--sf-ink-2);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.sf-journey span {
-  display: block;
-  margin-top: 1px;
-  font-size: .6875rem;
+.sf-journey-status {
+  font-family: var(--font-code);
+  font-size: 0.625rem;
+  color: var(--sf-ink-3);
+}
+
+.sf-journey li[data-state="todo"] b {
   color: var(--sf-ink-3);
 }
 
 .sf-journey li[data-state="current"] b {
   color: var(--sf-ink);
+  font-weight: 600;
 }
 
-.sf-journey li[data-state="current"] span {
+.sf-journey li[data-state="current"] .sf-journey-status {
   color: var(--sf-warn);
+  font-weight: 550;
 }
 
 /* ---------- incident workspace ---------- */
@@ -1363,9 +1396,10 @@ details.sf-panel { padding-block: .25rem; }
   .sf-body { grid-template-columns: minmax(0, 1fr); }
   .sf-sidebar, .sf-topcounts { display: none; }
   .sf-avatar { margin-left: auto; }
+  .sf-journey, .sf-journey li { gap: 5px; }
 }
 @media (max-width: 920px) {
-  .sf-journey, .sf-inc-sub { display: none; }
+  .sf ol.sf-journey, .sf-inc-sub { display: none; }
   .sf-inc-grid, .sf-envelope-grid { grid-template-columns: minmax(0, 1fr); }
 
   .sf-verify-grid { grid-template-columns: 1.2fr 1fr; }
