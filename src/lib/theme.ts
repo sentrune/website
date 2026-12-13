@@ -3,8 +3,8 @@ export type Theme = "dark" | "light";
 export const THEME_STORAGE_KEY = "sentrune-theme";
 
 export const THEME_META_COLORS: Record<Theme, string> = {
-  dark: "#0a0e0d",
-  light: "#f5f7f4",
+  dark: "#0f1113",
+  light: "#f8f7f4",
 };
 
 export function isTheme(value: unknown): value is Theme {
@@ -30,7 +30,6 @@ export function syncThemeColorMeta(theme: Theme) {
 }
 
 /* Executed synchronously before first paint to prevent light/dark flashes.
-   Reads persisted user preference first, then falls back to OS preference,
-   and updates all <meta name="theme-color"> tags so media-scoped defaults
-   never conflict when stored preference differs from system color-scheme. */
-export const THEME_INIT_SCRIPT = `(function(){try{var k='${THEME_STORAGE_KEY}';var s=localStorage.getItem(k);var t=(s==='light'||s==='dark')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;var c=t==='light'?'${THEME_META_COLORS.light}':'${THEME_META_COLORS.dark}';var ms=document.querySelectorAll('meta[name="theme-color"]');if(ms.length){for(var i=0;i<ms.length;i++){ms[i].setAttribute('content',c);}}else{var m=document.createElement('meta');m.name='theme-color';m.content=c;document.head.appendChild(m);}}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.style.colorScheme='dark';}})();`;
+   Marketing is light-first: a stored preference always wins, otherwise the
+   document starts light. The toggle and OS listener can still switch it. */
+export const THEME_INIT_SCRIPT = `(function(){try{var k='${THEME_STORAGE_KEY}';var s=localStorage.getItem(k);var t=(s==='light'||s==='dark')?s:'light';var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;var c=t==='light'?'${THEME_META_COLORS.light}':'${THEME_META_COLORS.dark}';var ms=document.querySelectorAll('meta[name="theme-color"]');if(ms.length){for(var i=0;i<ms.length;i++){ms[i].setAttribute('content',c);}}else{var m=document.createElement('meta');m.name='theme-color';m.content=c;document.head.appendChild(m);}}catch(e){document.documentElement.dataset.theme='light';document.documentElement.style.colorScheme='light';}})();`;

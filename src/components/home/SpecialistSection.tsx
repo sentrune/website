@@ -3,7 +3,10 @@ import { coordinatorRunMeta } from "@/content/ai-team";
 
 export function SpecialistSection() {
   return (
-    <section className="hp-section" aria-labelledby="specialists-title">
+    <section
+      className="hp-section hp-section--graphite hp-on-dark"
+      aria-labelledby="specialists-title"
+    >
       <div className="hp-wrap">
         <div className="hp-sec-grid">
           <div className="hp-index">

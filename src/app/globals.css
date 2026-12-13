@@ -261,3 +261,22 @@
     padding-block: var(--section-y-tight);
   }
 }
+
+/* The footer is an instrument panel, not a paper page. It stays graphite in
+   both themes the way infrastructure sites close on a dark band. */
+.site-footer {
+  --base: #0a0b0c;
+  --base-raised: #0a0b0c;
+  --panel: #13161a;
+  --panel-2: #1a1e23;
+  --line: rgb(239 241 239 / 0.1);
+  --line-strong: rgb(239 241 239 / 0.2);
+  --ink: #eff1ef;
+  --ink-2: #b0b6bc;
+  --ink-3: #8a9098;
+  --accent: #93b7f2;
+  --accent-ink: #0a111c;
+  --accent-soft: rgb(147 183 242 / 0.1);
+  background: var(--base);
+  color: var(--ink);
+}

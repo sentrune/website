@@ -6,21 +6,20 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
-  primary:
-    "bg-accent text-accent-ink shadow-[0_1px_0_rgb(255_255_255/0.22)_inset,0_10px_26px_-14px_var(--accent-glow)] hover:bg-accent-strong",
+  primary: "bg-accent text-accent-ink hover:bg-accent-strong",
   secondary:
-    "border border-line-strong bg-panel text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06)] hover:border-line-strong hover:bg-panel-2",
+    "border border-line-strong bg-panel text-ink hover:border-ink-3 hover:bg-panel-2",
   ghost: "text-ink-2 hover:bg-panel-2 hover:text-ink",
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "h-9 gap-1.5 rounded-[7px] px-3.5 text-[0.875rem]",
-  md: "h-10 gap-2 rounded-[8px] px-4 text-[0.9375rem]",
-  lg: "h-12 gap-2.5 rounded-[9px] px-5.5 text-[0.9375rem]",
+  sm: "h-9 gap-1.5 rounded-[2px] px-3.5 text-[0.875rem]",
+  md: "h-11 gap-2 rounded-[2px] px-4 text-[0.9375rem]",
+  lg: "h-12 gap-2.5 rounded-[2px] px-6 text-[0.9375rem]",
 };
 
 const baseClasses =
-  "group inline-flex select-none items-center justify-center whitespace-nowrap font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] disabled:pointer-events-none disabled:opacity-50";
+  "group inline-flex select-none items-center justify-center whitespace-nowrap font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] disabled:pointer-events-none disabled:opacity-50";
 
 type SharedProps = {
   variant?: Variant;

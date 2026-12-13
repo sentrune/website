@@ -3,6 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { Masthead } from "@/components/pages/Masthead";
 import { StageLedger } from "@/components/pages/StageLedger";
 import { PageCTA } from "@/components/pages/PageCTA";
+import { ApprovalSurface } from "@/components/surfaces/ApprovalSurface";
+import { VerificationSurface } from "@/components/surfaces/VerificationSurface";
 import { Button } from "@/components/ui/Button";
 import { pageMetadata } from "@/lib/seo";
 import "./../pages.css";
@@ -166,7 +168,7 @@ export default function HowItWorksPage() {
         }
       />
 
-      <section className="pg-sec" aria-labelledby="record-title">
+      <section className="pg-sec pg-sec--warm" aria-labelledby="record-title">
         <div className="pg-wrap">
           <div className="pg-sec-grid">
             <div className="pg-index" aria-hidden="true">
@@ -243,11 +245,45 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <section className="pg-sec" aria-labelledby="failure-title">
+      <section className="pg-sec pg-sec--warm" aria-labelledby="approval-record-title">
         <div className="pg-wrap">
           <div className="pg-sec-grid">
             <div className="pg-index" aria-hidden="true">
               <b>03</b>
+              Signature
+            </div>
+            <div className="pg-sec-body">
+              <div className="pg-head">
+                <h2 className="pg-h2" id="approval-record-title">
+                  The signature is its own record.
+                </h2>
+                <p className="pg-lead">
+                  The proposal becomes an authorization envelope. Policy, critic
+                  and reviewer results are recorded before a human decision; a
+                  pending signature leaves execution blocked.
+                </p>
+              </div>
+
+              <div className="pg-surfaces">
+                <div className="pg-surface">
+                  <div className="pg-surface-label">
+                    <b>03</b>
+                    <span>Approval envelope</span>
+                    <span>One action · one target · one window</span>
+                  </div>
+                  <ApprovalSurface />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="pg-sec pg-sec--instrument" aria-labelledby="failure-title">
+        <div className="pg-wrap">
+          <div className="pg-sec-grid">
+            <div className="pg-index" aria-hidden="true">
+              <b>04</b>
               Failure
             </div>
             <div className="pg-sec-body">
@@ -262,28 +298,28 @@ export default function HowItWorksPage() {
                 </p>
               </div>
 
-              <div className="pg-fail">
-                <div className="pg-fail-head">
-                  <span>Verification · post-execution</span>
-                  <b>Fail → open, not recovered</b>
+              <div className="pg-surfaces">
+                <div className="pg-surface">
+                  <div className="pg-surface-label">
+                    <b>04</b>
+                    <span>Verification ledger · failed pass</span>
+                    <span>3 of 5 passes · incident stays open</span>
+                  </div>
+                  <VerificationSurface state="failed" />
                 </div>
-                <ol className="pg-fail-steps">
-                  {failureSteps.map((step, index) => (
-                    <li key={step.label} className="pg-fail-step">
-                      <em>
-                        {String(index + 1).padStart(2, "0")} · {step.label}
-                      </em>
-                      <b>{step.title}</b>
-                      <span>{step.detail}</span>
-                    </li>
-                  ))}
-                </ol>
-                <p className="pg-fail-foot">
-                  Verification runs as an independent phase with fresh probes
-                  across an observation window. It cannot restart, roll back or
-                  mutate the host.
-                </p>
               </div>
+
+              <ul className="pg-fail-notes">
+                {failureSteps.map((step, index) => (
+                  <li key={step.label}>
+                    <em>
+                      {String(index + 1).padStart(2, "0")} · {step.label}
+                    </em>
+                    <b>{step.title}</b>
+                    <span>{step.detail}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

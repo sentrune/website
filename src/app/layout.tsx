@@ -7,6 +7,7 @@ import { ScrollReset } from "@/components/layout/ScrollReset";
 import { siteConfig } from "@/config/site";
 import { THEME_INIT_SCRIPT, THEME_META_COLORS } from "@/lib/theme";
 import "./globals.css";
+import "./surfaces.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

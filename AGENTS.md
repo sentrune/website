@@ -88,8 +88,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
   `src/styles/tokens.css`; base/type utilities live in `src/app/globals.css`.
   Use semantic utilities (`bg-base`, `text-ink-2`, `border-line`, `text-accent`)
   rather than raw hex values.
-- One controlled accent: cyan-teal. Operational colours are `ok`, `warn`, `crit`,
-  `info` and are reserved for status.
+- One controlled accent: steel cobalt. Amber is reserved for a pending human
+  gate, so approval never looks like an authorized action. Operational colours
+  `ok`, `warn`, `crit` and `info` remain reserved for status.
 - Use the real Sentrune rune mark (monochrome accent), not a new logo.
 - Layout primitives: `Container`, `Section`, `SectionHeading`, `PageHero`,
   `Button`, `Badge`, `Card`, `FinalCTA`.

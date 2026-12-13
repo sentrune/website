@@ -14,16 +14,10 @@ import { cn } from "@/lib/utils";
 const THEME_EVENT = "sentrune-theme-change";
 
 function readDocumentTheme(): Theme {
-  if (typeof document === "undefined") return "dark";
+  if (typeof document === "undefined") return "light";
   const attr = document.documentElement.dataset.theme;
   if (isTheme(attr)) return attr;
-  if (
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(prefers-color-scheme: light)").matches
-  ) {
-    return "light";
-  }
-  return "dark";
+  return "light";
 }
 
 function applyThemeToDocument(theme: Theme, animate: boolean) {

@@ -6,6 +6,10 @@ import { PlatformMap } from "@/components/pages/PlatformMap";
 import { ComponentTopology } from "@/components/pages/ComponentTopology";
 import { AuthorityPlanes } from "@/components/pages/AuthorityPlanes";
 import { PageCTA } from "@/components/pages/PageCTA";
+import { WorkbenchTabs } from "@/components/pages/WorkbenchTabs";
+import { IncidentSurface } from "@/components/surfaces/IncidentSurface";
+import { ApprovalSurface } from "@/components/surfaces/ApprovalSurface";
+import { VerificationSurface } from "@/components/surfaces/VerificationSurface";
 import { Button } from "@/components/ui/Button";
 import {
   dispatchedSpecialists,
@@ -153,6 +157,7 @@ export default function ProductPage() {
   return (
     <div className="pg">
       <Masthead
+        className="pg-mast--product"
         eyebrow="Product platform · Manager, Frontier, Edge"
         title="The platform behind every investigation."
         lead="Sentrune divides one job across three components: Manager governs identity, policy and approvals; Frontier brokers secure transport; Edge observes and executes only on your Linux hosts. The control plane never holds a shell on your machines."
@@ -170,7 +175,7 @@ export default function ProductPage() {
         aside={<PlatformMap />}
       />
 
-      <section className="pg-sec" aria-labelledby="team-title">
+      <section className="pg-sec pg-sec--warm" aria-labelledby="team-title">
         <div className="pg-wrap">
           <div className="pg-sec-grid">
             <div className="pg-index" aria-hidden="true">
@@ -284,7 +289,7 @@ export default function ProductPage() {
         </div>
       </section>
 
-      <section className="pg-sec" aria-labelledby="authority-title">
+      <section className="pg-sec pg-sec--warm" aria-labelledby="authority-title">
         <div className="pg-wrap">
           <div className="pg-sec-grid">
             <div className="pg-index" aria-hidden="true">
@@ -321,11 +326,66 @@ export default function ProductPage() {
         </div>
       </section>
 
-      <section className="pg-sec" aria-labelledby="data-title">
+      <section className="pg-sec pg-sec--instrument" aria-labelledby="workbench-title">
         <div className="pg-wrap">
           <div className="pg-sec-grid">
             <div className="pg-index" aria-hidden="true">
               <b>04</b>
+              Workbench
+            </div>
+            <div className="pg-sec-body">
+              <div className="pg-head">
+                <h2 className="pg-h2" id="workbench-title">
+                  Three surfaces. One accountable record.
+                </h2>
+                <p className="pg-lead">
+                  The platform is not a dashboard. Follow the same incident from
+                  bounded evidence to a human signature to fresh verification.
+                  Each surface is a separate record with its own authority; the
+                  approval view is the pre-signature request, the verification
+                  view a later record.
+                </p>
+              </div>
+
+              <WorkbenchTabs
+                panels={[
+                  {
+                    id: "incident",
+                    label: "Incident",
+                    hint: "Evidence and a blocked proposal",
+                    content: <IncidentSurface />,
+                  },
+                  {
+                    id: "approval",
+                    label: "Approval",
+                    hint: "Human authorization gate",
+                    content: <ApprovalSurface />,
+                  },
+                  {
+                    id: "verification",
+                    label: "Verification",
+                    hint: "Fresh recovery evidence",
+                    content: <VerificationSurface />,
+                  },
+                ]}
+              />
+
+              <div className="pg-sec-foot">
+                <Link href="/how-it-works/" className="pg-link">
+                  Follow the ten-stage record
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="pg-sec pg-sec--warm" aria-labelledby="data-title">
+        <div className="pg-wrap">
+          <div className="pg-sec-grid">
+            <div className="pg-index" aria-hidden="true">
+              <b>05</b>
               Data
             </div>
             <div className="pg-sec-body">
@@ -375,7 +435,7 @@ export default function ProductPage() {
         <div className="pg-wrap">
           <div className="pg-sec-grid">
             <div className="pg-index" aria-hidden="true">
-              <b>05</b>
+              <b>06</b>
               Isolation
             </div>
             <div className="pg-sec-body">

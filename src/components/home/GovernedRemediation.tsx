@@ -1,4 +1,4 @@
-import { governedRemediation } from "@/content/hero-incident";
+import { ApprovalSurface } from "@/components/surfaces/ApprovalSurface";
 
 const responsibilities = [
   {
@@ -67,53 +67,8 @@ export function GovernedRemediation() {
                 </div>
               </div>
 
-              <div className="hp-envelope">
-                <h4>Authorization envelope · {governedRemediation.proposalId}</h4>
-                <div className="hp-env-kv">
-                  <div>
-                    <span>Action</span>
-                    <b>restart_systemd_service</b>
-                  </div>
-                  <div>
-                    <span>Target</span>
-                    <b>
-                      {governedRemediation.targetHost} ·{" "}
-                      {governedRemediation.targetUnit}
-                    </b>
-                  </div>
-                  <div>
-                    <span>Risk · blast radius</span>
-                    <b>Medium · one service</b>
-                  </div>
-                  <div>
-                    <span>Grant</span>
-                    <b className="acc">5m · nonce-bound · HMAC</b>
-                  </div>
-                  <div>
-                    <span>Proposer</span>
-                    <b>Investigation worker</b>
-                  </div>
-                  <div>
-                    <span>Action hash</span>
-                    <b>{governedRemediation.actionHash}</b>
-                  </div>
-                </div>
-                <div className="hp-env-sign">
-                  <div>
-                    <span>Workspace Admin signature</span>
-                    <div className="blank">Awaiting signature</div>
-                  </div>
-                  <div>
-                    <span>Grant expires</span>
-                    <b>{governedRemediation.expiresAt}</b>
-                  </div>
-                </div>
-                <p className="hp-env-foot">
-                  State shown: awaiting signature. Proposer cannot
-                  self-approve. Execution is not dispatched. Verification
-                  remains a separate, evidence-producing step · synthetic
-                  example.
-                </p>
+              <div className="hp-gov-surface">
+                <ApprovalSurface />
               </div>
             </div>
           </div>

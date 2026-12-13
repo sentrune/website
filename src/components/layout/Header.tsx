@@ -12,7 +12,7 @@ function LaunchLink({ label, href }: { label: string; href: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-[6px] px-2 text-[0.8125rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
+      className="inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-[2px] px-2 text-[0.8125rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
     >
       {label}
       <ArrowUpRight className="size-3" aria-hidden="true" />
@@ -35,29 +35,23 @@ export function Header() {
           <Navigation />
         </div>
 
-        <div className="hidden items-center gap-1 lg:flex">
-          {siteConfig.links.docs ? (
-            <LaunchLink label="Docs" href={siteConfig.links.docs} />
-          ) : null}
-          {siteConfig.links.app ? (
-            <LaunchLink label="Sign in" href={siteConfig.links.app} />
-          ) : null}
-          {siteConfig.links.docs || siteConfig.links.app ? (
-            <span className="mx-1 h-4 w-px bg-line-strong" aria-hidden="true" />
+        <div className="hidden items-center gap-3 lg:flex">
+          {(siteConfig.links.docs || siteConfig.links.app) ? (
+            <div className="flex items-center gap-1">
+              {siteConfig.links.docs ? (
+                <LaunchLink label="Docs" href={siteConfig.links.docs} />
+              ) : null}
+              {siteConfig.links.app ? (
+                <LaunchLink label="Sign in" href={siteConfig.links.app} />
+              ) : null}
+            </div>
           ) : null}
           <Button href="/product/" size="sm">
-            Explore the platform
+            Explore platform
           </Button>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <Button
-            href="/product/"
-            size="sm"
-            className="hidden sm:inline-flex"
-          >
-            Platform
-          </Button>
           <MobileNavigation />
         </div>
       </div>

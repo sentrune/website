@@ -15,21 +15,29 @@
   --hp-accent: var(--accent);
   --hp-accent-soft: var(--accent-soft);
 
-  --hi-bg: #080c0b;
-  --hi-panel: #101615;
-  --hi-panel-2: #161d1b;
-  --hi-panel-3: #1c2523;
-  --hi-line: rgb(236 242 240 / 0.1);
-  --hi-line-2: rgb(236 242 240 / 0.2);
-  --hi-ink: #eef4f1;
-  --hi-ink-2: #b6beba;
-  --hi-ink-3: #939d99;
-  --hi-accent: #5ce0c3;
-  --hi-accent-soft: rgb(92 224 195 / 0.1);
-  --hi-ok: #4ad49a;
-  --hi-warn: #ebb957;
-  --hi-crit: #f27762;
-  --hi-info: #8fb2ff;
+  --hi-bg: #0a0b0c;
+  --hi-panel: #13161a;
+  --hi-panel-2: #1a1e23;
+  --hi-panel-3: #20252c;
+  --hi-line: rgb(239 241 239 / 0.1);
+  --hi-line-2: rgb(239 241 239 / 0.2);
+  --hi-ink: #eff1ef;
+  --hi-ink-2: #b0b6bc;
+  --hi-ink-3: #8a9098;
+  --hi-accent: #93b7f2;
+  --hi-accent-soft: rgb(147 183 242 / 0.1);
+  --hi-ok: #5cd49b;
+  --hi-warn: #ebbb66;
+  --hi-warn-soft: rgb(235 187 102 / 0.11);
+  --hi-crit: #f68678;
+  --hi-info: #9aa8b8;
+
+  --hp-paper: var(--base);
+  --hp-warm: var(--base-raised);
+}
+
+:root[data-theme="light"] .hp {
+  --hp-warm: #eeede9;
 }
 
 .hp ::selection {
@@ -39,9 +47,9 @@
 
 .hp-wrap {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1280px;
   margin-inline: auto;
-  padding-inline: clamp(20px, 4vw, 40px);
+  padding-inline: clamp(20px, 4vw, 48px);
 }
 
 .hp-eyebrow {
@@ -49,26 +57,26 @@
   align-items: center;
   gap: 10px;
   font-family: var(--font-code);
-  font-size: 0.6875rem;
-  font-weight: 520;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--hp-ink-3);
 }
 
 .hp-eyebrow::before {
   content: "";
-  width: 26px;
+  width: 22px;
   height: 1px;
   background: var(--hp-accent);
 }
 
 .hp-h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5.9vw, 5.15rem);
-  line-height: 0.96;
-  letter-spacing: -0.043em;
-  font-weight: 570;
+  font-size: clamp(2.75rem, 5.2vw, 4.75rem);
+  line-height: 1.03;
+  letter-spacing: -0.032em;
+  font-weight: 600;
   text-wrap: balance;
   color: var(--hp-ink);
 }
@@ -83,54 +91,52 @@
 
 .hp-h2 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.6vw, 3.3rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  font-weight: 565;
+  font-size: clamp(1.875rem, 3vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.024em;
+  font-weight: 600;
   text-wrap: balance;
-  max-width: 21ch;
+  max-width: 24ch;
 }
 
 .hp-lead {
-  font-size: 1rem;
-  line-height: 1.65;
-  letter-spacing: -0.005em;
+  font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+  line-height: 1.62;
+  letter-spacing: -0.006em;
   color: var(--hp-ink-2);
-  max-width: 52ch;
+  max-width: 54ch;
   text-wrap: pretty;
 }
 
 .hp-section {
-  padding-block: clamp(68px, 8vw, 108px);
-  border-top: 1px solid var(--hp-line);
+  padding-block: clamp(72px, 7vw, 96px);
+  background: var(--hp-paper);
+}
+
+.hp-section--warm {
+  background: var(--hp-warm);
+}
+
+/* A full graphite band. Section rhythm now alternates paper and near-black,
+   the way infrastructure marketing separates platform, proof and closing. */
+.hp-section--graphite {
+  background: var(--hi-bg);
+  color: var(--hi-ink);
+}
+
+.hp-section--graphite .hp-instrument {
+  background: var(--hi-panel);
+  border-color: var(--hi-line);
 }
 
 .hp-sec-grid {
-  display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 40px);
-  align-items: start;
-}
-
-.hp-index {
-  border-top: 1px solid var(--hp-line-2);
-  padding-top: 9px;
-  font-family: var(--font-code);
-  font-size: 0.65625rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--hp-ink-3);
-  line-height: 1.7;
-}
-
-.hp-index b {
   display: block;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--hp-ink);
-  margin-bottom: 2px;
+}
+
+/* Section indices were reading as report furniture. Bands and whitespace
+   separate sections now. */
+.hp-index {
+  display: none;
 }
 
 .hp-head {
@@ -170,44 +176,147 @@
 
 /* ---------- hero ---------- */
 .hp-hero {
-  padding-top: clamp(48px, 6.5vh, 84px);
-  padding-bottom: clamp(40px, 5vw, 68px);
+  padding-top: clamp(40px, 5vh, 64px);
+  padding-bottom: clamp(36px, 4vw, 56px);
 }
 
-.hp-hero h1 {
-  margin-top: 24px;
-}
-
-.hp-hero-row {
+/* Copy and product share the first viewport. The console is the argument;
+   the headline only introduces it. */
+.hp-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 40px;
-  align-items: end;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: start;
+}
+
+.hp-hero-copy {
+  min-width: 0;
+}
+
+.hp-hero .hp-h1 {
+  margin-top: 20px;
+  font-size: clamp(2.4rem, 4vw, 3.65rem);
+}
+
+.hp-hero-copy .hp-lead {
+  margin-top: 22px;
+  max-width: 46ch;
+}
+
+.hp-hero-copy .hp-actions {
   margin-top: 28px;
 }
 
-.hp-hero-row .hp-actions {
-  justify-content: flex-end;
+.hp-hero-console {
+  min-width: 0;
+  padding-top: 3px;
 }
 
+.hp-console-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-bottom: 9px;
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hp-ink-3);
+}
+
+.hp-console-label b {
+  font-weight: 600;
+  color: var(--hp-ink-2);
+}
+
+/* Hard crop: the application continues past the frame, like a real console
+   extending beyond the viewport. No fake fade or floating browser chrome. */
+.hp-console-window {
+  overflow: hidden;
+  max-height: 600px;
+  border: 1px solid var(--hi-line-2);
+  background: var(--hi-bg);
+}
+
+/* The surface is rendered at viewport width, so its own media queries cannot
+   know the hero column is narrow. Compact it here: sidebar out, journey in two
+   rows, evidence readable at ~540px. */
+.hp-console-window .sf-body {
+  grid-template-columns: minmax(0, 1fr);
+  height: auto;
+}
+
+.hp-console-window .sf-sidebar {
+  display: none;
+}
+
+.hp-console-window .sf-topcounts {
+  display: none;
+}
+
+.hp-console-window .sf-crumbs {
+  display: none;
+}
+
+.hp-console-window .sf-search {
+  width: 168px;
+}
+
+.hp-console-window .sf-journey {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.hp-console-window .sf-journey li {
+  padding: 7px 8px;
+  border: 1px solid var(--sf-line);
+}
+
+.hp-console-window .sf-inc-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Four-up operating facts. A hairline ledger, not four cards: the rules and
+   mono indices carry the structure, so the strip stays part of the page. */
 .hp-values {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(18px, 2.5vw, 34px);
   margin-top: clamp(36px, 4.5vw, 52px);
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--hp-line-2);
+  border-bottom: 1px solid var(--hp-line);
 }
 
 .hp-value {
-  padding-top: 13px;
+  min-width: 0;
+  padding: 16px 24px 18px 0;
+  border-right: 1px solid var(--hp-line);
+}
+
+.hp-value:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.hp-value em {
+  display: block;
+  margin-bottom: 12px;
+  font-style: normal;
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--hp-accent);
 }
 
 .hp-value dt {
   font-family: var(--font-code);
-  font-size: 0.65625rem;
-  letter-spacing: 0.11em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--hp-ink-3);
+  color: var(--hp-ink);
 }
 
 .hp-value dd {
@@ -227,9 +336,8 @@
   background: var(--hi-bg);
   color: var(--hi-ink);
   border: 1px solid var(--hi-line-2);
-  border-radius: 6px;
+  border-radius: 2px;
   overflow: hidden;
-  box-shadow: var(--shadow-panel);
 }
 
 .hp-inst-label {
@@ -239,8 +347,8 @@
   gap: 16px;
   padding: 0 2px 10px;
   font-family: var(--font-code);
-  font-size: 0.65625rem;
-  letter-spacing: 0.1em;
+  font-size: 0.6875rem;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--hp-ink-3);
 }
@@ -1658,8 +1766,8 @@
   --hp-accent: var(--hi-accent);
   --hp-accent-soft: var(--hi-accent-soft);
   --accent: var(--hi-accent);
-  --accent-strong: #89f0d9;
-  --accent-ink: #04211b;
+  --accent-strong: #b2cdf9;
+  --accent-ink: #0a111c;
   --ink: var(--hi-ink);
   --ink-2: var(--hi-ink-2);
   --ink-3: var(--hi-ink-3);
@@ -1688,9 +1796,9 @@
 .hp-gov-left h3 {
   font-family: var(--font-display);
   font-size: 1.5rem;
-  line-height: 1.18;
-  letter-spacing: -0.026em;
-  font-weight: 545;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
   max-width: 22ch;
 }
 
@@ -1739,7 +1847,7 @@
 }
 
 .hp-resp.human b {
-  color: var(--hi-accent);
+  color: var(--hi-warn);
 }
 
 .hp-resp.human span {
@@ -1836,96 +1944,233 @@
   color: var(--hi-ink-3);
 }
 
-/* ---------- architecture ---------- */
-.hp-arch {
+/* v3 governance: the responsibilities become a five-across rule, and the
+   approval envelope surface runs full width beneath it. */
+.hp-gov {
+  display: block;
   margin-top: clamp(30px, 4vw, 46px);
+  border: 0;
+  background: transparent;
+}
+
+.hp-gov-left {
+  padding: 0;
+  border-right: 0;
+}
+
+.hp-resps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 22px;
+  border-top: 1px solid var(--hi-line-2);
+}
+
+.hp-resp {
+  display: block;
+  min-width: 0;
+  padding: 12px 14px 14px 0;
+  border-bottom: 0;
+  border-right: 1px solid var(--hi-line);
+  font-size: 0.6875rem;
+  line-height: 1.55;
+  color: var(--hi-ink-3);
+}
+
+.hp-resp:last-child {
+  border-right: 0;
+}
+
+.hp-resp b {
+  display: block;
+  margin-bottom: 4px;
+  padding-top: 0;
+  font-family: var(--font-code);
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hi-ink-2);
+}
+
+.hp-resp span {
+  display: block;
+}
+
+.hp-resp.human {
+  margin-inline: 0;
+  padding: 12px 12px 14px;
+  border-left: 2px solid var(--hi-warn);
+  border-right: 0;
+  background: var(--hi-warn-soft);
+}
+
+.hp-gov-surface {
+  margin-top: clamp(22px, 3vw, 32px);
+}
+
+/* ---------- architecture ---------- */
+/* A topology, not three columns of prose: control-plane components sit in one
+   bounded module, the host in another, and the authenticated channel between
+   them is drawn as the gate it is. */
+.hp-topo {
+  margin-top: clamp(30px, 4vw, 46px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 148px minmax(0, 1fr);
+  border: 1px solid var(--hp-line-2);
+  background: var(--hp-panel);
+}
+
+.hp-topo-plane {
+  min-width: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hp-topo-plane--host {
+  background: var(--hp-raised);
+}
+
+.hp-topo-bound {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--hp-ink-2);
+}
+
+.hp-topo-bound::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--hp-accent);
+  background: var(--hp-accent-soft);
+}
+
+.hp-topo-node {
+  border: 1px solid var(--hp-line);
+  background: var(--hp-bg);
+  padding: 14px 16px;
+}
+
+.hp-topo-node em {
+  display: block;
+  font-style: normal;
+  font-family: var(--font-code);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hp-accent);
+}
+
+.hp-topo-node b {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--hp-ink);
+}
+
+.hp-topo-node span {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--hp-ink-2);
+}
+
+.hp-topo-gate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 20px 12px;
+}
+
+.hp-topo-gate::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 50%;
+  border-top: 1px dashed var(--hp-line-2);
+}
+
+.hp-topo-gate span {
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--hp-line);
+  background: var(--hp-panel);
+  padding: 5px 8px;
+  font-family: var(--font-code);
+  font-size: 0.5625rem;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--hp-ink-3);
+}
+
+.hp-topo-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.hp-topo-services span {
+  border: 1px solid var(--hp-line);
+  padding: 3px 7px;
+  font-family: var(--font-code);
+  font-size: 0.5625rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--hp-ink-2);
+}
+
+.hp-arch-notes {
+  margin-top: 26px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--hp-line-2);
 }
 
-.hp-arch-col {
-  padding: 18px 24px 0 0;
+.hp-arch-notes > div {
+  min-width: 0;
+  padding: 14px 24px 0 0;
   border-right: 1px solid var(--hp-line);
 }
 
-.hp-arch-col:last-child {
+.hp-arch-notes > div:last-child {
   border-right: 0;
   padding-right: 0;
 }
 
-.hp-arch-col em {
+.hp-arch-notes em {
   font-style: normal;
   font-family: var(--font-code);
-  font-size: 0.5625rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--hp-ink-3);
-}
-
-.hp-arch-col h3 {
-  margin-top: 7px;
-  font-family: var(--font-display);
-  font-size: 1.1875rem;
-  font-weight: 550;
-  letter-spacing: -0.016em;
-}
-
-.hp-arch-col p {
-  margin-top: 6px;
-  max-width: 34ch;
-  font-size: 0.75rem;
-  line-height: 1.6;
-  color: var(--hp-ink-3);
-}
-
-.hp-wire {
-  margin-top: 26px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-code);
-  font-size: 0.5625rem;
+  font-size: 0.625rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--hp-ink-3);
+  color: var(--hp-accent);
 }
 
-.hp-wire .node {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 8px;
-  border: 1px solid var(--hp-line);
-  border-radius: 3px;
+.hp-arch-notes p {
+  margin-top: 7px;
+  max-width: 36ch;
+  font-size: 0.8125rem;
+  line-height: 1.6;
   color: var(--hp-ink-2);
-  white-space: nowrap;
-}
-
-.hp-wire .node i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--hp-accent);
-}
-
-.hp-wire .line {
-  flex: 1;
-  min-width: 24px;
-  height: 1px;
-  background: repeating-linear-gradient(90deg, var(--hp-line-2) 0 5px, transparent 5px 10px);
-}
-
-.hp-wire-note {
-  margin-top: 10px;
-  font-family: var(--font-code);
-  font-size: 0.65625rem;
-  letter-spacing: 0.04em;
-  color: var(--hp-ink-3);
 }
 
 .hp-arch-link {
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 /* ---------- CTA ---------- */
@@ -1936,12 +2181,12 @@
 
 .hp-cta h2 {
   margin-top: 18px;
-  max-width: 17ch;
+  max-width: 18ch;
   font-family: var(--font-display);
-  font-size: clamp(2.3rem, 5.2vw, 4.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.041em;
-  font-weight: 550;
+  font-size: clamp(2.5rem, 4.6vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  font-weight: 600;
 }
 
 .hp-cta h2 span {
@@ -1965,14 +2210,86 @@
   .hp-wrap {
     max-width: 1320px;
   }
-  .hp-h1 {
-    font-size: 5.6rem;
+  .hp-hero .hp-h1 {
+    font-size: 3.85rem;
   }
   .hp-h2 {
-    font-size: 3.55rem;
+    font-size: 2.9rem;
   }
   .hp-lead {
     font-size: 1.0625rem;
+  }
+}
+
+@media (max-width: 980px) {
+  .hp-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hp-hero-copy .hp-lead {
+    max-width: 58ch;
+  }
+
+  .hp-console-window {
+    max-height: 520px;
+  }
+
+  .hp-topo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hp-topo-gate {
+    padding: 18px 20px;
+    place-items: start;
+  }
+
+  .hp-topo-gate::before {
+    left: 24px;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    border-top: 0;
+    border-left: 1px dashed var(--hp-line-2);
+  }
+
+  .hp-arch-notes {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 0;
+  }
+
+  .hp-arch-notes > div {
+    padding: 14px 0;
+    border-right: 0;
+    border-top: 1px solid var(--hp-line);
+  }
+}
+
+@media (max-width: 760px) {
+  .hp-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: 0;
+  }
+
+  .hp-value {
+    padding: 14px 16px 16px 0;
+    border-bottom: 1px solid var(--hp-line);
+  }
+
+  .hp-value:nth-child(2n) {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .hp-value:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .hp-console-window {
+    max-height: 440px;
+  }
+
+  .hp-console-window .sf-journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2013,19 +2330,14 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 22px;
   }
-  .hp-sec-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+  .hp-resps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .hp-index {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
+  .hp-resp:nth-child(2n) {
+    border-right: 0;
   }
-  .hp-index b {
-    display: inline;
-    margin: 0;
-    font-size: 0.9375rem;
+  .hp-resp:nth-child(n + 3) {
+    border-top: 1px solid var(--hi-line);
   }
   .hp-console-search {
     display: none;
@@ -2097,7 +2409,7 @@
   }
   .hp-gov-left {
     border-right: 0;
-    border-bottom: 1px solid var(--hi-line-2);
+    border-bottom: 0;
   }
   .hp-arch {
     grid-template-columns: 1fr;
@@ -2233,12 +2545,20 @@
   .hp-verify-row b {
     grid-column: 1 / -1;
   }
-  .hp-resp {
-    grid-template-columns: 92px minmax(0, 1fr);
+  .hp-resps {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .hp-gov-left,
-  .hp-envelope {
-    padding: 18px 16px;
+  .hp-resp {
+    padding: 11px 0 12px;
+    border-right: 0;
+    border-top: 1px solid var(--hi-line);
+  }
+  .hp-resp:first-child {
+    border-top: 0;
+  }
+  .hp-resp.human {
+    margin-inline: -10px;
+    padding: 11px 10px 12px;
   }
   .hp-env-sign {
     grid-template-columns: 1fr;
@@ -2261,4 +2581,32 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* The incident explorer is a product instrument, not a paper card. Rebind the
+   paper tokens locally so the demonstration keeps the same dark reading
+   environment as the Manager surfaces. The section heading stays on paper. */
+.hp-explorer {
+  --hp-bg: var(--hi-bg);
+  --hp-raised: var(--hi-panel);
+  --hp-panel: var(--hi-panel-2);
+  --hp-panel-2: var(--hi-panel-2);
+  --hp-line: var(--hi-line);
+  --hp-line-2: var(--hi-line-2);
+  --hp-ink: var(--hi-ink);
+  --hp-ink-2: var(--hi-ink-2);
+  --hp-ink-3: var(--hi-ink-3);
+  --hp-accent: var(--hi-accent);
+  --hp-accent-soft: var(--hi-accent-soft);
+  --hp-ok: var(--hi-ok);
+  --hp-warn: var(--hi-warn);
+  --hp-crit: var(--hi-crit);
+  --hp-info: var(--hi-info);
+  --accent: var(--hi-accent);
+  --accent-ink: #0a111c;
+  --selection-bg: var(--hi-accent);
+  --selection-ink: #0a111c;
+  --focus-ring: var(--hi-accent);
+  background: var(--hi-bg);
+  color: var(--hi-ink);
 }

@@ -7,61 +7,61 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --base: #0a0e0d;
-  --base-raised: #0f1413;
-  --base-sunken: #060908;
-  --panel: #131918;
-  --panel-2: #192120;
-  --panel-3: #212b29;
+  --base: #0f1113;
+  --base-raised: #16191c;
+  --base-sunken: #0a0c0e;
+  --panel: #1b1f23;
+  --panel-2: #20252b;
+  --panel-3: #282e36;
 
-  --line-subtle: rgb(236 242 240 / 0.055);
-  --line: rgb(236 242 240 / 0.095);
-  --line-strong: rgb(236 242 240 / 0.18);
-  --line-accent: rgb(92 224 195 / 0.36);
+  --line-subtle: rgb(241 242 240 / 0.06);
+  --line: rgb(241 242 240 / 0.105);
+  --line-strong: rgb(241 242 240 / 0.2);
+  --line-accent: rgb(127 166 234 / 0.4);
 
-  /* Neutral-gray body hierarchy for crisp readability on dark surfaces */
-  --ink: #f0f4f2;
-  --ink-2: #b5bcc0;
-  --ink-3: #8d969c;
+  /* Cool neutral body hierarchy; no green cast. */
+  --ink: #f1f2f0;
+  --ink-2: #a9afb6;
+  --ink-3: #858b92;
 
-  --accent: #5ce0c3;
-  --accent-strong: #89f0d9;
-  --accent-ink: #041f19;
-  --accent-soft: rgb(92 224 195 / 0.09);
-  --accent-glow: rgb(92 224 195 / 0.18);
+  --accent: #7fa6ea;
+  --accent-strong: #a0c0f5;
+  --accent-ink: #0c1420;
+  --accent-soft: rgb(127 166 234 / 0.1);
+  --accent-glow: rgb(127 166 234 / 0.16);
 
-  --ok: #4ad49a;
-  --ok-soft: rgb(74 212 154 / 0.11);
-  --warn: #ebb957;
-  --warn-soft: rgb(235 185 87 / 0.11);
-  --crit: #f27762;
-  --crit-soft: rgb(242 119 98 / 0.12);
-  --info: #7ea9ff;
-  --info-soft: rgb(126 169 255 / 0.12);
+  --ok: #5fd19a;
+  --ok-soft: rgb(95 209 154 / 0.11);
+  --warn: #edbb63;
+  --warn-soft: rgb(237 187 99 / 0.11);
+  --crit: #f58472;
+  --crit-soft: rgb(245 132 114 / 0.12);
+  --info: #9aa8b8;
+  --info-soft: rgb(154 168 184 / 0.12);
 
-  --selection-bg: #5ce0c3;
-  --selection-ink: #041f19;
-  --focus-ring: #5ce0c3;
+  --selection-bg: #7fa6ea;
+  --selection-ink: #0c1420;
+  --focus-ring: #7fa6ea;
   --edge-shadow: rgb(0 0 0 / 0.68);
 
   /* Product console & code well surfaces */
-  --console-bg: #0c1110;
-  --console-bar: #111716;
-  --console-surface: #151c1b;
-  --console-surface-2: #1b2422;
-  --console-code: #080c0b;
-  --console-line: rgb(236 242 240 / 0.095);
-  --console-line-strong: rgb(236 242 240 / 0.18);
-  --console-ink: #eef4f1;
-  --console-ink-2: #b5bcc0;
-  --console-ink-3: #8d969c;
+  --console-bg: #0a0b0c;
+  --console-bar: #13161a;
+  --console-surface: #1a1e23;
+  --console-surface-2: #20252c;
+  --console-code: #0a0b0c;
+  --console-line: rgb(239 241 239 / 0.1);
+  --console-line-strong: rgb(239 241 239 / 0.18);
+  --console-ink: #eff1ef;
+  --console-ink-2: #b0b6bc;
+  --console-ink-3: #8a9098;
 
   /* Data visualization & topology tokens */
-  --viz-grid: rgb(236 242 240 / 0.06);
-  --viz-node: #151d1b;
-  --viz-node-raised: #1b2422;
-  --viz-stroke: rgb(236 242 240 / 0.24);
-  --viz-wire-accent: rgb(92 224 195 / 0.85);
+  --viz-grid: rgb(239 241 239 / 0.06);
+  --viz-node: #1a1e23;
+  --viz-node-raised: #20252c;
+  --viz-stroke: rgb(239 241 239 / 0.24);
+  --viz-wire-accent: rgb(147 183 242 / 0.85);
 
   --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-text: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -70,16 +70,18 @@
     sans-serif;
   --font-code: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 
-  --container: 1200px;
+  --container: 1280px;
   --gutter: clamp(1.25rem, 4vw, 2rem);
   --section-y: clamp(3.25rem, 6.8vw, 5.75rem);
   --section-y-tight: clamp(2.5rem, 4.8vw, 4.25rem);
   --header-h: 4rem;
 
-  --radius-xs: 6px;
-  --radius-sm: 9px;
-  --radius-md: 13px;
-  --radius-lg: 18px;
+  /* Near-square technical geometry. Rounding is reserved for status pills
+     and the product console, never for marketing cards or CTAs. */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
 
   --shadow-panel: 0 1px 0 rgb(255 255 255 / 0.045) inset,
     0 24px 60px -28px rgb(0 0 0 / 0.68);
@@ -97,67 +99,67 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --base: #f5f7f4;
-  --base-raised: #e8ede6;
-  --base-sunken: #dde3db;
+  --base: #f8f7f4;
+  --base-raised: #efede7;
+  --base-sunken: #e6e3dc;
   --panel: #ffffff;
-  --panel-2: #eff3ee;
-  --panel-3: #e3e8e1;
+  --panel-2: #f3f1eb;
+  --panel-3: #e8e5de;
 
-  --line-subtle: rgb(16 26 23 / 0.065);
-  --line: rgb(16 26 23 / 0.12);
-  --line-strong: rgb(16 26 23 / 0.22);
-  --line-accent: rgb(10 101 84 / 0.38);
+  --line-subtle: rgb(22 24 27 / 0.06);
+  --line: rgb(22 24 27 / 0.13);
+  --line-strong: rgb(22 24 27 / 0.24);
+  --line-accent: rgb(27 74 143 / 0.4);
 
-  /* Neutral charcoal-gray body hierarchy for comfortable daytime reading */
-  --ink: #111916;
-  --ink-2: #444d52;
-  --ink-3: #515b61;
+  /* Neutral charcoal hierarchy on warm-neutral paper; no sage tint. */
+  --ink: #16181b;
+  --ink-2: #4b5057;
+  --ink-3: #666b72;
 
-  --accent: #0a6554;
-  --accent-strong: #074f42;
-  --accent-ink: #f4fffc;
-  --accent-soft: rgb(10 101 84 / 0.085);
-  --accent-glow: rgb(10 101 84 / 0.16);
+  --accent: #1b4a8f;
+  --accent-strong: #143a73;
+  --accent-ink: #ffffff;
+  --accent-soft: rgb(27 74 143 / 0.09);
+  --accent-glow: rgb(27 74 143 / 0.16);
 
-  --ok: #0a6641;
-  --ok-soft: rgb(10 102 65 / 0.09);
-  --warn: #734703;
-  --warn-soft: rgb(115 71 3 / 0.085);
-  --crit: #ac2e1a;
-  --crit-soft: rgb(172 46 26 / 0.09);
-  --info: #224ca6;
-  --info-soft: rgb(34 76 166 / 0.09);
+  --ok: #1f6b43;
+  --ok-soft: rgb(31 107 67 / 0.09);
+  --warn: #8a5a08;
+  --warn-soft: rgb(138 90 8 / 0.09);
+  --crit: #a62d22;
+  --crit-soft: rgb(166 45 34 / 0.09);
+  --info: #4a5a6e;
+  --info-soft: rgb(74 90 110 / 0.09);
 
-  --selection-bg: #0a6554;
+  --selection-bg: #1b4a8f;
   --selection-ink: #ffffff;
-  --focus-ring: #0a6554;
+  --focus-ring: #2e63bf;
   --edge-shadow: rgb(16 26 23 / 0.18);
 
   /* Crisp architectural light-mode product console surfaces */
   --console-bg: #ffffff;
-  --console-bar: #edf1ec;
-  --console-surface: #f7f9f6;
-  --console-surface-2: #eaeFEA;
-  --console-code: #eef2ed;
-  --console-line: rgb(16 26 23 / 0.14);
-  --console-line-strong: rgb(16 26 23 / 0.24);
-  --console-ink: #111916;
-  --console-ink-2: #444d52;
-  --console-ink-3: #515b61;
+  --console-bar: #efede7;
+  --console-surface: #f8f7f4;
+  --console-surface-2: #f3f1eb;
+  --console-code: #f8f7f4;
+  --console-line: rgb(22 24 27 / 0.14);
+  --console-line-strong: rgb(22 24 27 / 0.24);
+  --console-ink: #16181b;
+  --console-ink-2: #4b5057;
+  --console-ink-3: #666b72;
 
   /* Data visualization & topology tokens */
-  --viz-grid: rgb(16 26 23 / 0.07);
+  --viz-grid: rgb(22 24 27 / 0.07);
   --viz-node: #ffffff;
-  --viz-node-raised: #f4f7f3;
-  --viz-stroke: rgb(16 26 23 / 0.26);
-  --viz-wire-accent: rgb(10 101 84 / 0.85);
+  --viz-node-raised: #f3f1eb;
+  --viz-stroke: rgb(22 24 27 / 0.26);
+  --viz-wire-accent: rgb(27 74 143 / 0.85);
 
   --shadow-panel: 0 1px 0 rgb(255 255 255 / 0.9) inset,
-    0 18px 44px -26px rgb(16 28 24 / 0.14);
+    0 18px 44px -26px rgb(20 22 26 / 0.14);
   --shadow-float: 0 1px 0 rgb(255 255 255 / 0.95) inset,
-    0 28px 70px -30px rgb(16 28 24 / 0.18),
-    0 2px 10px -4px rgb(16 28 24 / 0.08);
+    0 28px 70px -30px rgb(20 22 26 / 0.18),
+    0 2px 10px -4px rgb(20 22 26 / 0.08);
 }
 
 /* No-JS fallback following OS preference when data-theme is not yet set */
@@ -165,127 +167,127 @@
   :root:not([data-theme="dark"]) {
     color-scheme: light;
 
-    --base: #f5f7f4;
-    --base-raised: #e8ede6;
-    --base-sunken: #dde3db;
+    --base: #f8f7f4;
+    --base-raised: #efede7;
+    --base-sunken: #e6e3dc;
     --panel: #ffffff;
-    --panel-2: #eff3ee;
-    --panel-3: #e3e8e1;
+    --panel-2: #f3f1eb;
+    --panel-3: #e8e5de;
 
-    --line-subtle: rgb(16 26 23 / 0.065);
-    --line: rgb(16 26 23 / 0.12);
-    --line-strong: rgb(16 26 23 / 0.22);
-    --line-accent: rgb(10 101 84 / 0.38);
+    --line-subtle: rgb(22 24 27 / 0.06);
+    --line: rgb(22 24 27 / 0.13);
+    --line-strong: rgb(22 24 27 / 0.24);
+    --line-accent: rgb(27 74 143 / 0.4);
 
-    --ink: #111916;
-    --ink-2: #444d52;
-    --ink-3: #515b61;
+    --ink: #16181b;
+    --ink-2: #4b5057;
+    --ink-3: #666b72;
 
-    --accent: #0a6554;
-    --accent-strong: #074f42;
-    --accent-ink: #f4fffc;
-    --accent-soft: rgb(10 101 84 / 0.085);
-    --accent-glow: rgb(10 101 84 / 0.16);
+    --accent: #1b4a8f;
+    --accent-strong: #143a73;
+    --accent-ink: #ffffff;
+    --accent-soft: rgb(27 74 143 / 0.09);
+    --accent-glow: rgb(27 74 143 / 0.16);
 
-    --ok: #0a6641;
-    --ok-soft: rgb(10 102 65 / 0.09);
-    --warn: #734703;
-    --warn-soft: rgb(115 71 3 / 0.085);
-    --crit: #ac2e1a;
-    --crit-soft: rgb(172 46 26 / 0.09);
-    --info: #224ca6;
-    --info-soft: rgb(34 76 166 / 0.09);
+    --ok: #1f6b43;
+    --ok-soft: rgb(31 107 67 / 0.09);
+    --warn: #8a5a08;
+    --warn-soft: rgb(138 90 8 / 0.09);
+    --crit: #a62d22;
+    --crit-soft: rgb(166 45 34 / 0.09);
+    --info: #4a5a6e;
+    --info-soft: rgb(74 90 110 / 0.09);
 
-    --selection-bg: #0a6554;
+    --selection-bg: #1b4a8f;
     --selection-ink: #ffffff;
-    --focus-ring: #0a6554;
+    --focus-ring: #2e63bf;
 
     --console-bg: #ffffff;
-    --console-bar: #edf1ec;
-    --console-surface: #f7f9f6;
-    --console-surface-2: #eaeFEA;
-    --console-code: #eef2ed;
-    --console-line: rgb(16 26 23 / 0.14);
-    --console-line-strong: rgb(16 26 23 / 0.24);
-    --console-ink: #111916;
-    --console-ink-2: #444d52;
-    --console-ink-3: #515b61;
+    --console-bar: #efede7;
+    --console-surface: #f8f7f4;
+    --console-surface-2: #f3f1eb;
+    --console-code: #f8f7f4;
+    --console-line: rgb(22 24 27 / 0.14);
+    --console-line-strong: rgb(22 24 27 / 0.24);
+    --console-ink: #16181b;
+    --console-ink-2: #4b5057;
+    --console-ink-3: #666b72;
 
-    --viz-grid: rgb(16 26 23 / 0.07);
+    --viz-grid: rgb(22 24 27 / 0.07);
     --viz-node: #ffffff;
-    --viz-node-raised: #f4f7f3;
-    --viz-stroke: rgb(16 26 23 / 0.26);
-    --viz-wire-accent: rgb(10 101 84 / 0.85);
+    --viz-node-raised: #f3f1eb;
+    --viz-stroke: rgb(22 24 27 / 0.26);
+    --viz-wire-accent: rgb(27 74 143 / 0.85);
 
     --shadow-panel: 0 1px 0 rgb(255 255 255 / 0.9) inset,
-      0 18px 44px -26px rgb(16 28 24 / 0.14);
+      0 18px 44px -26px rgb(20 22 26 / 0.14);
     --shadow-float: 0 1px 0 rgb(255 255 255 / 0.95) inset,
-      0 28px 70px -30px rgb(16 28 24 / 0.18),
-      0 2px 10px -4px rgb(16 28 24 / 0.08);
+      0 28px 70px -30px rgb(20 22 26 / 0.18),
+      0 2px 10px -4px rgb(20 22 26 / 0.08);
   }
 }
 
-/* Scoped editorial contrast band (<Section tone="light">).
-   In dark theme it provides a crisp paper contrast section; in global light
-   theme it lifts to pure gallery white (#ffffff) with soft sage panels so it
-   stays visually distinct from adjacent --base (#f5f7f4) and --base-raised (#e8ede6). */
+/* Scoped paper contrast band (<Section tone="light">).
+   In dark theme it provides a crisp paper section; in global light theme it
+   lifts to white and warm-neutral panels, distinct from the adjacent canvas
+   without a sage or green tint. */
 [data-tone="light"] {
   color-scheme: light;
 
-  --base: #f2f4ef;
-  --base-raised: #e8ece5;
-  --base-sunken: #dfe4dc;
+  --base: #f8f7f4;
+  --base-raised: #efede7;
+  --base-sunken: #e6e3dc;
   --panel: #ffffff;
-  --panel-2: #f1f4ef;
-  --panel-3: #e6eae3;
+  --panel-2: #f3f1eb;
+  --panel-3: #e8e5de;
 
-  --line-subtle: rgb(16 26 23 / 0.065);
-  --line: rgb(16 26 23 / 0.12);
-  --line-strong: rgb(16 26 23 / 0.22);
-  --line-accent: rgb(10 101 84 / 0.38);
+  --line-subtle: rgb(22 24 27 / 0.06);
+  --line: rgb(22 24 27 / 0.13);
+  --line-strong: rgb(22 24 27 / 0.24);
+  --line-accent: rgb(27 74 143 / 0.4);
 
-  --ink: #111916;
-  --ink-2: #444d52;
-  --ink-3: #515b61;
+  --ink: #16181b;
+  --ink-2: #4b5057;
+  --ink-3: #666b72;
 
-  --accent: #0a6554;
-  --accent-strong: #074f42;
-  --accent-ink: #f4fffc;
-  --accent-soft: rgb(10 101 84 / 0.085);
-  --accent-glow: rgb(10 101 84 / 0.15);
+  --accent: #1b4a8f;
+  --accent-strong: #143a73;
+  --accent-ink: #ffffff;
+  --accent-soft: rgb(27 74 143 / 0.09);
+  --accent-glow: rgb(27 74 143 / 0.16);
 
-  --ok: #0a6641;
-  --ok-soft: rgb(10 102 65 / 0.09);
-  --warn: #734703;
-  --warn-soft: rgb(115 71 3 / 0.085);
-  --crit: #ac2e1a;
-  --crit-soft: rgb(172 46 26 / 0.09);
-  --info: #224ca6;
-  --info-soft: rgb(34 76 166 / 0.09);
+  --ok: #1f6b43;
+  --ok-soft: rgb(31 107 67 / 0.09);
+  --warn: #8a5a08;
+  --warn-soft: rgb(138 90 8 / 0.09);
+  --crit: #a62d22;
+  --crit-soft: rgb(166 45 34 / 0.09);
+  --info: #4a5a6e;
+  --info-soft: rgb(74 90 110 / 0.09);
 
   --console-bg: #ffffff;
-  --console-bar: #edf1ec;
-  --console-surface: #f7f9f6;
-  --console-surface-2: #eaeFEA;
-  --console-code: #eef2ed;
-  --console-line: rgb(16 26 23 / 0.14);
-  --console-line-strong: rgb(16 26 23 / 0.24);
-  --console-ink: #111916;
-  --console-ink-2: #444d52;
-  --console-ink-3: #515b61;
-  --viz-wire-accent: rgb(10 101 84 / 0.85);
+  --console-bar: #efede7;
+  --console-surface: #f8f7f4;
+  --console-surface-2: #f3f1eb;
+  --console-code: #f8f7f4;
+  --console-line: rgb(22 24 27 / 0.14);
+  --console-line-strong: rgb(22 24 27 / 0.24);
+  --console-ink: #16181b;
+  --console-ink-2: #4b5057;
+  --console-ink-3: #666b72;
+  --viz-wire-accent: rgb(27 74 143 / 0.85);
 
   --shadow-panel: 0 1px 0 rgb(255 255 255 / 0.9) inset,
-    0 18px 44px -26px rgb(16 28 24 / 0.14);
+    0 18px 44px -26px rgb(20 22 26 / 0.14);
   --shadow-float: 0 1px 0 rgb(255 255 255 / 0.95) inset,
-    0 28px 70px -30px rgb(16 28 24 / 0.18);
+    0 28px 70px -30px rgb(20 22 26 / 0.18);
 }
 
 :root[data-theme="light"] [data-tone="light"] {
   --base: #ffffff;
-  --base-raised: #f4f7f3;
-  --panel: #f7f9f6;
-  --panel-2: #edf1ec;
+  --base-raised: #f3f1eb;
+  --panel: #f8f7f4;
+  --panel-2: #efede7;
 }
 
 @theme inline {

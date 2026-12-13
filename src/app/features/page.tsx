@@ -28,6 +28,7 @@ export default function FeaturesPage() {
   return (
     <div className="pg">
       <Masthead
+        className="pg-mast--features"
         eyebrow="Capabilities · Linux estate"
         title="The capability reference."
         lead="What Sentrune observes on a Linux host, how it investigates with specialist agents, and what it will never do without human authorization. Each entry states what the capability supports, what it requires and the limits enforced today."
@@ -83,7 +84,7 @@ export default function FeaturesPage() {
         }
       />
 
-      <section className="pg-sec" aria-labelledby="reference-title">
+      <section className="pg-sec pg-sec--warm" aria-labelledby="reference-title">
         <div className="pg-wrap">
           <div className="pg-sec-grid">
             <div className="pg-index" aria-hidden="true">
