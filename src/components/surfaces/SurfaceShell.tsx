@@ -48,16 +48,11 @@ export function SurfaceShell({
 }: SurfaceShellProps) {
   return (
     <figure className={cn("sf", className)}>
-      <div className="sf-demo">
-        <span>Illustrative interface · synthetic data</span>
-        <span>Read-only sample · {stateLabel}</span>
-      </div>
-
       <div className="sf-app">
         <header className="sf-topbar">
           <span className="sf-brand">
             <LogoMark decorative />
-            <b>Sentrune</b>
+            <b>Manager</b>
           </span>
           <nav className="sf-crumbs" aria-label="Sample application breadcrumb">
             {crumbs.map((crumb, index) => (
@@ -150,7 +145,12 @@ export function SurfaceShell({
         </div>
       </div>
 
-      <figcaption className="sf-caption">{caption}</figcaption>
+      <figcaption className="sf-caption">
+        <span>{caption}</span>
+        <span className="sf-caption-tag">
+          Illustrative example · synthetic data · {stateLabel}
+        </span>
+      </figcaption>
     </figure>
   );
 }

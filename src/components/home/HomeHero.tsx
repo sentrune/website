@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, PanelsTopLeft } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ManagerWindow } from "@/components/home/ManagerWindow";
 
@@ -22,23 +22,25 @@ export function HomeHero() {
               <Button href="/product/" size="lg">
                 Explore platform <ArrowRight aria-hidden="true" size={16} />
               </Button>
-              <Button href="/how-it-works/" size="lg" variant="ghost">
+              <Button href="/how-it-works/" size="lg" variant="secondary">
                 How it works
               </Button>
             </div>
           </div>
         </div>
-        <figure className="astra-hero-frame">
-          <figcaption>
-            <span><PanelsTopLeft size={15} aria-hidden="true" /> Manager incident workspace</span>
-            <span>Illustrative example · synthetic data</span>
+        <figure className="astra-hero-figure">
+          <div className="astra-manager">
+            <ManagerWindow />
+          </div>
+          <figcaption className="astra-frame-foot">
+            <span>
+              Illustrative example · synthetic data · Record <code>INC-2481</code>
+            </span>
+            <Link href="/product/#workbench">
+              Open the product workbench <ArrowRight size={15} aria-hidden="true" />
+            </Link>
           </figcaption>
-          <div className="astra-manager"><ManagerWindow /></div>
         </figure>
-        <div className="astra-frame-foot">
-          <span>Investigation record <code>INC-2481</code></span>
-          <Link href="/product/#workbench">Open the product workbench <ArrowRight size={15} aria-hidden="true" /></Link>
-        </div>
       </div>
     </section>
   );

@@ -26,7 +26,7 @@ export default function FeaturesPage() {
   return (
     <div className="capabilities">
       <section className="container-x capabilities-hero" aria-labelledby="capabilities-title">
-        <div>
+        <div className="capabilities-hero-copy">
           <p className="astra-label">Sentrune capabilities</p>
           <h1 className="astra-display" id="capabilities-title">
             Explore by task.
@@ -36,6 +36,7 @@ export default function FeaturesPage() {
             and verifies approved fixes. Expand any capability for its requirements and limits.
           </p>
         </div>
+
         <nav className="capabilities-index" aria-label="Browse capability groups">
           {featureGroups.map((group) => {
             const Icon = icons[group.id];
@@ -43,7 +44,10 @@ export default function FeaturesPage() {
             return (
               <a key={group.id} href={"?job=" + group.id + "#catalogue"}>
                 <Icon aria-hidden="true" />
-                <span>{group.title}<small>{count} capabilities</small></span>
+                <span>
+                  {group.title}
+                  <small>{count} capabilities</small>
+                </span>
                 <ArrowRight aria-hidden="true" />
               </a>
             );
@@ -54,20 +58,26 @@ export default function FeaturesPage() {
       <CapabilityBrowser />
 
       <section className="capabilities-next" aria-labelledby="capabilities-next-title">
-        <div className="container-x capabilities-next-inner">
-          <div>
-            <h2 className="astra-title" id="capabilities-next-title">
-              See the capabilities in action.
-            </h2>
-            <p>Follow an incident through initial evidence, human approval and recovery checks.</p>
-          </div>
-          <div className="capabilities-actions">
-            <Button href="/how-it-works/" size="lg">
-              Follow an incident <ArrowRight className="size-4" aria-hidden="true" />
-            </Button>
-            <Button href="/product/" size="lg" variant="secondary">
-              Explore the platform
-            </Button>
+        <div className="container-x">
+          <div className="capabilities-next-inner">
+            <div>
+              <p className="astra-label">Workflow</p>
+              <h2 className="astra-title" id="capabilities-next-title">
+                See the capabilities in action.
+              </h2>
+              <p>
+                Follow an incident through initial evidence, human approval and
+                recovery checks.
+              </p>
+            </div>
+            <div className="capabilities-actions">
+              <Button href="/how-it-works/" size="lg">
+                Follow an incident <ArrowRight className="size-4" aria-hidden="true" />
+              </Button>
+              <Button href="/product/" size="lg" variant="secondary">
+                Explore the platform
+              </Button>
+            </div>
           </div>
         </div>
       </section>

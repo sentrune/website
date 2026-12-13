@@ -8,8 +8,21 @@ export function HomeCTA() {
       <div className="container-x">
         <div className="astra-home-cta-inner">
           <LogoMark />
-          <h2 className="astra-title" id="home-cta-title">Explore Sentrune through an incident.</h2>
-          <Button href="/product/#workbench" size="lg">Open the workbench <ArrowRight size={16} aria-hidden="true" /></Button>
+          <h2 className="astra-title" id="home-cta-title">
+            Explore Sentrune through an incident.
+          </h2>
+          <p className="astra-lead">
+            Inspect the synthetic incident, authorization envelope and verification
+            outcomes in the interactive workbench, or request guided pilot access.
+          </p>
+          <div className="astra-cta-actions">
+            <Button href="/product/#workbench" size="lg">
+              Open the workbench <ArrowRight size={16} aria-hidden="true" />
+            </Button>
+            <Button href="/early-access/" size="lg" variant="secondary">
+              Request pilot access
+            </Button>
+          </div>
         </div>
       </div>
     </section>

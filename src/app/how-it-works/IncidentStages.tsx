@@ -107,9 +107,21 @@ export function IncidentStages() {
           <ol ref={rail}>
             {workflowSteps.map((step, index) => (
               <li key={step.id}>
-                <a className="motion-step" onClick={select} onKeyDown={(event) => navigate(event, index)} href={stageHref(step.id)} aria-current={index === activeIndex ? "step" : undefined}>
-                  <span className={styles.stepNumber} aria-hidden="true">{step.index.padStart(2, "0")}</span>
-                  {steps[index].label}
+                <a
+                  className="motion-step"
+                  data-stage={step.id}
+                  onClick={select}
+                  onKeyDown={(event) => navigate(event, index)}
+                  href={stageHref(step.id)}
+                  aria-current={index === activeIndex ? "step" : undefined}
+                >
+                  <span className={styles.stepNumber} aria-hidden="true">
+                    {step.index.padStart(2, "0")}
+                  </span>
+                  <span>{steps[index].label}</span>
+                  {step.id === "approve" ? (
+                    <span className={styles.gateDot} aria-hidden="true" />
+                  ) : null}
                 </a>
               </li>
             ))}

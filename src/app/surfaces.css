@@ -1,15 +1,15 @@
-/* Manager records inherit the active marketing theme. */
+/* Manager records inherit the active marketing theme with crisp console surface tokens. */
 .sf {
-  --sf-bg: var(--base);
-  --sf-bar: var(--base-raised);
-  --sf-panel: var(--panel);
-  --sf-panel-2: var(--panel-2);
+  --sf-bg: var(--console-bg);
+  --sf-bar: var(--console-bar);
+  --sf-panel: var(--console-surface);
+  --sf-panel-2: var(--console-surface-2);
   --sf-panel-3: var(--panel-3);
-  --sf-line: var(--line);
-  --sf-line-2: var(--line-strong);
-  --sf-ink: var(--ink);
-  --sf-ink-2: var(--ink-2);
-  --sf-ink-3: var(--ink-2);
+  --sf-line: var(--console-line);
+  --sf-line-2: var(--console-line-strong);
+  --sf-ink: var(--console-ink);
+  --sf-ink-2: var(--console-ink-2);
+  --sf-ink-3: var(--console-ink-3);
   --sf-accent: var(--accent);
   --sf-accent-soft: var(--accent-soft);
   --sf-ok: var(--ok);
@@ -20,13 +20,14 @@
   min-width: 0;
   overflow: clip;
   border: 1px solid var(--sf-line-2);
-  border-radius: var(--product-radius, 1rem);
+  border-radius: var(--radius-lg);
   background: var(--sf-bg);
   color: var(--sf-ink);
   font-family: var(--font-text);
   font-size: 0.875rem;
   line-height: 1.5;
   text-align: left;
+  box-shadow: var(--shadow-float);
 }
 
 .sf *,
@@ -102,35 +103,24 @@
   color: var(--sf-ink-3);
 }
 
-/* ---------- label strip and frame ---------- */
-.sf-demo {
+.sf-caption {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 18px;
-  padding: 6px 14px;
-  border-bottom: 1px solid var(--sf-line);
-  background: var(--sf-bar);
-  font-family: var(--font-code);
-  font-size: .7rem;
-  font-weight: 500;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--sf-ink-3);
-}
-
-.sf-demo span:first-child {
-  color: var(--sf-accent);
-}
-
-.sf-caption {
-  padding: 8px 14px;
+  gap: 6px 16px;
+  padding: 9px 14px;
   border-top: 1px solid var(--sf-line);
   background: var(--sf-bar);
-  font-size: .78rem;
-  line-height: 1.55;
+  font-size: 0.75rem;
+  line-height: 1.5;
   color: var(--sf-ink-3);
+}
+
+.sf-caption-tag {
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  color: var(--sf-ink-2);
 }
 
 /* ---------- application chrome ---------- */
@@ -1470,12 +1460,7 @@ details.sf-panel { padding-block: .25rem; }
 }
 
 @media (max-width: 520px) {
-  .sf-demo {
-    font-size: .625rem;
-    letter-spacing: 0.055em;
-  }
-
-  .sf-demo span:last-child {
+  .sf-caption-tag {
     display: none;
   }
 

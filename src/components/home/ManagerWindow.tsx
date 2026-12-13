@@ -1,3 +1,4 @@
+import { LockKeyhole, Terminal } from "lucide-react";
 import { LogoMark } from "@/components/layout/Logo";
 import { consoleOrg, governedRemediation } from "@/content/hero-incident";
 import { surfaceIncident as incident } from "@/content/product-surfaces";
@@ -31,12 +32,15 @@ const sidebar: ReadonlyArray<{ label: string; items: readonly SideItem[] }> = [
 ];
 
 export function ManagerWindow() {
+  const criticalProbes = incident.evidence.slice(0, 2);
+  const ruledOutProbes = incident.evidence.slice(2);
+
   return (
     <div className="hp-console">
       <div className="hp-console-bar">
         <span className="hp-console-brand">
           <LogoMark decorative />
-          Sentrune
+          Manager
         </span>
         <span className="hp-console-crumb">
           {consoleOrg.workspace} <span>/</span> Operations <span>/</span> Incidents{" "}
@@ -48,7 +52,7 @@ export function ManagerWindow() {
         <span className="hp-count warn">
           <i aria-hidden="true" />1 approval
         </span>
-        <span className="hp-console-avatar">DM</span>
+        <span className="hp-console-avatar" aria-hidden="true">DM</span>
       </div>
 
       <div className="hp-console-body">
@@ -89,7 +93,7 @@ export function ManagerWindow() {
           </div>
 
           <div className="hp-side-user">
-            <span className="hp-console-avatar">DM</span>
+            <span className="hp-console-avatar" aria-hidden="true">DM</span>
             <div>
               <b>{consoleOrg.operator}</b>
               <em>{consoleOrg.operatorRole}</em>
@@ -98,27 +102,22 @@ export function ManagerWindow() {
         </div>
 
         <div className="hp-main">
-          <div className="hp-meta">
-            <span className="hp-chip crit">Critical</span>
-            <span className="hp-chip">Open</span>
-            <span>
-              {incident.displayId} · {incident.service}
-            </span>
-          </div>
+          <div className="hp-inc-header">
+            <div className="hp-meta">
+              <span className="hp-chip crit">Critical</span>
+              <span className="hp-chip">Open</span>
+              <span>
+                {incident.displayId} · {incident.service}
+              </span>
+            </div>
 
-          <div>
-            <h2 className="hp-inc-title">
-              {incident.title}
-            </h2>
+            <h2 className="hp-inc-title">{incident.title}</h2>
             <div className="hp-inc-sub">
               <span>
-                Server <b>{incident.host}</b>
+                Host <b>{incident.host}</b>
               </span>
               <span>
                 Detected <b>{incident.detectedAt}</b>
-              </span>
-              <span>
-                Workspace <b>{consoleOrg.workspace}</b>
               </span>
               <span>
                 Occurrences <b>4</b>
@@ -129,55 +128,125 @@ export function ManagerWindow() {
             </div>
           </div>
 
-          <div className="hp-journey">
+          <ol className="hp-journey" aria-label="Incident stages">
             {incident.journey.map(([index, label, status, state]) => (
-              <div key={index} className={`hp-step ${state}`}>
-                <em>
-                  <i aria-hidden="true" />
-                  {index}
-                </em>
+              <li key={index} data-state={state || "todo"}>
+                <em>{index}</em>
                 <b>{label}</b>
                 <span>{status}</span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
 
           <div className="hp-inc-grid">
-            <div>
+            <div className="hp-inc-primary">
               <div className="hp-rca">
-                <span>Likely cause · AI hypothesis</span>
+                <div className="hp-rca-head">
+                  <span>{incident.diagnosis.label}</span>
+                  <code>{Math.round(incident.diagnosis.confidence * 100)}% confidence</code>
+                </div>
                 <h3>{incident.diagnosis.title}</h3>
-                <p>The new nginx worker tried to bind port 443 while the previous worker was still draining.</p>
+                <p>
+                  The new nginx worker tried to bind port 443 while the previous
+                  worker was still draining.
+                </p>
+                <div className="hp-rca-cite">
+                  <span>Cited findings</span>
+                  <code>{incident.diagnosis.citation}</code>
+                </div>
               </div>
-              <dl className="hp-findings">
-                <div><dt>Investigator</dt><dd>Reload preceded worker exit</dd></div>
-                <div><dt>Operations</dt><dd>nginx.service failed · exit 1</dd></div>
-                <div><dt>Network</dt><dd>No listener on port 443</dd></div>
-              </dl>
-              <details>
-                <summary>Probe outputs and logs ({incident.evidence.length})</summary>
-                {incident.evidence.map((probe) => (
-                  <div className="hp-probe-output" key={probe.id} translate="no">
-                    <code>{probe.id} · {probe.probe}</code>
-                    <span>{probe.output}</span>
-                  </div>
-                ))}
-              </details>
+
+              <div className="hp-evidence-box">
+                <div className="hp-evidence-head">
+                  <span>
+                    <Terminal size={13} aria-hidden="true" />
+                    Observed host probes
+                  </span>
+                  <code>read-only · capped</code>
+                </div>
+                <ol className="hp-probe-list">
+                  {criticalProbes.map((probe) => (
+                    <li key={probe.id} data-tone={probe.tone} translate="no">
+                      <span className="hp-probe-id">{probe.id}</span>
+                      <div className="hp-probe-body">
+                        <code>{probe.probe}</code>
+                        <span>{probe.output}</span>
+                      </div>
+                      <time>{probe.at}</time>
+                    </li>
+                  ))}
+                </ol>
+                <details className="hp-probe-more">
+                  <summary>
+                    Ruled-out checks ({ruledOutProbes.length}) — config, port, TLS, disk
+                  </summary>
+                  {ruledOutProbes.map((probe) => (
+                    <div className="hp-probe-output" key={probe.id} translate="no">
+                      <code>
+                        {probe.id} · {probe.probe}
+                      </code>
+                      <span>{probe.output}</span>
+                    </div>
+                  ))}
+                </details>
+              </div>
             </div>
+
             <div className="hp-aside">
-              <span>Proposal {incident.proposal.id}</span>
+              <div className="hp-aside-head">
+                <span>Proposal {incident.proposal.id}</span>
+                <em className="hp-chip warn">Pending</em>
+              </div>
               <h3>Restart {incident.service}</h3>
-              <p>On {incident.host} · one service</p>
-              <strong>{incident.proposal.state}</strong>
-              <p>Reviewer checked scope and risk. Edge cannot execute without a signed grant.</p>
+              <dl className="hp-aside-facts">
+                <div>
+                  <dt>Target</dt>
+                  <dd translate="no">{incident.proposal.target}</dd>
+                </div>
+                <div>
+                  <dt>Action</dt>
+                  <dd translate="no">{incident.proposal.action}</dd>
+                </div>
+                <div>
+                  <dt>Risk</dt>
+                  <dd>
+                    {incident.proposal.risk} · {incident.proposal.blast}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Expires</dt>
+                  <dd>{incident.proposal.expires}</dd>
+                </div>
+                <div>
+                  <dt>Grant</dt>
+                  <dd>{incident.proposal.grant}</dd>
+                </div>
+              </dl>
+              <div className="hp-gate-notice">
+                <LockKeyhole size={14} aria-hidden="true" />
+                <div>
+                  <b>{incident.proposal.state}</b>
+                  <span>
+                    Reviewer checked scope and risk. Edge cannot execute without
+                    a signed Workspace Admin grant.
+                  </span>
+                </div>
+              </div>
               <details>
-                <summary>Authorization details</summary>
-                <dl>
-                  <div><dt>Action</dt><dd translate="no">{incident.proposal.action}</dd></div>
-                  <div><dt>Risk</dt><dd>{incident.proposal.risk}</dd></div>
-                  <div><dt>Expires</dt><dd>{incident.proposal.expires}</dd></div>
-                  <div><dt>Signers</dt><dd>{governedRemediation.signers}</dd></div>
-                  <div><dt>Window</dt><dd>{governedRemediation.maintenanceWindow}</dd></div>
+                <summary>Authorization envelope</summary>
+                <dl className="hp-aside-facts">
+                  <div>
+                    <dt>Action hash</dt>
+                    <dd translate="no">{governedRemediation.actionHash}</dd>
+                  </div>
+                  <div>
+                    <dt>Signers</dt>
+                    <dd>{governedRemediation.signers}</dd>
+                  </div>
+                  <div>
+                    <dt>Window</dt>
+                    <dd>{governedRemediation.maintenanceWindow}</dd>
+                  </div>
                 </dl>
               </details>
             </div>
