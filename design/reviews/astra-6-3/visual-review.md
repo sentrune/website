@@ -17,12 +17,12 @@ The [reference captures](references/) cover the hero and a feature section at 14
 
 | Page | Baseline | Final | Change |
 |---|---|---|---|
-| Home | [Desktop](baseline/home-light-1440.jpg) | [Desktop](final/home-light-1440.jpg) · [Phone](final/home-light-390.jpg) | Split copy and compact phone actions bring Manager roughly 150 px higher. Approval now precedes verification. |
-| Product | [Desktop](baseline/product-light-1440.jpg) | [Desktop](final/product-light-1440.jpg) · [Phone](final/product-light-390.jpg) | Explain cloud investigation and approved local execution together. Tighten the map spacing and stack phone actions. |
-| How It Works | [Desktop](baseline/how-it-works-light-1440.jpg) | [Desktop](final/how-it-works-light-1440.jpg) · [Phone](final/how-it-works-light-390.jpg) | Place the timeline beside the introduction on desktop, across the tablet and vertically below phone copy. Mark human approval in amber. |
-| Features | [Desktop](baseline/features-light-1440.jpg) | [Desktop](final/features-light-1440.jpg) · [Phone](final/features-light-390.jpg) | Shorter introduction, four group links into stages or records and all 17 searchable capabilities. |
+| Home | [Wide](baseline/home-light-1920.jpg) | [Wide](final/home-light-1920.jpg) · [Desktop](final/home-light-1440.jpg) · [Phone](final/home-light-390.jpg) | Split copy and compact phone actions bring Manager roughly 150 px higher. Approval now precedes verification. |
+| Product | [Wide](baseline/product-light-1920.jpg) | [Wide](final/product-light-1920.jpg) · [Desktop](final/product-light-1440.jpg) · [Phone](final/product-light-390.jpg) | Explain cloud investigation and approved local execution together. Tighten the map spacing and stack phone actions. |
+| How It Works | [Wide](baseline/how-it-works-light-1920.jpg) | [Wide](final/how-it-works-light-1920.jpg) · [Desktop](final/how-it-works-light-1440.jpg) · [Phone](final/how-it-works-light-390.jpg) | Place the timeline beside the introduction on desktop, across the tablet and vertically below phone copy. Mark human approval in amber. |
+| Features | [Wide](baseline/features-light-1920.jpg) | [Wide](final/features-light-1920.jpg) · [Desktop](final/features-light-1440.jpg) · [Phone](final/features-light-390.jpg) | Shorter introduction, four group links into stages or records and all 17 searchable capabilities. |
 
-Matching 768 and 1920 captures are in both folders. The workbench follows the application’s incident, governed remediation and verification records. All examples remain synthetic. Tabs, history and disclosures work locally. No sample action can execute.
+The original 390, 768 and 1440 baseline images remain local. The 1920 captures are included for both versions. The workbench follows the application’s incident, governed remediation and verification records. All examples remain synthetic. Tabs, history and disclosures work locally. No sample action can execute.
 
 1. Incident evidence separates observations from the suspected cause and shows confidence as a percentage. On phones the details expand beneath the diagnosis.
 2. [Approval](final/approval-390.jpg) stacks the target and pending signature above the authority chain. The blocked execution step remains visible.
