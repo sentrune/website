@@ -36,8 +36,8 @@ export function ApprovalSurface({ className }: { className?: string }) {
 
           <div className="sf-signature">
             <div>
-              <span>Workspace Admin signature</span>
-              <b>Signature pending</b>
+              <span>Workspace Admin dual sign-off</span>
+              <b>0 of 2 signatures recorded</b>
             </div>
             <div className="sf-lock">
               <Lock aria-hidden="true" />

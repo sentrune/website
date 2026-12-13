@@ -14,8 +14,8 @@ import {
 import { featureGroups, features, type FeatureGroupId } from "@/content/features";
 
 const examples = {
-  monitoring: ["See how detection works", "/how-it-works/#stage-detect"],
-  investigation: ["Inspect incident evidence", "/product/?view=incident#workbench"],
+  monitoring: ["See discovery and monitoring", "/product/#continuous-ops"],
+  investigation: ["Explore AI collaboration", "/product/#ai-collaboration"],
   governance: ["Review a pending proposal", "/product/?view=approval#workbench"],
   operations: ["See what Edge collects", "/how-it-works/#stage-evidence"],
 } as const;

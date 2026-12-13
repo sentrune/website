@@ -129,7 +129,7 @@ export const workflowSteps: readonly WorkflowStep[] = [
     records: [
       { label: "Action", value: "restart_systemd_service", tone: "accent" },
       { label: "Target", value: "nginx.service @ web-edge-03" },
-      { label: "Risk", value: "low · reversible", tone: "ok" },
+      { label: "Risk", value: "destructive · one unit", tone: "warn" },
       { label: "Required check", value: "port + HTTP verification" },
     ],
     note:
@@ -157,19 +157,19 @@ export const workflowSteps: readonly WorkflowStep[] = [
     id: "approve",
     index: "8",
     label: "Approve",
-    title: "A human authorizes a specific, bounded action.",
+    title: "Two distinct administrators authorize a bounded action.",
     kind: "Authorized",
     tone: "authorized",
     summary:
-      "An authorized operator reviews the evidence and the proposal. The proposer cannot approve their own action, and the authorization is scoped to one target and one short time window.",
+      "Customer workspace remediation requires signatures from two distinct Workspace Admins (never the proposer), scoped to one target and one short time window.",
     records: [
-      { label: "Approver", value: "org_admin", tone: "accent" },
-      { label: "Separation", value: "proposer ≠ approver" },
+      { label: "Approvers", value: "2 distinct org_admin signers", tone: "accent" },
+      { label: "Separation", value: "proposer ≠ signers · distinct IDs" },
       { label: "Authorization", value: "hashed · signed", tone: "accent" },
       { label: "Expires", value: "14:39 UTC" },
     ],
     note:
-      "Authorization is revalidated immediately before execution. Expired or mismatched approvals are refused, not refreshed.",
+      "Authorization is revalidated immediately before execution. Single-signer, expired or mismatched approvals are refused, not refreshed.",
   },
   {
     id: "execute",

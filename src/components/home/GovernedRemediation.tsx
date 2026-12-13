@@ -86,7 +86,7 @@ export function GovernedRemediation() {
           <div className="astra-record-footer astra-gate-footer">
             <span>
               <LockKeyhole size={14} aria-hidden="true" />
-              Edge execution blocked until a Workspace Admin signs this exact action
+              Edge execution blocked until two distinct Workspace Admins sign this exact action
             </span>
           </div>
         </figure>
@@ -97,8 +97,9 @@ export function GovernedRemediation() {
             Production changes require your approval.
           </h2>
           <p className="astra-lead">
-            A separate reviewer checks each proposed action. Your team authorizes
-            the exact target, scope and time window before Edge can execute.
+            A separate reviewer checks each proposed action. Two distinct
+            Workspace Admins must authorize the exact target, scope and time
+            window before Edge can execute.
           </p>
           <Link href="/how-it-works/#stage-approve" className="astra-text-link">
             See the approval boundary <ArrowRight size={16} aria-hidden="true" />

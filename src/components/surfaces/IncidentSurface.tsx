@@ -134,7 +134,7 @@ export function IncidentSurface({ className }: { className?: string }) {
               <ShieldCheck aria-hidden="true" />
               <span>
                 <b>{incident.proposal.state}</b>
-                <em>Reviewer checked scope and risk. Edge is blocked until a Workspace Admin signs this action.</em>
+                <em>Reviewer checked scope and risk. Edge is blocked until two distinct Workspace Admins sign this action.</em>
               </span>
             </div>
           </section>

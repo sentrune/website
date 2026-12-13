@@ -15,7 +15,7 @@ const steps = [
   { label: "Critique", handoff: "Critic → Coordinator" },
   { label: "Propose", handoff: "Coordinator → Policy" },
   { label: "Review", handoff: "Reviewer → Approver" },
-  { label: "Human approval", handoff: "Workspace Admin → Edge" },
+  { label: "Human approval", handoff: "2 Workspace Admins → Edge" },
   { label: "Execute", handoff: "Edge → Verifier" },
   { label: "Verify", handoff: "Verifier → Operator" },
 ];
@@ -145,10 +145,10 @@ export function IncidentStages() {
                   let value = record.value;
                   let tone = record.tone;
                   if (step.id === "propose" && record.label === "Risk") {
-                    value = surfaceIncident.proposal.risk;
-                    tone = "neutral";
+                    value = surfaceIncident.proposal.risk + " · one unit";
+                    tone = "warn";
                   }
-                  if (step.id === "approve" && record.label === "Approver") value = "Workspace Admin signed";
+                  if (step.id === "approve" && record.label === "Approvers") value = "2 Workspace Admins signed";
                   if (step.id === "approve" && record.label === "Expires") value = surfaceApproval.envelope[5][1];
                   if (step.id === "verify" && record.label === "/healthz") {
                     value = "200 across " + surfaceVerification.verified.passes.length + " passes";

@@ -228,7 +228,7 @@ export function ManagerWindow() {
                   <b>{incident.proposal.state}</b>
                   <span>
                     Reviewer checked scope and risk. Edge cannot execute without
-                    a signed Workspace Admin grant.
+                    two distinct Workspace Admin signatures.
                   </span>
                 </div>
               </div>

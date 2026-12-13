@@ -806,12 +806,6 @@
   box-shadow: var(--shadow-float);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .astra-manager {
-    animation: sentrune-rise 220ms var(--ease-out) both;
-  }
-}
-
 .astra-frame-foot {
   display: flex;
   flex-wrap: wrap;
@@ -885,9 +879,215 @@
   }
 }
 
+/* ---------- continuous operations & interactive AI ---------- */
+.astra-ops {
+  background: var(--base-raised);
+  border-block: 1px solid var(--line);
+}
+
+.astra-ops-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  margin-top: clamp(1.75rem, 3.2vw, 2.5rem);
+  align-items: stretch;
+}
+
+.astra-ops-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.astra-ops-card figcaption > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.astra-ops-card .astra-record-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+}
+
+.astra-ops-card .astra-record-footer > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.astra-ops-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  padding: 0.65rem var(--record-pad);
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  color: var(--ink-2);
+}
+
+.astra-workload-table {
+  display: grid;
+}
+
+.astra-workload-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem 0.9rem;
+  padding: 0.85rem var(--record-pad);
+  border-bottom: 1px solid var(--line);
+}
+
+.astra-workload-row:last-child {
+  border-bottom: 0;
+}
+
+.astra-workload-id,
+.astra-workload-check {
+  min-width: 0;
+}
+
+.astra-workload-id b {
+  display: block;
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+  font-weight: 580;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.astra-workload-id span,
+.astra-workload-check span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.astra-workload-id code {
+  font-family: var(--font-code);
+  color: var(--ink-2);
+}
+
+.astra-state-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.astra-state-ok {
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 10%, var(--panel));
+  border-color: color-mix(in srgb, var(--ok) 32%, transparent);
+}
+
+.astra-state-warn {
+  color: var(--warn);
+  background: var(--warn-soft);
+  border-color: color-mix(in srgb, var(--warn) 36%, transparent);
+}
+
+.astra-state-crit {
+  color: var(--crit);
+  background: color-mix(in srgb, var(--crit) 11%, var(--panel));
+  border-color: color-mix(in srgb, var(--crit) 34%, transparent);
+}
+
+.astra-chat-body {
+  display: grid;
+  gap: 0.75rem;
+  padding: var(--record-pad);
+}
+
+.astra-chat-msg {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel-2);
+}
+
+.astra-chat-ai {
+  border-color: var(--line-accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--panel));
+}
+
+.astra-chat-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.71875rem;
+  margin-bottom: 0.3rem;
+}
+
+.astra-chat-meta b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.astra-chat-meta span {
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  color: var(--ink-3);
+}
+
+.astra-chat-msg p {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.astra-chat-tools {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.astra-chat-tool {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--console-code);
+  min-width: 0;
+}
+
+.astra-chat-tool-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  color: var(--accent);
+}
+
+.astra-chat-tool-head span {
+  margin-left: auto;
+  color: var(--ink-3);
+}
+
+.astra-chat-tool samp {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-code);
+  font-size: 0.71875rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
 /* ---------- specialist orchestration (Plane + Linear) ---------- */
 .astra-team {
-  border-top: 1px solid var(--line);
+  background: var(--base);
 }
 
 .astra-routing {
@@ -1748,7 +1948,8 @@
 }
 
 @media (max-width: 920px) {
-  .astra-gov-grid {
+  .astra-gov-grid,
+  .astra-ops-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .astra-gov-grid .astra-home-heading {
@@ -1757,6 +1958,12 @@
 }
 
 @media (max-width: 720px) {
+  .astra-workload-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .astra-workload-check {
+    grid-column: 1 / -1;
+  }
   .astra-manager :is(.hp-journey, .hp-console-bar),
   .hp-inc-sub span:nth-child(n + 3) {
     display: none;

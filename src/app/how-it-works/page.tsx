@@ -36,7 +36,7 @@ const boundaries = [
     scope: "Distinct human gate",
     title: "Authorize one action",
     icon: LockKeyhole,
-    body: "The reviewer checks target, scope and risk. A human approver authorizes a specific action within a short window. A rejected, expired or mismatched approval blocks execution.",
+    body: "The reviewer checks target, scope and risk. Two distinct Workspace Admins authorize a specific action within a short window. A single-signer, rejected, expired or mismatched approval blocks execution.",
   },
   {
     index: "03",

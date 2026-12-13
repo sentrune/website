@@ -7,6 +7,8 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import {
+  auditVerificationSample,
+  authorityMatrix,
   dataHandlingBoundaries,
   enforcementBoundaries,
   securityControls,
@@ -25,8 +27,8 @@ export const metadata: Metadata = pageMetadata({
 
 const postureItems = [
   "Tenant-scoped by authenticated claims",
-  "Separate proposer and approver roles",
-  "Signed, time-bounded authorization grants",
+  "Two distinct org_admin signers (proposer ≠ signer)",
+  "Platform operators blocked from customer workspaces",
   "Bounded, redacted host diagnostics only",
 ] as const;
 
@@ -34,27 +36,25 @@ export default function SecurityPage() {
   return (
     <>
       <header className="border-b border-line bg-base">
-        <Container className="py-14 sm:py-18 lg:py-20">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-16">
-            <div className="min-w-0 animate-rise">
-              <p className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-3">
-                Sentrune / Trust &amp; Security
-              </p>
-              <h1 className="type-page mt-4 max-w-3xl">
-                Security controls for AI-driven infrastructure operations.
+        <Container className="py-12 sm:py-16 lg:py-20">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:items-center lg:gap-14">
+            <div className="min-w-0">
+              <p className="astra-label">Trust &amp; security</p>
+              <h1 className="astra-display mt-3 max-w-[16ch]">
+                Security controls for Linux operations.
               </h1>
-              <p className="lead mt-5 max-w-2xl">
+              <p className="astra-lead mt-4 max-w-2xl">
                 Sentrune separates AI investigation from production execution.
                 Workspace permissions, scoped approvals and local Edge
                 enforcement determine what the platform can access and which
                 actions it can perform on your Linux servers.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Button href={siteConfig.links.earlyAccess}>
+                <Button href={siteConfig.links.earlyAccess} size="lg">
                   Request early access
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Button>
-                <Button href="/how-it-works/#approval" variant="secondary">
+                <Button href="/how-it-works/#approval" size="lg" variant="secondary">
                   Inspect approval mechanics
                 </Button>
               </div>
@@ -62,19 +62,26 @@ export default function SecurityPage() {
 
             <aside
               aria-label="Control posture"
-              className="min-w-0 border-t border-line pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
+              className="min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-panel shadow-[var(--shadow-panel)]"
             >
-              <p className="mono-label">Control posture</p>
-              <ul className="mt-4 divide-y divide-line">
-                {postureItems.map((item) => (
+              <div className="flex items-center justify-between gap-4 border-b border-line bg-base-raised px-5 py-3">
+                <span className="mono-label">Control posture</span>
+                <span className="font-mono text-[0.6875rem] text-ink-3">
+                  boundary enforced
+                </span>
+              </div>
+              <ul className="divide-y divide-line">
+                {postureItems.map((item, idx) => (
                   <li
                     key={item}
-                    className="flex items-baseline gap-2.5 py-2.5 text-[0.875rem] leading-[1.5] text-ink-2 first:pt-0 last:pb-0"
+                    className="flex items-baseline gap-3 px-5 py-3.5 text-[0.875rem] leading-[1.5] text-ink-2"
                   >
                     <span
                       aria-hidden="true"
-                      className="size-1.5 shrink-0 translate-y-[-1px] bg-accent"
-                    />
+                      className="font-mono text-[0.71875rem] font-semibold text-accent"
+                    >
+                      0{idx + 1}
+                    </span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -139,6 +146,119 @@ export default function SecurityPage() {
                 </article>
               ))}
             </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="surface" className="border-b border-line">
+        <Container>
+          <SectionHeading
+            eyebrow="Audit & integrity check"
+            title="Workspace-scoped audit log and hash-chain verification."
+            description="Workspace Admins inspect operational audit records and verify HMAC chain continuity inside their workspace. Platform operators see only metadata-only platform events."
+          />
+
+          <figure className="mt-10 overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-base shadow-[var(--shadow-panel)]">
+            <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-panel px-5 py-3 text-[0.75rem] text-ink-3">
+              <span>
+                <code className="font-mono text-ink">{auditVerificationSample.route}</code>
+                {" · "}
+                <code className="font-mono text-ink">{auditVerificationSample.workspace}</code>
+                {" · "}
+                {auditVerificationSample.retention}
+              </span>
+              <span>Illustrative example · synthetic data</span>
+            </figcaption>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-panel/50 px-5 py-3.5 text-[0.8125rem]">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[color-mix(in_srgb,var(--ok)_35%,transparent)] bg-[color-mix(in_srgb,var(--ok)_10%,var(--panel))] px-2.5 py-0.5 font-mono text-[0.75rem] font-medium text-ok">
+                  {auditVerificationSample.chain.status}
+                </span>
+                <span className="font-mono text-[0.75rem] text-ink">
+                  {auditVerificationSample.chain.span}
+                </span>
+              </div>
+              <span className="font-mono text-[0.75rem] text-ink-3">
+                {auditVerificationSample.chain.scope}
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[38rem] border-collapse text-left text-[0.8125rem]">
+                <thead className="border-b border-line bg-panel/30 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ink-3">
+                  <tr>
+                    <th scope="col" className="px-5 py-2.5">Seq</th>
+                    <th scope="col" className="px-5 py-2.5">Time</th>
+                    <th scope="col" className="px-5 py-2.5">Actor</th>
+                    <th scope="col" className="px-5 py-2.5">Action</th>
+                    <th scope="col" className="px-5 py-2.5">Resource</th>
+                    <th scope="col" className="px-5 py-2.5">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {auditVerificationSample.entries.map((entry) => (
+                    <tr key={entry.seq}>
+                      <td className="px-5 py-3 font-mono text-[0.75rem] text-ink-3">{entry.seq}</td>
+                      <td className="px-5 py-3 font-mono text-[0.75rem] text-ink-3">{entry.at}</td>
+                      <td className="px-5 py-3">
+                        <span className="block font-medium text-ink">{entry.actor}</span>
+                        <span className="font-mono text-[0.6875rem] text-ink-3">{entry.role}</span>
+                      </td>
+                      <td className="px-5 py-3 font-mono text-[0.75rem] text-ink">{entry.action}</td>
+                      <td className="px-5 py-3 font-mono text-[0.75rem] text-ink-2">{entry.resource}</td>
+                      <td className="px-5 py-3 font-mono text-[0.75rem] text-ok">{entry.status}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className="border-t border-line bg-panel px-5 py-3 text-[0.75rem] leading-[1.55] text-ink-3">
+              {auditVerificationSample.caveat}
+            </p>
+          </figure>
+        </Container>
+      </Section>
+
+      <Section className="border-b border-line">
+        <Container>
+          <SectionHeading
+            eyebrow="Isolation and RBAC boundaries"
+            title="Company Account, Workspace and platform operator separation."
+            description="Holding a Company or Platform role never grants backdoor access to a customer Workspace's incidents, Edges or Secrets Vault."
+          />
+
+          <div className="mt-10 overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-panel/40">
+            <dl className="divide-y divide-line">
+              {authorityMatrix.map((row) => (
+                <div
+                  key={row.principal}
+                  className="grid gap-4 p-5 sm:p-6 lg:grid-cols-[15rem_minmax(0,1fr)_minmax(0,1fr)] lg:gap-8"
+                >
+                  <dt className="min-w-0">
+                    <span className="block text-[0.9375rem] font-semibold text-ink">
+                      {row.principal}
+                    </span>
+                    <span className="mt-1 block font-mono text-[0.71875rem] text-ink-3">
+                      {row.scope}
+                    </span>
+                  </dt>
+                  <dd className="min-w-0 text-[0.875rem] leading-[1.55] text-ink-2">
+                    <span className="mb-1 block font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ok">
+                      Permitted
+                    </span>
+                    {row.allowed}
+                  </dd>
+                  <dd className="min-w-0 text-[0.875rem] leading-[1.55] text-ink-2">
+                    <span className="mb-1 block font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-crit">
+                      Refused by design
+                    </span>
+                    {row.refused}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </Container>
       </Section>

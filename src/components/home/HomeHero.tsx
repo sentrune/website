@@ -15,9 +15,9 @@ export function HomeHero() {
           </h1>
           <div className="astra-hero-intro">
             <p className="astra-lead">
-              Sentrune monitors applications and services on your Linux servers.
-              It investigates failures, recommends evidence-backed fixes
-              and verifies recovery after approved changes.
+              Sentrune discovers and continuously monitors Linux services,
+              supports interactive and autonomous AI investigations and verifies
+              recovery after dual-approved changes.
             </p>
             <div className="hp-actions">
               <Button href="/product/" size="lg">

@@ -23,6 +23,8 @@ import {
   Workflow,
 } from "lucide-react";
 import { WorkbenchTabs } from "@/components/pages/WorkbenchTabs";
+import { ContinuousOpsSection } from "@/components/product/ContinuousOpsSection";
+import { CollaborationSection } from "@/components/product/CollaborationSection";
 import { IncidentSurface } from "@/components/surfaces/IncidentSurface";
 import { ApprovalSurface } from "@/components/surfaces/ApprovalSurface";
 import { VerificationSurface } from "@/components/surfaces/VerificationSurface";
@@ -241,6 +243,10 @@ export default function ProductPage() {
 
       <ProductWorkbench />
 
+      <ContinuousOpsSection />
+
+      <CollaborationSection />
+
       <section
         className="product-routing container-x"
         aria-labelledby="routing-title"
@@ -352,8 +358,8 @@ export default function ProductPage() {
             <h3>Separate authority</h3>
             <p>
               Specialists work with read-only diagnostics. A separate reviewer
-              checks the proposed action. An eligible human authorizes a typed
-              action for a specific target and window.
+              checks the proposed action. Two distinct Workspace Admins authorize
+              a typed action for a specific target and window.
             </p>
           </article>
           <article>

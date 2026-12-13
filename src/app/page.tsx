@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/home/HomeHero";
+import { OperationsSection } from "@/components/home/OperationsSection";
 import { SpecialistSection } from "@/components/home/SpecialistSection";
 import { IncidentSection } from "@/components/home/IncidentSection";
 import { GovernedRemediation } from "@/components/home/GovernedRemediation";
@@ -85,6 +86,7 @@ export default function HomePage() {
   return (
     <div className="hp">
       <HomeHero />
+      <OperationsSection />
       <SpecialistSection />
       <GovernedRemediation />
       <IncidentSection />

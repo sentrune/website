@@ -21,16 +21,16 @@ export const futurePricingModel = [
     status: "Planned hierarchy · billing not yet active",
   },
   {
-    title: "Included AI usage and budget caps",
+    title: "AI usage metering and allowance controls",
     summary:
-      "Workspaces track AI investigation usage against a defined allowance. When a cap is reached, new investigations pause rather than triggering silent charges.",
-    status: "Usage recorded in pilot · no invoices issued",
+      "The usage ledger separates Sentrune-managed model usage, Company BYOK usage and customer worker usage per workspace. Automated token-allowance reservation and spend-cap enforcement exist in code, while the pilot currently uses bounded daily investigation limits with automated token enforcement disabled.",
+    status: "Ledger active in pilot · automated token enforcement currently disabled",
   },
   {
-    title: "Additional capacity and BYO AI",
+    title: "Funding modes and worker placement",
     summary:
-      "Opt-in overage alerts, bring-your-own AI provider keys, customer-owned workers and dedicated capacity are in development for larger Linux estates.",
-    status: "In development · not available in pilot",
+      "Pilot investigations run on Sentrune-managed model capacity and shared control-plane workers. Company-level BYOK connections (OpenAI-compatible and Anthropic) and customer-hosted BYOW investigation workers are implemented in development and are not yet generally qualified.",
+    status: "Managed pilot today · public BYOK & BYOW unqualified live",
   },
 ] as const;
 
@@ -58,7 +58,7 @@ export const pricingFaq = [
   {
     question: "What happens when a workspace reaches its investigation cap?",
     answer:
-      "Investigation is refused rather than silently billed. Opt-in overage and workspace budget controls are part of the planned commercial model.",
+      "In the pilot today, daily investigation and backlog caps bound scope without any billing or overage charge. Automated monthly token reservation and hard-cap refusal are implemented in code (currently disabled for the pilot) so commercial workspaces can pause new investigations rather than trigger silent charges once enabled.",
   },
   {
     question: "Can I sign up and start billing myself?",
