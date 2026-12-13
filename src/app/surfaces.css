@@ -1519,3 +1519,29 @@ details.sf-panel { padding-block: .25rem; }
     animation-duration: 0.01ms !important;
   }
 }
+
+.sf .sf-pass-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .35rem;
+  margin-top: 1rem;
+  list-style: none;
+  font-size: .8125rem;
+  font-weight: 560;
+}
+.sf-pass-strip li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .15rem .5rem;
+  padding-block: .5rem;
+  border-radius: .35rem;
+  background: var(--sf-panel-3);
+  color: var(--sf-ink-2);
+}
+.sf-pass-strip span { font-family: var(--font-code); }
+.sf-pass-strip [data-result="pass"] { color: var(--sf-ok); background: var(--ok-soft); }
+.sf-pass-strip [data-result="fail"] { color: var(--sf-crit); background: var(--crit-soft); }
+@media (max-width: 760px) {
+  .sf-pass-strip li { flex-direction: column; align-items: center; font-size: .75rem; }
+}

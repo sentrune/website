@@ -438,19 +438,24 @@
 .astra-hero-copy .astra-display { max-width: 26ch; margin-top: 1rem; }
 .astra-hero-copy .astra-display span { display: block; text-wrap: balance; }
 .astra-hero-copy .astra-display span:last-child { color: var(--accent); }
-.astra-hero-intro {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
+.astra-hero-intro { margin-top: 1.25rem; }
+.astra-hero-intro p { max-width: 56ch; }
+.hp-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.hp-actions a:last-child { padding-inline: .75rem; }
+@media (min-width: 62rem) {
+  .astra-hero-copy {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: end;
+    column-gap: 4vw;
+  }
+  .astra-hero-copy .astra-label { grid-column: 1 / -1; }
+  .astra-hero-copy .astra-display { font-size: clamp(3.25rem, 5.3vw, 5rem); }
+  .astra-hero-intro { margin: 0; padding-bottom: .25rem; }
 }
-.astra-hero-intro p { max-width: 55ch; }
-.hp-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
 .astra-hero-frame {
   padding: clamp(.45rem, 1.3vw, 1.1rem);
-  margin-top: clamp(2rem, 4vw, 3.5rem);
+  margin-top: clamp(1.5rem, 3vw, 2.75rem);
   border: 1px solid var(--line-strong);
   border-radius: calc(var(--frame-radius) + .4rem);
   background-color: var(--hi-panel-2);
@@ -529,7 +534,7 @@
 .astra-finding > div { background: var(--hi-bg); border-radius: .35rem; }
 .astra-routing details { margin: .45rem 0 1rem; }
 .astra-synthesis { display: grid; grid-template-columns: 1fr 1fr; gap: var(--run-space); padding-block: 1.5rem; border-top: 1px solid var(--hi-line-2); }
-.astra-outcome { background: var(--base-raised); }
+.astra-governance { background: var(--base-raised); }
 .astra-outcome-grid, .astra-gov-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(2rem, 7vw, 7rem); }
 .astra-outcome-record, .astra-gate {
   --record-pad: clamp(.8rem, 1.6vw, 1.25rem);
@@ -614,8 +619,7 @@
 }
 @media (max-width: 430px) {
   .astra-hero-copy .astra-display { font-size: clamp(2rem, 10.15vw, 2.65rem); }
-  .hp-actions { width: 100%; }
-  .hp-actions a { flex: 1 1 100%; }
+  .hp-actions a { padding-inline: .9rem; font-size: .875rem; }
   .astra-hero-frame { margin-inline: -.3rem; }
 }
 

@@ -81,7 +81,7 @@ export function SurfaceShell({
         </header>
 
         <div className="sf-body">
-          <aside className="sf-sidebar" aria-label="Sample application navigation">
+          <div className="sf-sidebar">
             <div className="sf-workspace">
               <span className="sf-ws-mark" aria-hidden="true">
                 PE
@@ -144,7 +144,7 @@ export function SurfaceShell({
                 <em>{surfaceOrg.plan}</em>
               </span>
             </div>
-          </aside>
+          </div>
 
           <div className="sf-main">{children}</div>
         </div>

@@ -56,7 +56,7 @@ export const surfaceIncident = {
   diagnosis: {
     label: "AI hypothesis · not verified",
     title: "Reload socket race on :443",
-    confidence: "0.91",
+    confidence: 0.91,
     summary:
       "The incoming worker exited while the previous worker was still draining. Configuration, certificate and disk causes are ruled out by recorded probes.",
     citation: "INV-1 · E-02 / OPS-1 · E-01 / NET-1 · E-04",

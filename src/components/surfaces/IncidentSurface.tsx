@@ -60,7 +60,7 @@ export function IncidentSurface({ className }: { className?: string }) {
                 {incident.diagnosis.label}
               </span>
               <span className="sf-confidence">
-                confidence {incident.diagnosis.confidence}
+                Confidence {Math.round(incident.diagnosis.confidence * 100)}%
               </span>
             </div>
             <h4 id={`${id}-sf-diagnosis-title`}>{incident.diagnosis.title}</h4>
@@ -104,7 +104,7 @@ export function IncidentSurface({ className }: { className?: string }) {
           </details>
         </div>
 
-        <aside className="sf-inc-aside" aria-label="Incident facts and proposal">
+        <div className="sf-inc-aside">
           <section className="sf-panel sf-proposal" aria-labelledby={`${id}-sf-proposal-title`}>
             <div className="sf-panel-head">
               <h4 id={`${id}-sf-proposal-title`}>Proposal {incident.proposal.id}</h4>
@@ -150,7 +150,7 @@ export function IncidentSurface({ className }: { className?: string }) {
               ))}
             </dl>
           </details>
-        </aside>
+        </div>
       </div>
     </SurfaceShell>
   );

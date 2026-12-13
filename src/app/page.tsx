@@ -86,8 +86,8 @@ export default function HomePage() {
     <div className="hp">
       <HomeHero />
       <SpecialistSection />
-      <IncidentSection />
       <GovernedRemediation />
+      <IncidentSection />
       <ArchitectureSection />
       <HomeCTA />
       <script

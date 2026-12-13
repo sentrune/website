@@ -52,7 +52,7 @@ export function ManagerWindow() {
       </div>
 
       <div className="hp-console-body">
-        <aside className="hp-side">
+        <div className="hp-side">
           <div className="hp-side-ws">
             <span>PE</span>
             <div>
@@ -95,7 +95,7 @@ export function ManagerWindow() {
               <em>{consoleOrg.operatorRole}</em>
             </div>
           </div>
-        </aside>
+        </div>
 
         <div className="hp-main">
           <div className="hp-meta">
@@ -164,7 +164,7 @@ export function ManagerWindow() {
                 ))}
               </details>
             </div>
-            <aside className="hp-aside">
+            <div className="hp-aside">
               <span>Proposal {incident.proposal.id}</span>
               <h3>Restart {incident.service}</h3>
               <p>On {incident.host} · one service</p>
@@ -180,7 +180,7 @@ export function ManagerWindow() {
                   <div><dt>Window</dt><dd>{governedRemediation.maintenanceWindow}</dd></div>
                 </dl>
               </details>
-            </aside>
+            </div>
           </div>
         </div>
       </div>

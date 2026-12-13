@@ -29,11 +29,11 @@ export default function FeaturesPage() {
         <div>
           <p className="astra-label">Sentrune capabilities</p>
           <h1 className="astra-display" id="capabilities-title">
-            What Sentrune can do on Linux.
+            Explore by task.
           </h1>
           <p className="astra-lead">
-            Find the capabilities you need to monitor services, investigate failures
-            and verify recovery. Check the requirements and limits for your estate.
+            See how Sentrune monitors applications and services on Linux, investigates failures
+            and verifies approved fixes. Expand any capability for its requirements and limits.
           </p>
         </div>
         <nav className="capabilities-index" aria-label="Browse capability groups">

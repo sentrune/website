@@ -1,8 +1,15 @@
 "use client";
 
 import { useRef, useSyncExternalStore } from "react";
-import { Activity, ChevronDown, Network, Search, ServerCog, ShieldCheck, X } from "lucide-react";
+import { Activity, ArrowRight, ChevronDown, Network, Search, ServerCog, ShieldCheck, X } from "lucide-react";
 import { featureGroups, features, type FeatureGroupId } from "@/content/features";
+
+const examples = {
+  monitoring: ["See how detection works", "/how-it-works/#stage-detect"],
+  investigation: ["Inspect incident evidence", "/product/?view=incident#workbench"],
+  governance: ["Review a pending proposal", "/product/?view=approval#workbench"],
+  operations: ["See what Edge collects", "/how-it-works/#stage-evidence"],
+} as const;
 
 const groupIcons = {
   monitoring: Activity,
@@ -129,6 +136,7 @@ export function CapabilityBrowser() {
               const entries = matchingFeatures.filter(({ feature }) => feature.group === group.id);
               if (!entries.length) return null;
               const Icon = groupIcons[group.id];
+              const [label, href] = examples[group.id];
 
               return (
                 <section className="capabilities-group" id={group.id} key={group.id} aria-labelledby={group.id + "-title"}>
@@ -137,6 +145,7 @@ export function CapabilityBrowser() {
                     <div>
                       <h3 id={group.id + "-title"}>{group.title}</h3>
                       <p>{group.description}</p>
+                      <a href={href}>{label} <ArrowRight size={15} aria-hidden="true" /></a>
                     </div>
                   </header>
                   <div className="capabilities-entries">

@@ -8,7 +8,7 @@
 .product-page :where(section[id], h2[id]) { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
 .product-page :where(.astra-display, .astra-title) { text-wrap: balance; }
 .product-hero {
-  padding-block: clamp(3.75rem, 7vw, 7rem) clamp(3rem, 6.2vw, 6rem);
+  padding-block: clamp(2.5rem, 4.5vw, 5rem) clamp(3rem, 6.2vw, 6rem);
   background: var(--base);
 }
 .product-hero-copy { max-inline-size: 62rem; margin-inline: auto; text-align: center; }
@@ -17,7 +17,7 @@
 .product-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block-start: 1.5rem; }
 .product-hero-copy .product-actions { justify-content: center; }
 
-.product-map { margin-top: clamp(2.25rem, 4.8vw, 4.75rem); }
+.product-map { margin-top: clamp(1.75rem, 3.5vw, 3.5rem); }
 .product-map-grid {
   display: grid;
   grid-template-columns: minmax(0,1fr) 2.5rem minmax(0,1fr) 3.25rem minmax(0,1fr);
@@ -177,6 +177,7 @@
   .product-outbound { grid-row: 6; rotate: -90deg; }
 }
 @media (max-width: 640px) {
+  .product-actions a { flex: 1 1 100%; }
   .product-hero-copy { text-align: start; }
   .product-hero-copy .astra-display, .product-hero-copy .astra-lead { margin-inline: 0; }
   .product-hero-copy .product-actions { justify-content: flex-start; }

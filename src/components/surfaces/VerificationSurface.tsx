@@ -36,6 +36,13 @@ export function VerificationSurface({
         </div>
         <h3>{record.title}</h3>
         <p>{record.subtitle}</p>
+        <ol className="sf-pass-strip" aria-label="Verification passes">
+          {record.passes.map(([number, , , , result]) => (
+            <li key={number} data-result={result}>
+              <span>{number}</span> {result === "skipped" ? "Skip" : result === "pass" ? "Pass" : "Fail"}
+            </li>
+          ))}
+        </ol>
       </div>
 
       <div className="sf-verify-grid">

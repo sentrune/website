@@ -112,8 +112,8 @@ export default function ProductPage() {
         <div className="container-x">
           <div className="product-hero-copy">
             <p className="astra-label">Platform architecture</p>
-            <h1 className="astra-display" id="platform-title">A control plane for your Linux infrastructure.</h1>
-            <p className="astra-lead">Sentrune brings evidence, decisions and recovery into one workspace. The cloud coordinates the work while Edge runs alongside the applications on your servers.</p>
+            <h1 className="astra-display" id="platform-title">Cloud investigation. Local execution.</h1>
+            <p className="astra-lead">Manager coordinates AI investigations in the cloud. On your Linux servers, Edge monitors services and runs only the actions your team approves.</p>
             <div className="product-actions">
               <Button href="#workbench" size="lg">Open the workbench <ArrowDown size={17} aria-hidden="true" /></Button>
               <Button href="/how-it-works/" size="lg" variant="secondary">Follow an incident <ArrowRight size={17} aria-hidden="true" /></Button>

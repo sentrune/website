@@ -27,8 +27,8 @@ export default function HowItWorksPage() {
           <div className={styles.heroCopy}>
             <p className="astra-label">How it works</p>
             <h1 className="astra-display" id="workflow-title">From first signal to verified recovery.</h1>
-            <p className="astra-lead">Follow an HTTPS outage on a Linux host through 10 stages, from the first failed check to fresh evidence of recovery.</p>
-            <Button href="#stage-detect" size="lg">Follow the incident <ArrowDown size={17} aria-hidden="true" /></Button>
+            <p className="astra-lead">Edge reports an HTTPS failure from your Linux server through Frontier. Manager coordinates the AI investigation. Your team decides whether to approve the restart.</p>
+            <Button href="#stage-detect" size="lg">Follow all 10 stages <ArrowDown size={17} aria-hidden="true" /></Button>
           </div>
           <figure className={styles.signal}>
             <figcaption>
@@ -40,7 +40,7 @@ export default function HowItWorksPage() {
             <ol aria-label="Incident milestones">
               <li data-signal="crit"><span>{surfaceIncident.detectedAt}</span><b>HTTPS check fails</b></li>
               <li><span>14:33:26 UTC</span><b>Investigation recorded</b></li>
-              <li><span>14:33:48 UTC</span><b>Human approval signed</b></li>
+              <li data-signal="approval"><span>14:33:48 UTC</span><b>Human approval signed</b></li>
               <li data-signal="ok"><span>{surfaceVerification.verified.completedAt}</span><b>Recovery evidence recorded</b></li>
             </ol>
           </figure>
@@ -75,7 +75,7 @@ export default function HowItWorksPage() {
         <div className="container-x">
           <div className={styles.outcomeIntro}>
             <p className="astra-label">Independent verification</p>
-            <h2 className="astra-title" id="failure-title">The next check decides the outcome.</h2>
+            <h2 className="astra-title" id="failure-title">Did the service recover?</h2>
             <p className="astra-lead">After the approved restart, the verifier checks the systemd unit, the port 443 listener and <code translate="no">/healthz</code>. A successful command exit only confirms that the restart ran.</p>
           </div>
           <p className={styles.outcomeCaption}>Illustrative example · synthetic data · two possible outcomes for {surfaceIncident.displayId}</p>

@@ -29,7 +29,7 @@ export function ApprovalSurface({ className }: { className?: string }) {
           <div className="sf-panel-head">
             <h4 id={`${id}-sf-envelope-title`}>
               <Fingerprint className="sf-ico" aria-hidden="true" />
-              Authorization envelope
+              Action and scope
             </h4>
             <span className="sf-mono-note">{approval.proposalId}</span>
           </div>
@@ -37,7 +37,7 @@ export function ApprovalSurface({ className }: { className?: string }) {
           <div className="sf-signature">
             <div>
               <span>Workspace Admin signature</span>
-              <b>No signature recorded</b>
+              <b>Signature pending</b>
             </div>
             <div className="sf-lock">
               <Lock aria-hidden="true" />
