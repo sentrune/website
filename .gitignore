@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.agent/skills/impeccable/
+.agents/
+.claude/
+.codex/
+.kiro/skills/impeccable/
+.opencode/
+.qoder/skills/impeccable/

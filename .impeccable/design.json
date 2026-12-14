@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T08:08:37Z",
+  "title": "Design System: Sentrune",
+  "extensions": {
+    "colorMeta": {
+      "accent-light": {
+        "role": "primary",
+        "displayName": "Steel Cobalt",
+        "canonical": "#1b4a8f",
+        "tonalRamp": ["oklch(18% 0.07 258)", "oklch(25% 0.10 258)", "oklch(32% 0.12 258)", "oklch(40% 0.13 258)", "oklch(54% 0.12 259)", "oklch(68% 0.11 260)", "oklch(82% 0.07 260)", "oklch(95% 0.02 260)"]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Steel Cobalt (graphite)",
+        "canonical": "#7fa6ea",
+        "tonalRamp": ["oklch(18% 0.07 260)", "oklch(26% 0.10 260)", "oklch(36% 0.12 260)", "oklch(48% 0.13 260)", "oklch(60% 0.12 260)", "oklch(71% 0.11 260)", "oklch(84% 0.07 260)", "oklch(95% 0.02 260)"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f8f7f4",
+        "tonalRamp": ["oklch(18% 0.004 240)", "oklch(30% 0.004 240)", "oklch(42% 0.005 240)", "oklch(55% 0.005 240)", "oklch(68% 0.006 90)", "oklch(80% 0.006 90)", "oklch(90% 0.006 90)", "oklch(97% 0.006 90)"]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#0f1113",
+        "tonalRamp": ["oklch(14% 0.003 240)", "oklch(22% 0.003 240)", "oklch(30% 0.004 240)", "oklch(40% 0.004 240)", "oklch(52% 0.005 240)", "oklch(65% 0.005 240)", "oklch(82% 0.005 240)", "oklch(96% 0.004 240)"]
+      },
+      "amber-light": {
+        "role": "tertiary",
+        "displayName": "Amber Gate",
+        "canonical": "#8a5a08",
+        "tonalRamp": ["oklch(15% 0.05 75)", "oklch(22% 0.07 75)", "oklch(30% 0.09 75)", "oklch(38% 0.10 75)", "oklch(47% 0.11 75)", "oklch(60% 0.11 78)", "oklch(75% 0.10 79)", "oklch(90% 0.06 80)"]
+      },
+      "amber-dark": {
+        "role": "tertiary",
+        "displayName": "Amber Gate (graphite)",
+        "canonical": "#edbb63",
+        "tonalRamp": ["oklch(18% 0.05 78)", "oklch(28% 0.07 78)", "oklch(40% 0.09 79)", "oklch(54% 0.10 79)", "oklch(66% 0.11 80)", "oklch(81% 0.12 80)", "oklch(89% 0.09 82)", "oklch(96% 0.04 84)"]
+      },
+      "ok-light": {
+        "role": "tertiary",
+        "displayName": "Healthy Green",
+        "canonical": "#1f6b43",
+        "tonalRamp": ["oklch(16% 0.04 155)", "oklch(25% 0.06 155)", "oklch(34% 0.08 155)", "oklch(46% 0.09 155)", "oklch(58% 0.10 158)", "oklch(70% 0.10 160)", "oklch(83% 0.07 160)", "oklch(95% 0.02 160)"]
+      },
+      "ok-dark": {
+        "role": "tertiary",
+        "displayName": "Healthy Green (graphite)",
+        "canonical": "#5fd19a",
+        "tonalRamp": ["oklch(18% 0.05 155)", "oklch(28% 0.07 155)", "oklch(40% 0.09 157)", "oklch(53% 0.10 158)", "oklch(66% 0.11 159)", "oklch(78% 0.13 160)", "oklch(88% 0.09 161)", "oklch(96% 0.03 162)"]
+      },
+      "crit-light": {
+        "role": "tertiary",
+        "displayName": "Critical Rust",
+        "canonical": "#a62d22",
+        "tonalRamp": ["oklch(16% 0.06 30)", "oklch(25% 0.09 30)", "oklch(34% 0.12 30)", "oklch(46% 0.16 30)", "oklch(58% 0.16 31)", "oklch(70% 0.14 31)", "oklch(83% 0.09 32)", "oklch(95% 0.03 32)"]
+      },
+      "crit-dark": {
+        "role": "tertiary",
+        "displayName": "Critical Rust (graphite)",
+        "canonical": "#f58472",
+        "tonalRamp": ["oklch(18% 0.06 30)", "oklch(28% 0.09 30)", "oklch(40% 0.12 30)", "oklch(54% 0.14 30)", "oklch(62% 0.15 30)", "oklch(70% 0.15 30)", "oklch(84% 0.09 31)", "oklch(95% 0.03 32)"]
+      }
+    },
+    "typographyMeta": {
+      "hero": { "displayName": "Display", "purpose": "Homepage hero claim only." },
+      "display": { "displayName": "Headline", "purpose": "Page-level mastheads and major statement headings." },
+      "section": { "displayName": "Section Heading", "purpose": "Section titles within a page." },
+      "lead": { "displayName": "Lead", "purpose": "Lede paragraphs and section descriptions." },
+      "body": { "displayName": "Body", "purpose": "Running prose, descriptions and interface copy." },
+      "label-mono": { "displayName": "Mono Label", "purpose": "Eyebrows, badges, timestamps, commands and identifiers." }
+    },
+    "shadows": [
+      { "name": "shadow-panel-dark", "value": "0 1px 0 rgb(255 255 255 / 0.045) inset, 0 24px 60px -28px rgb(0 0 0 / 0.68)", "purpose": "Cards, records and steppers in the dark theme." },
+      { "name": "shadow-panel-light", "value": "0 1px 0 rgb(255 255 255 / 0.9) inset, 0 18px 44px -26px rgb(20 22 26 / 0.14)", "purpose": "Cards, records and steppers in the light theme." },
+      { "name": "shadow-float-dark", "value": "0 1px 0 rgb(255 255 255 / 0.06) inset, 0 34px 90px -32px rgb(0 0 0 / 0.82)", "purpose": "Instrument surfaces and workbench panels in the dark theme." },
+      { "name": "shadow-float-light", "value": "0 1px 0 rgb(255 255 255 / 0.95) inset, 0 28px 70px -30px rgb(20 22 26 / 0.18), 0 2px 10px -4px rgb(20 22 26 / 0.08)", "purpose": "Instrument surfaces and workbench panels in the light theme." },
+      { "name": "frame-shadow", "value": "0 26px 80px rgb(0 0 0 / 0.24)", "purpose": "Large product frames and media frames." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Default state and entrance easing." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "purpose": "Status pulse and symmetric transitions." },
+      { "name": "dur-fast", "value": "140ms", "purpose": "Hover, focus and small control states." },
+      { "name": "dur-base", "value": "220ms", "purpose": "Panel and disclosure state changes." },
+      { "name": "dur-slow", "value": "420ms", "purpose": "Single hero entrance." },
+      { "name": "panel-transition", "value": "200ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Tab panels and details disclosure; never exceeds 200ms." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid cobalt action for the single primary task in a region.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Approve action</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-family:var(--font-ui);font-size:0.9375rem;font-weight:600;line-height:1;box-shadow:inset 0 1px 0 rgb(255 255 255 / 0.24),0 1px 2px rgb(0 0 0 / 0.24);cursor:pointer;transition:background-color 140ms cubic-bezier(0.22,1,0.36,1),color 140ms cubic-bezier(0.22,1,0.36,1)}.ds-btn-primary:hover{background:var(--accent-strong)}.ds-btn-primary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}.ds-btn-primary:active{background:var(--accent-strong)}.ds-btn-primary:disabled{cursor:not-allowed;opacity:0.5}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Panel-fill action behind a strong hairline for the supporting task.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">View evidence</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);color:var(--ink);font-family:var(--font-ui);font-size:0.9375rem;font-weight:600;line-height:1;box-shadow:inset 0 1px 0 rgb(255 255 255 / 0.05);cursor:pointer;transition:background-color 140ms cubic-bezier(0.22,1,0.36,1),border-color 140ms cubic-bezier(0.22,1,0.36,1),color 140ms cubic-bezier(0.22,1,0.36,1)}.ds-btn-secondary:hover{border-color:var(--ink-3);background:var(--panel-2)}.ds-btn-secondary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}.ds-btn-secondary:disabled{cursor:not-allowed;opacity:0.5}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "description": "Text-only tertiary action that gains a panel fill on hover.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Reject hypothesis</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font-family:var(--font-ui);font-size:0.9375rem;font-weight:600;line-height:1;cursor:pointer;transition:background-color 140ms cubic-bezier(0.22,1,0.36,1),color 140ms cubic-bezier(0.22,1,0.36,1)}.ds-btn-ghost:hover{background:var(--panel-2);color:var(--ink)}.ds-btn-ghost:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}"
+    },
+    {
+      "name": "Pending Gate Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Amber mono label marking a human decision that is still pending.",
+      "html": "<span class=\"ds-badge ds-badge-warn\"><span class=\"ds-badge-dot\" aria-hidden=\"true\"></span>Awaiting approval</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid transparent;border-radius:6px;font-family:var(--font-code);font-size:0.6875rem;font-weight:500;line-height:1;letter-spacing:0.06em;text-transform:uppercase}.ds-badge-warn{border-color:color-mix(in srgb,var(--warn) 30%,transparent);background:var(--warn-soft);color:var(--warn)}.ds-badge-dot{width:6px;height:6px;border-radius:999px;background:currentColor}"
+    },
+    {
+      "name": "Healthy Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Green mono label for verified or recovered state.",
+      "html": "<span class=\"ds-badge ds-badge-ok\"><span class=\"ds-badge-dot\" aria-hidden=\"true\"></span>Verified</span>",
+      "css": ".ds-badge-ok{border-color:color-mix(in srgb,var(--ok) 30%,transparent);background:var(--ok-soft);color:var(--ok)}.ds-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid transparent;border-radius:6px;font-family:var(--font-code);font-size:0.6875rem;font-weight:500;line-height:1;letter-spacing:0.06em;text-transform:uppercase}.ds-badge-dot{width:6px;height:6px;border-radius:999px;background:currentColor}"
+    },
+    {
+      "name": "Record Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Panel card with hairline border and shallow functional shadow.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card-kicker\">Incident</p><h3 class=\"ds-card-title\">checkout-api exited</h3><p class=\"ds-card-copy\">Unit reloaded twice; evidence contradicts an OOM kill.</p></div>",
+      "css": ".ds-card{padding:20px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow-panel)}.ds-card-kicker{margin:0 0 8px;font-family:var(--font-code);font-size:0.6875rem;font-weight:560;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-3)}.ds-card-title{margin:0 0 8px;font-family:var(--font-display);font-size:1.0625rem;font-weight:570;line-height:1.35;letter-spacing:-0.014em}.ds-card-copy{margin:0;font-size:1rem;line-height:1.66;color:var(--ink-2)}"
+    },
+    {
+      "name": "Eyebrow Label",
+      "kind": "custom",
+      "description": "Mono cobalt kicker with a short leading rule, used above section titles.",
+      "html": "<p class=\"ds-eyebrow\">Human approval</p>",
+      "css": ".ds-eyebrow{display:inline-flex;align-items:center;gap:0.55rem;margin:0;color:var(--accent);font-family:var(--font-code);font-size:0.6875rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase}.ds-eyebrow::before{content:\"\";width:14px;height:1.5px;background:currentColor;opacity:0.85}"
+    },
+    {
+      "name": "Evidence Surface",
+      "kind": "custom",
+      "description": "Signature Manager record frame for incident, approval and verification evidence.",
+      "html": "<figure class=\"ds-console\"><figcaption class=\"ds-console-bar\">Manager · Incident 1184</figcaption><div class=\"ds-console-body\"><h4 class=\"ds-console-title\">checkout-api exited</h4><p class=\"ds-console-copy\">Unit reloaded twice; journal contradicts an OOM kill.</p></div></figure>",
+      "css": ".ds-console{margin:0;overflow:clip;border:1px solid var(--console-line-strong);border-radius:10px;background:var(--console-bg);color:var(--console-ink);box-shadow:var(--shadow-float);font-family:var(--font-text);font-size:0.875rem;line-height:1.5}.ds-console-bar{display:flex;align-items:center;height:34px;padding:0 12px;border-bottom:1px solid var(--console-line);background:var(--console-bar);font-family:var(--font-code);font-size:0.6875rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--console-ink-3)}.ds-console-body{padding:14px}.ds-console-title{margin:0 0 6px;font-family:var(--font-display);font-size:1.05rem;font-weight:600;line-height:1.18;letter-spacing:-0.02em;color:var(--console-ink)}.ds-console-copy{margin:0;color:var(--console-ink-2)}"
+    },
+    {
+      "name": "Status Dot",
+      "kind": "custom",
+      "description": "Six-pixel current-color dot with an optional live pulse; motion disabled under reduced motion.",
+      "html": "<span class=\"ds-status-dot\" aria-hidden=\"true\"></span>",
+      "css": ".ds-status-dot{display:inline-block;width:6px;height:6px;border-radius:999px;background:currentColor;animation:ds-pulse 2.6s cubic-bezier(0.65,0,0.35,1) infinite}@keyframes ds-pulse{0%,100%{opacity:1}50%{opacity:0.7}}@media (prefers-reduced-motion:reduce){.ds-status-dot{animation:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Operational Editorial",
+    "overview": "Sentrune reads like an operations record set in editorial typography. Warm-neutral paper carries explanation; graphite instrument panels carry evidence; a single steel-cobalt signal connects the two. The system presents a credible infrastructure product by showing a realistic synthetic incident record — detection, evidence, investigation, approval, execution and verification — rather than claiming outcomes in decorative chrome. Typography does the persuading: large, tightly tracked display type for the claim, quiet lead paragraphs for the reasoning, and mono labels for the facts an operator would actually read.\n\nThe palette is deliberately unglamorous. Warm paper and graphite form a duotone reading environment; steel cobalt is reserved for connection, focus and brand action; amber appears only at a pending human gate; operational green, rust and slate carry state meaning and stay independent of the brand. Bands alternate between reading surfaces and instrument surfaces so the visitor can tell explanation from product evidence at a glance.\n\nThe system rejects SaaS gloss (glassmorphism, glow gradients, oversized rounded cards, decorative AI sparkle), consumer-AI product language (chat-first layouts, purple gradients, anthropomorphic assistant personas) and terminal cosplay (fake scanlines, CRT green, hacker clichés as ornament). It also rejects generic dashboard marketing: no KPI walls, repetitive metric grids, excessive information density or full application dashboards used indiscriminately as illustration. Product previews, interactive demonstrations, technical vectors and motion stay only where they communicate an actual capability.",
+    "keyCharacteristics": [
+      "Warm paper and graphite bands alternate; instrument surfaces stay theme-true and crisp.",
+      "One steel-cobalt brand accent; amber is a gate, not a decoration; status colors keep their own meaning.",
+      "Hairline borders and tonal layering carry structure; shadows are functional and shallow.",
+      "Geist Sans editorial display with a hard tracking floor; Geist Mono only for identifiers and short technical values.",
+      "Near-square geometry: 2–10px radii on controls, cards and surfaces.",
+      "Observation, hypothesis, authorization and verification states are always visually separable."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Steel cobalt is the only brand accent. If a second color attracts attention, it is status, not brand — label it accordingly or remove it.", "section": "colors" },
+      { "name": "The Amber Gate Rule", "body": "Amber appears only where a human decision is pending. It never marks urgency, marketing emphasis or ordinary warnings.", "section": "colors" },
+      { "name": "The No Green Cast Rule", "body": "Neutrals stay neutral: cool graphite and charcoal, warm paper and stone. Never tint neutrals sage or green.", "section": "colors" },
+      { "name": "The Status Independence Rule", "body": "Operational colors mean the same thing in both themes and are never restyled as brand colors. Meaning survives theme switching.", "section": "colors" },
+      { "name": "The Tracking Floor Rule", "body": "Display tracking never exceeds -0.036em (tighter is forbidden); Geist's wider counters close up and the claim loses legibility. Body copy never drops below 16px.", "section": "typography" },
+      { "name": "The Mono Is Not Prose Rule", "body": "Geist Mono is for short technical values — identifiers, commands, timestamps, status labels. If it reads as a sentence, it is set in Geist Sans.", "section": "typography" },
+      { "name": "The Hairline Rule", "body": "If a 1px border can express the boundary, do not add a shadow. Shadows separate floating instruments from reading surfaces, nothing more.", "section": "elevation" },
+      { "name": "The No Glow Rule", "body": "No luminous gradients, glass edges or colored drop shadows. Accent light appears only as the masked hero halo or a soft tint fill.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do alternate paper reading bands with graphite instrument bands so explanation and evidence stay distinct.",
+      "Do use steel cobalt for exactly one job per region: connection, focus or primary action.",
+      "Do keep amber for a pending human approval and label it as such.",
+      "Do keep display tracking at or above -0.036em and body copy at 16px or larger.",
+      "Do use Geist Mono only for identifiers, commands, timestamps and short labels.",
+      "Do keep radii at 2–10px for controls, cards and records, with 8px controls.",
+      "Do preserve authentic product previews, interactive demonstrations, technical vectors and meaningful motion where they communicate a real capability.",
+      "Do verify both themes at 320–1920px with WCAG AA contrast, visible focus and reduced-motion support."
+    ],
+    "donts": [
+      "Don't use glassmorphism, glow gradients, oversized rounded cards or decorative AI sparkle.",
+      "Don't build chat-first layouts, purple gradients or anthropomorphic assistant treatments.",
+      "Don't use scanlines, CRT green or hacker clichés as ornament.",
+      "Don't ship generic dashboard templates, repetitive KPI grids, excessive information density or full application dashboards used indiscriminately as marketing illustration.",
+      "Don't tint neutrals sage or green, or restyle status colors as brand accents.",
+      "Don't turn every section into a card or repeat one card template across pages.",
+      "Don't add scroll-triggered reveals, constant motion or permanent decorative animation.",
+      "Don't set paragraphs in mono or push display tracking tighter than the floor."
+    ]
+  }
+}

@@ -40,14 +40,12 @@ export function ArchitectureSection() {
       aria-labelledby="architecture-title"
     >
       <div className="container-x">
-        <div className="astra-split-head">
+        <div className="astra-section-intro">
           <div className="astra-home-heading">
             <p className="astra-label">Deployment boundary</p>
             <h2 className="astra-title" id="architecture-title">
               Your workloads stay on your Linux hosts.
             </h2>
-          </div>
-          <div className="astra-split-intro">
             <p className="astra-lead">
               Edge initiates outbound TLS to Frontier—your servers require no
               inbound firewall ports and never send unrestricted telemetry.

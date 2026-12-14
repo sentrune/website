@@ -13,14 +13,12 @@ export function OperationsSection() {
       aria-labelledby="operations-title"
     >
       <div className="container-x">
-        <div className="astra-split-head">
+        <div className="astra-section-intro">
           <div className="astra-home-heading">
             <p className="astra-label">Continuous monitoring &amp; interactive AI</p>
             <h2 className="astra-title" id="operations-title">
               Always watching. Ready when you ask.
             </h2>
-          </div>
-          <div className="astra-split-intro">
             <p className="astra-lead">
               Sentrune does not sit idle waiting for an outage. Edge discovers
               your Linux workloads, runs scheduled service checks continuously,

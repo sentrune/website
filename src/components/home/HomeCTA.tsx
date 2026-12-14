@@ -16,11 +16,11 @@ export function HomeCTA() {
             outcomes in the interactive workbench, or request guided pilot access.
           </p>
           <div className="astra-cta-actions">
-            <Button href="/product/#workbench" size="lg">
-              Open the workbench <ArrowRight size={16} aria-hidden="true" />
+            <Button href="/early-access/" size="lg">
+              Request pilot access <ArrowRight size={16} aria-hidden="true" />
             </Button>
-            <Button href="/early-access/" size="lg" variant="secondary">
-              Request pilot access
+            <Button href="/product/#workbench" size="lg" variant="secondary">
+              Walk the incident demo
             </Button>
           </div>
         </div>

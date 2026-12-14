@@ -46,13 +46,19 @@ export function Header() {
               ) : null}
             </div>
           ) : null}
-          <Button href="/product/" size="sm">
-            Explore platform
+          <Button href="/early-access/" size="sm">
+            Request pilot access
             <ArrowRight className="size-3.5" aria-hidden="true" />
           </Button>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
+          <Link
+            href="/early-access/"
+            className="inline-flex h-9 items-center whitespace-nowrap rounded-[2px] px-2 text-[0.8125rem] font-medium text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
+          >
+            Pilot access
+          </Link>
           <MobileNavigation />
         </div>
       </div>

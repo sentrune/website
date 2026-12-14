@@ -111,7 +111,7 @@ export function ManagerWindow() {
               </span>
             </div>
 
-            <h2 className="hp-inc-title">{incident.title}</h2>
+            <p className="hp-inc-title">{incident.title}</p>
             <div className="hp-inc-sub">
               <span>
                 Host <b>{incident.host}</b>
@@ -132,7 +132,7 @@ export function ManagerWindow() {
             {incident.journey.map(([index, label, status, state]) => {
               const stepState = state || "todo";
               const showStatus =
-                stepState === "current" || status === "blocked";
+                stepState === "current" || status.startsWith("blocked");
               return (
                 <li
                   key={index}
@@ -161,7 +161,7 @@ export function ManagerWindow() {
                   <span>{incident.diagnosis.label}</span>
                   <code>{Math.round(incident.diagnosis.confidence * 100)}% confidence</code>
                 </div>
-                <h3>{incident.diagnosis.title}</h3>
+                <p className="hp-rca-title">{incident.diagnosis.title}</p>
                 <p>
                   The new nginx worker tried to bind port 443 while the previous
                   worker was still draining.
@@ -213,7 +213,7 @@ export function ManagerWindow() {
                 <span>Proposal {incident.proposal.id}</span>
                 <em className="hp-chip warn">Pending</em>
               </div>
-              <h3>Restart {incident.service}</h3>
+              <p className="hp-aside-title">Restart {incident.service}</p>
               <dl className="hp-aside-facts">
                 <div>
                   <dt>Target</dt>
@@ -234,6 +234,12 @@ export function ManagerWindow() {
                   <dd>{incident.proposal.expires}</dd>
                 </div>
                 <div>
+                  <dt>Snapshot</dt>
+                  <dd>
+                    <time>{incident.proposal.snapshotAt}</time>
+                  </dd>
+                </div>
+                <div>
                   <dt>Grant</dt>
                   <dd>{incident.proposal.grant}</dd>
                 </div>
@@ -244,7 +250,7 @@ export function ManagerWindow() {
                   <b>{incident.proposal.state}</b>
                   <span>
                     Reviewer checked scope and risk. Edge cannot execute without
-                    two distinct Workspace Admin signatures.
+                    two-person approval.
                   </span>
                 </div>
               </div>

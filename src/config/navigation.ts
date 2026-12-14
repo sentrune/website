@@ -18,17 +18,16 @@ export const footerNavigation: ReadonlyArray<{
   {
     title: "Product",
     items: [
-      { label: "Overview", href: "/product/" },
-      { label: "How it works", href: "/how-it-works/" },
+      { label: "Product", href: "/product/" },
+      { label: "How It Works", href: "/how-it-works/" },
       { label: "Features", href: "/features/" },
-      { label: "Security", href: "/security/" },
     ],
   },
   {
     title: "Platform",
     items: [
-      { label: "Explore the platform", href: "/product/" },
-      { label: "Pricing model", href: "/pricing/" },
+      { label: "Pricing", href: "/pricing/" },
+      { label: "Security", href: "/security/" },
     ],
   },
 ];

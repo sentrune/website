@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ManagerWindow } from "@/components/home/ManagerWindow";
@@ -15,28 +14,28 @@ export function HomeHero() {
           </h1>
           <p className="astra-lead">
             Sentrune monitors Linux services, runs interactive or autonomous AI
-            investigations and verifies recovery after dual-approved changes.
+            investigations and verifies recovery after two-person approval.
           </p>
           <div className="hp-actions">
-            <Button href="/product/" size="lg">
-              Explore platform <ArrowRight aria-hidden="true" size={16} />
+            <Button href="/product/#workbench" size="lg">
+              Walk the incident demo <ArrowRight aria-hidden="true" size={16} />
             </Button>
             <Button href="/how-it-works/" size="lg" variant="secondary">
               How it works
             </Button>
           </div>
         </div>
-        <figure className="astra-hero-figure animate-rise delay-2">
+        <figure
+          className="astra-hero-figure animate-rise delay-2"
+          aria-labelledby="hero-record-caption"
+        >
           <div className="astra-manager">
             <ManagerWindow />
           </div>
           <figcaption className="astra-frame-foot">
-            <span>
+            <span id="hero-record-caption">
               Illustrative example · synthetic data · Record <code>INC-2481</code>
             </span>
-            <Link href="/product/#workbench">
-              Open the product workbench <ArrowRight size={15} aria-hidden="true" />
-            </Link>
           </figcaption>
         </figure>
       </div>

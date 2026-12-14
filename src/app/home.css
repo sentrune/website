@@ -20,8 +20,8 @@
 
 /* ---------- manager console ---------- */
 .hp-console {
-  font-size: 0.75rem;
-  line-height: 1.45;
+  font-size: 0.8125rem;
+  line-height: 1.5;
   color: var(--hi-ink);
 }
 
@@ -35,7 +35,7 @@
   border-bottom: 1px solid var(--hi-line);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
   color: var(--hi-ink-3);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
 }
 
 .hp-console-brand {
@@ -80,7 +80,7 @@
   background: var(--hi-bg);
   border-radius: 4px;
   font-family: var(--font-code);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   color: var(--hi-ink-2);
   white-space: nowrap;
 }
@@ -105,7 +105,7 @@
   background: var(--hi-panel-3);
   border: 1px solid var(--hi-line-2);
   font-family: var(--font-code);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   color: var(--hi-ink-2);
   flex-shrink: 0;
@@ -322,13 +322,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
-  font-size: 0.71875rem;
+  font-size: 0.75rem;
   color: var(--hi-ink-3);
 }
 
 .hp-inc-sub b {
   font-family: var(--font-code);
-  font-size: 0.6875rem;
+  font-size: 0.71875rem;
   font-weight: 500;
   color: var(--hi-ink-2);
 }
@@ -423,14 +423,14 @@
 }
 
 .hp-journey b {
-  font-size: 0.71875rem;
+  font-size: 0.75rem;
   font-weight: 560;
   color: var(--hi-ink-2);
 }
 
 .hp-journey-status {
   font-family: var(--font-code);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   color: var(--hi-ink-3);
 }
 
@@ -482,7 +482,7 @@
 .hp-rca-head span {
   color: var(--hi-accent);
   font-family: var(--font-code);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -490,7 +490,7 @@
 
 .hp-rca-head code {
   font-family: var(--font-code);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   color: var(--hi-ink-2);
   border: 1px solid var(--hi-line);
   background: var(--hi-bg);
@@ -498,9 +498,9 @@
   padding: 1px 6px;
 }
 
-.hp-rca h3 {
+.hp-rca-title {
   font-family: var(--font-display);
-  font-size: 0.96875rem;
+  font-size: 1rem;
   font-weight: 590;
   line-height: 1.25;
   margin-top: 6px;
@@ -510,7 +510,7 @@
 
 .hp-rca p {
   margin-top: 4px;
-  font-size: 0.78125rem;
+  font-size: 0.8125rem;
   color: var(--hi-ink-2);
 }
 
@@ -601,7 +601,7 @@
   align-items: center;
   gap: 5px;
   font-family: var(--font-code);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   color: var(--hi-ink-3);
   padding-top: 2px;
 }
@@ -623,21 +623,21 @@
 
 .hp-probe-body code {
   font-family: var(--font-code);
-  font-size: 0.65625rem;
+  font-size: 0.75rem;
   color: var(--hi-ink);
   overflow-wrap: anywhere;
 }
 
 .hp-probe-body span {
   font-family: var(--font-code);
-  font-size: 0.65625rem;
+  font-size: 0.75rem;
   color: var(--hi-ink-2);
   overflow-wrap: anywhere;
 }
 
 .hp-probe-list time {
   font-family: var(--font-code);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   color: var(--hi-ink-3);
   padding-top: 2px;
 }
@@ -658,7 +658,7 @@
   display: grid;
   gap: 3px;
   padding: 8px 12px;
-  font: 0.6875rem/1.55 var(--font-code);
+  font: 0.75rem/1.6 var(--font-code);
   overflow-wrap: anywhere;
   background: var(--hi-bg);
   border-top: 1px solid var(--hi-line);
@@ -690,9 +690,9 @@
   color: var(--hi-accent);
 }
 
-.hp-aside h3 {
+.hp-aside-title {
   font-family: var(--font-display);
-  font-size: 0.96875rem;
+  font-size: 1rem;
   font-weight: 590;
   line-height: 1.25;
   margin-top: 7px;
@@ -711,7 +711,7 @@
   gap: 8px;
   padding-block: 6px;
   border-bottom: 1px solid var(--hi-line);
-  font-size: 0.71875rem;
+  font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
 
@@ -722,7 +722,7 @@
 .hp-aside-facts dd {
   color: var(--hi-ink);
   font-family: var(--font-code);
-  font-size: 0.6875rem;
+  font-size: 0.71875rem;
 }
 
 .hp-gate-notice {
@@ -732,9 +732,9 @@
   gap: 8px;
   align-items: start;
   padding: 9px 10px;
-  border-left: 2px solid var(--hi-warn);
-  background: var(--hi-bg);
-  border-radius: 0 4px 4px 0;
+  border: 1px solid color-mix(in srgb, var(--hi-warn) 34%, transparent);
+  background: color-mix(in srgb, var(--hi-warn) 8%, var(--hi-bg));
+  border-radius: var(--radius-sm);
 }
 
 .hp-gate-notice svg {
@@ -744,7 +744,7 @@
 
 .hp-gate-notice b {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.78125rem;
   font-weight: 600;
   color: var(--hi-warn);
 }
@@ -752,8 +752,8 @@
 .hp-gate-notice span {
   display: block;
   margin-top: 2px;
-  font-size: 0.6875rem;
-  line-height: 1.45;
+  font-size: 0.75rem;
+  line-height: 1.5;
   color: var(--hi-ink-2);
 }
 
@@ -764,7 +764,7 @@
 .hp-aside summary {
   padding-block: 4px;
   color: var(--hi-accent);
-  font-size: 0.71875rem;
+  font-size: 0.75rem;
   font-weight: 550;
   cursor: pointer;
 }
@@ -881,6 +881,14 @@
   align-items: end;
 }
 
+.astra-section-intro {
+  max-width: 58rem;
+}
+
+.astra-section-intro .astra-lead {
+  margin-top: 1rem;
+}
+
 .astra-split-intro {
   display: flex;
   flex-direction: column;
@@ -910,7 +918,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(1rem, 2.2vw, 1.5rem);
   margin-top: clamp(1.75rem, 3.2vw, 2.5rem);
-  align-items: stretch;
+  align-items: start;
 }
 
 .astra-ops-card {
@@ -1026,6 +1034,12 @@
   border-color: color-mix(in srgb, var(--warn) 36%, transparent);
 }
 
+.astra-state-info {
+  color: var(--info);
+  background: var(--info-soft);
+  border-color: color-mix(in srgb, var(--info) 34%, transparent);
+}
+
 .astra-state-crit {
   color: var(--crit);
   background: color-mix(in srgb, var(--crit) 11%, var(--panel));
@@ -1083,10 +1097,9 @@
 
 .astra-chat-tool {
   padding: 0.65rem 0.85rem;
-  border: 1px solid var(--line);
-  border-left: 2px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
   border-radius: var(--radius-md);
-  background: var(--console-code);
+  background: color-mix(in srgb, var(--accent) 4%, var(--console-code));
   min-width: 0;
 }
 
@@ -1236,6 +1249,15 @@
   border-right: 1px solid var(--line);
 }
 
+.product-tabs-specialists .product-tabs-list::after {
+  content: "All three specialists are read-only · bounded probes";
+  margin-top: auto;
+  padding: 0.75rem 0.85rem 0.25rem;
+  border-top: 1px solid var(--line);
+  font: 0.6875rem/1.45 var(--font-code);
+  color: var(--ink-3);
+}
+
 .product-tabs-specialists .product-tab {
   padding: 0.75rem 0.85rem;
   border: 1px solid transparent;
@@ -1376,17 +1398,42 @@
   line-height: 1.5;
   color: var(--ink-2);
 }
-/* ---------- governed remediation (split authority gate) ---------- */
+/* ---------- governed remediation (single authorization climax) ---------- */
 .astra-governance {
   background: var(--base-raised);
   border-top: 1px solid var(--line);
+  padding-block: calc(var(--story-space) + clamp(0.5rem, 1.5vw, 1.5rem));
 }
 
-.astra-gov-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  align-items: center;
-  gap: clamp(2rem, 6vw, 5.5rem);
+.astra-gov-intro {
+  max-width: 54rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.astra-gov-intro .astra-label {
+  justify-content: center;
+}
+
+.astra-gov-title {
+  margin-top: 0.7rem;
+  font-size: clamp(2.35rem, 4.2vw, 3.75rem);
+  line-height: 1.01;
+  letter-spacing: -0.036em;
+}
+
+.astra-gov-intro .astra-lead {
+  max-width: 56ch;
+  margin: 1rem auto 0;
+}
+
+.astra-gov-intro .astra-text-link {
+  margin-top: 0.9rem;
+}
+
+.astra-gate-climax {
+  max-width: 62rem;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
 }
 
 .astra-gate,
@@ -1596,6 +1643,8 @@
 
 .astra-record-footer {
   border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .astra-gate-footer span {
@@ -1604,7 +1653,7 @@
   align-items: start;
   gap: 0.45rem;
   color: var(--warn);
-  font-size: 0.78125rem;
+  font-size: 0.875rem;
   font-weight: 550;
 }
 
@@ -1618,7 +1667,7 @@
 }
 
 .astra-outcome-record {
-  margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  margin-top: clamp(1.5rem, 2.5vw, 2rem);
 }
 
 .astra-outcome-bar {
@@ -1662,11 +1711,23 @@
   flex-direction: column;
 }
 
-.astra-pass-row {
+.astra-pass-band {
+  margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.astra-pass-band-label {
+  margin-bottom: 0.6rem;
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.astra-pass-strip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-bottom: 1px solid var(--line);
-  background: var(--base-raised);
+  border-block: 1px solid var(--line);
 }
 
 .astra-pass-cell {
@@ -1684,7 +1745,7 @@
   gap: 4px;
   font-style: normal;
   font-family: var(--font-code);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   color: var(--ok);
 }
 
@@ -1701,24 +1762,8 @@
   display: block;
   margin-top: 3px;
   font-family: var(--font-code);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   color: var(--ink-3);
-}
-
-.astra-pass-bar {
-  display: block;
-  height: 3px;
-  margin-top: 6px;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--ok) 14%, var(--line));
-  overflow: hidden;
-}
-
-.astra-pass-bar i {
-  display: block;
-  height: 100%;
-  border-radius: 2px;
-  background: var(--ok);
 }
 
 .astra-delta {
@@ -1814,23 +1859,30 @@
 
 .astra-audit-mini li {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto auto 46px;
+  grid-template-columns: 44px minmax(0, 1fr) auto 46px;
   gap: 0.5rem;
   align-items: center;
   padding: 0.45rem 0;
   border-bottom: 1px solid var(--line);
-  font-size: 0.71875rem;
+  font-size: 0.75rem;
+}
+
+.astra-audit-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
 .astra-audit-mini code {
   font-family: var(--font-code);
-  font-size: 0.6875rem;
+  font-size: 0.71875rem;
   color: var(--ink-3);
 }
 
 .astra-audit-mini span {
   font-family: var(--font-code);
-  font-size: 0.6875rem;
+  font-size: 0.71875rem;
   color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1845,7 +1897,7 @@
 
 .astra-audit-mini time {
   font-family: var(--font-code);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   color: var(--ink-3);
 }
 
@@ -1859,8 +1911,16 @@
   display: none;
 }
 
+.arch-vector-compact {
+  display: block;
+  margin-top: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
 @media (min-width: 56.25rem) {
-  .arch-vector-wrap {
+  .arch-vector-compact {
+    display: none;
+  }
+  .arch-vector-desktop {
     display: block;
     margin-top: clamp(1.75rem, 3.2vw, 2.5rem);
   }
@@ -1872,22 +1932,38 @@
 .astra-stack {
   margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
-  background: var(--panel);
+  background: var(--line);
   overflow: clip;
   box-shadow: var(--shadow-panel);
+}
+
+@media (min-width: 40rem) {
+  .astra-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .astra-stack li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .astra-stack {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .astra-stack li:last-child {
+    grid-column: auto;
+  }
 }
 
 .astra-stack li {
   display: flex;
   flex-direction: column;
   padding: clamp(1.15rem, 2.5vw, 2rem);
-}
-
-.astra-stack li + li {
-  border-left: 1px solid var(--line);
+  background: var(--panel);
 }
 
 .astra-stack-zone {
@@ -1939,8 +2015,8 @@
 
 .astra-stack p {
   margin-top: 0.55rem;
-  font-size: 0.90625rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--ink-2);
 }
 
@@ -1987,6 +2063,18 @@
   gap: 0.65rem;
 }
 
+@media (min-width: 90rem) {
+  .astra-manager .hp-probe-list li {
+    padding: 10px 14px;
+  }
+  .astra-manager .hp-aside {
+    padding: 16px 18px;
+  }
+  .astra-manager .hp-inc-primary {
+    gap: 14px;
+  }
+}
+
 /* ---------- responsive adaptations ---------- */
 @media (max-width: 1040px) {
   .hp-console-body {
@@ -2021,12 +2109,11 @@
 }
 
 @media (max-width: 920px) {
-  .astra-gov-grid,
   .astra-ops-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .astra-gov-grid .astra-home-heading {
-    grid-row: 1;
+  .hp-inc-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2037,7 +2124,43 @@
   .astra-workload-check {
     grid-column: 1 / -1;
   }
-  .astra-manager .hp-journey,
+  .astra-manager .hp-journey {
+    display: flex;
+    gap: 4px;
+    padding: 7px 0;
+  }
+  .astra-manager .hp-journey li {
+    gap: 4px;
+  }
+  .astra-manager .hp-journey li:not(:last-child)::after {
+    min-width: 4px;
+  }
+  .astra-manager .hp-journey b {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .astra-manager .hp-journey li[data-state="current"] {
+    flex: 0 0 auto;
+  }
+  .astra-manager .hp-journey li[data-state="current"] b {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: nowrap;
+  }
+  .astra-manager .hp-journey-status {
+    font-size: 0.625rem;
+  }
   .hp-inc-sub span:nth-child(n + 3) {
     display: none;
   }
@@ -2059,15 +2182,20 @@
   }
   .hp-inc-grid,
   .astra-synthesis,
-  .product-tabs-specialists,
-  .astra-stack {
+  .product-tabs-specialists {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .product-tabs-specialists .product-tabs-list::after {
+    display: none;
   }
   .hp-aside-facts > div {
     grid-template-columns: 6rem minmax(0, 1fr);
   }
   .hp-probe-list li {
-    grid-template-columns: 36px minmax(0, 1fr);
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .hp-probe-id {
+    white-space: nowrap;
   }
   .hp-probe-list time {
     grid-column: 2;
@@ -2106,7 +2234,7 @@
   .astra-gate-facts > div:last-child {
     border-bottom: 0;
   }
-  .astra-pass-row {
+  .astra-pass-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .astra-pass-cell {
@@ -2121,14 +2249,26 @@
   }
   .astra-audit-mini li {
     grid-template-columns: 42px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "id action hash"
+      ". meta meta";
+    row-gap: 0.2rem;
   }
-  .astra-audit-mini em,
-  .astra-audit-mini time {
-    display: none;
+  .astra-audit-mini li > code:first-child {
+    grid-area: id;
+  }
+  .astra-audit-mini li > span:not(.astra-audit-meta) {
+    grid-area: action;
+  }
+  .astra-audit-mini li > .astra-audit-meta {
+    grid-area: meta;
+    flex-wrap: wrap;
+  }
+  .astra-audit-mini li > code:last-child {
+    grid-area: hash;
   }
   .astra-stack li + li {
-    border-left: 0;
-    border-top: 1px solid var(--line);
+    border-top: 0;
   }
   .astra-delta {
     font-size: 0.78rem;

@@ -12,7 +12,7 @@ export type WorkloadMonitorRow = {
   port: string;
   check: string;
   stateLabel: string;
-  tone: "ok" | "warn" | "crit";
+  tone: "ok" | "info" | "warn" | "crit";
 };
 
 export const fleetSummary = {
@@ -55,7 +55,7 @@ export const workloadMonitors: readonly WorkloadMonitorRow[] = [
     port: ":6379",
     check: "app_log · 18 timeout bursts (deduped)",
     stateLabel: "Error burst",
-    tone: "warn",
+    tone: "info",
   },
   {
     id: "nginx",
@@ -130,7 +130,7 @@ export const interactiveEngineerSample = {
   ],
   reply:
     "pg-edge-01 is healthy with headroom (41 of 200 connections used). The timeout burst is isolated to redis-server on cache-edge-01 from idle client drops; checkout-api on app-edge-02 remains 200 OK.",
-  note: "Interactive Q&A uses read-only coordinator and specialist tools. No host action can run from chat without a governed proposal and dual-admin approval.",
+  note: "Interactive Q&A uses read-only coordinator and specialist tools. No host action can run from chat without a governed proposal and two-person approval.",
 } as const;
 
 export const incidentGroupThreadSample = {

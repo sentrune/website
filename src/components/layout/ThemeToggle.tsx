@@ -121,7 +121,7 @@ export function ThemeToggle() {
         aria-pressed={activeTheme === "light"}
         onClick={() => selectTheme("light")}
         className={cn(
-          "inline-flex min-h-10 items-center gap-1.5 rounded-[7px] px-3 text-[0.8125rem] font-medium transition-[color,background-color,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-out)] sm:min-h-7 sm:px-2.5",
+          "inline-flex min-h-11 items-center gap-1.5 rounded-[7px] px-3 text-[0.8125rem] font-medium transition-[color,background-color,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-out)]",
           activeTheme === "light"
             ? "bg-panel-2 text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)] ring-1 ring-line-strong"
             : "text-ink-3 hover:text-ink",
@@ -135,7 +135,7 @@ export function ThemeToggle() {
         aria-pressed={activeTheme === "dark"}
         onClick={() => selectTheme("dark")}
         className={cn(
-          "inline-flex min-h-10 items-center gap-1.5 rounded-[7px] px-3 text-[0.8125rem] font-medium transition-[color,background-color,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-out)] sm:min-h-7 sm:px-2.5",
+          "inline-flex min-h-11 items-center gap-1.5 rounded-[7px] px-3 text-[0.8125rem] font-medium transition-[color,background-color,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-out)]",
           activeTheme === "dark"
             ? "bg-panel-2 text-ink shadow-[0_1px_2px_rgb(0_0_0/0.25)] ring-1 ring-line-strong"
             : "text-ink-3 hover:text-ink",

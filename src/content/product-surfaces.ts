@@ -50,7 +50,7 @@ export const surfaceIncident = {
     ["03", "Investigation", "report recorded", "done"],
     ["04", "Proposal", "rmd-117 recorded", "done"],
     ["05", "Approval", "pending", "current"],
-    ["06", "Execution", "blocked", ""],
+    ["06", "Execution", "blocked 14:32", ""],
     ["07", "Verification", "not started", ""],
   ] as const,
   diagnosis: {
@@ -127,7 +127,8 @@ export const surfaceIncident = {
     risk: "Destructive",
     blast: "One service",
     expires: "14:39:12 UTC",
-    state: "Awaiting dual approval",
+    state: "Awaiting two-person approval",
+    snapshotAt: "14:33:12 UTC",
     grant: "0 of 2 signers · none",
   },
 } as const;

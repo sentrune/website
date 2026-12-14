@@ -87,14 +87,6 @@ export function Footer() {
                   </li>
                 ) : null}
                 <li>
-                  <Link
-                    href="/security/"
-                    className="text-[0.9375rem] text-ink-2 transition-colors duration-[var(--dur-fast)] hover:text-ink"
-                  >
-                    Security model
-                  </Link>
-                </li>
-                <li>
                   <ExternalItem label="GitHub" href={siteConfig.links.github} />
                 </li>
               </ul>

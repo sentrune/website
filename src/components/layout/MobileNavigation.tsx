@@ -131,12 +131,12 @@ export function MobileNavigation() {
             ) : null}
 
             <Button
-              href="/product/"
+              href="/early-access/"
               onClick={() => setOpen(false)}
               size="lg"
               className="mt-5 w-full"
             >
-              Explore the platform
+              Request pilot access
             </Button>
           </div>
         </div>

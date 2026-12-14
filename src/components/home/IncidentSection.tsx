@@ -28,6 +28,21 @@ export function IncidentSection() {
           </div>
         </div>
 
+        <div className="astra-pass-band">
+          <p className="astra-pass-band-label">{result.subtitle}</p>
+          <div className="astra-pass-strip" aria-label="Timed verification passes">
+            {result.passes.map(([num, at, , http]) => (
+              <div className="astra-pass-cell" key={num}>
+                <em>
+                  <Check size={11} aria-hidden="true" /> Pass {num}
+                </em>
+                <b translate="no">{http}</b>
+                <time>{at}</time>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <figure className="astra-outcome-record">
           <figcaption>
             <span>
@@ -44,9 +59,6 @@ export function IncidentSection() {
                 <CircleCheck size={14} aria-hidden="true" />
                 {result.state}
               </span>
-              <span className="astra-outcome-meta">
-                {result.passes.length} of 5 passes · 120-second observation window
-              </span>
             </div>
             <div className="astra-outcome-meta">
               Action <code>{surfaceIncident.proposal.id}</code> · Completed{" "}
@@ -56,26 +68,6 @@ export function IncidentSection() {
 
           <div className="astra-outcome-body">
             <div className="astra-outcome-probes">
-              <div className="astra-pass-row" aria-label="Timed verification passes">
-                {result.passes.map(([num, at, , http]) => {
-                  const msMatch = /(\d+)\s*ms/.exec(http);
-                  const ms = msMatch ? Number(msMatch[1]) : 40;
-                  const pct = Math.min(100, Math.max(24, Math.round((ms / 50) * 100)));
-                  return (
-                    <div className="astra-pass-cell" key={num}>
-                      <em>
-                        <Check size={11} aria-hidden="true" /> Pass {num}
-                      </em>
-                      <b translate="no">{http}</b>
-                      <span className="astra-pass-bar" aria-hidden="true">
-                        <i style={{ width: `${pct}%` }} />
-                      </span>
-                      <time>{at}</time>
-                    </div>
-                  );
-                })}
-              </div>
-
               <table className="astra-delta">
                 <caption className="sr-only">
                   Observed state before and after the approved restart
@@ -115,8 +107,10 @@ export function IncidentSection() {
                     <li key={id}>
                       <code>#{id}</code>
                       <span>{action}</span>
-                      <em>{actor}</em>
-                      <time>{at}</time>
+                      <span className="astra-audit-meta">
+                        <em>{actor}</em>
+                        <time>{at}</time>
+                      </span>
                       <code>{hash}</code>
                     </li>
                   ))}

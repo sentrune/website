@@ -8,11 +8,26 @@ export function GovernedRemediation() {
 
   return (
     <section className="astra-home-section astra-governance" aria-labelledby="governance-title">
-      <div className="container-x astra-gov-grid">
-        <figure className="astra-gate">
+      <div className="container-x">
+        <div className="astra-gov-intro">
+          <p className="astra-label">Governed remediation</p>
+          <h2 className="astra-title astra-gov-title" id="governance-title">
+            Production changes require your approval.
+          </h2>
+          <p className="astra-lead">
+            A separate reviewer checks each proposed action. Two-person approval
+            binds the exact target, scope and time window before Edge can execute.
+          </p>
+          <Link href="/how-it-works/#stage-approve" className="astra-text-link">
+            See the approval boundary <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+
+        <figure className="astra-gate astra-gate-climax">
           <figcaption>
             <span>
-              <code>{proposal.id}</code> · Approval <code>#{surfaceApproval.id}</code>
+              <code>{proposal.id}</code> · Approval <code>#{surfaceApproval.id}</code>{" "}
+              · as of <time>{proposal.snapshotAt}</time>
             </span>
             <span>Illustrative example · synthetic data</span>
           </figcaption>
@@ -86,25 +101,10 @@ export function GovernedRemediation() {
           <div className="astra-record-footer astra-gate-footer">
             <span>
               <LockKeyhole size={14} aria-hidden="true" />
-              Edge execution blocked until two distinct Workspace Admins sign this exact action
+              Edge execution blocked until two-person approval is signed for this exact action
             </span>
           </div>
         </figure>
-
-        <div className="astra-home-heading">
-          <p className="astra-label">Governed remediation</p>
-          <h2 className="astra-title" id="governance-title">
-            Production changes require your approval.
-          </h2>
-          <p className="astra-lead">
-            A separate reviewer checks each proposed action. Two distinct
-            Workspace Admins must authorize the exact target, scope and time
-            window before Edge can execute.
-          </p>
-          <Link href="/how-it-works/#stage-approve" className="astra-text-link">
-            See the approval boundary <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
       </div>
     </section>
   );

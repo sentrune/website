@@ -45,7 +45,7 @@ export function IncidentSurface({ className }: { className?: string }) {
       <ol className="sf-journey" aria-label="Incident stages">
         {incident.journey.map(([number, label, status, state]) => {
           const stepState = state || "todo";
-          const showStatus = stepState === "current" || status === "blocked";
+          const showStatus = stepState === "current" || status.startsWith("blocked");
           return (
             <li
               key={label}
