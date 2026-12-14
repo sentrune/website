@@ -308,19 +308,47 @@
   font-family: var(--font-code);
   font-size: 0.71875rem;
   font-weight: 600;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .astra-label::before {
   content: "";
-  width: 14px;
+  width: 18px;
   height: 1.5px;
-  background: currentColor;
-  opacity: 0.85;
+  background: linear-gradient(
+    90deg,
+    currentColor,
+    color-mix(in srgb, currentColor 20%, transparent)
+  );
+  opacity: 0.9;
 }
 
-/* Restrained architectural hero field shared across flagship & subpage headers */
+/* Shared micro-motion: directional arrows advance on hover. Applied to text
+   links only; buttons handle their own affordance. */
+.astra-text-link svg,
+.astra-frame-foot a svg,
+.pg-link svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.astra-text-link:hover svg,
+.astra-frame-foot a:hover svg,
+.pg-link:hover svg {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astra-text-link:hover svg,
+  .astra-frame-foot a:hover svg,
+  .pg-link:hover svg {
+    transform: none;
+  }
+}
+
+/* Restrained architectural hero field shared across flagship & subpage headers.
+   Two grid gauges (32px instrument / 128px major) read as calibrated paper
+   rather than decoration, with one cobalt bloom anchoring the top edge. */
 .astra-hero-stage {
   position: relative;
   overflow: clip;
@@ -332,24 +360,70 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, var(--line-subtle) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line-subtle) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(110% 85% at 50% 0%, #000 12%, transparent 74%);
-  mask-image: radial-gradient(110% 85% at 50% 0%, #000 12%, transparent 74%);
-  opacity: 0.7;
+    linear-gradient(to right, var(--stage-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--stage-grid-minor) 1px, transparent 1px),
+    linear-gradient(to right, var(--stage-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--stage-grid-major) 1px, transparent 1px);
+  background-size:
+    32px 32px,
+    32px 32px,
+    128px 128px,
+    128px 128px;
+  -webkit-mask-image: radial-gradient(115% 88% at 50% 0%, #000 16%, transparent 76%);
+  mask-image: radial-gradient(115% 88% at 50% 0%, #000 16%, transparent 76%);
+  opacity: 0.9;
 }
 
 .astra-hero-stage::after {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 28rem;
+  height: 34rem;
   pointer-events: none;
-  background: var(--hero-halo);
+  background: var(--stage-bloom);
 }
 
 .astra-hero-stage > * {
   position: relative;
   z-index: 1;
+}
+
+/* Machined instrument bezel for primary product frames. A standoff ring and
+   four calibration ticks read as hardware; secondary cards never use it. */
+.astra-instrument {
+  position: relative;
+}
+
+.astra-instrument::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  pointer-events: none;
+  border-radius: calc(var(--radius-lg) + 10px);
+  background:
+    linear-gradient(var(--instrument-tick), var(--instrument-tick)) left top / 14px 1.5px no-repeat,
+    linear-gradient(var(--instrument-tick), var(--instrument-tick)) left top / 1.5px 14px no-repeat,
+    linear-gradient(var(--instrument-tick), var(--instrument-tick)) right top / 14px 1.5px no-repeat,
+    linear-gradient(var(--instrument-tick), var(--instrument-tick)) right top / 1.5px 14px no-repeat,
+    linear-gradient(var(--instrument-tick), var(--instrument-tick)) left bottom / 14px 1.5px no-repeat,
+    linear-gradient(var(--instrument-tick), var(--instrument-tick)) left bottom / 1.5px 14px no-repeat,
+    linear-gradient(var(--instrument-tick), var(--instrument-tick)) right bottom / 14px 1.5px no-repeat,
+    linear-gradient(var(--instrument-tick), var(--instrument-tick)) right bottom / 1.5px 14px no-repeat;
+  opacity: 0.85;
+}
+
+.astra-instrument::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  border-radius: calc(var(--radius-lg) + 4px);
+  border: 1px solid var(--instrument-ring);
+}
+
+@media (max-width: 40rem) {
+  .astra-instrument::before,
+  .astra-instrument::after {
+    display: none;
+  }
 }

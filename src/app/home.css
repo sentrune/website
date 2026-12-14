@@ -284,8 +284,8 @@
   border: 1px solid var(--hi-line-2);
   border-radius: 3px;
   font-family: var(--font-code);
-  font-size: 0.59375rem;
-  letter-spacing: 0.06em;
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--hi-ink-2);
   white-space: nowrap;
@@ -782,8 +782,53 @@
   padding-block: clamp(2.15rem, 4.2vw, 4rem) clamp(2.75rem, 5.5vw, 4.75rem);
 }
 
+.astra-home-hero .container-x {
+  position: relative;
+}
+
+/* Oversized rune echoing the closing CTA and footer device. Decorative only,
+   cropped at the container edge, and removed below wide viewports. */
+.astra-hero-watermark {
+  position: absolute;
+  top: -0.6rem;
+  right: 0;
+  width: 26rem;
+  height: 28rem;
+  z-index: 0;
+  color: var(--accent);
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+  display: none;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(0 0 0 / 0.6) 38%,
+    #000 72%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(0 0 0 / 0.6) 38%,
+    #000 72%
+  );
+}
+
+.astra-hero-watermark svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 78rem) {
+  .astra-hero-watermark {
+    display: block;
+  }
+}
+
 .astra-hero-copy {
   max-inline-size: 100%;
+  position: relative;
+  z-index: 1;
 }
 
 .astra-hero-copy .astra-label {
@@ -811,7 +856,21 @@
 }
 
 .astra-hero-figure {
+  position: relative;
+  isolation: isolate;
   margin-top: clamp(2rem, 3.4vw, 2.85rem);
+}
+
+/* Cobalt underlight beneath the hero instrument; never over text. */
+.astra-hero-figure::before {
+  content: "";
+  position: absolute;
+  inset: 18% 5% -3rem;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--instrument-glow);
+  filter: blur(34px);
+  opacity: 0.9;
 }
 
 .astra-manager {
@@ -822,7 +881,8 @@
   border-radius: var(--radius-lg);
   background: var(--hi-bg);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent),
+    0 0 0 1px var(--instrument-ring),
+    0 1px 0 rgb(255 255 255 / 0.05) inset,
     var(--shadow-float);
 }
 
@@ -832,9 +892,28 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem 1rem;
-  margin-top: 0.95rem;
-  font-size: 0.78rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
   color: var(--ink-3);
+}
+
+.astra-frame-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.astra-frame-meta i {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border: 1px solid var(--warn);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 12%, transparent);
 }
 
 .astra-frame-foot code {
@@ -890,6 +969,13 @@
 
 .astra-split-intro .astra-lead {
   max-width: 48ch;
+}
+
+@media (min-width: 56rem) {
+  .astra-split-intro {
+    border-top: 1px solid var(--line);
+    padding-top: 0.85rem;
+  }
 }
 
 @media (min-width: 56rem) {
@@ -1398,7 +1484,9 @@
   background: var(--panel);
   font-size: 0.875rem;
   line-height: 1.45;
-  box-shadow: var(--shadow-panel);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent),
+    var(--shadow-panel);
 }
 
 .astra-gate figcaption,
@@ -1959,11 +2047,67 @@
 }
 
 .astra-home-cta-inner {
+  position: relative;
   display: grid;
   justify-items: center;
   gap: 1.1rem;
   text-align: center;
   padding-block: 0.5rem;
+}
+
+/* Survey rings behind the closing composition: a quiet instrument target,
+   never behind body copy. */
+.astra-home-cta-inner::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3.5rem;
+  width: min(46rem, 88vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 13%, transparent);
+  box-shadow:
+    0 0 0 1px transparent,
+    inset 0 0 0 1px transparent;
+  background:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--accent) 7%, transparent) 0%,
+      transparent 58%
+    );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 46%,
+    transparent 72%
+  );
+  mask-image: linear-gradient(to bottom, #000 0%, #000 46%, transparent 72%);
+}
+
+.astra-home-cta-inner::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3.5rem;
+  width: min(27rem, 60vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 9%, transparent);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 40%,
+    transparent 66%
+  );
+  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 66%);
+}
+
+.astra-home-cta-inner > * {
+  position: relative;
 }
 
 .astra-home-cta-inner > svg {

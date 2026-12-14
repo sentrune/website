@@ -27,7 +27,9 @@
   font-size: 0.875rem;
   line-height: 1.5;
   text-align: left;
-  box-shadow: var(--shadow-float);
+  box-shadow:
+    0 0 0 1px var(--instrument-ring),
+    var(--shadow-float);
 }
 
 .sf *,

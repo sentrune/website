@@ -20,7 +20,7 @@ const sizeClasses: Record<Size, string> = {
 };
 
 const baseClasses =
-  "group inline-flex select-none items-center justify-center text-center font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] disabled:pointer-events-none disabled:opacity-50";
+  "group inline-flex select-none items-center justify-center text-center font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
 
 type SharedProps = {
   variant?: Variant;

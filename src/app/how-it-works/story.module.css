@@ -38,7 +38,9 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--story-radius);
   background: var(--panel);
-  box-shadow: var(--shadow-panel);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent),
+    var(--shadow-panel);
   overflow: clip;
 }
 
@@ -216,7 +218,9 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--story-radius);
   background: var(--panel);
-  box-shadow: var(--shadow-panel);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent),
+    var(--shadow-panel);
   overflow: clip;
 }
 

@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { LogoMark } from "@/components/layout/Logo";
 import { ManagerWindow } from "@/components/home/ManagerWindow";
 
 export function HomeHero() {
   return (
     <section className="astra-home-hero astra-hero-stage" aria-labelledby="home-title">
       <div className="container-x">
+        <div className="astra-hero-watermark" aria-hidden="true">
+          <LogoMark />
+        </div>
         <div className="astra-hero-copy animate-rise">
           <p className="astra-label">Autonomous AI infrastructure engineer</p>
           <h1 id="home-title" className="astra-display">
@@ -27,11 +31,14 @@ export function HomeHero() {
           </div>
         </div>
         <figure className="astra-hero-figure animate-rise delay-2">
-          <div className="astra-manager">
-            <ManagerWindow />
+          <div className="astra-instrument">
+            <div className="astra-manager">
+              <ManagerWindow />
+            </div>
           </div>
           <figcaption className="astra-frame-foot">
-            <span>
+            <span className="astra-frame-meta">
+              <i aria-hidden="true" />
               Illustrative example · synthetic data · Record <code>INC-2481</code>
             </span>
             <Link href="/product/#workbench">
