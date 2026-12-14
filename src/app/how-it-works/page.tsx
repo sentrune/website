@@ -51,7 +51,7 @@ const boundaries = [
 export default function HowItWorksPage() {
   return (
     <div className={styles.story}>
-      <section className={styles.hero} aria-labelledby="workflow-title">
+      <section className={`${styles.hero} astra-hero-stage`} aria-labelledby="workflow-title">
         <div className="container-x">
           <div className={styles.heroCopy}>
             <p className="astra-label">How it works</p>
@@ -229,14 +229,26 @@ export default function HowItWorksPage() {
                   </dl>
 
                   <ol aria-label="Verification passes">
-                    {outcome.passes.map(([pass, time, , health, result]) => (
-                      <li key={pass} data-result={result}>
-                        <span>Pass {pass}</span>
-                        <time>{time}</time>
-                        <code translate="no">{health}</code>
-                        <em className={styles.passResult}>{result}</em>
-                      </li>
-                    ))}
+                    {outcome.passes.map(([pass, time, , health, result]) => {
+                      const msMatch = /(\d[\d,]*)\s*ms/.exec(health);
+                      const ms = msMatch ? Number(msMatch[1].replace(/,/g, "")) : 0;
+                      const pct = ms ? Math.min(100, Math.max(12, Math.round((ms / 120) * 100))) : 0;
+                      return (
+                        <li key={pass} data-result={result}>
+                          <span>Pass {pass}</span>
+                          <time>{time}</time>
+                          <div className={styles.passMetric}>
+                            <code translate="no">{health}</code>
+                            {pct > 0 ? (
+                              <span className={styles.passBar} aria-hidden="true">
+                                <i style={{ width: `${pct}%` }} />
+                              </span>
+                            ) : null}
+                          </div>
+                          <em className={styles.passResult}>{result}</em>
+                        </li>
+                      );
+                    })}
                   </ol>
 
                   <p className={styles.branchFoot}>
@@ -251,7 +263,7 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <section className={styles.cta} aria-labelledby="workflow-cta-title">
+      <section className={`${styles.cta} astra-hero-stage`} aria-labelledby="workflow-cta-title">
         <div className="container-x">
           <div className={styles.ctaInner}>
             <div>

@@ -9,7 +9,8 @@
 }
 
 .hero {
-  padding-block: clamp(2.5rem, 5vw, 5rem) clamp(2.75rem, 5vw, 5rem);
+  padding-block: clamp(2.15rem, 4.2vw, 4rem) clamp(2.5rem, 4.8vw, 4.5rem);
+  background: var(--base);
 }
 
 .heroCopy {
@@ -694,9 +695,45 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.6rem var(--story-pad);
+  border-left: 2px solid transparent;
   color: var(--ink-2);
   font: 0.78125rem/1.4 var(--font-code);
   font-variant-numeric: tabular-nums;
+}
+
+.branch li[data-result="pass"] {
+  border-left-color: color-mix(in srgb, var(--ok) 55%, transparent);
+}
+
+.branch li[data-result="fail"] {
+  border-left-color: var(--crit);
+  background: var(--crit-soft);
+}
+
+.passMetric {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.passBar {
+  display: block;
+  height: 2.5px;
+  max-width: 8.5rem;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--line-strong) 75%, transparent);
+  overflow: hidden;
+}
+
+.passBar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--ok);
+}
+
+.branch li[data-result="fail"] .passBar i {
+  background: var(--crit);
 }
 
 .branch li + li {
@@ -739,7 +776,9 @@
 
 /* ---------- closing CTA ---------- */
 .cta {
-  padding-block: 0 clamp(3rem, 6vw, 5.5rem);
+  padding-block: clamp(3.25rem, 6vw, 5.25rem);
+  border-top: 1px solid var(--line);
+  background: var(--base);
 }
 
 .ctaInner {
@@ -748,11 +787,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem 2.5rem;
-  padding: clamp(1.5rem, 4.5vw, 3.5rem);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--story-radius);
-  background: var(--panel);
-  box-shadow: var(--shadow-panel);
 }
 
 .ctaInner .astra-title {
@@ -854,7 +888,7 @@
     gap: 4.5vw;
   }
   .heroCopy h1 {
-    font-size: clamp(3.35rem, 4.9vw, 4.75rem);
+    font-size: var(--display-size);
   }
   .signal {
     margin: 0;

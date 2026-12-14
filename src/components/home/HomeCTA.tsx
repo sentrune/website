@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 
 export function HomeCTA() {
   return (
-    <section className="astra-home-cta" aria-labelledby="home-cta-title">
+    <section className="astra-home-cta astra-hero-stage" aria-labelledby="home-cta-title">
       <div className="container-x">
         <div className="astra-home-cta-inner">
           <LogoMark />

@@ -95,9 +95,9 @@
 
   .type-page {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 4.6vw, 4.25rem);
-    font-weight: 580;
-    line-height: 1.02;
+    font-size: clamp(2.35rem, 4.3vw, 4rem);
+    font-weight: 590;
+    line-height: 1.03;
     letter-spacing: -0.034em;
     text-wrap: balance;
   }
@@ -292,18 +292,64 @@
 .astra-display,
 .astra-title {
   font-family: var(--font-display);
-  font-weight: 560;
-  letter-spacing: -0.036em;
+  font-weight: 590;
+  letter-spacing: -0.034em;
   text-wrap: balance;
 }
 
-.astra-display { font-size: var(--display-size); line-height: 1; }
+.astra-display { font-size: var(--display-size); line-height: 1.01; letter-spacing: -0.036em; }
 .astra-title { font-size: var(--title-size); line-height: 1.06; }
-.astra-lead { color: var(--ink-2); font-size: var(--lead-size); line-height: 1.55; text-wrap: pretty; }
+.astra-lead { color: var(--ink-2); font-size: var(--lead-size); line-height: 1.56; text-wrap: pretty; }
 .astra-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
+  font-family: var(--font-code);
+  font-size: 0.71875rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
+}
+
+.astra-label::before {
+  content: "";
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+/* Restrained architectural hero field shared across flagship & subpage headers */
+.astra-hero-stage {
+  position: relative;
+  overflow: clip;
+}
+
+.astra-hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--line-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-subtle) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(110% 85% at 50% 0%, #000 12%, transparent 74%);
+  mask-image: radial-gradient(110% 85% at 50% 0%, #000 12%, transparent 74%);
+  opacity: 0.7;
+}
+
+.astra-hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 28rem;
+  pointer-events: none;
+  background: var(--hero-halo);
+}
+
+.astra-hero-stage > * {
+  position: relative;
+  z-index: 1;
 }

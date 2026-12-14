@@ -64,6 +64,7 @@ export function OperationsSection() {
                     <span>{row.check}</span>
                   </div>
                   <span className={`astra-state-tag astra-state-${row.tone}`}>
+                    <i aria-hidden="true" />
                     {row.stateLabel}
                   </span>
                 </div>

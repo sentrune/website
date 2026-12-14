@@ -76,10 +76,10 @@ const components = [
 
 const routingRoles = [
   { name: "Incident investigation", domain: "Causality", Icon: SquareTerminal, active: true },
-  { name: "SRE & observability", domain: "Reliability", Icon: Activity, active: false },
   { name: "Operations & services", domain: "Services", Icon: Server, active: true },
-  { name: "Compute", domain: "CPU & memory", Icon: Binary, active: false },
   { name: "Network", domain: "Connectivity", Icon: Network, active: true },
+  { name: "SRE & observability", domain: "Reliability", Icon: Activity, active: false },
+  { name: "Compute", domain: "CPU & memory", Icon: Binary, active: false },
   { name: "Disk & storage", domain: "Filesystems", Icon: HardDrive, active: false },
 ] as const;
 
@@ -222,9 +222,9 @@ function ProductWorkbench() {
 export default function ProductPage() {
   return (
     <div className="product-page">
-      <section className="product-hero" aria-labelledby="platform-title">
+      <section className="product-hero astra-hero-stage" aria-labelledby="platform-title">
         <div className="container-x">
-          <div className="product-hero-copy">
+          <div className="product-hero-copy animate-rise">
             <p className="astra-label">Platform architecture</p>
             <h1 className="astra-display" id="platform-title">
               Cloud investigation. Local execution.
@@ -382,21 +382,23 @@ export default function ProductPage() {
       </section>
 
       <section
-        className="product-end container-x"
+        className="product-end astra-hero-stage"
         aria-labelledby="product-next-title"
       >
-        <div>
-          <p className="astra-label">See the workflow</p>
-          <h2 className="astra-title" id="product-next-title">
-            From the first signal to verified recovery.
-          </h2>
-          <div className="product-actions">
-            <Button href="/how-it-works/" size="lg">
-              Follow an incident <ArrowRight size={17} aria-hidden="true" />
-            </Button>
-            <Button href="/features/" size="lg" variant="secondary">
-              Browse capabilities
-            </Button>
+        <div className="container-x">
+          <div className="product-end-inner">
+            <p className="astra-label">See the workflow</p>
+            <h2 className="astra-title" id="product-next-title">
+              From the first signal to verified recovery.
+            </h2>
+            <div className="product-actions">
+              <Button href="/how-it-works/" size="lg">
+                Follow an incident <ArrowRight size={17} aria-hidden="true" />
+              </Button>
+              <Button href="/features/" size="lg" variant="secondary">
+                Browse capabilities
+              </Button>
+            </div>
           </div>
         </div>
       </section>

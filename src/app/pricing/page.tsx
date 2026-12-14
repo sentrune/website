@@ -60,24 +60,29 @@ export default function PricingPage() {
           </>
         }
         aside={
-          <div className="rounded-[var(--radius-md)] border border-line bg-panel/70 p-5">
-            <p className="mono-label">Current status</p>
-            <dl className="mt-4 divide-y divide-line">
-              {statusRows.map(([label, value]) => (
-                <div
-                  key={label}
-                  className="flex items-baseline justify-between gap-4 py-2.5 first:pt-0 last:pb-0"
-                >
-                  <dt className="text-[0.8125rem] text-ink-3">{label}</dt>
-                  <dd className="font-mono text-[0.75rem] font-medium text-ink">
-                    {value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-4 border-t border-line pt-3 text-[0.75rem] leading-[1.55] text-ink-3">
-              {commercialNotes.planned}
-            </p>
+          <div className="overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-panel shadow-[var(--shadow-panel)]">
+            <div className="flex items-center justify-between gap-3 border-b border-line bg-base-raised px-5 py-3">
+              <span className="mono-label">Current status</span>
+              <span className="font-mono text-[0.6875rem] text-accent">pilot</span>
+            </div>
+            <div className="p-5">
+              <dl className="divide-y divide-line">
+                {statusRows.map(([label, value]) => (
+                  <div
+                    key={label}
+                    className="flex items-baseline justify-between gap-4 py-2.5 first:pt-0 last:pb-0"
+                  >
+                    <dt className="text-[0.8125rem] text-ink-3">{label}</dt>
+                    <dd className="font-mono text-[0.75rem] font-medium text-ink">
+                      {value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 border-t border-line pt-3 text-[0.75rem] leading-[1.55] text-ink-3">
+                {commercialNotes.planned}
+              </p>
+            </div>
           </div>
         }
       />
@@ -90,10 +95,13 @@ export default function PricingPage() {
             description="Pricing is being finalized. Invitation-only pilot evaluations validate Sentrune on one non-production Linux host before broader rollout."
           />
 
-          <div className="mt-10 grid divide-y divide-line overflow-hidden rounded-[var(--radius-md)] border border-line bg-base md:grid-cols-3 md:divide-x md:divide-y-0">
-            {pilotIncludes.map((item) => (
-              <div key={item.title} className="p-6">
-                <h2 className="type-card text-ink">{item.title}</h2>
+          <div className="mt-10 grid divide-y divide-line overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-panel shadow-[var(--shadow-panel)] md:grid-cols-3 md:divide-x md:divide-y-0">
+            {pilotIncludes.map((item, idx) => (
+              <div key={item.title} className="p-6 sm:p-7">
+                <span className="font-mono text-[0.71875rem] font-semibold text-accent">
+                  0{idx + 1}
+                </span>
+                <h2 className="type-card mt-3 text-ink">{item.title}</h2>
                 <p className="copy mt-2.5">{item.body}</p>
               </div>
             ))}

@@ -36,7 +36,7 @@ const postureItems = [
 export default function SecurityPage() {
   return (
     <>
-      <header className="border-b border-line bg-base">
+      <header className="astra-hero-stage border-b border-line bg-base">
         <Container className="py-12 sm:py-16 lg:py-20">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:items-center lg:gap-14">
             <div className="min-w-0">
@@ -100,22 +100,29 @@ export default function SecurityPage() {
             description="Every control below exists to answer three operational questions: who is asking, what are they allowed to do, and can the action be reconstructed afterward?"
           />
 
-          <ol className="mt-10 divide-y divide-line border-y border-line">
-            {securityControls.map((control) => (
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-line shadow-[var(--shadow-panel)] md:grid-cols-2">
+            {securityControls.map((control, idx) => (
               <li
                 key={control.index}
-                className="grid gap-4 py-7 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-8"
+                className={
+                  idx === securityControls.length - 1 && securityControls.length % 2 === 1
+                    ? "flex flex-col justify-between bg-panel p-6 sm:p-7 md:col-span-2"
+                    : "flex flex-col justify-between bg-panel p-6 sm:p-7"
+                }
               >
-                <span className="font-mono text-[0.75rem] tabular-nums text-accent">
-                  {control.index}.
-                </span>
                 <div>
-                  <h2 className="type-subsection text-ink">{control.title}</h2>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-[0.75rem] font-semibold tabular-nums text-accent">
+                      {control.index}
+                    </span>
+                    <span className="h-px flex-1 bg-line" aria-hidden="true" />
+                  </div>
+                  <h2 className="type-subsection mt-3.5 text-ink">{control.title}</h2>
                   <p className="copy mt-2 max-w-3xl">{control.summary}</p>
-                  <p className="mt-3 font-mono text-[0.75rem] leading-[1.6] text-ink-3">
-                    {control.mechanism}
-                  </p>
                 </div>
+                <p className="mt-4 border-t border-line pt-3 font-mono text-[0.71875rem] leading-[1.6] text-ink-3">
+                  {control.mechanism}
+                </p>
               </li>
             ))}
           </ol>

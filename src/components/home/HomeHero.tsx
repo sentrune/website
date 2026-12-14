@@ -5,9 +5,9 @@ import { ManagerWindow } from "@/components/home/ManagerWindow";
 
 export function HomeHero() {
   return (
-    <section className="astra-home-hero" aria-labelledby="home-title">
+    <section className="astra-home-hero astra-hero-stage" aria-labelledby="home-title">
       <div className="container-x">
-        <div className="astra-hero-copy">
+        <div className="astra-hero-copy animate-rise">
           <p className="astra-label">Autonomous AI infrastructure engineer</p>
           <h1 id="home-title" className="astra-display">
             <span>AI investigates. You approve.</span>{" "}
@@ -26,7 +26,7 @@ export function HomeHero() {
             </Button>
           </div>
         </div>
-        <figure className="astra-hero-figure">
+        <figure className="astra-hero-figure animate-rise delay-2">
           <div className="astra-manager">
             <ManagerWindow />
           </div>

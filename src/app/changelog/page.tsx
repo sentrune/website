@@ -37,12 +37,10 @@ const entries = [...changelogEntries].sort((a, b) =>
 export default function ChangelogPage() {
   return (
     <>
-      <header className="border-b border-line bg-base">
+      <header className="astra-hero-stage border-b border-line bg-base">
         <Container className="py-12 sm:py-16">
-          <p className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-3">
-            Sentrune / Updates
-          </p>
-          <h1 className="type-page mt-3">Changelog</h1>
+          <p className="astra-label">Sentrune / Updates</p>
+          <h1 className="type-page mt-4">Changelog</h1>
           <p className="lead mt-4 max-w-2xl">
             Product updates, improvements and private-preview milestones. Each
             entry is labeled by its availability.

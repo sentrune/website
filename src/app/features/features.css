@@ -69,7 +69,14 @@
 
 .capabilities-index svg:last-child {
   width: 0.95rem;
-  transform: rotate(45deg);
+  color: var(--ink-3);
+  transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.capabilities-index a:hover svg:last-child,
+.capabilities-index a:focus-visible svg:last-child {
+  color: var(--accent);
+  transform: translate(2px, 2px);
 }
 
 .capabilities-group-heading svg,
@@ -399,7 +406,8 @@
 
 /* ---------- closing CTA ---------- */
 .capabilities-next {
-  padding-block: clamp(3rem, 5.5vw, 5rem);
+  padding-block: clamp(3.25rem, 5.5vw, 5rem);
+  background: var(--base);
 }
 
 .capabilities-next-inner {
@@ -408,11 +416,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem 2.5rem;
-  padding: clamp(1.5rem, 4.5vw, 3.5rem);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-lg);
-  background: var(--panel);
-  box-shadow: var(--shadow-panel);
 }
 
 .capabilities-next-inner .astra-title {

@@ -21,15 +21,15 @@ export function Navigation() {
                 className={cn(
                   "relative inline-flex h-8 items-center whitespace-nowrap rounded-[6px] px-2.5 text-[0.875rem] font-medium transition-colors duration-[var(--dur-fast)]",
                   active
-                    ? "bg-panel-2 text-ink"
-                    : "text-ink-2 hover:bg-panel-2 hover:text-ink",
+                    ? "bg-panel-2 text-ink shadow-[inset_0_1px_0_var(--line-subtle)]"
+                    : "text-ink-2 hover:bg-panel-2/70 hover:text-ink",
                 )}
               >
                 {item.label}
                 {active ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-2.5 bottom-0 h-px bg-accent"
+                    className="absolute inset-x-2.5 bottom-0 h-[1.5px] bg-accent"
                   />
                 ) : null}
               </Link>

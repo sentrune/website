@@ -6,9 +6,10 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
-  primary: "bg-accent text-accent-ink hover:bg-accent-strong",
+  primary:
+    "bg-accent text-accent-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.24),0_1px_2px_rgb(0_0_0/0.24)] hover:bg-accent-strong",
   secondary:
-    "border border-line-strong bg-panel text-ink hover:border-ink-3 hover:bg-panel-2",
+    "border border-line-strong bg-panel text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.05)] hover:border-ink-3 hover:bg-panel-2",
   ghost: "text-ink-2 hover:bg-panel-2 hover:text-ink",
 };
 

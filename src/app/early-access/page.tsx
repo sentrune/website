@@ -97,16 +97,19 @@ export default function EarlyAccessPage() {
           )
         }
         aside={
-          <div className="rounded-[var(--radius-md)] border border-line bg-panel/70 p-5">
-            <p className="mono-label">Access today</p>
-            <dl className="mt-4 space-y-3">
+          <div className="overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-panel shadow-[var(--shadow-panel)]">
+            <div className="flex items-center justify-between gap-3 border-b border-line bg-base-raised px-5 py-3">
+              <span className="mono-label">Access today</span>
+              <span className="font-mono text-[0.6875rem] text-accent">guided</span>
+            </div>
+            <dl className="divide-y divide-line p-5">
               {accessRows.map((row) => (
                 <div
                   key={row.label}
-                  className="flex items-baseline justify-between gap-4 border-b border-line pb-3 last:border-b-0 last:pb-0"
+                  className="flex items-baseline justify-between gap-4 py-2.5 first:pt-0 last:pb-0"
                 >
                   <dt className="text-[0.75rem] text-ink-3">{row.label}</dt>
-                  <dd className="text-right text-[0.75rem] font-medium text-ink-2">
+                  <dd className="text-right font-mono text-[0.75rem] font-medium text-ink">
                     {row.value}
                   </dd>
                 </div>
@@ -124,13 +127,13 @@ export default function EarlyAccessPage() {
             description="The evaluation is designed to answer a single question: does an evidence-grounded investigation plus a governed action actually make an incident easier to resolve?"
           />
 
-          <ol className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line md:grid-cols-2">
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-line shadow-[var(--shadow-panel)] md:grid-cols-2">
             {pilotSteps.map((step) => (
-              <li key={step.index} className="bg-base p-6">
-                <span className="font-mono text-[0.75rem] text-accent">
-                  Step {step.index}
+              <li key={step.index} className="bg-panel p-6 sm:p-7">
+                <span className="font-mono text-[0.75rem] font-semibold text-accent">
+                  Step 0{step.index}
                 </span>
-                <h2 className="type-card mt-4">{step.title}</h2>
+                <h2 className="type-card mt-3.5 text-ink">{step.title}</h2>
                 <p className="copy mt-2">{step.body}</p>
               </li>
             ))}

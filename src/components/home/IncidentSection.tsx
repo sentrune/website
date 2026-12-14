@@ -57,15 +57,23 @@ export function IncidentSection() {
           <div className="astra-outcome-body">
             <div className="astra-outcome-probes">
               <div className="astra-pass-row" aria-label="Timed verification passes">
-                {result.passes.map(([num, at, , http]) => (
-                  <div className="astra-pass-cell" key={num}>
-                    <em>
-                      <Check size={11} aria-hidden="true" /> Pass {num}
-                    </em>
-                    <b translate="no">{http}</b>
-                    <time>{at}</time>
-                  </div>
-                ))}
+                {result.passes.map(([num, at, , http]) => {
+                  const msMatch = /(\d+)\s*ms/.exec(http);
+                  const ms = msMatch ? Number(msMatch[1]) : 40;
+                  const pct = Math.min(100, Math.max(24, Math.round((ms / 50) * 100)));
+                  return (
+                    <div className="astra-pass-cell" key={num}>
+                      <em>
+                        <Check size={11} aria-hidden="true" /> Pass {num}
+                      </em>
+                      <b translate="no">{http}</b>
+                      <span className="astra-pass-bar" aria-hidden="true">
+                        <i style={{ width: `${pct}%` }} />
+                      </span>
+                      <time>{at}</time>
+                    </div>
+                  );
+                })}
               </div>
 
               <table className="astra-delta">

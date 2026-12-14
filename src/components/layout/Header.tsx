@@ -22,7 +22,7 @@ function LaunchLink({ label, href }: { label: string; href: string }) {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-base">
+    <header className="sticky top-0 z-50 border-b border-line bg-base/92 backdrop-blur-md">
       <div className="container-x flex h-16 items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-8">
           <Link

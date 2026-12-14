@@ -1,5 +1,5 @@
 .product-page {
-  --product-space: clamp(3.75rem, 7.5vw, 7.25rem);
+  --product-space: clamp(3.25rem, 6vw, 5.5rem);
   --product-radius: var(--radius-lg);
   --product-contact: var(--accent);
   --product-contact-surface: color-mix(in srgb, var(--accent) 8%, var(--panel));
@@ -14,7 +14,7 @@
 }
 
 .product-hero {
-  padding-block: clamp(2.25rem, 4.5vw, 4.75rem) clamp(3rem, 6vw, 5.5rem);
+  padding-block: clamp(2.15rem, 4.2vw, 4rem) clamp(2.75rem, 5.2vw, 4.5rem);
   background: var(--base);
 }
 
@@ -179,7 +179,27 @@
 }
 
 .product-outbound {
+  position: relative;
   grid-column: 4;
+  height: 100%;
+  justify-content: center;
+}
+
+.product-outbound::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.4rem;
+  left: 50%;
+  border-left: 1px dashed var(--line-strong);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.product-outbound > * {
+  position: relative;
+  z-index: 1;
+  background: var(--base-raised);
+  padding-inline: 2px;
 }
 
 .product-map figcaption {
@@ -669,6 +689,7 @@
 .product-tool-row {
   padding: 0.7rem 0.9rem;
   border: 1px solid var(--line);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 65%, transparent);
   border-radius: var(--radius-md);
   background: var(--console-code);
   min-width: 0;
@@ -850,10 +871,12 @@
 
 .product-routing-roles div[data-active="true"] {
   border-color: var(--line-accent);
+  background: color-mix(in srgb, var(--accent) 5%, var(--panel));
 }
 
 .product-routing-roles div:not([data-active="true"]) {
-  opacity: 0.68;
+  opacity: 0.56;
+  border-style: dashed;
 }
 
 .product-routing-roles div:not([data-active="true"]) svg {
@@ -1029,15 +1052,13 @@
 }
 
 .product-end {
-  padding-block-end: clamp(3rem, 5.5vw, 5.5rem);
+  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+  border-top: 1px solid var(--line);
+  background: var(--base);
 }
 
-.product-end > div {
-  padding: clamp(1.5rem, 5vw, 4.5rem);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--product-radius);
-  background: var(--panel);
-  box-shadow: var(--shadow-panel);
+.product-end-inner {
+  max-inline-size: 46rem;
 }
 
 .product-end .astra-title {
@@ -1103,6 +1124,14 @@
   }
   .product-outbound {
     grid-row: 6;
+    height: auto;
+  }
+  .product-outbound::before {
+    display: none;
+  }
+  .product-outbound > * {
+    background: transparent;
+    padding-inline: 0;
   }
   .product-outbound svg {
     rotate: 90deg;
@@ -1156,10 +1185,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .product-routing-branches {
-    display: flex;
-    width: 54%;
-  }
-  .product-routing-branches span:nth-child(2) {
-    height: 1.15rem;
+    display: none;
   }
 }

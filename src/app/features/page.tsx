@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Activity, ArrowRight, Network, ServerCog, ShieldCheck } from "lucide-react";
+import { Activity, ArrowDownRight, ArrowRight, Network, ServerCog, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { pageMetadata } from "@/lib/seo";
 import { featureGroups, features } from "@/content/features";
@@ -25,39 +25,41 @@ const icons = {
 export default function FeaturesPage() {
   return (
     <div className="capabilities">
-      <section className="container-x capabilities-hero" aria-labelledby="capabilities-title">
-        <div className="capabilities-hero-copy">
-          <p className="astra-label">Sentrune capabilities</p>
-          <h1 className="astra-display" id="capabilities-title">
-            Explore by task.
-          </h1>
-          <p className="astra-lead">
-            See how Sentrune monitors applications and services on Linux, investigates failures
-            and verifies approved fixes. Expand any capability for its requirements and limits.
-          </p>
-        </div>
+      <section className="astra-hero-stage bg-base" aria-labelledby="capabilities-title">
+        <div className="container-x capabilities-hero">
+          <div className="capabilities-hero-copy animate-rise">
+            <p className="astra-label">Sentrune capabilities</p>
+            <h1 className="astra-display" id="capabilities-title">
+              Explore by task.
+            </h1>
+            <p className="astra-lead">
+              See how Sentrune monitors applications and services on Linux, investigates failures
+              and verifies approved fixes. Expand any capability for its requirements and limits.
+            </p>
+          </div>
 
-        <nav className="capabilities-index" aria-label="Browse capability groups">
-          {featureGroups.map((group) => {
-            const Icon = icons[group.id];
-            const count = features.filter((entry) => entry.group === group.id).length;
-            return (
-              <a key={group.id} href={"?job=" + group.id + "#catalogue"}>
-                <Icon aria-hidden="true" />
-                <span>
-                  {group.title}
-                  <small>{count} capabilities</small>
-                </span>
-                <ArrowRight aria-hidden="true" />
-              </a>
-            );
-          })}
-        </nav>
+          <nav className="capabilities-index animate-rise delay-2" aria-label="Browse capability groups">
+            {featureGroups.map((group) => {
+              const Icon = icons[group.id];
+              const count = features.filter((entry) => entry.group === group.id).length;
+              return (
+                <a key={group.id} href={"?job=" + group.id + "#catalogue"}>
+                  <Icon aria-hidden="true" />
+                  <span>
+                    {group.title}
+                    <small>{count} capabilities</small>
+                  </span>
+                  <ArrowDownRight aria-hidden="true" />
+                </a>
+              );
+            })}
+          </nav>
+        </div>
       </section>
 
       <CapabilityBrowser />
 
-      <section className="capabilities-next" aria-labelledby="capabilities-next-title">
+      <section className="capabilities-next astra-hero-stage" aria-labelledby="capabilities-next-title">
         <div className="container-x">
           <div className="capabilities-next-inner">
             <div>
