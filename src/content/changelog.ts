@@ -16,11 +16,10 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   {
     slug: "governed-incident-workflow-private-preview",
     date: "2026-12-05",
-    title: "Governed incident workflow validated in private preview",
+    title: "Evidence, human decisions and recovery checks in one workflow",
     category: "Preview",
-    kind: "Milestone",
     summary:
-      "Detection, diagnostic evidence, AI investigation, human approval and recovery checks were exercised together in a controlled environment.",
+      "The private-preview workflow connects a detected service failure to diagnostic evidence, AI findings, a scoped human decision and fresh recovery checks.",
     highlights: [
       "Read-only diagnostic collection",
       "Evidence-backed AI findings",
@@ -28,9 +27,9 @@ export const changelogEntries: readonly ChangelogEntry[] = [
       "Independent recovery checks",
     ],
     details: [
-      "Guided onboarding, single-use Edge enrollment, organization-scoped approvals and a durable investigation queue were exercised in the same private preview environment.",
-      "This entry records an internal validation checkpoint, not general availability or a public release.",
+      "Review the evidence behind a proposed action, keep authorization separate from AI recommendations and inspect fresh health checks after execution.",
+      "Available for discussion through guided, invitation-only pilot evaluations. This work was exercised in a private environment.",
     ],
-    scope: "Preview checkpoint. Not a public product release.",
+    scope: "Private preview; not a public release.",
   },
 ];

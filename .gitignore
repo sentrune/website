@@ -47,3 +47,34 @@ next-env.d.ts
 .kiro/skills/impeccable/
 .opencode/
 .qoder/skills/impeccable/
+
+# Local authoring output and browser profiles. Preserve canonical guidance below.
+/.impeccable/build/
+/.impeccable/studio/*
+!/.impeccable/studio/anatomy-brief.txt
+!/.impeccable/studio/anatomy-concept.txt
+!/.impeccable/studio/relay-concept.txt
+!/.impeccable/studio/time-concept.txt
+!/.impeccable/studio/anatomy1440.png
+!/.impeccable/studio/anatomy390.png
+!/.impeccable/studio/relay1440.png
+!/.impeccable/studio/relay390.png
+!/.impeccable/studio/time1440.png
+!/.impeccable/studio/time390.png
+/C:*lighthouse.*/
+__pycache__/
+*.pyc
+*.stderr
+
+# Keep final whole-site evidence and the accepted Product comparison portable.
+# Older lane captures remain in the local pre-neon archive, without duplication.
+/docs/audits/**/*.png
+!/docs/audits/v3-whole-site-2026-12-16/evidence/application-ui/*.png
+/docs/implementation/**/*.png
+/docs/implementation/**/*.jpg
+!/docs/implementation/v3-whole-site/evidence/final/**/*.png
+!/docs/implementation/v3-whole-site/evidence/final/**/*.jpg
+!/docs/implementation/v3-whole-site/evidence/before/*.jpg
+!/docs/implementation/product-visual-recovery/checkpoint-a-polish/before/*.png
+!/docs/implementation/product-visual-recovery/checkpoint-a-polish/after/*.png
+/docs/implementation/product-visual-recovery/checkpoint-a/index.html

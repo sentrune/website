@@ -1,132 +1,34 @@
-import type { Metadata } from "next";
-import { Badge } from "@/components/ui/Badge";
-import { Container } from "@/components/ui/Container";
-import { changelogEntries, type ChangelogCategory } from "@/content/changelog";
+import { changelogEntries } from "@/content/changelog";
 import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Changelog",
-  description:
-    "Product updates, improvements and private-preview milestones for Sentrune. Each entry is labeled by its availability.",
+export const metadata = pageMetadata({
   path: "/changelog/",
-  ogTitle: "Sentrune changelog — dated updates and preview milestones",
+  title: "Changelog",
+  description: "Follow customer-facing Sentrune improvements and understand the scope of private-preview workflows.",
 });
 
-const categoryBadge: Record<ChangelogCategory, "accent" | "info" | "ok" | "warn"> = {
-  New: "accent",
-  Improved: "info",
-  Fixed: "ok",
-  Preview: "warn",
-};
+const formatDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
 
-const dateFormatter = new Intl.DateTimeFormat("en-US", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
-function formatDate(date: string): string {
-  return dateFormatter.format(new Date(`${date}T00:00:00Z`));
-}
-
-const entries = [...changelogEntries].sort((a, b) =>
-  b.date.localeCompare(a.date),
-);
-
-export default function ChangelogPage() {
+export default function Changelog() {
   return (
-    <>
-      <header className="astra-hero-stage border-b border-line bg-base">
-        <Container className="py-12 sm:py-16">
-          <p className="astra-label">Sentrune / Updates</p>
-          <h1 className="type-page mt-4">Changelog</h1>
-          <p className="lead mt-4 max-w-2xl">
-            Product updates, improvements and private-preview milestones. Each
-            entry is labeled by its availability.
-          </p>
-        </Container>
-      </header>
-
-      <section className="bg-base py-12 sm:py-16">
-        <Container>
-          <ol className="divide-y divide-line border-t border-line">
-            {entries.map((entry) => (
-              <li
-                key={entry.slug}
-                id={entry.slug}
-                className="grid gap-6 py-10 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-12"
-              >
-                <div className="min-w-0">
-                  <time
-                    dateTime={entry.date}
-                    className="block font-mono text-[0.8125rem] font-medium text-ink"
-                  >
-                    {formatDate(entry.date)}
-                  </time>
-                </div>
-
-                <article className="min-w-0 max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge tone={categoryBadge[entry.category]} dot>
-                      {entry.category === "Preview"
-                        ? "Private preview"
-                        : entry.category}
-                    </Badge>
-                    {entry.kind ? (
-                      <Badge tone="outline">{entry.kind}</Badge>
-                    ) : null}
-                  </div>
-
-                  <h2 className="type-subsection mt-4 text-ink">{entry.title}</h2>
-                  <p className="copy mt-3">{entry.summary}</p>
-
-                  {entry.highlights ? (
-                    <div className="mt-6">
-                      <p className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-3">
-                        Highlights
-                      </p>
-                      <ul className="mt-2.5 grid gap-2 border-y border-line py-3 sm:grid-cols-2">
-                        {entry.highlights.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-baseline gap-2.5 text-[0.875rem] text-ink-2"
-                          >
-                            <span
-                              aria-hidden="true"
-                              className="size-1.5 shrink-0 translate-y-[-1px] bg-accent"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : null}
-
-                  {entry.details ? (
-                    <div className="mt-5 space-y-2.5 text-[0.875rem] leading-[1.6] text-ink-2">
-                      {entry.details.map((detail) => (
-                        <p key={detail}>{detail}</p>
-                      ))}
-                    </div>
-                  ) : null}
-
-                  {entry.scope ? (
-                    <p className="mt-5 font-mono text-[0.75rem] text-ink-3">
-                      {entry.scope}
-                    </p>
-                  ) : null}
-                </article>
-              </li>
-            ))}
-          </ol>
-
-          <p className="mt-8 border-t border-line pt-6 text-[0.875rem] leading-[1.6] text-ink-3">
-            Public release history will appear here as customer-facing versions
-            become available.
-          </p>
-        </Container>
-      </section>
-    </>
+    <div className="sa-page">
+      <div className="sa-mast"><div className="wrap"><h1>Changelog</h1><p>Product changes and private previews from the Sentrune team.</p></div></div>
+      <div className="wrap sa-journal">
+        {changelogEntries.map((entry) => (
+          <article className="sa-split" key={entry.slug} id={entry.slug}>
+            <div><time dateTime={entry.date}>{formatDate.format(new Date(entry.date))}</time><code>{entry.category === "Preview" ? "Private preview" : entry.category}</code></div>
+            <div>
+              <h2>{entry.title}</h2>
+              <p>{entry.summary}</p>
+              {entry.highlights && <ul>{entry.highlights.map((item) => <li key={item}>{item}</li>)}</ul>}
+              {entry.details?.map((detail) => <p key={detail}>{detail}</p>)}
+              {entry.scope && <p>{entry.scope}</p>}
+              <Link className="inline" href="/docs/operations/incidents/">Follow the incident workflow <span aria-hidden="true">→</span></Link>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
   );
 }

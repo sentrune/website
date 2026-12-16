@@ -1,4 +1,5 @@
 const PLACEHOLDER_ORIGIN = "https://sentrune.example";
+const TEMPORARY_PILOT_EMAIL = "pilot@sentrune.example";
 
 function publicEnv(name: string): string | null {
   const value = process.env[name]?.trim();
@@ -36,26 +37,27 @@ function resolveSiteOrigin(): string {
   return PLACEHOLDER_ORIGIN;
 }
 
-function resolveContactEmail(): string | null {
-  const raw = publicEnv("NEXT_PUBLIC_CONTACT_EMAIL");
-  if (!raw) return null;
+function resolveContactEmail(): string {
+  const raw = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+  if (!raw) return TEMPORARY_PILOT_EMAIL;
   const cleaned = raw.replace(/^mailto:/i, "").split("?")[0]?.trim() ?? "";
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned) ? cleaned : null;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)
+    ? cleaned
+    : TEMPORARY_PILOT_EMAIL;
 }
 
 const siteOrigin = resolveSiteOrigin();
 const contactEmail = resolveContactEmail();
-const contactUrl = normalizeHttpUrl(publicEnv("NEXT_PUBLIC_CONTACT_URL"));
-const contactMailto = contactEmail
-  ? `mailto:${contactEmail}?subject=${encodeURIComponent("Sentrune pilot evaluation")}`
-  : null;
+const configuredContactUrl = normalizeHttpUrl(process.env.NEXT_PUBLIC_CONTACT_URL?.trim() ?? null);
+const contactUrl = configuredContactUrl?.startsWith("https://") ? configuredContactUrl : null;
+const contactMailto = `mailto:${contactEmail}?subject=${encodeURIComponent("Sentrune pilot evaluation")}`;
 
 export const siteConfig = {
   name: "Sentrune",
   title: "Sentrune — Autonomous AI Infrastructure Engineer",
-  positioning: "AI SRE for applications and services running on Linux",
+  positioning: "AI infrastructure engineer for Linux applications, services and infrastructure",
   description:
-    "Sentrune is an autonomous AI infrastructure engineer for applications and services running on Linux. Monitor failures, investigate incidents with AI and verify recovery.",
+    "Sentrune is an autonomous AI infrastructure engineer for Linux applications, services and infrastructure. Understand service health, ask everyday operational questions and investigate incidents, with human-approved changes and independent recovery checks.",
   // No official domain is established yet (see Sentrune brand governance).
   // Set NEXT_PUBLIC_SITE_URL before any public deployment.
   url: siteOrigin,
@@ -63,13 +65,14 @@ export const siteConfig = {
   locale: "en_US",
   contactEmail,
   contactMailto,
+  pilotContactHref: contactUrl ?? contactMailto,
+  // This flag describes configuration, not inbox deliverability. Verify delivery before publishing.
+  isPlaceholderContact: contactUrl === null && contactEmail.toLowerCase().endsWith(".example"),
   links: {
-    docs: normalizeHttpUrl(publicEnv("NEXT_PUBLIC_DOCS_URL")),
+    docs: "/docs/",
     app: normalizeHttpUrl(publicEnv("NEXT_PUBLIC_APP_URL")),
     contact: contactUrl,
     github: "https://github.com/sentrune/website",
-    githubInquiry:
-      "https://github.com/sentrune/website/issues/new?title=Pilot+evaluation+inquiry",
     earlyAccess: "/early-access/",
   },
   ogImage: {

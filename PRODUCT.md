@@ -6,136 +6,68 @@
 
 web
 
+## Stack
+
+Existing Next.js App Router site, rebuilt in an isolated V3 worktree
+
 ## Users
 
-Primary audience: on-call engineers, platform/DevOps/SRE practitioners, and IT
-operations teams running Linux-based applications and services at small and
-mid-sized organizations, where dedicated SRE capacity is limited and on-call
-burden is high. The product should also be able to serve larger enterprise
-teams; exact company-size and host-count segmentation remain open commercial
-decisions.
-
-The typical visit happens under pressure: an engineer has just been pulled into
-an incident and is re-deriving context from alerts. That engineer meets
-Sentrune through a real incident, champions a scoped pilot, and an engineering
-leader approves it after checking the authorization model, audit trail and
-operational fit.
+On-call engineers and platform leads responsible for applications and services running on their own Linux infrastructure. They need to understand service health across layers, investigate failures without rebuilding context by hand, and retain control over every change.
 
 ## Product Purpose
 
-Sentrune is an autonomous AI infrastructure engineer for applications, services
-and infrastructure running on Linux. It continuously monitors infrastructure,
-investigates incidents autonomously from bounded evidence, collaborates with
-operators, recommends evidence-backed remediation, and independently verifies
-recovery after human-authorized changes.
+Sentrune is an autonomous AI infrastructure engineer for applications, services and infrastructure running on customer-owned Linux hosts. It helps operators understand their environment, work through everyday operational questions and investigate failures while retaining human control over changes.
 
-The accountable loop is: detect → evidence → investigate → propose → approve →
-execute → verify. Success means an incident closes with its evidence, human
-decision, executed action and proof of recovery joined in one record — without
-turning production access into an unsupervised shell.
+Three complementary customer jobs define the product.
+
+1. Continuous infrastructure awareness and application/service monitoring. Discover what is running, configure the supported checks and sources, and distinguish an observed failure from missing or stale evidence.
+2. Everyday AI infrastructure engineering. Ask a resource-aware question, inspect the tools and observations behind the answer, and follow up in the same conversation. A useful question does not require an active incident or a proposed change.
+3. Autonomous investigation with governed recovery. Connect detection, bounded evidence collection, relevant specialist work, critique and proposals to human authorization, controlled execution and independent recovery verification.
 
 ## Positioning
 
-Sentrune's differentiators are human-gated autonomy and the complete accountable
-operational lifecycle. Investigation and recommendation never authorize a
-production change; a human approves each action for one target and one time
-window, and only fresh evidence closes the incident. Most neighboring tooling
-stops at the alert or an opaque runbook automation. Sentrune carries the same
-incident through investigation, authorization, execution and verification while
-keeping observations, hypotheses and approvals visibly separate.
+An AI Engineer alongside the team operating Linux applications and services. Customers gain a clearer view of what is running, less manual reconstruction of diagnostic context and an inspectable basis for their next operational decision. An incident illustrates these capabilities without defining the entire product.
+
+Keep observation, inference, authorization, execution and recovery evidence visibly separate. A narrow snapshot or inventory question may use direct tools. Broader diagnosis may involve relevant specialists. Monitor-triggered investigation follows its own policy and budget. A model answer, persona or worker lease never authorizes a host change.
 
 ## Operating Context
 
-- Customer-owned Linux hosts; no inbound port. Manager and Edge both dial
-  outbound through the authenticated Frontier tunnel broker.
-- Evaluation begins non-production with synthetic incidents on one Linux host,
-  using guided onboarding by the Sentrune team. Public self-serve signup is not
-  open.
-- Evidence is bounded and read-only: systemd state, journal excerpts, ports,
-  processes, HTTP and application logs, with size caps, redaction and
-  untrusted-output fencing.
-- Pilot investigations are team-managed in Sentrune-managed capacity. Approval
-  binds one action to one target and one time window; proposers cannot approve
-  their own actions; the control plane never executes host commands directly.
-- Operators work under on-call pressure and need to tell confirmed findings,
-  rejected hypotheses, the human decision and post-execution verification apart
-  at a glance.
+Customers onboard customer-owned Linux hosts through a connection initiated outbound by Edge. Manager handles identity, policy, approvals, evidence and audit. Frontier brokers authenticated tunnels. Edge collects permitted diagnostic evidence and enforces the applicable host-side action policy. Server certificate verification, Edge authentication and authorization to act are separate mechanisms.
+
+The configured model path can process permitted evidence outside the customer host. Agree data sources, destinations, redaction limitations and effective host privileges during onboarding. Do not infer private-only processing from an outbound host connection.
+
+Pilot evaluations start with one non-production host and guided onboarding with the Sentrune team. The team confirms supported procedures, model configuration, investigation limits and pause/end responsibilities. The website provides synthetic demonstrations and preparation guides, not access to live operational APIs.
 
 ## Capabilities and Constraints
 
-Confirmed capabilities: Linux monitoring and deterministic incident detection;
-bounded diagnostic evidence; evidence-grounded AI investigation with provenance
-labels and stated confidence; typed, allowlisted remediation proposals; signed,
-time-bounded human approval with proposer/approver separation; restricted
-execution on the Edge; fresh-probe recovery verification; append-only,
-hash-chained audit; outbound-only connectivity; tenant-scoped authorization
-from authenticated claims.
+Source-supported mechanisms include service/application discovery, configured collection and monitoring, conversational resource mentions, direct host/process lookups, delegated investigation, bounded evidence and application-error grouping. Governance mechanisms include scoped proposals, authenticated human decisions, target/time-bound grants, host-side enforcement, separate execution receipts, fresh recovery checks and tamper-evident retained audit records when chaining is configured.
 
-Constraints and absences that copy must respect:
+Discovering a process is not a saved monitor or a fresh health verdict. The inspected service-monitor path uses a systemd unit, required local port and local HTTP path. Log-source configuration and collected samples are separate from that path. Do not imply generic process-only continuous monitoring from a background-worker discovery example.
 
-- No SOC 2, ISO 27001 or other certification; no uptime or SLA commitment.
-- No automatic rollback and no fully unsupervised remediation.
-- No complete metrics, logging or tracing collection; diagnostics are bounded.
-- No public signup, checkout, invoices or commercial billing; no published
-  prices, plans, launch dates or free tier.
-- No standalone shared-worker offering. Bring-your-own-key providers and
-  customer-owned investigation workers are implemented in development and are
-  not generally qualified; worker support is not general availability.
-- Pilot access is invitation-only, starts with one non-production Linux host,
-  and investigations are managed with the Sentrune team.
-- A model recommendation is never authorization to act.
+A specialist definition describes intended expertise and access. It does not establish participation in a particular run or genuine-provider qualification. Critic and reviewer participation depends on the configured workflow. Company policy, workspace attribution, model funding and worker placement are separate concerns. Company membership does not automatically confer workspace access. A Company Owner can obtain explicit recorded Admin membership within their own Company without transferring workspace ownership.
 
-Explicitly undecided: official domain, support address, docs URL and console
-URL (all supplied through `NEXT_PUBLIC_*`), pricing and launch timing, public
-company-size and host-count segmentation. The planned commercial hierarchy is
-Company Account → Workspaces: billing sits at the Company Account level, usage
-is recorded per workspace; no billing exists today.
+Diagnostic limits, selected redaction and treatment of logs as untrusted input reduce exposure. They do not establish exhaustive removal of secrets, complete telemetry, prompt-injection immunity or universal isolation. Audit integrity does not establish event completeness, storage durability or recovery.
 
-Public availability facts live in `src/config/capabilities.ts`; commercial
-assumptions in `src/config/commercial.ts`. Public copy stays evergreen: no
-internal phase identifiers, staging milestones or prelaunch notices.
+Sentrune does not promise fully unsupervised remediation, automatic rollback, complete metrics/logs/traces collection, public self-serve signup, published pricing, certifications, uptime commitments or a standalone shared-worker offering. Pilot access is invitation-only, non-production first and team-managed. Customer keys, customer-hosted workers and external web search are not general pilot offerings. A model recommendation is never authorization to act.
 
 ## Brand Commitments
 
-- Name: Sentrune. Established rune mark; Geist Sans for display/body/UI and
-  Geist Mono for technical identifiers, commands and timestamps.
-- Voice: precise, calm and evidence-led. No hype, no invented proof, no
-  development-status reporting on marketing pages.
-- Observations, hypotheses, human authorization and verification stay visually
-  and verbally distinct; amber marks a pending human gate.
-- The incident demo is synthetic and must stay labelled as illustrative
-  synthetic data, never live telemetry or a customer screenshot.
-- Light and dark themes are both intentional and accessible; operational status
-  colors stay independent of the steel cobalt brand accent, with warm-neutral
-  paper and graphite surfaces.
+Preserve the Sentrune name. Preserve the established rune mark and Geist Sans / Geist Mono typography. Voice is precise, calm, customer-focused, and evidence-led. Keep the incident demonstration labelled as illustrative synthetic data. Public copy stays evergreen and avoids internal phase identifiers and development-status reporting.
 
 ## Evidence on Hand
 
-Real material: product truth in `README.md`, `BRAND.md` and `AGENTS.md`;
-availability facts in `src/config/capabilities.ts`; commercial assumptions in
-`src/config/commercial.ts`; customer-facing product history in
-`src/content/changelog.ts`; design conventions in `docs/astra-design.md`.
+The consolidated audit at `docs/audits/v3-whole-site-2026-12-16/` records current read-only application sources, qualification boundaries and operation of the actual Console frontend with intercepted synthetic responses. That frontend evidence establishes interface semantics, not live backend, provider, authorization or host qualification.
 
-Not available and must never be fabricated: customer logos, testimonials, case
-studies, production deployment claims, real product screenshots presented as
-live telemetry, pricing, launch dates, certifications, uptime figures.
+The private claim and article review records under `docs/implementation/v3-whole-site/` connect these sources to affected pages and customer tasks. Reconcile product changes with those records before expanding public claims. No customer logos, testimonials, production screenshots, pricing, launch dates, certifications or performance claims are available for publication.
 
 ## Product Principles
 
-1. Autonomy never authorizes execution: every production change is
-   human-approved, one action, one target, one time window.
-2. Evidence before inference: confirmed findings, rejected hypotheses and
-   confidence are stated and kept separate from conclusions.
-3. Verification closes incidents, not successful commands; fresh probes decide
-   recovery, and failed verification returns the incident to human review.
-4. Collect the minimum: bounded, read-only diagnostics with caps, redaction and
-   fencing rather than broad data capture.
-5. Claim only what is proven; when a capability is private-preview or in
-   development, say so plainly rather than implying availability.
+1. Evidence precedes inference.
+2. Autonomy never authorizes execution.
+3. A precise approval binds one action, one target, and one time window.
+4. Recovery is proven by fresh verification, not a successful command.
+5. Collect the minimum useful diagnostic evidence and keep it attributable.
 
 ## Accessibility & Inclusion
 
-WCAG AA contrast in both light and dark themes (including tinted surfaces),
-visible focus outlines, keyboard-operable menus/tabs/details, reduced-motion
-respected, no horizontal overflow at 390/768/1440/1920, and meaningful
-technical labels kept legible.
+Use semantic HTML, one h1 per page, keyboard-operable controls, visible focus states, reduced-motion support, readable technical labels, and responsive layouts without horizontal overflow at 390, 768, 1440, and 1920 pixels.

@@ -1,240 +1,354 @@
 ---
 name: Sentrune
-description: Operational Editorial marketing system for an autonomous AI infrastructure engineer
+description: Service Anatomy for the Autonomous AI Infrastructure Engineer, in the approved Petrol & Copper palette.
 colors:
-  accent-light: "#1b4a8f"
-  accent-dark: "#7fa6ea"
-  accent-strong-light: "#143a73"
-  accent-strong-dark: "#a0c0f5"
-  paper: "#f8f7f4"
-  paper-raised: "#efede7"
-  graphite: "#0f1113"
-  graphite-raised: "#16191c"
-  panel-light: "#ffffff"
-  panel-warm-light: "#f3f1eb"
-  panel-dark: "#1b1f23"
-  ink-charcoal: "#16181b"
-  ink-soft-white: "#f1f2f0"
-  ink-muted-light: "#4b5057"
-  ink-muted-dark: "#a9afb6"
-  amber-light: "#8a5a08"
-  amber-dark: "#edbb63"
-  ok-light: "#1f6b43"
-  ok-dark: "#5fd19a"
-  crit-light: "#a62d22"
-  crit-dark: "#f58472"
-  info-light: "#4a5a6e"
-  info-dark: "#9aa8b8"
+  surface-canvas: '#f7f9f6'
+  surface-raised: '#e6efee'
+  surface-band: '#d2e8e7'
+  surface-hover: '#bfdfdb'
+  text-primary: '#102f37'
+  text-secondary: '#405d62'
+  border-subtle: '#a2bfc0'
+  border-control: '#49767e'
+  brand-accent: '#005b6b'
+  brand-on-accent: '#fffdf9'
+  brand-action: '#9a4522'
+  brand-action-hover: '#803715'
+  brand-action-active: '#6d2e13'
+  brand-on-action: '#fff9f3'
+  focus-ring: '#005b6b'
+  selection-bg: '#005b6b'
+  selection-ink: '#fffdf9'
+  diagram-rest: '#196e7d'
+  diagram-selected: '#9a4522'
+  diagram-emphasis: '#196e7d'
+  diagram-label: '#05586a'
+  diagram-flow: '#05586a'
+  status-healthy: '#006342'
+  status-healthy-surface: '#e6f4ed'
+  status-failed: '#ad231f'
+  status-failed-surface: '#fff0ee'
+  status-warning: '#92430b'
+  status-warning-surface: '#fff1e6'
+  status-pending: '#705600'
+  status-pending-surface: '#fbf4ce'
+  status-unknown: '#52616d'
+  status-unknown-surface: '#edf0f2'
+  status-info: '#245b91'
+  status-info-surface: '#eaf2fa'
 typography:
-  hero:
-    fontFamily: "Geist Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 5.8vw, 4.5rem)"
-    fontWeight: 600
-    lineHeight: 0.99
-    letterSpacing: "-0.036em"
   display:
-    fontFamily: "Geist Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.35rem, 4.2vw, 3.75rem)"
-    fontWeight: 580
-    lineHeight: 1.02
-    letterSpacing: "-0.034em"
-  section:
-    fontFamily: "Geist Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 3.3vw, 3.05rem)"
-    fontWeight: 580
-    lineHeight: 1.04
-    letterSpacing: "-0.028em"
+    fontFamily: Geist, sans-serif
+    fontSize: clamp(54px, 5.6vw, 96px)
+    fontWeight: 510
+    lineHeight: 1.015
+    letterSpacing: -0.035em
+  headline:
+    fontFamily: Geist, sans-serif
+    fontSize: clamp(37px, 3.85vw, 66px)
+    fontWeight: 510
+    lineHeight: 1.06
+    letterSpacing: -0.035em
+  title:
+    fontFamily: Geist, sans-serif
+    fontSize: clamp(23px, 1.96vw, 32px)
+    fontWeight: 510
+    lineHeight: 1.06
+    letterSpacing: -0.035em
   lead:
-    fontFamily: "Geist Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.0625rem, 1.25vw, 1.1875rem)"
+    fontFamily: Geist, sans-serif
+    fontSize: clamp(17px, 1.34vw, 22px)
     fontWeight: 400
-    lineHeight: 1.62
-    letterSpacing: "-0.008em"
+    lineHeight: 1.52
   body:
-    fontFamily: "Geist Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1rem"
+    fontFamily: Geist, sans-serif
+    fontSize: 16px
     fontWeight: 400
-    lineHeight: 1.66
-    letterSpacing: "0em"
-  label-mono:
-    fontFamily: "Geist Mono, ui-monospace, SFMono-Regular, monospace"
-    fontSize: "0.6875rem"
-    fontWeight: 560
-    lineHeight: 1.4
-    letterSpacing: "0.12em"
+    lineHeight: 1.5
+  code:
+    fontFamily: Geist Mono, monospace
+    fontSize: 14px
+    fontWeight: 450
+    lineHeight: 1.45
+  record:
+    fontFamily: Geist Mono, monospace
+    fontSize: 1.72cqw
+    fontWeight: 500
+    lineHeight: 1
+  brand:
+    fontFamily: Geist, sans-serif
+    fontSize: 26px
+    fontWeight: 625
+    lineHeight: 1
+    letterSpacing: -0.035em
 rounded:
-  xs: "2px"
-  sm: "3px"
-  md: "6px"
-  lg: "10px"
-  control: "8px"
+  action: 4px
+  layer: 6px
+  thread: 12px
+  replay: 40px
+  circle: 100%
 spacing:
-  section: "clamp(3rem, 5.8vw, 5.25rem)"
-  section-tight: "clamp(2.25rem, 4.2vw, 3.75rem)"
-  gutter: "clamp(1rem, 3.1vw, 2.5rem)"
-  header: "4rem"
+  space: clamp(64px, 7.4vw, 122px)
+  icon-gap: 8px
+  row-gap: 12px
+  action-gap: 16px
+  exchange: 24px
+  stack: 32px
 components:
+  brand:
+    typography: '{typography.brand}'
+    textColor: '{colors.text-primary}'
   button-primary:
-    backgroundColor: "{colors.accent-light}"
-    textColor: "#ffffff"
-    rounded: "{rounded.control}"
-    padding: "0 16px"
-    height: "44px"
-    typography: "{typography.body}"
+    backgroundColor: '{colors.brand-action}'
+    textColor: '{colors.brand-on-action}'
+    rounded: '{rounded.action}'
+    padding: 10px 23px
   button-primary-hover:
-    backgroundColor: "{colors.accent-strong-light}"
-  button-secondary:
-    backgroundColor: "{colors.panel-light}"
-    textColor: "{colors.ink-charcoal}"
-    rounded: "{rounded.control}"
-    padding: "0 16px"
-    height: "44px"
-    typography: "{typography.body}"
-  button-secondary-hover:
-    backgroundColor: "{colors.panel-warm-light}"
-  badge:
-    rounded: "{rounded.md}"
-    padding: "4px 10px"
-    typography: "{typography.label-mono}"
-  card:
-    backgroundColor: "{colors.panel-light}"
-    textColor: "{colors.ink-charcoal}"
-    rounded: "{rounded.md}"
+    backgroundColor: '{colors.brand-action-hover}'
+  button-primary-active:
+    backgroundColor: '{colors.brand-action-active}'
+  button-primary-disabled:
+    backgroundColor: '{colors.status-unknown-surface}'
+    textColor: '{colors.status-unknown}'
+  button-header:
+    textColor: '{colors.brand-accent}'
+    rounded: '{rounded.action}'
+    padding: 8px 17px
+  button-header-hover:
+    backgroundColor: '{colors.surface-hover}'
+  inline-link:
+    textColor: '{colors.brand-accent}'
+  service-record:
+    textColor: '{colors.diagram-rest}'
+    typography: '{typography.record}'
+  service-record-selected:
+    textColor: '{colors.diagram-selected}'
+  history-range:
+    width: 100%
+    height: 100%
+  replay:
+    rounded: '{rounded.replay}'
+    padding: 0 15px
+  relay-stop:
+    backgroundColor: '{colors.surface-band}'
+    padding: 10px clamp(7px, 0.9vw, 16px)
+  evidence:
+    textColor: '{colors.brand-accent}'
+    rounded: '{rounded.action}'
+    padding: 3px 7px
+  approval:
+    textColor: '{colors.status-pending}'
+  architecture-step:
+    textColor: '{colors.brand-accent}'
+    rounded: '{rounded.circle}'
+    size: 46px
 ---
 
 # Design System: Sentrune
 
 ## Overview
 
-**Creative North Star: "Operational Editorial"**
+**Creative North Star: "Service Anatomy"**
 
-Sentrune reads like an operations record set in editorial typography. Warm-neutral paper carries explanation; graphite instrument panels carry evidence; a single steel-cobalt signal connects the two. The system presents a credible infrastructure product by showing a realistic synthetic incident record — detection, evidence, investigation, approval, execution and verification — rather than claiming outcomes in decorative chrome. Typography does the persuading: large, tightly tracked display type for the claim, quiet lead paragraphs for the reasoning, and mono labels for the facts an operator would actually read.
+An on-call engineer can have a reachable Linux host and a failing application. Sentrune makes that distinction visible. Open brackets hold the host, service, port and HTTP readings along a rising line. Selecting one reveals what the check actually tells us.
 
-The palette is deliberately unglamorous. Warm paper and graphite form a duotone reading environment; steel cobalt is reserved for connection, focus and brand action; amber appears only at a pending human gate; operational green, rust and slate carry state meaning and stay independent of the brand. Bands alternate between reading surfaces and instrument surfaces so the visitor can tell explanation from product evidence at a glance.
-
-The system rejects SaaS gloss (glassmorphism, glow gradients, oversized rounded cards, decorative AI sparkle), consumer-AI product language (chat-first layouts, purple gradients, anthropomorphic assistant personas) and terminal cosplay (fake scanlines, CRT green, hacker clichés as ornament). It also rejects generic dashboard marketing: no KPI walls, repetitive metric grids, excessive information density or full application dashboards used indiscriminately as illustration. Product previews, interactive demonstrations, technical vectors and motion stay only where they communicate an actual capability.
+The same evidence takes different forms as the question changes. Bars show when a check failed. Branching lines show which specialists examined it. A proposal and its human review sit side by side so a platform lead can see exactly what the team would authorize.
 
 **Key Characteristics:**
-- Warm paper and graphite bands alternate; instrument surfaces stay theme-true and crisp.
-- One steel-cobalt brand accent; amber is a gate, not a decoration; status colors keep their own meaning.
-- Hairline borders and tonal layering carry structure; shadows are functional and shallow.
-- Geist Sans editorial display with a hard tracking floor; Geist Mono only for identifiers and short technical values.
-- Near-square geometry: 2–10px radii on controls, cards and surfaces.
-- Observation, hypothesis, authorization and verification states are always visually separable.
+
+- Open records with repeated strokes, precise brackets and readable identifiers.
+- Broad fields of mineral paper and deep petrol separated by thin rules.
+- A visible distinction between observations, proposals, human decisions and recovery checks.
 
 ## Colors
 
-A warm-neutral paper/graphite duotone with one steel-cobalt signal and a separate operational status set.
+**Petrol & Copper** pairs pale mineral reading surfaces with deep petrol fields, copper actions and a separate operational state palette. `src/styles/colors.css` is the color source of truth, imported by `src/app/globals.css`; the YAML records its default light role values. Theme and profile overrides below describe how those same roles resolve. Typography, composition and interaction remain the approved Service Anatomy, Time Study and Relay system.
 
 ### Primary
-- **Steel Cobalt** (#1b4a8f on paper, #7fa6ea on graphite): links, focus rings, brand actions, connection wires and the active path in diagrams. Its soft tint (9–10% alpha) fills chips, selection and the hero halo.
-- **Cobalt Strong** (#143a73 on paper, #a0c0f5 on graphite): hover for primary actions and emphasized accent text. Never used as a second accent.
 
-### Tertiary
-- **Amber Gate** (#8a5a08 on paper, #edbb63 on graphite): a human decision is pending. Approval chips, gate borders and the one moment a visitor must act. Not decoration, not a warning about product quality.
-- **Healthy Green** (#1f6b43 on paper, #5fd19a on graphite): verified, recovered, ok.
-- **Critical Rust** (#a62d22 on paper, #f58472 on graphite): failed checks, rejected hypotheses, critical incidents.
-- **Info Slate** (#4a5a6e on paper, #9aa8b8 on graphite): neutral information and not-observed states.
-Each operational color has a matching soft tint at roughly 9–12% alpha for badge fills and tinted rows.
+- **Petrol** is the light-theme brand accent (`--brand-accent`): links, rune, focus, text selection and small interface emphasis. It is an identity cue, never a health signal.
+- **Copper** is the primary action (`--brand-action`), with separate hover, active and on-action values. Dark fields use light copper for both the brand accent and action, while diagram labels remain pale petrol. Keep copper concentrated on meaningful actions and selected records.
+
+| Brand and interaction role | Light marketing | Dark / `.ink-field` | Neutral dark override |
+| --- | --- | --- | --- |
+| `--brand-accent` | `#005b6b` | `#ffbc8c` | `#9edbe1` |
+| `--brand-on-accent` | `#fffdf9` | `#132b31` | `#10282d` |
+| `--brand-action` | `#9a4522` | `#ffbc8c` | Inherit dark |
+| `--brand-action-hover` | `#803715` | `#ffd0ad` | Inherit dark |
+| `--brand-action-active` | `#6d2e13` | `#f6a36a` | Inherit dark |
+| `--brand-on-action` | `#fff9f3` | `#152d30` | Inherit dark |
+| `--focus-ring` | `#005b6b` | `#ffbc8c` | Inherit dark |
+| `--selection-bg` | `#005b6b` | `#ffbc8c` | Inherit dark |
+| `--selection-ink` | `#fffdf9` | `#152d30` | Inherit dark |
+
+Neutral light contexts inherit the light brand and interaction roles. The neutral dark accent override changes identity/link color; action, focus and selection remain the dark copper roles. Text entry uses `--brand-accent` for its caret; scrollbars use `--border-control` over `--surface-canvas`.
+
+### Secondary
+
+Diagram colors express selection, emphasis and routing, independently of the measured state. Resting brackets use `--diagram-rest`, the selected record uses `--diagram-selected`, and flows use `--diagram-flow`. A selected failed check keeps its failed marker and label.
+
+| Diagram role | Light | Dark / `.ink-field` |
+| --- | --- | --- |
+| `--diagram-rest` | `#196e7d` | `#9ee1e5` |
+| `--diagram-selected` | `#9a4522` | `#ffbc8c` |
+| `--diagram-emphasis` | `#196e7d` | `#87d1dc` |
+| `--diagram-label` | `#05586a` | `#9de3ee` |
+| `--diagram-flow` | `#05586a` | `#9de3ee` |
+
+Operational state tokens are shared across marketing and the neutral profiles. Use each foreground with its corresponding `--status-…-surface` for a tinted badge or callout; use the foreground directly for concise state text or icons on the enclosing surface.
+
+| State / role | Light foreground / surface | Dark foreground / surface | Icon and visible label |
+| --- | --- | --- | --- |
+| Healthy / `--status-healthy` | `#006342` / `#e6f4ed` | `#74edb0` / `#123b30` | Check or circled check; “Healthy”, a concrete passed reading, or “Recovery verified” after independent checks. |
+| Failed / `--status-failed` | `#ad231f` / `#fff0ee` | `#ffacaa` / `#482b30` | Cross or circled cross; “Failed”, “Inactive”, or the failed reading. |
+| Warning / `--status-warning` | `#92430b` / `#fff1e6` | `#ffb16b` / `#453322` | Warning triangle; “Warning” plus the condition that needs attention. |
+| Pending human approval / `--status-pending` | `#705600` / `#fbf4ce` | `#ffdc75` / `#403b24` | Open circle for an outstanding vote; square at the relay handoff; “Awaiting approval” or “Human review”. |
+| Unknown / `--status-unknown` | `#52616d` / `#edf0f2` | `#bac4ce` / `#29323a` | Dash, open circle or question mark with “Unknown”, “Not checked”, “Skipped”, or “Verification pending”, according to the evidence. |
+| Info / `--status-info` | `#245b91` / `#eaf2fa` | `#9bc8f3` / `#21394d` | Circled information mark; “Info” or a precise factual annotation. |
+
+Warning is orange, pending approval is gold, and unknown is slate. Keep their labels explicit even where the warm hues sit near the copper brand. Color never carries state alone: pair it with a visible word, icon, shape, bracket or patterned region. Decorative SVGs are `aria-hidden`; an icon-only control needs an accessible action name. Do not replace unknown evidence with a green state.
+
+**The Brand and State Rule.** Brand, action, selection and diagram roles describe the interface. Only state roles describe an observation or decision result. The compatibility alias `--green` always resolves to `--brand-accent`; it never means healthy. Use `--status-healthy` or its `--ok` alias for a passed check.
+
+**The Human Review Rule.** Keep the final specialist handoff visibly distinct with a pending-gold marker and the words “Human review”. Show each pending approval as an open circle and each recorded approval as a check with an explicit “Approved” label. That check records a human decision; it does not claim the service recovered.
+
+**The Verification Rule.** “Executed” and “Verified” are separate states. A successful command may be reported as executed while recovery remains unknown. Show “Recovery verified” only after independent checks pass; a failed check retains the failed state and leaves the incident open for review.
 
 ### Neutral
-- **Warm Paper** (#f8f7f4): light-theme canvas and the scoped paper band inside the dark theme.
-- **Warm Stone** (#efede7): raised light band and alternate section surface.
-- **Graphite** (#0f1113): dark-theme canvas and the footer instrument panel.
-- **Raised Graphite** (#16191c): dark raised band and console bars.
-- **Panel White / Panel Graphite** (#ffffff / #1b1f23): cards, panels and framed records.
-- **Charcoal Ink / Soft White Ink** (#16181b / #f1f2f0): primary text in each theme, with two muted steps for secondary and tertiary copy.
 
-### Named Rules
-**The One Accent Rule.** Steel cobalt is the only brand accent. If a second color attracts attention, it is status, not brand — label it accordingly or remove it.
+Use the surface, text and border roles rather than fixed palette names. `html.dark` switches the page theme. `.ink-field` intentionally stays dark in both themes for the header, opening and approval review. It has its own dark-theme surface overrides; it is not a general theme switch.
 
-**The Amber Gate Rule.** Amber appears only where a human decision is pending. It never marks urgency, marketing emphasis or ordinary warnings.
+| Surface / text role | Light marketing | Dark marketing | Light `.ink-field` | Dark `.ink-field` |
+| --- | --- | --- | --- | --- |
+| `--surface-canvas` | `#f7f9f6` | `#081e24` | `#003d47` | `#062e36` |
+| `--surface-raised` | `#e6efee` | `#102c32` | `#094953` | `#0d3841` |
+| `--surface-band` | `#d2e8e7` | `#103942` | `#11525a` | `#154852` |
+| `--surface-hover` | `#bfdfdb` | `#1b434a` | `#175762` | `#175762` |
+| `--text-primary` | `#102f37` | `#fff9ec` | `#fff9ec` | `#fff9ec` |
+| `--text-secondary` | `#405d62` | `#c8e2e1` | `#c8e2e1` | `#c8e2e1` |
+| `--border-subtle` | `#a2bfc0` | `#385760` | `#43717a` | `#43717a` |
+| `--border-control` | `#49767e` | `#90bfbe` | `#90bfbe` | `#90bfbe` |
 
-**The No Green Cast Rule.** Neutrals stay neutral: cool graphite and charcoal, warm paper and stone. Never tint neutrals sage or green.
+The approval field (`#approval.ink-field`) uses `#092930` for `--surface-canvas` in both themes, overriding the general ink-field canvas. Other roles follow the ink-field column for the selected theme.
 
-**The Status Independence Rule.** Operational colors mean the same thing in both themes and are never restyled as brand colors. Meaning survives theme switching.
+The neutral profile is opt-in through `data-color-context="docs"` or `data-color-context="console"`. These selectors provide a portable palette for dense reading or operational surfaces; they do not imply a documentation site or customer console has been implemented. Apply the context on a surface root and let roles inherit. Keep neutral contexts separate from `.ink-field` marketing bands so the intended profile is unambiguous.
+
+| Neutral profile role | Light docs / console | Dark docs / console |
+| --- | --- | --- |
+| `--surface-canvas` | `#fafbfc` | `#11191d` |
+| `--surface-raised` | `#f0f3f5` | `#192329` |
+| `--surface-band` | `#e7ecef` | `#223039` |
+| `--surface-hover` | `#dce5e9` | `#2d3c45` |
+| `--text-primary` | `#1c2b32` | `#eef3f5` |
+| `--text-secondary` | `#4d5c65` | `#bdc7ce` |
+| `--border-subtle` | `#b8c4cc` | `#485963` |
+| `--border-control` | `#657b89` | `#8fa4b0` |
+
+For docs and operational interfaces, favor neutral canvas and raised surfaces, ordinary text and thin dividers. Reserve Petrol/Copper for identity, the primary action, focus and selection. Use operational color on a state label, icon or bounded callout instead of flooding whole tables or pages. Preserve the same six state meanings in either profile.
+
+Compatibility aliases preserve the approved composition. New consumers should use the role tokens directly; aliases are not additional palette values.
+
+| Existing alias | Role token |
+| --- | --- |
+| `--paper`, `--forest` | `--surface-canvas` |
+| `--sky`, `--deep` | `--surface-raised` |
+| `--band` | `--surface-band` |
+| `--low`, `--bark` | `--surface-hover` |
+| `--ink`, `--chalk` | `--text-primary` |
+| `--muted`, `--sage` | `--text-secondary` |
+| `--rule`, `--seam` | `--border-subtle` |
+| `--wire` | `--border-control` |
+| `--green`, `--on` | `--brand-accent`, `--brand-on-accent` respectively |
+| `--action`, `--button-ink` | `--brand-action`, `--brand-on-action` respectively |
+| `--active`, `--fern`, `--mint` | `--diagram-emphasis`, `--diagram-rest`, `--diagram-selected` respectively |
+| `--surface-accent` | `--diagram-label` |
+| `--ok` | `--status-healthy` |
+| `--fail`, `--error` | `--status-failed` |
+| `--warn` | `--status-warning` |
+| `--amber`, `--caution` | `--status-pending` |
+| `--unknown` | `--status-unknown` |
+| `--info` | `--status-info` |
 
 ## Typography
 
-**Display / Body / Interface Font:** Geist Sans (self-hosted through `next/font`), a rational grotesque that stays open at display sizes and calm at reading sizes. **Label-Mono Font:** Geist Mono, used for identifiers, commands, timestamps, eyebrows and badges — never paragraphs.
+Geist Sans carries the wordmark, headings, explanations and controls. Geist Mono identifies the exact host, target, time or reading under discussion. Both resolve through the global font variables with generic sans-serif and monospace fallbacks.
 
 ### Hierarchy
-- **Display** (600, clamp(2rem, 5.8vw, 4.5rem), line-height 0.99, tracking -0.036em): the homepage hero claim only.
-- **Headline** (580–590, clamp(2.35rem, 4.2vw, 3.75rem) page / clamp(2rem, 3.3vw, 3.05rem) section, line-height 1.02–1.04, tracking -0.034em to -0.028em): page and section headings.
-- **Title** (570, 1.0625rem, line-height 1.35, tracking -0.014em): card and record titles.
-- **Body** (400, 1rem, line-height 1.66; lead at clamp(1.0625rem, 1.25vw, 1.1875rem) with -0.008em): running prose, lede paragraphs and descriptions. Prose measure stays under 52rem.
-- **Label** (560, 0.6875rem, tracking 0.12em, uppercase mono): eyebrows, badges, timestamps and technical identifiers.
 
-### Named Rules
-**The Tracking Floor Rule.** Display tracking never exceeds -0.036em (tighter is forbidden); Geist's wider counters close up and the claim loses legibility. Body copy never drops below 16px.
-
-**The Mono Is Not Prose Rule.** Geist Mono is for short technical values — identifiers, commands, timestamps, status labels. If it reads as a sentence, it is set in Geist Sans.
+- **Display, headline and title** share balanced wrapping, weight 510 and tight tracking. Each size scales independently. At 600px and below the display switches to `clamp(32px, 9.25vw, 53px)` with a 1.05 line height.
+- **Lead and body** leave room for a technical explanation. Most split leads stop at 47ch. The centered opening paragraph allows 72ch and uses 18–24px type, dropping to 16px at 600px.
+- **Code and record** separate fixed-size references from the responsive diagram. Record labels grow to 4.1cqw in the compact composition. Keep accompanying explanations in plain language.
 
 ## Layout
 
-A fluid, centered editorial container tops out at 1360px with gutters of clamp(1rem, 3.1vw, 2.5rem). The shared header is 64px high, sticky, with a bottom hairline and a translucent blurred base. Vertical rhythm uses `--section-y` (clamp(3rem, 5.8vw, 5.25rem)) with a tighter variant for dense sequences.
+The shared wrapper spans 89% up to 1440px and 90% at 700px or less. The header is 78px tall and becomes a 70px menu bar at 1110px. Section padding follows the fluid space token. The history plot and specialist relay have their own spacing to accommodate the illustrations.
 
-Section bands alternate between `base` and `base-raised` to separate stories; inside the dark theme, `[data-tone="light"]` lifts a section to warm paper without changing the global theme. The footer is always a graphite instrument panel. Page-level styles may set their own narrower measures: product and story wraps cap near 1280px, prose narrows to 52rem, and instrument panels keep their own 42ch internal measures.
+The service tree, conversation and architecture use a 0.84fr / 1.16fr split. The review uses equal columns. Gaps narrow from 10% to 6% at 1050px. At 880px these compositions stack within 660px, usually with 32px between parts.
 
-Grids step from one column to two or three at 768px; dense product frames span the container and reflow in reading order on mobile rather than hiding facts. Verified widths run 320–1920 with no horizontal overflow; navigation and action groups collapse at 1024px.
+Recompose diagrams at their own limits. At 900px the four records climb a stepped stack within 620px. At 880px the relay changes to a portrait drawing with two parallel specialists. At 800px the history controls take two rows. At 520px the five events form rows of three and two.
 
 ## Elevation & Depth
 
-Borders-first and mostly flat. Depth comes from band contrast and 1px hairlines; shadows are shallow and functional, never decorative glow.
+Open strokes create depth. Each record uses 17 fading bracket outlines and a stronger front edge, skewed by −13°. Hover or selection lifts the record by 1.1cqw. The selected identifier also carries an underline.
 
-**Shadow Vocabulary**
-- `--shadow-panel` — inset top highlight plus a deep drop (`0 24px 60px -28px rgb(0 0 0 / 0.68)` dark; `0 18px 44px -26px rgb(20 22 26 / 0.14)` light): cards, records and steppers.
-- `--shadow-float` — a larger drop for instrument surfaces and workbench panels (`0 34px 90px -32px rgb(0 0 0 / 0.82)` dark).
-- `--frame-shadow` — `0 26px 80px rgb(0 0 0 / 0.24)` for large product frames.
-- Hero halo — a radial cobalt wash behind page headers (`--hero-halo`), a light field rather than a shadow.
-
-### Named Rules
-**The Hairline Rule.** If a 1px border can express the boundary, do not add a shadow. Shadows separate floating instruments from reading surfaces, nothing more.
-
-**The No Glow Rule.** No luminous gradients, glass edges or colored drop shadows. Accent light appears only as the masked hero halo or a soft tint fill.
+**Shadow vocabulary** is limited to inset spacing around selected dots. The failure control uses a 3px canvas inset and symptom selectors use a 2px band inset, both resolved through their surface roles. Rules and surface changes separate the larger regions.
 
 ## Shapes
 
-Near-square, technical geometry. The radius ladder is 2px (hairline chips), 3px (small inline elements), 6px (cards, badges, records), 10px (instrument surfaces and large frames), with 8px controls for buttons and inputs. Status dots and diagram nodes are the only circles.
-
-Borders are 1px hairlines in `--line`, `--line-strong` or `--line-accent`; dividers use top borders rather than spacing tricks. Framed product surfaces clip their content (`overflow: clip`) so corner treatment stays clean. Avoid large pill radii, 24px+ card corners and fully rounded marketing CTAs — they read as generic SaaS.
+Keep the angular Sentrune rune with its bevel joins and square terminals. Use fine 1px dividers, 4px corners for actions and evidence, 6px for check selectors and 12px for the conversation frame. The question bubble tightens its lower right corner to 2px. Round playback and numbered controls distinguish them from links.
 
 ## Components
 
-**Buttons** — compact instrument controls. Primary is solid cobalt with an inset top highlight and a faint drop; secondary is a panel fill behind a strong hairline; ghost is text-only. Heights 36/44/48px, 8px radius, 600 weight, 140ms state transitions. Hover shifts primary to cobalt-strong and secondary to a stronger border; focus is a 2px cobalt outline at 3px offset; disabled is 50% opacity with no pointer events.
+- **Navigation and actions.** Pair the 27 × 30px rune with the wordmark. A filled copper action has a 48px minimum height and the header outline starts at 42px. Filled actions use their dedicated hover and active tokens; disabled controls use unknown foreground and surface roles with a non-interactive cursor. Hover moves the arrow 3px. Inline links add an underline. Escape closes the compact menu and restores focus to its trigger.
+- **Service records and discovery.** The diagram and its caption select the same check. A simulated failure leaves the host reachable. Discovery connects service rows to the host with fine wires and rotates the selected chevron while revealing coverage.
+- **Time Study / history.** A native range spans the plot. Pair the cursor with a time, target and reading. The failure interval has both a bracket and a label. Playback, check selectors and event buttons provide additional ways to inspect the example.
+- **Specialist relay.** Branch into two investigations, reunite at the investigator, then show the critic and human review. Selecting a stage underlines its title, dims unrelated paths and updates the explanation.
+- **AI Engineer.** Place a scoped question above an answer with small outlined evidence references. The example offers preset prompts. Keep the prompt controls distinct from the cited readings.
+- **Approval review.** Keep the exact proposal visible as the simulated decision advances. In this example two admins must approve. Decline, execution, healthy recovery and recovery needing review have distinct outcomes.
+- **Architecture.** Connect 46px numbered controls with a vertical line. Selection fills the circle and updates the explanation of the outbound path through Edge, Frontier and Manager.
 
-**Badges** — mono uppercase labels at 11–12px with 6px radius, a tone-matched hairline border and a soft tint fill; an optional 6px dot carries state. They label state, never decorate a headline.
-
-**Cards** — panel fill, hairline border, 6px radius, `--shadow-panel`. Interactive cards change border and background only, over 220ms; no lift, scale or tilt.
-
-**Section headings** — optional mono eyebrow in cobalt (often with a short 14px leading rule), section title, then a lead constrained to 2xl measure. The eyebrow is the only place a small accent dash is allowed.
-
-**Navigation and header** — 64px sticky bar, translucent base with backdrop blur and a bottom hairline. Active items use `--ink`, inactive `--ink-2`; the mobile menu is a full-width panel with keyboard-operable disclosure and Escape close. Global focus is a 2px cobalt outline at 3px offset.
-
-**Signature: evidence surfaces (`.sf`)** — Manager record frames for incident, approval and verification views. Console tokens, 10px radius, strong hairline border, `--shadow-float`, 14px interface type and internal mono labels. They are theme-aware but always crisp, and they are the primary place product evidence is shown. A failed verification keeps the record visibly open.
-
-**Signature: technical vectors** — diagrams use the viz tokens: hairline grid, node panels, `--viz-stroke` wires, with cobalt marking the active path. Geometry is drawn as real product topology, not background ornament; motion is limited to the signal actually traveling.
-
-**Status dots** — 6px circles in current text color. The pulse is reserved for a live or synthetic signal and is disabled under reduced motion.
+Keyboard focus uses a 3px `--focus-ring` outline with 4px clearance, resolving to petrol on light surfaces and copper on dark fields. The history plot draws a 2px outline around the whole plot when its range receives focus. Reduced motion removes CSS animation, transitions and smooth scrolling. Replay then advances by milestone and the signal pause control disappears.
 
 ## Do's and Don'ts
 
+### Product demonstration conventions
+
+- Keep the three customer jobs visible: continuous awareness, everyday resource-aware questions, and governed investigation through recovery.
+- Educational chapters are local tours, not Console navigation. Editable example questions must state when their reply is fixed. Session context lists mentioned resources and references; a conceptual measurement explanation is labelled separately.
+- Setup, stored samples and fresh health observations are distinct. Approval, execution and recovery share one synthetic run; chapter changes preserve its progress and Reset clears it explicitly.
+- Evidence actions and mobile stage selections reveal their answer and provide a keyboard return. Headers and technical labels reflow under enlarged text without hiding meaningful controls.
+- Documentation uses task prerequisites, customer/team handoffs, observable completion and stop conditions. Search retains its query and links to the matched section.
+
+Compact operational labels retain the existing 11–15px steps; supporting interface headings use 18–24px where established by the approved composition. These are contextual UI sizes alongside the headline/body ramp above. Two-pixel radii are reserved for small disclosure and data controls. The existing translucent dark console shadow is an elevation treatment, not another brand or status color. Do not rewrite the approved type scale or palette to satisfy a detector's advisory alone.
+
 ### Do:
-- **Do** alternate paper reading bands with graphite instrument bands so explanation and evidence stay distinct.
-- **Do** use steel cobalt for exactly one job per region: connection, focus or primary action.
-- **Do** keep amber for a pending human approval and label it as such.
-- **Do** keep display tracking at or above -0.036em and body copy at 16px or larger.
-- **Do** use Geist Mono only for identifiers, commands, timestamps and short labels.
-- **Do** keep radii at 2–10px for controls, cards and records, with 8px controls.
-- **Do** preserve authentic product previews, interactive demonstrations, technical vectors and meaningful motion where they communicate a real capability.
-- **Do** verify both themes at 320–1920px with WCAG AA contrast, visible focus and reduced-motion support.
+
+- **Do** keep the Sentrune rune and Geist wordmark together.
+- **Do** label the demonstration “Illustrative example · synthetic data”.
+- **Do** pair changing readings with a text explanation and a keyboard-operable control.
+- **Do** use the role tokens for the current theme and surface; keep brand emphasis separate from operational state.
 
 ### Don't:
-- **Don't** use glassmorphism, glow gradients, oversized rounded cards or decorative AI sparkle.
-- **Don't** build chat-first layouts, purple gradients or anthropomorphic assistant treatments.
-- **Don't** use scanlines, CRT green or hacker clichés as ornament.
-- **Don't** ship generic dashboard templates, repetitive KPI grids, excessive information density or full application dashboards used indiscriminately as marketing illustration.
-- **Don't** tint neutrals sage or green, or restyle status colors as brand accents.
-- **Don't** turn every section into a card or repeat one card template across pages.
-- **Don't** add scroll-triggered reveals, constant motion or permanent decorative animation.
-- **Don't** set paragraphs in mono or push display tracking tighter than the floor.
+
+- **Don't** use a successful restart as proof that the endpoint recovered.
+- **Don't** let a specialist recommendation stand in for human approval.
+- **Don't** use warning orange, pending gold or unknown slate interchangeably, or use `--green` to indicate health.
+- **Don't** shrink the wide relay into a phone viewport. Switch to its portrait drawing at 880px.
+
+## Four surfaces, one identity
+
+Product visual recovery, Checkpoint A. This guidance extends the approved Service Anatomy, Petrol & Copper and Geist direction. It does not replace the palette, canonical composition or product qualification rules above.
+
+**Marketing illustrations** explain software relationships through authored depth, precise labels and purposeful state changes. Use the brand's dimensional material to make infrastructure layers recognizable. Keep that material visible when a reading is unavailable or unchecked. Put the operational verdict in a labelled state and icon; an unknown result does not make the entire figure inactive or unfinished.
+
+**Marketing product demonstrations** curate one customer task at a time. Lead with the question, answer, supporting observations and useful follow-up. Show raw arguments, returned payloads and conceptual measurement notes on request. Label synthetic data and fixed replies. The tour's chapter navigation and evidence summaries are explanatory marketing presentations, not screenshots or invented Console controls.
+
+**Actual application interfaces** establish the meaning of messages, resource mentions, tools, Session context and authorization. Session context concerns referenced objects and knowledge references, not a measurement dashboard. Authentic semantics do not require reproducing every application control, current layout defect or administrative surface in a marketing demonstration.
+
+**Documentation** owns comprehensive prerequisites, procedures, configuration, qualification, limitations and troubleshooting. Marketing must retain visible material boundaries and useful documentation handoffs without reproducing a guide inside each demonstration.
+
+### Product surface hierarchy
+
+The surrounding marketing field retains Petrol & Copper. Within the opt-in console color context, the application canvas and conversation use the established neutral surface roles. Raised chrome, quiet dividers and locally disclosed context establish hierarchy. Copper marks the primary example action; petrol-derived emphasis marks selected navigation and referenced evidence. Healthy, failed, warning, pending and unknown meanings remain independent.
+
+The Product demonstration retains its application navigation, workspace chrome and context rail. Inside that frame, the conversation has one reading column. Its user question is right-aligned with resource mentions, the AI Engineer response is left-aligned, and evidence follows the answer. Session context occupies the existing right rail on desktop and opens locally from the conversation header on mobile. Technical explanations open locally and return focus to the requesting control. Mobile uses readable message text, local disclosure and a compact resource-aware composer. It does not squeeze a permanent three-column Console into a phone.

@@ -84,22 +84,26 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ### Design system
 
-- The current marketing design authority is docs/astra-design.md. The active
+- The current V3 marketing design authority is DESIGN.md and the approved
+  Service Anatomy composition. Product scope and qualification are in PRODUCT.md.
+  These take precedence over superseded visual references. The active
   implementation lives in src/styles/tokens.css, src/app/globals.css, page
   stylesheets and their React components. Superseded visual authorities have
   been removed. Files under docs/reference-designs/ provide context for design
   research and attribution.
-- The palette pairs warm-neutral paper with graphite surfaces in complete light
-  and dark themes. Steel cobalt is the controlled brand accent. Amber marks a
-  pending human gate. Operational ok, warn, crit and info colors communicate
-  state and remain independent of the brand accent.
+- The approved Petrol & Copper palette has complete light and dark themes.
+  Brand accents remain distinct from healthy, failed, warning, pending approval
+  and unknown operational states. src/styles/colors.css and DESIGN.md define
+  the current values; do not reintroduce the superseded cobalt palette.
 - Use the established Sentrune rune mark. Geist Sans serves display, body and
   interface text. Geist Mono is for identifiers, commands, timestamps and other
   concise technical details.
-- Design tokens are centralized in src/styles/tokens.css. Base typography,
+- Design tokens are centralized in src/styles/tokens.css,
+  with semantic colors in src/styles/colors.css. Base typography,
   shared containers and focus behavior live in src/app/globals.css. Page-specific
   composition belongs with its page CSS. The fluid container currently tops out
-  at 1360px and the shared header is 64px high. Treat tokens as the source of
+  at 1360px and the shared header grows when enlarged text needs to reflow.
+  Treat tokens as the source of
   truth instead of duplicating values.
 - Keep page compositions distinct. The homepage owns product value, specialist
   coordination and the short architecture introduction. Product owns Manager,
@@ -146,11 +150,10 @@ pnpm build          # must produce out/ without errors
 - Check: overflow (`scrollWidth === clientWidth`), console errors, keyboard tab
   order, mobile menu + Escape, workflow tab arrow keys, FAQ `<details>`, reduced
   motion, canonical/OG tags, internal links.
-- Run Lighthouse against a static server with production cache headers; report
-  measured scores, not expectations. Final build: all eight routes scored 100
-  for accessibility, best practices and SEO. Performance varied 63–95 under
-  concurrent local services (homepage repeated runs 67–94), so re-measure on an
-  idle host rather than quoting a fixed score.
+- Lighthouse remains deferred until the owner explicitly requests it. Historical
+  scores are not acceptance evidence for the current V3 build. When requested,
+  measure the static export with production cache headers and report actual
+  scores with their environment and scope.
 
 ### Boundaries
 

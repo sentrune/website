@@ -1,0 +1,357 @@
+#engineer {
+  padding-block: var(--space);
+}
+.engineer-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 8%;
+  margin-bottom: clamp(30px, 3.6vw, 60px);
+}
+.home .engineer-intro p {
+  margin-top: 0;
+}
+.engineer-intro h2 {
+  max-width: 16ch;
+}
+.chat {
+  --gutter: clamp(22px, 2.8vw, 48px);
+}
+.thread {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.chat-head,
+.chat-head strong,
+.chat figcaption,
+.evidence-heading,
+.source button,
+.follow-ups > div:first-child,
+.follow-ups button,
+.prompts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.chat-head {
+  padding: 14px var(--gutter);
+  background: var(--sky);
+  border-bottom: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+.chat-head > * { min-width: 0; }
+.chat-head strong {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.chat-head strong svg {
+  color: var(--green);
+}
+.chat-head select {
+  font: inherit;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid var(--wire);
+  border-radius: 6px;
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
+  width: min(100%, 27rem);
+}
+.conversation {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+}
+.conversation > * { min-width: 0; }
+.everyday-context, .everyday-source, .everyday-tool summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.everyday-context { font-size: 14px; color: var(--muted); }
+.everyday-context code { color: var(--green); padding: 5px 9px; background: var(--sky); border: 1px solid var(--rule); border-radius: 4px; }
+.everyday-composer { display: grid; gap: 9px; font-size: 14px; }
+.everyday-composer textarea { resize: vertical; width: 100%; min-height: 96px; padding: 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--wire); border-radius: 6px; font: inherit; line-height: 1.55; }
+.everyday-send { display: flex; flex-wrap: wrap; }
+.everyday-conversation .dialogue > small { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.everyday-result { display: grid; gap: 20px; scroll-margin-block: 24px; }
+.everyday-result .thread-start { margin-left: auto; }
+.everyday-tool { border-block: 1px solid var(--rule); font-size: 14px; }
+.everyday-tool summary { cursor: pointer; min-height: 54px; padding-block: 12px; }
+.everyday-tool summary code { overflow-wrap: anywhere; }
+.everyday-tool summary span { color: var(--muted); }
+.everyday-tool > div { padding-bottom: 18px; }
+.everyday-tool pre { overflow-wrap: anywhere; white-space: pre-wrap; font: 13px/1.65 var(--mono); margin-block: 9px 16px; }
+.everyday-followup { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; padding: 13px; border: 1px solid var(--wire); border-radius: 6px; font-size: 15px; color: var(--green); }
+.everyday-followup:hover { background: var(--sky); }
+.everyday-session { gap: 20px; font-size: 15px; line-height: 1.6; }
+.everyday-session .evidence-heading { padding-bottom: 0; }
+.everyday-source { padding-block: 16px; border-block: 1px solid var(--rule); }
+.everyday-source span { display: block; font-size: 13px; color: var(--muted); }
+.everyday-session .suggestion { margin-top: auto; }
+.everyday-session .suggestion .inline { margin-top: 18px; }
+.incident-conversation-note { font-size: 13px; line-height: 1.6; color: var(--muted); padding: 14px var(--gutter); border-bottom: 1px solid var(--rule); }
+.dialogue,
+.inspector {
+  padding: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.dialogue {
+  font-size: clamp(16px, 1.22vw, 19px);
+  line-height: 1.55;
+}
+.thread-start {
+  align-self: end;
+  width: fit-content;
+  max-width: 88%;
+  padding: 13px 20px;
+  background: var(--band);
+  border-radius: 12px 12px 2px;
+  line-height: 1.55;
+}
+.thread-start code {
+  color: var(--diagram-label);
+  font-size: 0.94em;
+  font-weight: 550;
+}
+.reply p,
+.earlier p,
+.suggestion p {
+  margin-top: 6px;
+  max-width: 58ch;
+}
+.reply strong {
+  font-size: 16px;
+  color: var(--green);
+}
+.reply small {
+  display: block;
+  margin-top: 12px;
+  font: 13px/1.5 var(--mono);
+}
+.exchange {
+  scroll-margin: 20px;
+}
+.turn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: reply-in 0.34s ease-out;
+}
+@keyframes reply-in {
+  from {
+    opacity: 0.55;
+    transform: translateY(5px);
+  }
+}
+.critique-note {
+  display: flex;
+  gap: 12px;
+  padding-block: 18px;
+  border-block: 1px solid var(--rule);
+  font-size: 16px;
+}
+.critique-note svg {
+  color: var(--info);
+  margin-top: 3px;
+}
+.critique-note strong {
+  margin-right: 4px;
+  color: var(--ink);
+}
+.earlier {
+  font-size: 15px;
+  color: var(--muted);
+}
+.earlier summary {
+  cursor: pointer;
+  color: var(--green);
+  padding: 8px 0;
+}
+.earlier div {
+  padding: 12px 0;
+}
+.follow-ups {
+  margin-top: auto;
+}
+.follow-ups > div:first-child {
+  min-height: 44px;
+  font-size: 15px;
+}
+.follow-ups button {
+  color: var(--green);
+  font-size: 14px;
+  min-height: 44px;
+  gap: 7px;
+  font-weight: 510;
+  text-align: left;
+}
+.prompts {
+  justify-content: start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.prompts button {
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--wire);
+}
+.prompts button:hover,
+.source button:hover {
+  background: var(--sky);
+}
+.prompts button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--on);
+  border-color: var(--green);
+}
+.inspector {
+  background: var(--sky);
+  border-left: 1px solid var(--rule);
+  gap: 0;
+}
+.evidence-heading {
+  padding-bottom: 15px;
+}
+.source {
+  border-top: 1px solid var(--rule);
+}
+.source button {
+  text-align: left;
+  min-height: 58px;
+  padding: 11px 0;
+  width: 100%;
+  font-size: 15px;
+}
+.source button span:first-child {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+}
+.source button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.source button:hover code {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.source small {
+  font-size: 13px;
+}
+.source p {
+  font-size: 15px;
+  padding: 0 10px 16px 0;
+}
+.suggestion {
+  border-top: 1px solid var(--rule);
+  padding-top: 22px;
+  margin-top: auto;
+  font-size: 15px;
+}
+.suggestion strong {
+  color: var(--info);
+}
+.chat[data-authorization="true"] .suggestion strong {
+  color: var(--amber);
+}
+.source code {
+  color: var(--diagram-label);
+}
+.chat figcaption {
+  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.chat .inline {
+  margin: 0;
+}
+@media (max-width: 1120px) {
+  .conversation {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .source button {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .source code {
+    font-size: 13px;
+  }
+}
+@media (max-width: 880px) {
+  #engineer {
+    max-width: 660px;
+  }
+  .engineer-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .conversation {
+    display: block;
+  }
+  .inspector {
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .suggestion {
+    margin-top: 10px;
+  }
+  .dialogue {
+    gap: 18px;
+  }
+  .thread-start {
+    max-width: 95%;
+  }
+}
+@media (max-width: 560px) {
+  .chat {
+    --gutter: 16px;
+  }
+  .chat-head {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .chat-head strong {
+    justify-content: start;
+    font-size: 17px;
+  }
+  .chat-head select {
+    font-size: 14px;
+    padding-inline: 6px;
+    width: 100%;
+  }
+  .thread-start {
+    padding: 11px 13px;
+  }
+  .prompts {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .prompts button {
+    padding: 9px 12px;
+  }
+  .evidence-heading {
+    font-size: 15px;
+  }
+  .evidence-heading code {
+    font-size: 12px;
+  }
+  .chat figcaption small {
+    font-size: 12px;
+  }
+  .source button span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .source button {
+    font-size: 13px;
+  }
+  .critique-note {
+    font-size: 15px;
+  }
+  .chat .inline {
+    font-size: 15px;
+  }
+}

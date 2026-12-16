@@ -1,0 +1,14 @@
+.pricing-company { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8%; padding-block: var(--section-space); border-bottom: 1px solid var(--rule); }
+.pricing-company > div > p { font-size: 18px; margin-top: 20px; max-width: 48ch; }
+.pricing-account { margin: 0; align-self: center; }
+.pricing-account > div:first-child { padding: 26px; background: var(--surface-band); text-align: center; border-radius: 6px; }
+.pricing-account strong, .pricing-account span, .pricing-account small { display: block; }
+.pricing-account strong { font-size: 19px; font-weight: 550; }
+.pricing-account span { font-size: 14px; margin-top: 10px; color: var(--text-secondary); }
+.pricing-account small { font-size: 12px; color: var(--text-secondary); margin-top: 15px; }
+.pricing-workspaces { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; padding-top: 38px; position: relative; }
+.pricing-workspaces::before { content: ''; position: absolute; top: 0; left: 50%; width: 1px; height: 38px; background: var(--border-control); }
+.pricing-workspaces > div { padding: 22px; border: 1px solid var(--border-control); border-radius: 6px; }
+.pricing-account figcaption { margin-top: 15px; text-align: center; font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+@media(max-width: 850px) { .pricing-company { grid-template-columns: minmax(0,1fr); gap: 35px; } }
+@media(max-width: 450px) { .pricing-workspaces { grid-template-columns: minmax(0,1fr); } }

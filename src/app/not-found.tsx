@@ -1,56 +1,54 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { LogoMark } from "@/components/layout/Logo";
-import { Button } from "@/components/ui/Button";
+import { ArrowRight, ArrowUpRight, BookOpen, Layers2, Route } from "lucide-react";
+import styles from "./not-found.module.css";
 
 export const metadata: Metadata = {
   title: "Page not found",
-  description: "The requested Sentrune page does not exist.",
-  robots: { index: false, follow: false },
+  description: "This address does not lead to a Sentrune page. Return home, explore the product or find a guide in the documentation.",
+  robots: { index: false, follow: true },
 };
+
+const destinations = [
+  { href: "/product/", title: "Explore the product", description: "Meet your AI infrastructure engineer.", icon: Layers2 },
+  { href: "/how-it-works/", title: "See how it works", description: "From the first signal to verified recovery.", icon: Route },
+  { href: "/docs/", title: "Find a guide", description: "Onboarding, workflows and operational boundaries.", icon: BookOpen },
+];
 
 export default function NotFound() {
   return (
-    <section className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-grid opacity-60"
-      />
-      <div className="container-x relative flex min-h-[70vh] flex-col justify-center py-24">
-        <div className="flex items-center gap-3">
-          <LogoMark className="size-5" />
-          <span className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-3">
-            404 · Route not found
-          </span>
+    <div className={styles.page}>
+      <section className={`wrap ${styles.hero}`} aria-labelledby="missing-title">
+        <div className={styles.copy}>
+          <h1 id="missing-title">A missing page.<br />A clear way forward.</h1>
+          <p>We couldn’t find a page at this address. The link may have changed, or there may be a typo in the URL.</p>
+          <Link className="pill green" href="/">Back to the homepage <ArrowRight size={19} aria-hidden="true" /></Link>
         </div>
-        <h1 className="type-page mt-6 max-w-2xl">
-          This route has no incident record.
-        </h1>
-        <p className="lead mt-5 max-w-xl">
-          The page you requested does not exist. No evidence was collected, no
-          hypothesis was formed and no action was taken.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button href="/">
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            Back to home
-          </Button>
-          <Button href="/how-it-works/" variant="secondary">
-            Explore the workflow
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Button>
+        <div className={styles.figure} aria-hidden="true">
+          <div className={styles.figureTop}><code>sentrune / website</code><span>Page not found</span></div>
+          <span className={styles.errorCode}>404<span className={styles.cursor} /></span>
+          <svg className={styles.route} viewBox="0 0 480 100" fill="none">
+            <path className={styles.unmatched} d="M42 0V26Q42 42 58 42H390" />
+            <circle cx="404" cy="42" r="7" className={styles.missingNode} />
+            <path className={styles.returnPath} d="M42 42V68Q42 84 58 84H432" />
+            <path className={styles.arrow} d="m424 77 8 7-8 7" />
+            <circle cx="42" cy="8" r="4" className={styles.origin} />
+          </svg>
+          <div className={styles.figureBottom}><code>/</code><span>There’s a way back.</span><ArrowUpRight size={17} /></div>
         </div>
-        <p className="mt-10 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">
-          Sentrune / error surface
-        </p>
-        <Link
-          href="/product/"
-          className="mt-2 w-fit text-[0.8125rem] text-accent transition-colors hover:text-accent-strong"
-        >
-          Explore the platform instead
-        </Link>
-      </div>
-    </section>
+      </section>
+      <nav className={`wrap ${styles.destinations}`} aria-label="Continue exploring Sentrune">
+        <h2>Or pick up from here.</h2>
+        <div className={styles.links}>
+          {destinations.map(({ href, title, description, icon: Icon }) => (
+            <Link href={href} key={href} className={styles.destination}>
+              <Icon size={21} aria-hidden="true" />
+              <span><strong>{title}</strong><span>{description}</span></span>
+              <ArrowUpRight size={20} className={styles.linkArrow} aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+      </nav>
+    </div>
   );
 }

@@ -1,287 +1,83 @@
-import type { Metadata } from "next";
-import {
-  Activity,
-  ArrowDown,
-  ArrowRight,
-  Check,
-  CircleAlert,
-  LockKeyhole,
-  ScanLine,
-  Server,
-} from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { surfaceIncident, surfaceVerification } from "@/content/product-surfaces";
+import Link from "next/link";
+import { ArrowRight, BookOpen } from "lucide-react";
+import JourneyExperience from "@/platform/JourneyExperience";
 import { pageMetadata } from "@/lib/seo";
-import { SeparationOfDutiesVector } from "@/components/vectors/WorkflowVectors";
-import { IncidentStages } from "./IncidentStages";
-import styles from "./story.module.css";
+import "@/platform/journey.css";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Incident workflow",
+export const metadata = pageMetadata({
+  title: "How it works",
   description:
-    "Follow a Linux service failure through detection, specialist investigation, human approval, restricted execution and independent verification.",
+    "Follow a Linux service incident from failed checks through scoped evidence, AI investigation, human authorization and fresh recovery verification.",
   path: "/how-it-works/",
-  ogTitle: "How Sentrune works — from failed check to verified recovery",
 });
-
-const boundaries = [
-  {
-    index: "01",
-    scope: "Read-only diagnostics",
-    title: "Read the host",
-    icon: ScanLine,
-    body: "Specialists gather bounded evidence. The coordinator reconciles their findings. For critical diagnoses, the critic tests the causal chain against evidence already on record.",
-  },
-  {
-    index: "02",
-    scope: "Distinct human gate",
-    title: "Authorize one action",
-    icon: LockKeyhole,
-    body: "The reviewer checks target, scope and risk. Two distinct Workspace Admins authorize a specific action within a short window. A single-signer, rejected, expired or mismatched approval blocks execution.",
-  },
-  {
-    index: "03",
-    scope: "Independent observation",
-    title: "Prove recovery",
-    icon: Activity,
-    body: "Edge executes the approved action. A separate, read-only verifier checks the service, listener and endpoint across a fresh observation window.",
-  },
-];
 
 export default function HowItWorksPage() {
   return (
-    <div className={styles.story}>
-      <section className={`${styles.hero} astra-hero-stage`} aria-labelledby="workflow-title">
-        <div className="container-x">
-          <div className={styles.heroCopy}>
-            <p className="astra-label">How it works</p>
-            <h1 className="astra-display" id="workflow-title">
-              From first signal to verified recovery.
-            </h1>
-            <p className="astra-lead">
-              Edge reports an HTTPS failure from your Linux server through
-              Frontier. Manager coordinates the AI investigation. Your team
-              decides whether to approve the restart.
-            </p>
-            <div className={styles.heroActions}>
-              <Button href="#stage-detect" size="lg">
-                Follow all 10 stages <ArrowDown size={17} aria-hidden="true" />
-              </Button>
-              <Button href="/product/#workbench" size="lg" variant="secondary">
-                Open workbench <ArrowRight size={17} aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-
-          <figure className={styles.signal}>
-            <figcaption>
-              <span>
-                <span className={styles.signalLiveDot} aria-hidden="true" />
-                <Server size={15} aria-hidden="true" />
-                <strong translate="no">{surfaceIncident.service}</strong> ·{" "}
-                <code translate="no">{surfaceIncident.host}</code>
-              </span>
-              <span>resolved 4m 06s · Synthetic sample</span>
-            </figcaption>
-            <ol aria-label="Incident milestones">
-              <li data-signal="crit">
-                <div className={styles.signalTime}>
-                  <span>{surfaceIncident.detectedAt}</span>
-                  <em>+0s</em>
-                </div>
-                <b>HTTPS check fails</b>
-                <small>:443 socket bind · TLS probe</small>
-              </li>
-              <li>
-                <div className={styles.signalTime}>
-                  <span>14:33:26 UTC</span>
-                  <em>+1m 18s</em>
-                </div>
-                <b>Investigation recorded</b>
-                <small>Coordinator · cited findings</small>
-              </li>
-              <li data-signal="approval">
-                <div className={styles.signalTime}>
-                  <span>14:33:48 UTC</span>
-                  <em>+1m 40s</em>
-                </div>
-                <b>Human approval signed</b>
-                <small>2× Workspace Admin grant</small>
-              </li>
-              <li data-signal="ok">
-                <div className={styles.signalTime}>
-                  <span>{surfaceVerification.verified.completedAt}</span>
-                  <em>+4m 06s</em>
-                </div>
-                <b>Recovery evidence recorded</b>
-                <small>systemd active · /healthz OK</small>
-              </li>
-            </ol>
-          </figure>
-        </div>
-      </section>
-
-      <section className={styles.journey} aria-labelledby="record-title">
-        <div className="container-x">
-          <div className={styles.splitHead}>
-            <div>
-              <p className="astra-label">Incident lifecycle</p>
-              <h2 className="astra-title" id="record-title">
-                Follow the evidence.
-              </h2>
-            </div>
-            <p className="astra-lead">
-              Select any stage to inspect who held authority, what changed and
-              what was recorded on the incident ledger.
-            </p>
-          </div>
-          <IncidentStages />
-        </div>
-      </section>
-
-      <section
-        className={styles.authority}
-        id="approval"
-        aria-labelledby="approval-record-title"
-      >
-        <div className="container-x">
-          <p className="astra-label" id="roles-title">
-            Separation of duties
+    <div className="journey-page">
+      <section className="wrap journey-intro" aria-labelledby="journey-title">
+        <h1 id="journey-title">A failed check is the beginning.{" "}<br />Recovery needs proof.</h1>
+        <div className="journey-intro-bottom">
+          <p>
+            Follow one Linux service from the first refused connection to a human
+            decision. Inspect what the AI knows, what it cannot conclude, and what
+            must happen before a change reaches your host.
           </p>
-          <h2 className="astra-title" id="approval-record-title">
-            Each handoff changes who can act.
-          </h2>
-          <SeparationOfDutiesVector />
-          <ol className={styles.boundaries}>
-            {boundaries.map(({ index, scope, title, icon: Icon, body }) => (
-              <li key={title}>
-                <div className={styles.boundaryMeta}>
-                  <span>{index}</span>
-                  <em>{scope}</em>
-                </div>
-                <div className={styles.boundaryHead}>
-                  <Icon aria-hidden="true" size={20} />
-                  <h3>{title}</h3>
-                </div>
-                <p>{body}</p>
-              </li>
-            ))}
-          </ol>
+          <a className="inline" href="#incident">Follow the incident <ArrowRight size={19} aria-hidden="true" /></a>
         </div>
       </section>
-
-      <section className={styles.outcomes} aria-labelledby="failure-title">
-        <div className="container-x">
-          <div className={styles.splitHead}>
-            <div>
-              <p className="astra-label">Independent verification</p>
-              <h2 className="astra-title" id="failure-title">
-                Did the service recover?
-              </h2>
-            </div>
-            <p className="astra-lead">
-              After the approved restart, the verifier checks the systemd unit,
-              the port 443 listener and <code translate="no">/healthz</code>. A
-              successful command exit only confirms that the restart ran.
-            </p>
-          </div>
-
-          <p className={styles.outcomeCaption}>
-            Illustrative example · synthetic data · two possible outcomes for{" "}
-            <code>{surfaceIncident.displayId}</code>
-          </p>
-
-          <div className={styles.branches}>
-            {(["verified", "failed"] as const).map((status) => {
-              const verified = status === "verified";
-              const outcome = surfaceVerification[status];
-              return (
-                <article
-                  className={styles.branch}
-                  key={status}
-                  data-outcome={status}
-                >
-                  <div className={styles.branchHead}>
-                    <div>
-                      {verified ? (
-                        <Check size={18} aria-hidden="true" />
-                      ) : (
-                        <CircleAlert size={18} aria-hidden="true" />
-                      )}
-                      <h3>
-                        {verified ? "Recovery verified" : "Verification failed"}
-                      </h3>
-                    </div>
-                    <span className={styles.branchBadge}>
-                      {verified ? "5 / 5 passed" : "Failed · pass 4"}
-                    </span>
-                  </div>
-
-                  <p className={styles.branchLead}>{outcome.subtitle}</p>
-
-                  <dl className={styles.outcomeChecks}>
-                    {outcome.checks.slice(0, 3).map(([name, value, tone]) => (
-                      <div key={name}>
-                        <dt>{name}</dt>
-                        <dd data-tone={tone}>{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-
-                  <ol aria-label="Verification passes">
-                    {outcome.passes.map(([pass, time, , health, result]) => {
-                      const msMatch = /(\d[\d,]*)\s*ms/.exec(health);
-                      const ms = msMatch ? Number(msMatch[1].replace(/,/g, "")) : 0;
-                      const pct = ms ? Math.min(100, Math.max(12, Math.round((ms / 120) * 100))) : 0;
-                      return (
-                        <li key={pass} data-result={result}>
-                          <span>Pass {pass}</span>
-                          <time>{time}</time>
-                          <div className={styles.passMetric}>
-                            <code translate="no">{health}</code>
-                            {pct > 0 ? (
-                              <span className={styles.passBar} aria-hidden="true">
-                                <i style={{ width: `${pct}%` }} />
-                              </span>
-                            ) : null}
-                          </div>
-                          <em className={styles.passResult}>{result}</em>
-                        </li>
-                      );
-                    })}
-                  </ol>
-
-                  <p className={styles.branchFoot}>
-                    {verified
-                      ? "The verifier appended fresh recovery evidence. An operator can review the evidence and confirm closure."
-                      : "The incident stays open with its execution result and every probe. An operator can investigate again or request a new scoped action. The verifier cannot restart or roll back the service."}
-                  </p>
-                </article>
-              );
-            })}
+      <JourneyExperience />
+      <section className="wrap journey-outcomes" aria-labelledby="outcomes-title">
+        <div className="journey-section-heading">
+          <h2 id="outcomes-title">The command is one event.<br />Recovery is another.</h2>
+          <p>An execution receipt records what ran. Fresh checks establish whether the service recovered. Missing evidence stays missing.</p>
+        </div>
+        <div className="journey-outcome-comparison">
+          <article data-outcome="healthy">
+            <div className="journey-outcome-signal" aria-hidden="true"><svg viewBox="0 0 340 90" fill="none"><path d="M0 67H111V58H150V26H340" /><path d="M150 83V9" strokeDasharray="2 5" /><circle cx="284" cy="26" r="5" /></svg></div>
+            <h3>Recovered</h3>
+            <p>Service active. Port listening. Fresh HTTP checks return 200 over the example’s observation window.</p>
+            <code>verification: recovered</code>
+            <strong>Recovery is supported by new evidence.</strong>
+          </article>
+          <article data-outcome="failed">
+            <div className="journey-outcome-signal" aria-hidden="true"><svg viewBox="0 0 340 90" fill="none"><path d="M0 67H111V58H150V26H221V65H340" /><path d="M150 83V9" strokeDasharray="2 5" /><circle cx="284" cy="65" r="5" /></svg></div>
+            <h3>Still failing</h3>
+            <p>The restart exits successfully, but HTTP returns 503. Command success does not close the incident.</p>
+            <code>verification: failed</code>
+            <strong>Keep investigating. A new action needs a new decision.</strong>
+          </article>
+          <article data-outcome="unknown">
+            <div className="journey-outcome-signal" aria-hidden="true"><svg viewBox="0 0 340 90" fill="none"><path d="M0 67H111V58H150V26H192" /><path d="M192 26H340" strokeDasharray="5 6" /><path d="M150 83V9" strokeDasharray="2 5" /><circle cx="284" cy="26" r="5" /></svg></div>
+            <h3>Not yet known</h3>
+            <p>The action has a receipt, but the target cannot be reached for a fresh check. Recovery remains unverified.</p>
+            <code>verification: inconclusive</code>
+            <strong>Restore visibility before claiming recovery.</strong>
+          </article>
+        </div>
+        <p className="journey-outcome-note">Illustrative outcomes · synthetic data. The vertical marker separates execution from fresh verification.</p>
+      </section>
+      <section className="journey-boundary-band" aria-labelledby="boundary-title">
+        <div className="wrap journey-boundary-layout">
+          <h2 id="boundary-title">An uncertain cause<br />can be an honest result.</h2>
+          <div>
+            <p>An inactive service and a refused connection explain the immediate symptom. They do not prove why the process stopped. Sentrune keeps observations, possible causes and missing evidence separate so your team can judge a scoped proposal on its own merits.</p>
+            <p>In this example, a critic challenges the causal claim and a reviewer inspects the proposed action. The exact investigation and review path depends on the incident. Human authorization remains mandatory for every change.</p>
+            <Link className="inline" href="/docs/operations/incidents/">Read an incident record <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
-
-      <section className={`${styles.cta} astra-hero-stage`} aria-labelledby="workflow-cta-title">
-        <div className="container-x">
-          <div className={styles.ctaInner}>
-            <div>
-              <p className="astra-label">Next</p>
-              <h2 className="astra-title" id="workflow-cta-title">
-                Explore the platform behind the workflow.
-              </h2>
-            </div>
-            <div className={styles.ctaActions}>
-              <Button href="/product/" size="lg">
-                Explore the platform <ArrowRight size={17} aria-hidden="true" />
-              </Button>
-              <Button href="/features/" size="lg" variant="secondary">
-                Browse capabilities
-              </Button>
-            </div>
-          </div>
+      <section className="wrap journey-reading" aria-labelledby="reading-title">
+        <h2 id="reading-title">Keep the boundaries in view.</h2>
+        <div>
+          <Link href="/docs/operations/incidents/"><BookOpen size={20} aria-hidden="true" /><span><strong>Understand the incident</strong><small>Signals, evidence and investigation</small></span><ArrowRight size={20} aria-hidden="true" /></Link>
+          <Link href="/docs/operations/authorization/"><BookOpen size={20} aria-hidden="true" /><span><strong>Inspect authorization</strong><small>Scope, human decisions and refusal</small></span><ArrowRight size={20} aria-hidden="true" /></Link>
+          <Link href="/docs/operations/recovery/"><BookOpen size={20} aria-hidden="true" /><span><strong>Read the recovery result</strong><small>Receipts, fresh checks and safe stops</small></span><ArrowRight size={20} aria-hidden="true" /></Link>
         </div>
+      </section>
+      <section className="wrap journey-close">
+        <h2>Start with a service you know.</h2>
+        <p>Work through a guided recovery exercise with our team on one non-production Linux host.</p>
+        <Link className="pill green" href="/early-access/">Request a guided pilot <ArrowRight size={19} aria-hidden="true" /></Link>
       </section>
     </div>
   );

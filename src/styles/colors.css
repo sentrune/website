@@ -1,0 +1,197 @@
+/* Sentrune V3 · Petrol & Copper.
+   Role tokens are portable across marketing, documentation and operational UI.
+   Theme follows html.dark; .ink-field is an intentionally dark marketing field.
+   Use data-color-context="docs" or "console" for neutral, dense interfaces. */
+:root {
+  color-scheme: light;
+  --surface-canvas: #f7f9f6;
+  --surface-raised: #e6efee;
+  --surface-band: #d2e8e7;
+  --surface-hover: #bfdfdb;
+  --text-primary: #102f37;
+  --text-secondary: #405d62;
+  --border-subtle: #a2bfc0;
+  --border-control: #49767e;
+
+  --brand-accent: #005b6b;
+  --brand-on-accent: #fffdf9;
+  --brand-action: #9a4522;
+  --brand-action-hover: #803715;
+  --brand-action-active: #6d2e13;
+  --brand-on-action: #fff9f3;
+  --focus-ring: #005b6b;
+  --selection-bg: #005b6b;
+  --selection-ink: #fffdf9;
+
+  --diagram-rest: #196e7d;
+  --diagram-selected: #9a4522;
+  --diagram-emphasis: #196e7d;
+  --diagram-label: #05586a;
+  --diagram-flow: #05586a;
+
+  --status-healthy: #006342;
+  --status-healthy-surface: #e6f4ed;
+  --status-failed: #ad231f;
+  --status-failed-surface: #fff0ee;
+  --status-warning: #92430b;
+  --status-warning-surface: #fff1e6;
+  --status-pending: #705600;
+  --status-pending-surface: #fbf4ce;
+  --status-unknown: #52616d;
+  --status-unknown-surface: #edf0f2;
+  --status-info: #245b91;
+  --status-info-surface: #eaf2fa;
+}
+
+html.dark,
+.ink-field {
+  color-scheme: dark;
+  --surface-canvas: #003d47;
+  --surface-raised: #094953;
+  --surface-band: #11525a;
+  --surface-hover: #175762;
+  --text-primary: #fff9ec;
+  --text-secondary: #c8e2e1;
+  --border-subtle: #43717a;
+  --border-control: #90bfbe;
+
+  --brand-accent: #ffbc8c;
+  --brand-on-accent: #132b31;
+  --brand-action: #ffbc8c;
+  --brand-action-hover: #ffd0ad;
+  --brand-action-active: #f6a36a;
+  --brand-on-action: #152d30;
+  --focus-ring: #ffbc8c;
+  --selection-bg: #ffbc8c;
+  --selection-ink: #152d30;
+
+  --diagram-rest: #9ee1e5;
+  --diagram-selected: #ffbc8c;
+  --diagram-emphasis: #87d1dc;
+  --diagram-label: #9de3ee;
+  --diagram-flow: #9de3ee;
+
+  --status-healthy: #74edb0;
+  --status-healthy-surface: #123b30;
+  --status-failed: #ffacaa;
+  --status-failed-surface: #482b30;
+  --status-warning: #ffb16b;
+  --status-warning-surface: #453322;
+  --status-pending: #ffdc75;
+  --status-pending-surface: #403b24;
+  --status-unknown: #bac4ce;
+  --status-unknown-surface: #29323a;
+  --status-info: #9bc8f3;
+  --status-info-surface: #21394d;
+}
+
+html.dark {
+  --surface-canvas: #081e24;
+  --surface-raised: #102c32;
+  --surface-band: #103942;
+  --surface-hover: #1b434a;
+  --border-subtle: #385760;
+}
+html.dark .ink-field {
+  --surface-canvas: #062e36;
+  --surface-raised: #0d3841;
+  --surface-band: #154852;
+}
+#approval.ink-field {
+  --surface-canvas: #092930;
+}
+
+/* Dense interfaces share identity and state meanings, with neutral surfaces.
+   These are opt-in contexts, not a console implementation or a new page. */
+[data-color-context="docs"],
+[data-color-context="console"] {
+  --surface-canvas: #fafbfc;
+  --surface-raised: #f0f3f5;
+  --surface-band: #e7ecef;
+  --surface-hover: #dce5e9;
+  --text-primary: #1c2b32;
+  --text-secondary: #4d5c65;
+  --border-subtle: #b8c4cc;
+  --border-control: #657b89;
+}
+/* A neutral light interface can sit inside a dark marketing field. Reset all
+   color roles there so inherited dark-state text stays readable on paper. */
+html:not(.dark) [data-color-context] {
+  color-scheme: light;
+  --brand-accent: #005b6b;
+  --brand-on-accent: #fffdf9;
+  --brand-action: #9a4522;
+  --brand-action-hover: #803715;
+  --brand-action-active: #6d2e13;
+  --brand-on-action: #fff9f3;
+  --focus-ring: #005b6b;
+  --diagram-rest: #196e7d;
+  --diagram-selected: #9a4522;
+  --diagram-emphasis: #196e7d;
+  --diagram-label: #05586a;
+  --diagram-flow: #05586a;
+  --status-healthy: #006342;
+  --status-healthy-surface: #e6f4ed;
+  --status-failed: #ad231f;
+  --status-failed-surface: #fff0ee;
+  --status-warning: #92430b;
+  --status-warning-surface: #fff1e6;
+  --status-pending: #705600;
+  --status-pending-surface: #fbf4ce;
+  --status-unknown: #52616d;
+  --status-unknown-surface: #edf0f2;
+  --status-info: #245b91;
+  --status-info-surface: #eaf2fa;
+}
+html.dark [data-color-context="docs"],
+html.dark [data-color-context="console"],
+html.dark[data-color-context="docs"],
+html.dark[data-color-context="console"] {
+  --surface-canvas: #11191d;
+  --surface-raised: #192329;
+  --surface-band: #223039;
+  --surface-hover: #2d3c45;
+  --text-primary: #eef3f5;
+  --text-secondary: #bdc7ce;
+  --border-subtle: #485963;
+  --border-control: #8fa4b0;
+  --brand-accent: #9edbe1;
+  --brand-on-accent: #10282d;
+}
+
+/* Compatibility names preserve the approved composition. New consumers should
+   use the role names above. --green is brand only; it never means healthy. */
+:root,
+.ink-field,
+[data-color-context] {
+  --paper: var(--surface-canvas);
+  --sky: var(--surface-raised);
+  --band: var(--surface-band);
+  --low: var(--surface-hover);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --rule: var(--border-subtle);
+  --wire: var(--border-control);
+  --green: var(--brand-accent);
+  --on: var(--brand-on-accent);
+  --action: var(--brand-action);
+  --button-ink: var(--brand-on-action);
+  --active: var(--diagram-emphasis);
+  --fern: var(--diagram-rest);
+  --mint: var(--diagram-selected);
+  --surface-accent: var(--diagram-label);
+  --forest: var(--surface-canvas);
+  --deep: var(--surface-raised);
+  --chalk: var(--text-primary);
+  --sage: var(--text-secondary);
+  --seam: var(--border-subtle);
+  --bark: var(--surface-hover);
+  --ok: var(--status-healthy);
+  --fail: var(--status-failed);
+  --warn: var(--status-warning);
+  --amber: var(--status-pending);
+  --unknown: var(--status-unknown);
+  --info: var(--status-info);
+  --caution: var(--status-pending);
+  --error: var(--status-failed);
+}

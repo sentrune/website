@@ -7,8 +7,8 @@ export const primaryNavigation: readonly NavItem[] = [
   { label: "Product", href: "/product/" },
   { label: "How It Works", href: "/how-it-works/" },
   { label: "Features", href: "/features/" },
-  { label: "Pricing", href: "/pricing/" },
   { label: "Security", href: "/security/" },
+  { label: "Documentation", href: "/docs/" },
 ];
 
 export const footerNavigation: ReadonlyArray<{
@@ -28,6 +28,9 @@ export const footerNavigation: ReadonlyArray<{
     items: [
       { label: "Pricing", href: "/pricing/" },
       { label: "Security", href: "/security/" },
+      { label: "Documentation", href: "/docs/" },
+      { label: "Changelog", href: "/changelog/" },
+      { label: "Early Access", href: "/early-access/" },
     ],
   },
 ];

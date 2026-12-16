@@ -1,407 +1,105 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Activity,
-  ArrowDown,
-  ArrowLeft,
-  ArrowLeftRight,
-  ArrowRight,
-  AudioLines,
-  Binary,
-  Check,
-  Cloud,
-  Database,
-  Fingerprint,
-  GitBranch,
-  HardDrive,
-  Layers3,
-  LockKeyhole,
-  Network,
-  Server,
-  ShieldCheck,
-  SquareTerminal,
-  Workflow,
-} from "lucide-react";
-import { WorkbenchTabs } from "@/components/pages/WorkbenchTabs";
-import { ContinuousOpsSection } from "@/components/product/ContinuousOpsSection";
-import { CollaborationSection } from "@/components/product/CollaborationSection";
-import { IncidentSurface } from "@/components/surfaces/IncidentSurface";
-import { ApprovalSurface } from "@/components/surfaces/ApprovalSurface";
-import { VerificationSurface } from "@/components/surfaces/VerificationSurface";
-import {
-  OutboundTunnelConnector,
-  SpecialistRoutingConnector,
-} from "@/components/vectors/ProductVectors";
-import { Button } from "@/components/ui/Button";
+import { ArrowDown, ArrowRight, Check, LockKeyhole } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
-import "./product.css";
+import { ProductWorkspace, SpecialistExplorer } from "@/platform/ProductExperience";
+import { ProductDiscovery } from "@/platform/ProductDiscovery";
+import "@/platform/product.css";
+import "@/platform/product-refinement.css";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Platform and architecture",
+export const metadata = pageMetadata({
+  title: "Product",
   description:
-    "Explore the Sentrune workbench and the architecture behind it. Manager governs access, Frontier brokers secure transport, and Edge operates on customer-owned Linux hosts.",
+    "Explore Sentrune’s AI Engineer: Linux service discovery, evidence-led investigation, specialist coordination and human-approved changes in one workspace.",
   path: "/product/",
-  ogTitle: "The Sentrune platform for customer-owned Linux",
 });
 
-const components = [
-  {
-    name: "Manager",
-    role: "Control plane",
-    zone: "Sentrune cloud",
-    description:
-      "Coordinates investigations and keeps workspace identity, policy, approvals and audit in one place.",
-    spec: "Identity · policy · approvals · audit",
-    Icon: Layers3,
-  },
-  {
-    name: "Frontier",
-    role: "Transport broker",
-    zone: "Authenticated broker",
-    description:
-      "Binds authenticated connections to the right workspace and host. Manager and Edge each initiate an outbound connection.",
-    spec: "Zero inbound host ports",
-    Icon: Network,
-  },
-  {
-    name: "Edge",
-    role: "Linux host agent",
-    zone: "Customer-owned Linux host",
-    description:
-      "Collects bounded diagnostics and locally checks the signed grant before executing a supported action.",
-    spec: "Allowlisted probes · signed grants",
-    Icon: SquareTerminal,
-  },
-] as const;
-
-const routingRoles = [
-  { name: "Incident investigation", domain: "Causality", Icon: SquareTerminal, active: true },
-  { name: "Operations & services", domain: "Services", Icon: Server, active: true },
-  { name: "Network", domain: "Connectivity", Icon: Network, active: true },
-  { name: "SRE & observability", domain: "Reliability", Icon: Activity, active: false },
-  { name: "Compute", domain: "CPU & memory", Icon: Binary, active: false },
-  { name: "Disk & storage", domain: "Filesystems", Icon: HardDrive, active: false },
-] as const;
-
-const scopes = [
-  {
-    zone: "Edge · Linux host",
-    label: "Evidence collection",
-    items: [
-      "Unit state and recent journal excerpts",
-      "Declared listeners, TLS and HTTP health",
-      "Allowlisted application log excerpts",
-    ],
-    Icon: Server,
-  },
-  {
-    zone: "Manager · workspace",
-    label: "Workspace record",
-    items: [
-      "Timestamped, capped and redacted evidence",
-      "Specialist findings and cited hypotheses",
-      "Proposal, approval and verification history",
-    ],
-    Icon: Database,
-  },
-] as const;
-
-function ArchitectureMap() {
+function PlatformRoute() {
   return (
-    <figure className="product-map">
-      <div className="product-map-grid">
-        <span className="product-zone">
-          <Cloud aria-hidden="true" /> Sentrune cloud
-        </span>
-        <span className="product-zone product-zone-host">
-          <Server aria-hidden="true" /> Your Linux host
-        </span>
-
-        {components.map(({ name, role, zone, description, spec, Icon }) => (
-          <div className="product-map-node" data-node={name.toLowerCase()} key={name}>
-            <span className="product-node-zone">{zone}</span>
-            <div className="product-map-device">
-              <Icon aria-hidden="true" />
-              <h2>{name}</h2>
-            </div>
-            <strong>{role}</strong>
-            <p>{description}</p>
-            <span className="product-node-spec">{spec}</span>
-          </div>
+    <figure className="product-route" aria-label="Edge on customer-owned Linux infrastructure initiates the outbound connection through Frontier in Sentrune’s control plane. Manager coordinates evidence, policy and approvals.">
+      <div className="product-route-ownership"><span>Sentrune control plane</span><span>Your Linux infrastructure</span></div>
+      <div className="product-route-nodes">
+        <div><strong>Manager</strong><p>Identity, evidence,<br /> policy and approvals</p></div>
+        <div><strong>Frontier</strong><p>Authenticated tunnel broker.<br /> No inbound host port.</p></div>
+        <div><strong>Edge</strong><p>Bounded diagnostics.<br /> Local policy enforcement.</p></div>
+      </div>
+      <svg viewBox="0 0 1200 230" fill="none" aria-hidden="true" preserveAspectRatio="none">
+        {Array.from({ length: 21 }, (_, i) => (
+          <g key={i} stroke="var(--diagram-rest)" opacity={0.25 + i * 0.03}>
+            <path d={`M200 ${50 + i * 2.5} C370 ${50 + i * 2.5} 410 ${90 + i * 2.5} 600 ${90 + i * 2.5} S830 ${50 + i * 2.5} 1000 ${50 + i * 2.5}`} />
+          </g>
         ))}
-
-        <div className="product-connect" aria-hidden="true">
-          <OutboundTunnelConnector direction="right" />
-          <ArrowRight size={16} className="product-connect-static" />
-          <span>outbound TLS</span>
-        </div>
-        <div className="product-connect product-outbound" aria-hidden="true">
-          <OutboundTunnelConnector direction="left" />
-          <ArrowLeft size={16} className="product-connect-static" />
-          <span>outbound TLS</span>
-        </div>
-      </div>
-      <figcaption>
-        <LockKeyhole aria-hidden="true" /> Edge opens the authenticated tunnel to
-        Frontier. Your host needs no inbound port.
-      </figcaption>
+        <path d="M1000 160C830 160 790 200 600 200S370 160 200 160" stroke="var(--diagram-selected)" strokeWidth="2" strokeDasharray="3 7" />
+        <path d="m214 153-14 7 14 7M810 175l-13 10 16 4M410 191l-13-10 16-4" stroke="var(--diagram-selected)" strokeWidth="2" />
+      </svg>
+      <figcaption><span>Edge initiates the outbound connection.</span><span>Approval stays in Manager. Enforcement stays on the host.</span></figcaption>
     </figure>
-  );
-}
-
-function ProductWorkbench() {
-  return (
-    <section
-      className="product-workbench"
-      id="workbench"
-      aria-labelledby="workbench-title"
-    >
-      <div className="container-x">
-        <div className="product-workbench-heading">
-          <div>
-            <p className="astra-label">Manager workbench</p>
-            <h2 className="astra-title" id="workbench-title">
-              One incident, three records.
-            </h2>
-          </div>
-          <p className="astra-lead">
-            Open the investigation, inspect a proposal awaiting approval, then
-            compare the possible outcomes after an approved restart.
-          </p>
-        </div>
-        <WorkbenchTabs
-          label="Product workbench"
-          queryKey="view"
-          panels={[
-            {
-              id: "incident",
-              label: "Incident",
-              hint: "Evidence and diagnosis",
-              icon: <Activity aria-hidden="true" />,
-              content: <IncidentSurface />,
-            },
-            {
-              id: "approval",
-              label: "Approval",
-              hint: "Human authorization",
-              icon: <Fingerprint aria-hidden="true" />,
-              content: <ApprovalSurface />,
-            },
-            {
-              id: "verification",
-              label: "Verification",
-              hint: "Recovery and audit",
-              icon: <ShieldCheck aria-hidden="true" />,
-              content: (
-                <WorkbenchTabs
-                  label="Verification outcome"
-                  queryKey="outcome"
-                  variant="outcomes"
-                  panels={[
-                    {
-                      id: "verified",
-                      label: "Verified recovery",
-                      content: <VerificationSurface />,
-                    },
-                    {
-                      id: "failed",
-                      label: "Failed check",
-                      content: <VerificationSurface state="failed" />,
-                    },
-                  ]}
-                />
-              ),
-            },
-          ]}
-        />
-      </div>
-    </section>
   );
 }
 
 export default function ProductPage() {
   return (
     <div className="product-page">
-      <section className="product-hero astra-hero-stage" aria-labelledby="platform-title">
-        <div className="container-x">
-          <div className="product-hero-copy animate-rise">
-            <p className="astra-label">Platform architecture</p>
-            <h1 className="astra-display" id="platform-title">
-              Cloud investigation. Local execution.
-            </h1>
-            <p className="astra-lead">
-              Manager coordinates AI investigations in the cloud. On your Linux
-              servers, Edge monitors services and runs only the actions your
-              team approves.
-            </p>
-            <div className="product-actions">
-              <Button href="#workbench" size="lg">
-                Open the workbench <ArrowDown size={17} aria-hidden="true" />
-              </Button>
-              <Button href="/how-it-works/" size="lg" variant="secondary">
-                Follow an incident <ArrowRight size={17} aria-hidden="true" />
-              </Button>
-            </div>
+      <section className="product-hero ink-field" aria-labelledby="product-title">
+        <div className="wrap product-intro">
+          <h1 id="product-title">Your infrastructure.<br />An AI Engineer on your side.</h1>
+          <p>Understand what’s running, investigate what’s changed and decide what happens next. Sentrune connects your Linux services, operational evidence and human decisions in one workspace.</p>
+          <div className="product-actions">
+            <a href="#product-workspace" className="pill green">Explore the workspace <ArrowDown size={18} aria-hidden="true" /></a>
+            <Link href="/docs/platform/ai-engineer/" className="inline">Read the AI Engineer guide <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
-          <ArchitectureMap />
+        </div>
+        <ProductWorkspace />
+        <div className="wrap product-hero-note"><LockKeyhole size={16} aria-hidden="true" /><p>Autonomous investigation. Every change remains human-approved.</p></div>
+      </section>
+
+      <section className="wrap product-section product-coverage" aria-labelledby="coverage-title">
+        <div className="product-section-heading">
+          <h2 id="coverage-title">Start with what’s actually running.</h2>
+          <p>Edge discovers applications, systemd services and listening ports on your Linux host. Connect the relevant checks and log sources. Investigate the service in context, from host availability to its HTTP response.</p>
+        </div>
+        <ProductDiscovery />
+        <div className="product-coverage-notes">
+          <div><strong>Discover the service</strong><p>Review the inventory before choosing what to monitor. This monitoring example requires a systemd unit, TCP port and local HTTP path. Discovering a background worker does not establish support for portless health checks.</p></div>
+          <div><strong>Keep the signals distinct</strong><p>A connected host does not mean the application is healthy. Service, port and endpoint readings each answer a different question.</p></div>
+          <div><strong>Follow the evidence</strong><p>Bring available bounded diagnostics, configured logs and change context into an investigation. Missing measurements stay unknown.</p></div>
         </div>
       </section>
 
-      <ProductWorkbench />
+      <SpecialistExplorer />
 
-      <ContinuousOpsSection />
-
-      <CollaborationSection />
-
-      <section
-        className="product-routing container-x"
-        aria-labelledby="routing-title"
-      >
-        <div className="product-routing-copy">
-          <p className="astra-label">Investigation architecture</p>
-          <h2 id="routing-title" className="astra-title">
-            The coordinator routes work by evidence.
-          </h2>
-          <p className="astra-lead">
-            The AI coordinator selects the specialists relevant to the incident
-            and reconciles their findings. When a critical diagnosis calls for
-            scrutiny, a critic checks the reasoning against the evidence.
-          </p>
-          <Link href="/how-it-works/#stage-critique" className="product-link">
-            See the evidence handoffs <ArrowRight aria-hidden="true" />
-          </Link>
+      <section className="product-section wrap product-boundaries" aria-labelledby="boundaries-title">
+        <div className="product-section-heading">
+          <h2 id="boundaries-title">Intelligence has a role.<br />Authority has a boundary.</h2>
+          <p>A specialist, a model, an investigation worker and Edge serve different purposes. None can turn a recommendation into permission to change your infrastructure.</p>
         </div>
-        <figure className="product-routing-diagram">
-          <div className="product-routing-coordinator">
-            <Workflow aria-hidden="true" />
-            <span>Coordinator</span>
-            <code>read-only dispatch</code>
-          </div>
-          <SpecialistRoutingConnector />
-          <div className="product-routing-branches" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="product-routing-roles">
-            {routingRoles.map(({ name, domain, Icon, active }) => (
-              <div key={name} data-active={active ? "true" : undefined}>
-                <Icon aria-hidden="true" />
-                <b>{name}</b>
-                <span>{domain}</span>
-              </div>
-            ))}
-          </div>
-          <figcaption>
-            For INC-2481, the coordinator dispatches causality, services and
-            network while holding unrelated specialists.
-          </figcaption>
-        </figure>
+        <div className="product-boundary-ledger">
+          <div><strong>Persona</strong><p>An instruction and tool profile for a specific job: investigate, challenge, review, verify or report.</p><span>Defines the role</span></div>
+          <div><strong>Model</strong><p>Performs inference over the supplied context. Its output is a finding or recommendation, never authorization.</p><span>Reasons over evidence</span></div>
+          <div><strong>Investigation worker</strong><p>Compute that leases a scoped investigation job with a target, limits and expiry. Worker support is in development; pilot investigations are team-managed.</p><span>Runs the scoped job</span></div>
+          <div><strong>Edge</strong><p>The agent on your Linux host. Collects bounded diagnostics and checks local policy and authorization before a permitted change.</p><span>Enforces at the host</span></div>
+        </div>
+        <Link href="/docs/platform/architecture/" className="inline">Understand the execution boundary <ArrowRight size={18} aria-hidden="true" /></Link>
       </section>
 
-      <section className="product-data" aria-labelledby="data-title">
-        <div className="container-x product-data-layout">
-          <div className="product-data-intro">
-            <p className="astra-label">Data boundaries</p>
-            <h2 className="astra-title" id="data-title">
-              A bounded evidence bundle.
-            </h2>
-            <p className="astra-lead">
-              Edge collects the diagnostics relevant to an incident. Log
-              excerpts and probe results are treated as untrusted evidence.
-            </p>
-            <p className="product-data-note">
-              <LockKeyhole aria-hidden="true" /> Data collection excludes
-              unrestricted shell access, arbitrary file reads and a continuous
-              metrics, logs or traces pipeline.
-            </p>
-          </div>
-          <div className="product-data-records">
-            {scopes.map(({ zone, label, items, Icon }) => (
-              <div className="product-data-scope" key={label}>
-                <span className="product-scope-zone">{zone}</span>
-                <h3>
-                  <Icon aria-hidden="true" />
-                  {label}
-                </h3>
-                <ul>
-                  {items.map((item) => (
-                    <li key={item}>
-                      <Check aria-hidden="true" /> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+      <section className="ink-field product-architecture product-section" aria-labelledby="architecture-title">
+        <div className="wrap">
+          <div className="product-section-heading"><h2 id="architecture-title">Close to your services.<br />Clear about control.</h2><p>Manager coordinates the work. Frontier brokers authenticated communication. Edge connects outbound from a host you own and enforces the host-side boundary.</p></div>
+          <PlatformRoute />
+          <div className="product-architecture-links"><Link href="/docs/platform/architecture/" className="inline">Explore the architecture <ArrowRight size={18} aria-hidden="true" /></Link><Link href="/how-it-works/" className="inline">Follow an incident through recovery <ArrowRight size={18} aria-hidden="true" /></Link></div>
         </div>
       </section>
 
-      <section
-        className="product-security container-x"
-        aria-labelledby="authority-title"
-      >
-        <div>
-          <p className="astra-label">Platform safeguards</p>
-          <h2 id="authority-title" className="astra-title">
-            Authority is bound to the workspace.
-          </h2>
-          <Link href="/security/" className="product-link">
-            Read the security model <ArrowRight aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="product-safeguards">
-          <article>
-            <GitBranch aria-hidden="true" />
-            <h3>Workspace isolation</h3>
-            <p>
-              Authenticated identity scopes hosts, incidents, evidence and
-              approvals. A caller cannot choose its workspace by changing a
-              resource ID.
-            </p>
-          </article>
-          <article>
-            <ArrowLeftRight aria-hidden="true" />
-            <h3>Separate authority</h3>
-            <p>
-              Specialists work with read-only diagnostics. A separate reviewer
-              checks the proposed action. Two distinct Workspace Admins authorize
-              a typed action for a specific target and window.
-            </p>
-          </article>
-          <article>
-            <AudioLines aria-hidden="true" />
-            <h3>Audit and verification</h3>
-            <p>
-              Manager records decisions and execution in the audit trail. An
-              independent verifier gathers fresh evidence after execution and
-              has read-only access.
-            </p>
-          </article>
+      <section className="wrap product-section product-governance" aria-labelledby="governance-title">
+        <div className="product-governance-copy"><h2 id="governance-title">A shared workspace.<br />Explicit access.</h2><p>Keep hosts, investigations, approvals and operational history inside their workspace. Company membership does not automatically grant access to its workspaces.</p><Link href="/docs/admin/workspaces/" className="inline">Read about workspace access <ArrowRight size={18} aria-hidden="true" /></Link></div>
+        <div className="product-access-record" data-color-context="console">
+          <div><strong>Company Account</strong><span>Membership and shared policy</span></div>
+          <div className="product-workspace-grant"><LockKeyhole size={18} aria-hidden="true" /><span>Explicit workspace access</span></div>
+          <div><strong>Operations workspace</strong><span>Hosts · Evidence · Approvals · Audit</span></div>
+          <ul><li><Check size={16} aria-hidden="true" /> Workspace roles govern the work.</li><li><Check size={16} aria-hidden="true" /> Decisions stay connected to their evidence.</li><li><Check size={16} aria-hidden="true" /> Changes require human approval.</li></ul>
         </div>
       </section>
 
-      <section
-        className="product-end astra-hero-stage"
-        aria-labelledby="product-next-title"
-      >
-        <div className="container-x">
-          <div className="product-end-inner">
-            <p className="astra-label">See the workflow</p>
-            <h2 className="astra-title" id="product-next-title">
-              From the first signal to verified recovery.
-            </h2>
-            <div className="product-actions">
-              <Button href="/how-it-works/" size="lg">
-                Follow an incident <ArrowRight size={17} aria-hidden="true" />
-              </Button>
-              <Button href="/features/" size="lg" variant="secondary">
-                Browse capabilities
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <section className="product-end wrap"><h2>Bring a service.<br />Ask a real operational question.</h2><p>Explore Sentrune with our team in a guided pilot on a non-production Linux host.</p><Link href="/early-access/" className="pill green">Request a guided pilot <ArrowRight size={18} aria-hidden="true" /></Link></section>
     </div>
   );
 }

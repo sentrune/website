@@ -1,0 +1,222 @@
+export const domains = {
+  monitoring: "Monitoring",
+  investigation: "Investigation",
+  governance: "Governance",
+  operations: "Linux Edge",
+} as const;
+
+export type Domain = keyof typeof domains;
+
+export const domainGuides: Record<Domain, { href: string; label: string; description: string }> = {
+  monitoring: { href: "/docs/operations/monitoring/", label: "Monitoring guide", description: "Declare a target. Understand what its checks establish." },
+  investigation: { href: "/docs/platform/specialists/", label: "Specialist reference", description: "Follow the evidence. Keep uncertainty visible." },
+  governance: { href: "/docs/operations/authorization/", label: "Authorization guide", description: "Review the exact change. Verify what happened afterward." },
+  operations: { href: "/docs/start/first-service/", label: "First-service guide", description: "Connect your Linux host and define its service boundaries." },
+};
+
+export type Capability = {
+  id: string;
+  domain: Domain;
+  title: string;
+  summary: string;
+  requirement: string;
+  boundary: string;
+  guide: { href: string; label: string };
+  aliases?: string[];
+  example?: { href: string; label: string };
+};
+
+export const catalog: Capability[] = [
+  {
+    id: "service-discovery",
+    domain: "monitoring",
+    title: "Discover running services",
+    summary: "Map Linux processes to their service managers, ports and log sources.",
+    requirement: "Enroll a Linux host with Edge. Review discovered services, processes and listening ports with the team.",
+    boundary: "Discovery reads a limited inventory. Your team chooses which services to monitor.",
+    guide: { href: "/docs/start/first-service/#declare-target", label: "Declare a discovered service" },
+  },
+  {
+    id: "continuous-monitoring",
+    domain: "monitoring",
+    title: "Check service health continuously",
+    summary: "See whether a unit is active, its TCP port is listening and its HTTP endpoint responds.",
+    requirement: "A Workspace Admin configures the service, port and endpoint checks for an enrolled host.",
+    boundary: "Scheduled checks follow the targets you declare. A failure can start an investigation without authorizing a change.",
+    guide: { href: "/docs/operations/monitoring/#review-declared-checks", label: "Review declared checks" },
+  },
+  {
+    id: "log-fingerprinting",
+    domain: "monitoring",
+    title: "Group repeated errors",
+    summary: "Inspect repeated application errors even when the service stays active and its port listens.",
+    requirement: "Select a journal unit or an explicit application log path. Sentrune groups lines that share an error pattern.",
+    boundary: "A repeated group identifies a shared pattern, not a proven common cause. Missing collection is not zero errors. Collection covers configured sources only; keep your log archive for historical searches.",
+    guide: { href: "/docs/operations/monitoring/#application-error-groups", label: "Inspect sources, groups and samples" },
+    aliases: ["application errors", "log source", "fingerprint", "timeout", "HTTP 503"],
+    example: { href: "/product/?view=investigate&scenario=errors#product-workspace", label: "Explore the application-error example" },
+  },
+  {
+    id: "evidence",
+    domain: "monitoring",
+    title: "Collect diagnostic evidence",
+    summary: "Give the on-call engineer a timestamped record of what Edge observed at failure time.",
+    requirement: "Define the target unit, process, port, endpoint and relevant logs. Edge can gather journal excerpts alongside service checks.",
+    boundary: "Collection is bounded by the configured probes, sources and output limits. It is not a complete logs, metrics or traces archive.",
+    guide: { href: "/docs/operations/monitoring/#bounded-evidence", label: "Understand collection boundaries" },
+  },
+  {
+    id: "coordination",
+    domain: "investigation",
+    title: "Route work to AI specialists",
+    summary: "Let the coordinator decide which specialists can help explain the evidence.",
+    requirement: "An incident or monitor trigger gives the coordinator a starting point. An online Edge can supply additional diagnostics.",
+    boundary: "The coordinator can request checks and combine findings. It cannot authorize a change.",
+    guide: { href: "/docs/platform/ai-engineer/#conversation-and-events", label: "Understand investigation routing" },
+  },
+  {
+    id: "interactive-engineer",
+    domain: "investigation",
+    title: "Ask about your Linux hosts",
+    summary: "Explore load, busy processes and service health with the AI engineer.",
+    requirement: "A workspace member with access to the AI engineer can ask a question and follow up on its findings.",
+    boundary: "Effective tools depend on role, registration, context and policy. A conversation does not supply human authorization for a host change.",
+    guide: { href: "/docs/platform/ai-engineer/#everyday-conversation", label: "Start an everyday conversation" },
+  },
+  {
+    id: "incident-collaboration",
+    domain: "investigation",
+    title: "Keep an incident thread",
+    summary: "Follow operator questions, AI findings and decisions in chronological order.",
+    requirement: "Open an incident in a workspace you belong to. Follow up with the coordinator or a relevant specialist.",
+    boundary: "The thread stays with that incident and workspace. Approvals follow a separate process.",
+    guide: { href: "/docs/operations/incidents/#read-investigation", label: "Follow the incident findings" },
+  },
+  {
+    id: "specialists",
+    domain: "investigation",
+    title: "Compare specialist findings",
+    summary: "Bring service, compute, storage and network evidence into a single investigation.",
+    requirement: "The coordinator assigns relevant work based on what failed. Reliability and incident specialists help connect the findings.",
+    boundary: "Personas define intended expertise and tool families. Actual access depends on runtime context and policy; a persona is not independent authority.",
+    guide: { href: "/docs/platform/specialists/#domain-specialists", label: "Compare specialist responsibilities" },
+  },
+  {
+    id: "critique",
+    domain: "investigation",
+    title: "Challenge a diagnosis",
+    summary: "Trace claims back to evidence and see where the cause is still uncertain.",
+    requirement: "In applicable critical cases, an AI critic compares the proposed diagnosis with the evidence already collected.",
+    boundary: "A critique evaluates supplied findings. It does not authorize a fix or guarantee that every investigation follows a fixed reviewer sequence.",
+    guide: { href: "/docs/platform/specialists/#review-roles", label: "Distinguish critic and reviewer" },
+  },
+  {
+    id: "provider-independence",
+    domain: "investigation",
+    title: "Choose an AI model path with the team",
+    summary: "Separate the model provider, credential funding and investigation worker placement in a guided evaluation.",
+    requirement: "The Sentrune team confirms the supported model path and manages pilot AI capacity. Usage is recorded in your workspace.",
+    boundary: "Protocol compatibility does not qualify every provider or model. Customer keys (BYOK) and customer-hosted investigation workers are not general pilot offerings.",
+    guide: { href: "/docs/admin/ai-usage/#separate-choices", label: "Understand AI configuration and usage" },
+    aliases: ["provider independence", "model", "BYOK", "bring your own key", "worker placement", "inference", "credentials"],
+  },
+  {
+    id: "proposals",
+    domain: "governance",
+    title: "Review a specific fix",
+    summary: "See the proposed action, exact target, risk and recovery checks together.",
+    requirement: "A diagnosis must support a permitted action, such as restarting one systemd service.",
+    boundary: "Approval applies to the exact proposal. A different action or target needs a new review.",
+    guide: { href: "/docs/operations/authorization/#check-proposal", label: "Check a specific proposal" },
+  },
+  {
+    id: "action-review",
+    domain: "governance",
+    title: "Check the impact of a proposal",
+    summary: "Have an AI reviewer examine the evidence and what the action could affect.",
+    requirement: "Where applicable, the reviewer examines the proposed fix, its target and the available investigation findings.",
+    boundary: "A favorable model review is a recommendation. Human authorization and host-side enforcement remain separate.",
+    guide: { href: "/docs/platform/specialists/#review-roles", label: "Read the action reviewer’s role" },
+  },
+  {
+    id: "authorization",
+    domain: "governance",
+    title: "Require human approval",
+    summary: "Bind each proposed change to a target and an approval window.",
+    requirement: "The governed service-restart example requires two distinct Workspace Admins. Approval rules depend on the action and policy.",
+    boundary: "A proposal must satisfy its required approvals and validity window. A model recommendation cannot substitute for authorization.",
+    guide: { href: "/docs/operations/authorization/#confirm-eligibility", label: "Confirm the human approval rule" },
+  },
+  {
+    id: "execution",
+    domain: "governance",
+    title: "Enforce policy on the host",
+    summary: "Let Edge check an authorized action locally before it runs.",
+    requirement: "The request must match the target, remain within its time window and pass local policy checks.",
+    boundary: "The governed action must match its grant and local policy. It does not imply unrestricted shell access or automatic rollback.",
+    guide: { href: "/docs/operations/authorization/#after-authorization", label: "Inspect enforcement after approval" },
+  },
+  {
+    id: "verification",
+    domain: "governance",
+    title: "Verify recovery independently",
+    summary: "Check whether the service is healthy again after the action completes.",
+    requirement: "Declare criteria for the fix. Fresh service and endpoint evidence is evaluated over the applicable observation window.",
+    boundary: "Recovery can pass, fail or remain inconclusive. Another fix needs its own review and authorization.",
+    guide: { href: "/docs/operations/recovery/#compare-results", label: "Compare fresh recovery evidence" },
+  },
+  {
+    id: "audit",
+    domain: "governance",
+    title: "Trace each decision",
+    summary: "Connect approvals to execution receipts and verification results in the audit record.",
+    requirement: "An authorized workspace operator can review retained decision, execution and verification records.",
+    boundary: "Integrity checks apply to the retained linked records. They do not establish universal immutability or a retention commitment.",
+    guide: { href: "/docs/operations/audit/#review-decision-chain", label: "Read the linked audit history" },
+  },
+  {
+    id: "company-workspaces",
+    domain: "governance",
+    title: "Separate workspace access",
+    summary: "Keep each team’s hosts, monitors and incidents within its workspace.",
+    requirement: "Grant explicit membership and a workspace role to each operator.",
+    boundary: "Operational access follows workspace membership and role. Company configuration and workspace operations are separate concerns.",
+    guide: { href: "/docs/admin/workspaces/#assign-operational-access", label: "Assign workspace access" },
+  },
+  {
+    id: "edge-agent",
+    domain: "operations",
+    title: "Enroll a Linux host",
+    summary: "Connect Edge to the correct workspace with a short-lived, single-use token.",
+    requirement: "Agree on a Linux host with the Sentrune team and provide the required outbound HTTPS connectivity.",
+    boundary: "The enrollment token expires and cannot be reused for a second host.",
+    guide: { href: "/docs/start/linux-edge/#enroll-host", label: "Prepare Linux Edge enrollment" },
+  },
+  {
+    id: "service-inspection",
+    domain: "operations",
+    title: "Inspect a running process",
+    summary: "Check unit state, restart counts, journal entries and socket activity together.",
+    requirement: "Configure the expected process, unit name and port for the service.",
+    boundary: "These checks use bounded diagnostic probes. Other AI tool access depends on its own role, context and policy.",
+    guide: { href: "/docs/platform/ai-engineer/#inspect-and-follow-up", label: "Inspect the diagnostic result" },
+  },
+  {
+    id: "infrastructure-probes",
+    domain: "operations",
+    title: "Check storage and reachability",
+    summary: "Investigate disk pressure, DNS failures, certificate expiry and HTTP responses.",
+    requirement: "Identify the relevant mount point, port or health endpoint for the service.",
+    boundary: "Diagnostics address configured targets. They do not capture full network traffic.",
+    guide: { href: "/docs/platform/specialists/#domain-specialists", label: "Frame a storage or network question" },
+  },
+  {
+    id: "connectivity",
+    domain: "operations",
+    title: "Connect outbound through Frontier",
+    summary: "Reach the control plane without opening an inbound host port.",
+    requirement: "Allow Edge to initiate an authenticated TLS session through Frontier, the Sentrune tunnel broker.",
+    boundary: "The connection is tied to the host and its workspace. Edge still checks each authorized action locally.",
+    guide: { href: "/docs/platform/connection-security/#protected-outbound-tunnel", label: "Understand the outbound tunnel" },
+  },
+];

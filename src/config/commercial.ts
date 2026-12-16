@@ -68,10 +68,16 @@ export const pricingFaq = [
 ] as const;
 
 export const commercialNotes = {
+  availability:
+    "Public plans and subscription prices have not been announced. Public signup, checkout and customer billing are not available.",
+  evaluationTerms:
+    "The Sentrune team confirms the scope and terms of each invitation-only evaluation before onboarding. No public free tier has been announced.",
+  pilotLimits:
+    "Daily investigations, queued work and the budget for each investigation are bounded separately. Review the limit and any incomplete result with the team before changing the scope. The pilot does not trigger billing or an overage charge.",
   planned:
     "Commercial pricing is still being finalized. Nothing on this page is a quote or a contractual commitment.",
   pilotUsage:
-    "Pilot AI usage is recorded per workspace and capped for the evaluation. No checkout, invoice or overage charge exists today.",
+    "AI usage is attributed to the requesting workspace, within the scope and limits agreed for your guided evaluation.",
   pilotCta:
     "Invitation-only pilot evaluations start with one non-production Linux host and guided onboarding with the Sentrune team.",
 } as const;

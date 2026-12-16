@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/config/site";
+import { docsRoutes } from "@/documentation/content";
 
 export const dynamic = "force-static";
 
@@ -55,10 +56,15 @@ const routes = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((route) => ({
+  const documentation = docsRoutes.map((path) => ({
+    url: absoluteUrl(path),
+    changeFrequency: "monthly" as const,
+    priority: path === "/docs/" ? 0.8 : 0.6,
+  }));
+  return [...routes.map((route) => ({
     url: absoluteUrl(route.path),
     lastModified: new Date(route.lastModified),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
-  }));
+  })), ...documentation];
 }

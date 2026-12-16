@@ -1,98 +1,49 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { ScrollReset } from "@/components/layout/ScrollReset";
 import { siteConfig } from "@/config/site";
-import { THEME_INIT_SCRIPT, THEME_META_COLORS } from "@/lib/theme";
+import { footerNavigation } from "@/config/navigation";
+import { Brand, Header } from "@/atlas/Chrome";
 import "./globals.css";
-import "./surfaces.css";
-
+import "@/atlas/secondary.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: {
-    default: siteConfig.title,
-    template: "%s — Sentrune",
-  },
+  title: { default: siteConfig.title, template: "%s — Sentrune" },
   description: siteConfig.description,
-  applicationName: siteConfig.name,
-  category: "technology",
-  authors: [{ name: siteConfig.name }],
-  creator: siteConfig.name,
-  publisher: siteConfig.name,
-  formatDetection: {
-    telephone: false,
-  },
-  openGraph: {
-    type: "website",
-    siteName: siteConfig.name,
-    locale: siteConfig.locale,
-    title: siteConfig.title,
-    description: siteConfig.description,
-    url: siteConfig.url,
-    images: [
-      {
-        url: siteConfig.ogImage.path,
-        width: siteConfig.ogImage.width,
-        height: siteConfig.ogImage.height,
-        alt: siteConfig.ogImage.alt,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [
-      {
-        url: siteConfig.ogImage.path,
-        width: siteConfig.ogImage.width,
-        height: siteConfig.ogImage.height,
-        alt: siteConfig.ogImage.alt,
-      },
-    ],
-  },
-  icons: {
-    icon: "/icon.svg",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
 };
-
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  colorScheme: "dark light",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: THEME_META_COLORS.light },
-    { media: "(prefers-color-scheme: dark)", color: THEME_META_COLORS.dark },
-  ],
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+const setTheme =
+  "try{const t=localStorage.getItem('sentrune-v3');document.documentElement.classList.toggle('dark',t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)}catch{}";
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
+      className={GeistSans.variable + " " + GeistMono.variable}
       suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: setTheme }} />
       </head>
-      <body className="flex min-h-dvh flex-col overflow-x-clip bg-base font-sans text-ink antialiased">
-        <ScrollReset />
-        <a href="#main" className="skip-link">
+      <body>
+        <a href="#main" className="skip">
           Skip to content
         </a>
-        <Header />
-        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-          {children}
-        </main>
-        <Footer />
+        <Header appUrl={siteConfig.links.app} />
+        <main id="main">{children}</main>
+        <footer className="wrap base">
+          <Brand />
+          <nav aria-label="Footer">
+            {footerNavigation.flatMap((group) => group.items).map(({label, href}) => (
+              <Link
+                key={href}
+                href={href}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <small>© {new Date().getFullYear()} Sentrune</small>
+        </footer>
       </body>
     </html>
   );

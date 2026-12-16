@@ -1,193 +1,52 @@
-import type { Metadata } from "next";
-import { ArrowRight, ChevronDown } from "lucide-react";
-import { PageHero } from "@/components/sections/PageHero";
-import { FinalCTA } from "@/components/sections/FinalCTA";
-import { Section } from "@/components/ui/Section";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
-import { publicAvailability } from "@/config/capabilities";
-import {
-  commercialNotes,
-  futurePricingModel,
-  pilotIncludes,
-  pricingFaq,
-} from "@/config/commercial";
-import { siteConfig } from "@/config/site";
+import { Answers, PilotLink } from "@/atlas/secondary/Details";
+import { commercialNotes } from "@/config/commercial";
 import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
+import "@/platform/commercial.css";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Pricing and pilot availability",
-  description:
-    "Sentrune is currently available through guided pilot evaluations. Review what a one-host pilot includes and how the planned Company Account pricing model is structured.",
+export const metadata = pageMetadata({
   path: "/pricing/",
-  ogTitle: "Pricing for Sentrune — guided pilot terms and planned model",
+  title: "Pricing and pilot scope",
+  description: "Understand the scope of a guided Sentrune pilot, how AI usage is recorded and what to expect before connecting a Linux host.",
 });
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: pricingFaq.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: { "@type": "Answer", text: item.answer },
-  })),
-};
-
-const statusRows = [
-  ["Availability", publicAvailability.pilotAccess],
-  ["Initial scope", publicAvailability.pilotScope],
-  ["Public signup", publicAvailability.publicSignup],
-  ["Commercial billing", publicAvailability.billing],
-] as const;
-
-export default function PricingPage() {
+export default function Pricing() {
   return (
-    <>
-      <PageHero
-        eyebrow="Pricing"
-        title="Pricing for Sentrune"
-        description="Sentrune is currently available through guided pilot evaluations. Public plans and subscription prices haven't been announced. Explore what's included in a pilot and how usage-based pricing is expected to work."
-        actions={
-          <>
-            <Button href={siteConfig.links.earlyAccess}>
-              Request a pilot evaluation
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Button>
-            <Button href="/product/" variant="secondary">
-              Explore product architecture
-            </Button>
-          </>
-        }
-        aside={
-          <div className="overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-panel shadow-[var(--shadow-panel)]">
-            <div className="flex items-center justify-between gap-3 border-b border-line bg-base-raised px-5 py-3">
-              <span className="mono-label">Current status</span>
-              <span className="font-mono text-[0.6875rem] text-accent">pilot</span>
-            </div>
-            <div className="p-5">
-              <dl className="divide-y divide-line">
-                {statusRows.map(([label, value]) => (
-                  <div
-                    key={label}
-                    className="flex items-baseline justify-between gap-4 py-2.5 first:pt-0 last:pb-0"
-                  >
-                    <dt className="text-[0.8125rem] text-ink-3">{label}</dt>
-                    <dd className="font-mono text-[0.75rem] font-medium text-ink">
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-4 border-t border-line pt-3 text-[0.75rem] leading-[1.55] text-ink-3">
-                {commercialNotes.planned}
-              </p>
-            </div>
-          </div>
-        }
-      />
-
-      <Section className="border-b border-line">
-        <Container>
-          <SectionHeading
-            eyebrow="Pilot details"
-            title="What a guided pilot includes."
-            description="Pricing is being finalized. Invitation-only pilot evaluations validate Sentrune on one non-production Linux host before broader rollout."
-          />
-
-          <div className="mt-10 grid divide-y divide-line overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-panel shadow-[var(--shadow-panel)] md:grid-cols-3 md:divide-x md:divide-y-0">
-            {pilotIncludes.map((item, idx) => (
-              <div key={item.title} className="p-6 sm:p-7">
-                <span className="font-mono text-[0.71875rem] font-semibold text-accent">
-                  0{idx + 1}
-                </span>
-                <h2 className="type-card mt-3 text-ink">{item.title}</h2>
-                <p className="copy mt-2.5">{item.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-5 max-w-3xl text-[0.8125rem] leading-[1.6] text-ink-3">
-            {commercialNotes.pilotUsage}
-          </p>
-        </Container>
-      </Section>
-
-      <Section className="border-b border-line">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-            <div className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:self-start">
-              <SectionHeading
-                eyebrow="Future pricing model"
-                title="Company Account billing with workspace-level usage."
-                description="When commercial plans launch, billing attaches to a Company Account while hosts, monitors and AI usage stay partitioned by workspace."
-              />
-              <p className="mt-6 max-w-md text-[0.8125rem] leading-[1.6] text-ink-3">
-                Billing, invoices and customer-facing BYO-AI workflows are not
-                available today. The structure on the right is directional, not
-                a rate card.
-              </p>
-            </div>
-
-            <div className="divide-y divide-line border-t border-line lg:border-t-0">
-              {futurePricingModel.map((item) => (
-                <article
-                  key={item.title}
-                  className="min-w-0 py-7 first:pt-6 lg:py-8 lg:first:pt-0"
-                >
-                  <h3 className="type-subsection text-ink">{item.title}</h3>
-                  <p className="copy mt-2.5 max-w-xl">{item.summary}</p>
-                  <p className="mt-3 font-mono text-[0.75rem] text-ink-3">
-                    {item.status}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      <Section className="border-b border-line">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-            <SectionHeading
-              eyebrow="Questions"
-              title="Common questions on pricing and pilot access."
-              description="Commercial terms are still taking shape. These answers reflect what is true today."
-            />
-
-            <div className="border-t border-line">
-              {pricingFaq.map((item) => (
-                <details key={item.question} className="group border-b border-line">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-[0.9375rem] font-medium tracking-[-0.01em] text-ink [&::-webkit-details-marker]:hidden">
-                    {item.question}
-                    <ChevronDown
-                      className="size-4 shrink-0 text-ink-3 transition-transform duration-[var(--dur-base)] group-open:rotate-180"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <p className="max-w-2xl pb-5 pr-8 text-[0.875rem] leading-[1.6] text-ink-2">
-                    {item.answer}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      <FinalCTA
-        eyebrow="Pilot evaluation"
-        title="Request a pilot evaluation."
-        description={commercialNotes.pilotCta}
-        secondaryHref="/product/"
-        secondaryLabel="Explore product architecture"
-      />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-    </>
+    <div className="sa-page">
+      <div className="sa-mast">
+        <div className="wrap">
+          <h1>Start with a guided pilot.</h1>
+          <p>Evaluate Sentrune with your team, on a service you know. Invitation-only pilots include guided onboarding, team-managed AI and an agreed investigation scope.</p>
+          <PilotLink />
+          <p className="pricing-disclosure">{commercialNotes.availability} {commercialNotes.evaluationTerms}</p>
+        </div>
+      </div>
+      <section className="wrap sa-split sa-scope">
+        <div><h2>What the pilot covers</h2><p>Agree on a test service, an investigation limit and a clear recovery check with the Sentrune team.</p><Link className="inline" href="/docs/start/pilot/">Prepare your evaluation <span aria-hidden="true">→</span></Link></div>
+        <dl>
+          <div><dt>Environment</dt><dd>One non-production Linux host your team owns</dd></div>
+          <div><dt>Onboarding</dt><dd>Workspace setup and service checks with Sentrune</dd></div>
+          <div><dt>Investigation</dt><dd>Team-managed AI with agreed daily, queued-work and per-investigation limits</dd></div>
+          <div><dt>Remediation</dt><dd>Scoped proposals, human decisions and independent verification</dd></div>
+          <div><dt>Usage</dt><dd>{commercialNotes.pilotUsage}</dd></div>
+        </dl>
+      </section>
+      <section className="wrap pricing-company" aria-labelledby="company-model-title">
+        <div><h2 id="company-model-title">One company.<br />Clear workspace boundaries.</h2><p>The Company Account holds AI entitlements and shared allowance policy. Workspaces organize hosts, checks and incidents, with usage attributed to the workspace that requested the work.</p><p>Investigation counts, queued work and the budget for a single investigation are separate limits. Confirm which controls apply to your evaluation with the team. Planned commercial terms attach to the Company Account, with each workspace contributing a clear record of its activity.</p><Link className="inline" href="/docs/admin/ai-usage/">Understand AI configuration and usage <span aria-hidden="true">→</span></Link></div>
+        <figure className="pricing-account">
+          <div><strong>Company Account</strong><span>AI entitlements · shared allowance policy</span></div>
+          <div className="pricing-workspaces"><div><strong>Workspace A</strong><span>Hosts · checks · incidents</span><small>Workspace-attributed usage</small></div><div><strong>Workspace B</strong><span>Hosts · checks · incidents</span><small>Workspace-attributed usage</small></div></div>
+          <figcaption>Illustrative Company Account and workspace organization</figcaption>
+        </figure>
+      </section>
+      <Answers title="Planning an evaluation" items={[
+        ["Are pilot prices or a free tier published?", commercialNotes.evaluationTerms],
+        ["Do we need our own AI provider key?", "No. The Sentrune team manages the AI capacity used in a guided pilot."],
+        ["Can we choose a different model or provider?", "Discuss your requirements during pilot planning. Model inference is separate from specialist roles and worker placement. The pilot team confirms the configured model path; a compatible protocol alone does not qualify every provider. Customer keys and customer-hosted investigation workers are not general pilot offerings."],
+        ["What if we reach our investigation limit?", commercialNotes.pilotLimits],
+        ["Can we evaluate additional hosts?", "Start with one non-production Linux host. After that first evaluation, the team can discuss whether it makes sense to extend the scope."],
+        ["How would billing work across teams?", "The planned model groups workspaces under a Company Account. Each workspace records its own usage, and commercial terms would apply to the Company Account. Customer billing is not active today."],
+      ]} />
+    </div>
   );
 }

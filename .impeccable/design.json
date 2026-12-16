@@ -1,210 +1,844 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T08:08:37Z",
+  "generatedAt": "2026-12-16T17:35:53.282347Z",
   "title": "Design System: Sentrune",
   "extensions": {
     "colorMeta": {
-      "accent-light": {
-        "role": "primary",
-        "displayName": "Steel Cobalt",
-        "canonical": "#1b4a8f",
-        "tonalRamp": ["oklch(18% 0.07 258)", "oklch(25% 0.10 258)", "oklch(32% 0.12 258)", "oklch(40% 0.13 258)", "oklch(54% 0.12 259)", "oklch(68% 0.11 260)", "oklch(82% 0.07 260)", "oklch(95% 0.02 260)"]
-      },
-      "accent-dark": {
-        "role": "primary",
-        "displayName": "Steel Cobalt (graphite)",
-        "canonical": "#7fa6ea",
-        "tonalRamp": ["oklch(18% 0.07 260)", "oklch(26% 0.10 260)", "oklch(36% 0.12 260)", "oklch(48% 0.13 260)", "oklch(60% 0.12 260)", "oklch(71% 0.11 260)", "oklch(84% 0.07 260)", "oklch(95% 0.02 260)"]
-      },
-      "paper": {
+      "surface-canvas": {
         "role": "neutral",
-        "displayName": "Warm Paper",
-        "canonical": "#f8f7f4",
-        "tonalRamp": ["oklch(18% 0.004 240)", "oklch(30% 0.004 240)", "oklch(42% 0.005 240)", "oklch(55% 0.005 240)", "oklch(68% 0.006 90)", "oklch(80% 0.006 90)", "oklch(90% 0.006 90)", "oklch(97% 0.006 90)"]
+        "displayName": "Surface Canvas",
+        "canonical": "#f7f9f6",
+        "tonalRamp": [
+          "oklch(15% 0.0009 134.85)",
+          "oklch(26% 0.0022 134.85)",
+          "oklch(38% 0.0034 134.85)",
+          "oklch(49% 0.0043 134.85)",
+          "oklch(61% 0.0045 134.85)",
+          "oklch(72% 0.0038 134.85)",
+          "oklch(84% 0.0025 134.85)",
+          "oklch(95% 0.0008 134.85)"
+        ]
       },
-      "graphite": {
+      "surface-raised": {
         "role": "neutral",
-        "displayName": "Graphite",
-        "canonical": "#0f1113",
-        "tonalRamp": ["oklch(14% 0.003 240)", "oklch(22% 0.003 240)", "oklch(30% 0.004 240)", "oklch(40% 0.004 240)", "oklch(52% 0.005 240)", "oklch(65% 0.005 240)", "oklch(82% 0.005 240)", "oklch(96% 0.004 240)"]
+        "displayName": "Surface Raised",
+        "canonical": "#e6efee",
+        "tonalRamp": [
+          "oklch(15% 0.0019 189.06)",
+          "oklch(26% 0.0048 189.06)",
+          "oklch(38% 0.0073 189.06)",
+          "oklch(49% 0.0093 189.06)",
+          "oklch(61% 0.0097 189.06)",
+          "oklch(72% 0.0082 189.06)",
+          "oklch(84% 0.0054 189.06)",
+          "oklch(95% 0.0017 189.06)"
+        ]
       },
-      "amber-light": {
-        "role": "tertiary",
-        "displayName": "Amber Gate",
-        "canonical": "#8a5a08",
-        "tonalRamp": ["oklch(15% 0.05 75)", "oklch(22% 0.07 75)", "oklch(30% 0.09 75)", "oklch(38% 0.10 75)", "oklch(47% 0.11 75)", "oklch(60% 0.11 78)", "oklch(75% 0.10 79)", "oklch(90% 0.06 80)"]
+      "surface-band": {
+        "role": "neutral",
+        "displayName": "Surface Band",
+        "canonical": "#d2e8e7",
+        "tonalRamp": [
+          "oklch(15% 0.0047 193.43)",
+          "oklch(26% 0.0117 193.43)",
+          "oklch(38% 0.0177 193.43)",
+          "oklch(49% 0.0224 193.43)",
+          "oklch(61% 0.0233 193.43)",
+          "oklch(72% 0.0198 193.43)",
+          "oklch(84% 0.0131 193.43)",
+          "oklch(95% 0.0042 193.43)"
+        ]
       },
-      "amber-dark": {
-        "role": "tertiary",
-        "displayName": "Amber Gate (graphite)",
-        "canonical": "#edbb63",
-        "tonalRamp": ["oklch(18% 0.05 78)", "oklch(28% 0.07 78)", "oklch(40% 0.09 79)", "oklch(54% 0.10 79)", "oklch(66% 0.11 80)", "oklch(81% 0.12 80)", "oklch(89% 0.09 82)", "oklch(96% 0.04 84)"]
+      "surface-hover": {
+        "role": "neutral",
+        "displayName": "Surface Hover",
+        "canonical": "#bfdfdb",
+        "tonalRamp": [
+          "oklch(15% 0.0068 187.37)",
+          "oklch(26% 0.0171 187.37)",
+          "oklch(38% 0.0260 187.37)",
+          "oklch(49% 0.0328 187.37)",
+          "oklch(61% 0.0342 187.37)",
+          "oklch(72% 0.0291 187.37)",
+          "oklch(84% 0.0191 187.37)",
+          "oklch(95% 0.0062 187.37)"
+        ]
       },
-      "ok-light": {
-        "role": "tertiary",
-        "displayName": "Healthy Green",
-        "canonical": "#1f6b43",
-        "tonalRamp": ["oklch(16% 0.04 155)", "oklch(25% 0.06 155)", "oklch(34% 0.08 155)", "oklch(46% 0.09 155)", "oklch(58% 0.10 158)", "oklch(70% 0.10 160)", "oklch(83% 0.07 160)", "oklch(95% 0.02 160)"]
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Text Primary",
+        "canonical": "#102f37",
+        "tonalRamp": [
+          "oklch(15% 0.0078 217.40)",
+          "oklch(26% 0.0195 217.40)",
+          "oklch(38% 0.0297 217.40)",
+          "oklch(49% 0.0375 217.40)",
+          "oklch(61% 0.0390 217.40)",
+          "oklch(72% 0.0332 217.40)",
+          "oklch(84% 0.0218 217.40)",
+          "oklch(95% 0.0070 217.40)"
+        ]
       },
-      "ok-dark": {
-        "role": "tertiary",
-        "displayName": "Healthy Green (graphite)",
-        "canonical": "#5fd19a",
-        "tonalRamp": ["oklch(18% 0.05 155)", "oklch(28% 0.07 155)", "oklch(40% 0.09 157)", "oklch(53% 0.10 158)", "oklch(66% 0.11 159)", "oklch(78% 0.13 160)", "oklch(88% 0.09 161)", "oklch(96% 0.03 162)"]
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Text Secondary",
+        "canonical": "#405d62",
+        "tonalRamp": [
+          "oklch(15% 0.0070 209.35)",
+          "oklch(26% 0.0176 209.35)",
+          "oklch(38% 0.0267 209.35)",
+          "oklch(49% 0.0337 209.35)",
+          "oklch(61% 0.0352 209.35)",
+          "oklch(72% 0.0299 209.35)",
+          "oklch(84% 0.0197 209.35)",
+          "oklch(95% 0.0063 209.35)"
+        ]
       },
-      "crit-light": {
-        "role": "tertiary",
-        "displayName": "Critical Rust",
-        "canonical": "#a62d22",
-        "tonalRamp": ["oklch(16% 0.06 30)", "oklch(25% 0.09 30)", "oklch(34% 0.12 30)", "oklch(46% 0.16 30)", "oklch(58% 0.16 31)", "oklch(70% 0.14 31)", "oklch(83% 0.09 32)", "oklch(95% 0.03 32)"]
+      "border-subtle": {
+        "role": "neutral",
+        "displayName": "Border Subtle",
+        "canonical": "#a2bfc0",
+        "tonalRamp": [
+          "oklch(15% 0.0063 199.09)",
+          "oklch(26% 0.0157 199.09)",
+          "oklch(38% 0.0239 199.09)",
+          "oklch(49% 0.0302 199.09)",
+          "oklch(61% 0.0314 199.09)",
+          "oklch(72% 0.0267 199.09)",
+          "oklch(84% 0.0176 199.09)",
+          "oklch(95% 0.0057 199.09)"
+        ]
       },
-      "crit-dark": {
-        "role": "tertiary",
-        "displayName": "Critical Rust (graphite)",
-        "canonical": "#f58472",
-        "tonalRamp": ["oklch(18% 0.06 30)", "oklch(28% 0.09 30)", "oklch(40% 0.12 30)", "oklch(54% 0.14 30)", "oklch(62% 0.15 30)", "oklch(70% 0.15 30)", "oklch(84% 0.09 31)", "oklch(95% 0.03 32)"]
+      "border-control": {
+        "role": "neutral",
+        "displayName": "Border Control",
+        "canonical": "#49767e",
+        "tonalRamp": [
+          "oklch(15% 0.0102 209.97)",
+          "oklch(26% 0.0255 209.97)",
+          "oklch(38% 0.0387 209.97)",
+          "oklch(49% 0.0489 209.97)",
+          "oklch(61% 0.0509 209.97)",
+          "oklch(72% 0.0433 209.97)",
+          "oklch(84% 0.0285 209.97)",
+          "oklch(95% 0.0092 209.97)"
+        ]
+      },
+      "brand-accent": {
+        "role": "primary",
+        "displayName": "Brand Accent",
+        "canonical": "#005b6b",
+        "tonalRamp": [
+          "oklch(15% 0.0153 215.03)",
+          "oklch(26% 0.0383 215.03)",
+          "oklch(38% 0.0582 215.03)",
+          "oklch(49% 0.0736 215.03)",
+          "oklch(61% 0.0766 215.03)",
+          "oklch(72% 0.0651 215.03)",
+          "oklch(84% 0.0429 215.03)",
+          "oklch(95% 0.0138 215.03)"
+        ]
+      },
+      "brand-on-accent": {
+        "role": "primary",
+        "displayName": "Brand On Accent",
+        "canonical": "#fffdf9",
+        "tonalRamp": [
+          "oklch(15% 0.0011 84.57)",
+          "oklch(26% 0.0028 84.57)",
+          "oklch(38% 0.0043 84.57)",
+          "oklch(49% 0.0055 84.57)",
+          "oklch(61% 0.0057 84.57)",
+          "oklch(72% 0.0048 84.57)",
+          "oklch(84% 0.0032 84.57)",
+          "oklch(95% 0.0010 84.57)"
+        ]
+      },
+      "brand-action": {
+        "role": "primary",
+        "displayName": "Brand Action",
+        "canonical": "#9a4522",
+        "tonalRamp": [
+          "oklch(15% 0.0247 41.47)",
+          "oklch(26% 0.0618 41.47)",
+          "oklch(38% 0.0939 41.47)",
+          "oklch(49% 0.1187 41.47)",
+          "oklch(61% 0.1236 41.47)",
+          "oklch(72% 0.1051 41.47)",
+          "oklch(84% 0.0692 41.47)",
+          "oklch(95% 0.0222 41.47)"
+        ]
+      },
+      "brand-action-hover": {
+        "role": "primary",
+        "displayName": "Brand Action Hover",
+        "canonical": "#803715",
+        "tonalRamp": [
+          "oklch(15% 0.0222 42.93)",
+          "oklch(26% 0.0554 42.93)",
+          "oklch(38% 0.0843 42.93)",
+          "oklch(49% 0.1064 42.93)",
+          "oklch(61% 0.1109 42.93)",
+          "oklch(72% 0.0942 42.93)",
+          "oklch(84% 0.0621 42.93)",
+          "oklch(95% 0.0200 42.93)"
+        ]
+      },
+      "brand-action-active": {
+        "role": "primary",
+        "displayName": "Brand Action Active",
+        "canonical": "#6d2e13",
+        "tonalRamp": [
+          "oklch(15% 0.0196 41.89)",
+          "oklch(26% 0.0489 41.89)",
+          "oklch(38% 0.0743 41.89)",
+          "oklch(49% 0.0938 41.89)",
+          "oklch(61% 0.0978 41.89)",
+          "oklch(72% 0.0831 41.89)",
+          "oklch(84% 0.0547 41.89)",
+          "oklch(95% 0.0176 41.89)"
+        ]
+      },
+      "brand-on-action": {
+        "role": "primary",
+        "displayName": "Brand On Action",
+        "canonical": "#fff9f3",
+        "tonalRamp": [
+          "oklch(15% 0.0020 67.71)",
+          "oklch(26% 0.0051 67.71)",
+          "oklch(38% 0.0078 67.71)",
+          "oklch(49% 0.0098 67.71)",
+          "oklch(61% 0.0102 67.71)",
+          "oklch(72% 0.0087 67.71)",
+          "oklch(84% 0.0057 67.71)",
+          "oklch(95% 0.0018 67.71)"
+        ]
+      },
+      "focus-ring": {
+        "role": "primary",
+        "displayName": "Focus Ring",
+        "canonical": "#005b6b",
+        "tonalRamp": [
+          "oklch(15% 0.0153 215.03)",
+          "oklch(26% 0.0383 215.03)",
+          "oklch(38% 0.0582 215.03)",
+          "oklch(49% 0.0736 215.03)",
+          "oklch(61% 0.0766 215.03)",
+          "oklch(72% 0.0651 215.03)",
+          "oklch(84% 0.0429 215.03)",
+          "oklch(95% 0.0138 215.03)"
+        ]
+      },
+      "selection-bg": {
+        "role": "primary",
+        "displayName": "Selection Bg",
+        "canonical": "#005b6b",
+        "tonalRamp": [
+          "oklch(15% 0.0153 215.03)",
+          "oklch(26% 0.0383 215.03)",
+          "oklch(38% 0.0582 215.03)",
+          "oklch(49% 0.0736 215.03)",
+          "oklch(61% 0.0766 215.03)",
+          "oklch(72% 0.0651 215.03)",
+          "oklch(84% 0.0429 215.03)",
+          "oklch(95% 0.0138 215.03)"
+        ]
+      },
+      "selection-ink": {
+        "role": "primary",
+        "displayName": "Selection Ink",
+        "canonical": "#fffdf9",
+        "tonalRamp": [
+          "oklch(15% 0.0011 84.57)",
+          "oklch(26% 0.0028 84.57)",
+          "oklch(38% 0.0043 84.57)",
+          "oklch(49% 0.0055 84.57)",
+          "oklch(61% 0.0057 84.57)",
+          "oklch(72% 0.0048 84.57)",
+          "oklch(84% 0.0032 84.57)",
+          "oklch(95% 0.0010 84.57)"
+        ]
+      },
+      "diagram-rest": {
+        "role": "primary",
+        "displayName": "Diagram Rest",
+        "canonical": "#196e7d",
+        "tonalRamp": [
+          "oklch(15% 0.0159 212.56)",
+          "oklch(26% 0.0397 212.56)",
+          "oklch(38% 0.0603 212.56)",
+          "oklch(49% 0.0762 212.56)",
+          "oklch(61% 0.0794 212.56)",
+          "oklch(72% 0.0675 212.56)",
+          "oklch(84% 0.0445 212.56)",
+          "oklch(95% 0.0143 212.56)"
+        ]
+      },
+      "diagram-selected": {
+        "role": "primary",
+        "displayName": "Diagram Selected",
+        "canonical": "#9a4522",
+        "tonalRamp": [
+          "oklch(15% 0.0247 41.47)",
+          "oklch(26% 0.0618 41.47)",
+          "oklch(38% 0.0939 41.47)",
+          "oklch(49% 0.1187 41.47)",
+          "oklch(61% 0.1236 41.47)",
+          "oklch(72% 0.1051 41.47)",
+          "oklch(84% 0.0692 41.47)",
+          "oklch(95% 0.0222 41.47)"
+        ]
+      },
+      "diagram-emphasis": {
+        "role": "primary",
+        "displayName": "Diagram Emphasis",
+        "canonical": "#196e7d",
+        "tonalRamp": [
+          "oklch(15% 0.0159 212.56)",
+          "oklch(26% 0.0397 212.56)",
+          "oklch(38% 0.0603 212.56)",
+          "oklch(49% 0.0762 212.56)",
+          "oklch(61% 0.0794 212.56)",
+          "oklch(72% 0.0675 212.56)",
+          "oklch(84% 0.0445 212.56)",
+          "oklch(95% 0.0143 212.56)"
+        ]
+      },
+      "diagram-label": {
+        "role": "primary",
+        "displayName": "Diagram Label",
+        "canonical": "#05586a",
+        "tonalRamp": [
+          "oklch(15% 0.0150 218.37)",
+          "oklch(26% 0.0375 218.37)",
+          "oklch(38% 0.0570 218.37)",
+          "oklch(49% 0.0720 218.37)",
+          "oklch(61% 0.0750 218.37)",
+          "oklch(72% 0.0638 218.37)",
+          "oklch(84% 0.0420 218.37)",
+          "oklch(95% 0.0135 218.37)"
+        ]
+      },
+      "diagram-flow": {
+        "role": "primary",
+        "displayName": "Diagram Flow",
+        "canonical": "#05586a",
+        "tonalRamp": [
+          "oklch(15% 0.0150 218.37)",
+          "oklch(26% 0.0375 218.37)",
+          "oklch(38% 0.0570 218.37)",
+          "oklch(49% 0.0720 218.37)",
+          "oklch(61% 0.0750 218.37)",
+          "oklch(72% 0.0638 218.37)",
+          "oklch(84% 0.0420 218.37)",
+          "oklch(95% 0.0135 218.37)"
+        ]
+      },
+      "status-healthy": {
+        "role": "secondary",
+        "displayName": "Status Healthy",
+        "canonical": "#006342",
+        "tonalRamp": [
+          "oklch(15% 0.0194 161.95)",
+          "oklch(26% 0.0485 161.95)",
+          "oklch(38% 0.0737 161.95)",
+          "oklch(49% 0.0930 161.95)",
+          "oklch(61% 0.0969 161.95)",
+          "oklch(72% 0.0824 161.95)",
+          "oklch(84% 0.0543 161.95)",
+          "oklch(95% 0.0174 161.95)"
+        ]
+      },
+      "status-healthy-surface": {
+        "role": "secondary",
+        "displayName": "Status Healthy Surface",
+        "canonical": "#e6f4ed",
+        "tonalRamp": [
+          "oklch(15% 0.0035 164.66)",
+          "oklch(26% 0.0087 164.66)",
+          "oklch(38% 0.0133 164.66)",
+          "oklch(49% 0.0167 164.66)",
+          "oklch(61% 0.0174 164.66)",
+          "oklch(72% 0.0148 164.66)",
+          "oklch(84% 0.0098 164.66)",
+          "oklch(95% 0.0031 164.66)"
+        ]
+      },
+      "status-failed": {
+        "role": "secondary",
+        "displayName": "Status Failed",
+        "canonical": "#ad231f",
+        "tonalRamp": [
+          "oklch(15% 0.0349 27.77)",
+          "oklch(26% 0.0873 27.77)",
+          "oklch(38% 0.1327 27.77)",
+          "oklch(49% 0.1676 27.77)",
+          "oklch(61% 0.1746 27.77)",
+          "oklch(72% 0.1484 27.77)",
+          "oklch(84% 0.0978 27.77)",
+          "oklch(95% 0.0314 27.77)"
+        ]
+      },
+      "status-failed-surface": {
+        "role": "secondary",
+        "displayName": "Status Failed Surface",
+        "canonical": "#fff0ee",
+        "tonalRamp": [
+          "oklch(15% 0.0033 26.65)",
+          "oklch(26% 0.0082 26.65)",
+          "oklch(38% 0.0125 26.65)",
+          "oklch(49% 0.0158 26.65)",
+          "oklch(61% 0.0165 26.65)",
+          "oklch(72% 0.0140 26.65)",
+          "oklch(84% 0.0092 26.65)",
+          "oklch(95% 0.0030 26.65)"
+        ]
+      },
+      "status-warning": {
+        "role": "secondary",
+        "displayName": "Status Warning",
+        "canonical": "#92430b",
+        "tonalRamp": [
+          "oklch(15% 0.0246 48.77)",
+          "oklch(26% 0.0615 48.77)",
+          "oklch(38% 0.0934 48.77)",
+          "oklch(49% 0.1180 48.77)",
+          "oklch(61% 0.1229 48.77)",
+          "oklch(72% 0.1045 48.77)",
+          "oklch(84% 0.0688 48.77)",
+          "oklch(95% 0.0221 48.77)"
+        ]
+      },
+      "status-warning-surface": {
+        "role": "secondary",
+        "displayName": "Status Warning Surface",
+        "canonical": "#fff1e6",
+        "tonalRamp": [
+          "oklch(15% 0.0042 60.75)",
+          "oklch(26% 0.0105 60.75)",
+          "oklch(38% 0.0160 60.75)",
+          "oklch(49% 0.0202 60.75)",
+          "oklch(61% 0.0211 60.75)",
+          "oklch(72% 0.0179 60.75)",
+          "oklch(84% 0.0118 60.75)",
+          "oklch(95% 0.0038 60.75)"
+        ]
+      },
+      "status-pending": {
+        "role": "secondary",
+        "displayName": "Status Pending",
+        "canonical": "#705600",
+        "tonalRamp": [
+          "oklch(15% 0.0191 88.25)",
+          "oklch(26% 0.0477 88.25)",
+          "oklch(38% 0.0725 88.25)",
+          "oklch(49% 0.0916 88.25)",
+          "oklch(61% 0.0954 88.25)",
+          "oklch(72% 0.0811 88.25)",
+          "oklch(84% 0.0534 88.25)",
+          "oklch(95% 0.0172 88.25)"
+        ]
+      },
+      "status-pending-surface": {
+        "role": "secondary",
+        "displayName": "Status Pending Surface",
+        "canonical": "#fbf4ce",
+        "tonalRamp": [
+          "oklch(15% 0.0100 98.61)",
+          "oklch(26% 0.0250 98.61)",
+          "oklch(38% 0.0379 98.61)",
+          "oklch(49% 0.0479 98.61)",
+          "oklch(61% 0.0499 98.61)",
+          "oklch(72% 0.0424 98.61)",
+          "oklch(84% 0.0279 98.61)",
+          "oklch(95% 0.0090 98.61)"
+        ]
+      },
+      "status-unknown": {
+        "role": "secondary",
+        "displayName": "Status Unknown",
+        "canonical": "#52616d",
+        "tonalRamp": [
+          "oklch(15% 0.0053 242.33)",
+          "oklch(26% 0.0134 242.33)",
+          "oklch(38% 0.0203 242.33)",
+          "oklch(49% 0.0257 242.33)",
+          "oklch(61% 0.0267 242.33)",
+          "oklch(72% 0.0227 242.33)",
+          "oklch(84% 0.0150 242.33)",
+          "oklch(95% 0.0048 242.33)"
+        ]
+      },
+      "status-unknown-surface": {
+        "role": "secondary",
+        "displayName": "Status Unknown Surface",
+        "canonical": "#edf0f2",
+        "tonalRamp": [
+          "oklch(15% 0.0008 236.50)",
+          "oklch(26% 0.0021 236.50)",
+          "oklch(38% 0.0032 236.50)",
+          "oklch(49% 0.0040 236.50)",
+          "oklch(61% 0.0042 236.50)",
+          "oklch(72% 0.0036 236.50)",
+          "oklch(84% 0.0024 236.50)",
+          "oklch(95% 0.0008 236.50)"
+        ]
+      },
+      "status-info": {
+        "role": "secondary",
+        "displayName": "Status Info",
+        "canonical": "#245b91",
+        "tonalRamp": [
+          "oklch(15% 0.0211 250.86)",
+          "oklch(26% 0.0526 250.86)",
+          "oklch(38% 0.0800 250.86)",
+          "oklch(49% 0.1011 250.86)",
+          "oklch(61% 0.1053 250.86)",
+          "oklch(72% 0.0895 250.86)",
+          "oklch(84% 0.0589 250.86)",
+          "oklch(95% 0.0189 250.86)"
+        ]
+      },
+      "status-info-surface": {
+        "role": "secondary",
+        "displayName": "Status Info Surface",
+        "canonical": "#eaf2fa",
+        "tonalRamp": [
+          "oklch(15% 0.0027 247.97)",
+          "oklch(26% 0.0069 247.97)",
+          "oklch(38% 0.0104 247.97)",
+          "oklch(49% 0.0132 247.97)",
+          "oklch(61% 0.0137 247.97)",
+          "oklch(72% 0.0117 247.97)",
+          "oklch(84% 0.0077 247.97)",
+          "oklch(95% 0.0025 247.97)"
+        ]
       }
     },
     "typographyMeta": {
-      "hero": { "displayName": "Display", "purpose": "Homepage hero claim only." },
-      "display": { "displayName": "Headline", "purpose": "Page-level mastheads and major statement headings." },
-      "section": { "displayName": "Section Heading", "purpose": "Section titles within a page." },
-      "lead": { "displayName": "Lead", "purpose": "Lede paragraphs and section descriptions." },
-      "body": { "displayName": "Body", "purpose": "Running prose, descriptions and interface copy." },
-      "label-mono": { "displayName": "Mono Label", "purpose": "Eyebrows, badges, timestamps, commands and identifiers." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Opening statement."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Review and architecture titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Section introductions."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanatory text and controls."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Targets, timestamps and evidence."
+      },
+      "record": {
+        "displayName": "Record",
+        "purpose": "Names in the service cutaway."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Sentrune wordmark."
+      }
     },
     "shadows": [
-      { "name": "shadow-panel-dark", "value": "0 1px 0 rgb(255 255 255 / 0.045) inset, 0 24px 60px -28px rgb(0 0 0 / 0.68)", "purpose": "Cards, records and steppers in the dark theme." },
-      { "name": "shadow-panel-light", "value": "0 1px 0 rgb(255 255 255 / 0.9) inset, 0 18px 44px -26px rgb(20 22 26 / 0.14)", "purpose": "Cards, records and steppers in the light theme." },
-      { "name": "shadow-float-dark", "value": "0 1px 0 rgb(255 255 255 / 0.06) inset, 0 34px 90px -32px rgb(0 0 0 / 0.82)", "purpose": "Instrument surfaces and workbench panels in the dark theme." },
-      { "name": "shadow-float-light", "value": "0 1px 0 rgb(255 255 255 / 0.95) inset, 0 28px 70px -30px rgb(20 22 26 / 0.18), 0 2px 10px -4px rgb(20 22 26 / 0.08)", "purpose": "Instrument surfaces and workbench panels in the light theme." },
-      { "name": "frame-shadow", "value": "0 26px 80px rgb(0 0 0 / 0.24)", "purpose": "Large product frames and media frames." }
+      {
+        "name": "symptom-control",
+        "value": "inset 0 0 0 2px var(--band)",
+        "purpose": "Separate the selected Relay symptom dot from its ring."
+      },
+      {
+        "name": "product-console",
+        "value": "0 22px 54px -30px #001b29aa",
+        "purpose": "Give the authentic Product workspace its established restrained depth."
+      },
+      {
+        "name": "connection-selection",
+        "value": "inset 0 -2px var(--green)",
+        "purpose": "Underline the selected homepage architecture control."
+      },
+      {
+        "name": "feature-observation",
+        "value": "0 5px 0 -1px var(--text-primary)",
+        "purpose": "Mark the selected observation in the capability evidence history."
+      }
     ],
     "motion": [
-      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Default state and entrance easing." },
-      { "name": "ease-in-out", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "purpose": "Status pulse and symmetric transitions." },
-      { "name": "dur-fast", "value": "140ms", "purpose": "Hover, focus and small control states." },
-      { "name": "dur-base", "value": "220ms", "purpose": "Panel and disclosure state changes." },
-      { "name": "dur-slow", "value": "420ms", "purpose": "Single hero entrance." },
-      { "name": "panel-transition", "value": "200ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Tab panels and details disclosure; never exceeds 200ms." }
+      {
+        "name": "arrow",
+        "value": "transform 0.2s ease",
+        "purpose": "Shift the arrow 3px on hover."
+      },
+      {
+        "name": "record",
+        "value": "translate 0.35s ease-out, color 0.25s",
+        "purpose": "Lift the selected or hovered service record and update its selection color."
+      },
+      {
+        "name": "run-check",
+        "value": "2.4s ease-in-out infinite",
+        "purpose": "Show check traffic on the wide diagram."
+      },
+      {
+        "name": "signals",
+        "value": "2s linear infinite",
+        "purpose": "Show signal movement on the stacked diagram."
+      },
+      {
+        "name": "relay-route",
+        "value": "1.1s ease-in-out backwards",
+        "purpose": "Follow a specialist path."
+      },
+      {
+        "name": "relay-opacity",
+        "value": "opacity 250ms ease-out",
+        "purpose": "Dim unrelated paths."
+      },
+      {
+        "name": "trace-check",
+        "value": "0.75s ease-out",
+        "purpose": "Trace the selected connection."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "Disable CSS animations, transitions and smooth scrolling. Replay advances between milestones every 3400ms."
+      },
+      {
+        "name": "conversation-reply",
+        "value": "0.34s ease-out",
+        "purpose": "Reveal the selected recorded AI Engineer response."
+      },
+      {
+        "name": "journey-evidence-flow",
+        "value": "1.6s linear infinite",
+        "purpose": "Follow the evidence route for the selected workflow stage."
+      },
+      {
+        "name": "journey-stage-emphasis",
+        "value": "opacity 300ms ease-out",
+        "purpose": "Emphasize the software layer participating in the selected workflow stage."
+      },
+      {
+        "name": "documentation-anchor",
+        "value": "opacity 150ms ease",
+        "purpose": "Reveal a section permalink on hover or keyboard focus."
+      },
+      {
+        "name": "feature-record",
+        "value": "translate 0.3s cubic-bezier(.16,1,.3,1), color 0.2s",
+        "purpose": "Lift the selected capability reading while retaining its operational state."
+      }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" },
-      { "name": "xl", "value": "1280px" }
+      {
+        "name": "workflow-compact-diagram",
+        "value": "1300px"
+      },
+      {
+        "name": "documentation-contents",
+        "value": "1280px"
+      },
+      {
+        "name": "caption-wrap",
+        "value": "1170px"
+      },
+      {
+        "name": "compact-menu",
+        "value": "1110px"
+      },
+      {
+        "name": "product-workspace-columns",
+        "value": "1100px"
+      },
+      {
+        "name": "narrow-columns",
+        "value": "1050px"
+      },
+      {
+        "name": "security-boundary-columns",
+        "value": "1000px"
+      },
+      {
+        "name": "history-ticks",
+        "value": "970px"
+      },
+      {
+        "name": "stacked-records",
+        "value": "900px"
+      },
+      {
+        "name": "portrait-relay",
+        "value": "880px"
+      },
+      {
+        "name": "documentation-mobile-navigation",
+        "value": "850px"
+      },
+      {
+        "name": "history-toolbar",
+        "value": "800px"
+      },
+      {
+        "name": "compact-header",
+        "value": "700px"
+      },
+      {
+        "name": "product-mobile-workspace",
+        "value": "650px"
+      },
+      {
+        "name": "compact-display",
+        "value": "600px"
+      },
+      {
+        "name": "workflow-mobile-stage",
+        "value": "600px"
+      },
+      {
+        "name": "service-rows",
+        "value": "540px"
+      },
+      {
+        "name": "history-events",
+        "value": "520px"
+      },
+      {
+        "name": "compact-symptoms",
+        "value": "510px"
+      },
+      {
+        "name": "smallest-header",
+        "value": "370px"
+      }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Sentrune wordmark",
+      "kind": "nav",
+      "refersTo": "brand",
+      "description": "Place the rune and name together on the deep petrol ink field.",
+      "html": "<div class=\"ds-frame\"><a class=\"ds-control\" href=\"/\"><svg viewBox=\"136 129 235 254\" width=\"27\" height=\"30\" aria-hidden=\"true\"><path d=\"M347 153H223L160 214l43 42h106l43 42-63 61H165\" stroke=\"#ffbc8c\" fill=\"none\" stroke-width=\"52\" stroke-linejoin=\"bevel\" stroke-linecap=\"square\"/></svg>Sentrune</a></div>",
+      "css": ".ds-frame{display:grid;justify-items:center;align-items:center;box-sizing:border-box;padding:18px;background:#003d47;font:16px/1.5 Geist,sans-serif;color:#fff9ec}.ds-control{font:inherit;cursor:pointer;background:none;border:none;text-decoration:none;color:inherit;padding:0;box-sizing:border-box}.ds-control:focus-visible{outline:3px solid #ffbc8c;outline-offset:4px}.ds-control{display:flex;align-items:center;gap:10px;font:625 26px/1 Geist,sans-serif;letter-spacing:-.035em}.ds-control:is(:hover,:active){color:#fff9ec}"
+    },
+    {
+      "name": "Primary action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Solid cobalt action for the single primary task in a region.",
-      "html": "<button class=\"ds-btn-primary\" type=\"button\">Approve action</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-family:var(--font-ui);font-size:0.9375rem;font-weight:600;line-height:1;box-shadow:inset 0 1px 0 rgb(255 255 255 / 0.24),0 1px 2px rgb(0 0 0 / 0.24);cursor:pointer;transition:background-color 140ms cubic-bezier(0.22,1,0.36,1),color 140ms cubic-bezier(0.22,1,0.36,1)}.ds-btn-primary:hover{background:var(--accent-strong)}.ds-btn-primary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}.ds-btn-primary:active{background:var(--accent-strong)}.ds-btn-primary:disabled{cursor:not-allowed;opacity:0.5}"
+      "description": "Request a guided pilot.",
+      "html": "<div class=\"ds-frame\"><a class=\"ds-control\" href=\"/early-access/\">Request a guided pilot<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-frame{display:grid;justify-items:center;align-items:center;box-sizing:border-box;padding:18px;background:#d2e8e7;font:16px/1.5 Geist,sans-serif;color:#102f37}.ds-control{font:inherit;cursor:pointer;background:none;border:none;text-decoration:none;color:inherit;padding:0;box-sizing:border-box}.ds-control:focus-visible{outline:3px solid #005b6b;outline-offset:4px}.ds-control{display:flex;align-items:center;justify-content:center;background:#9a4522;color:#fff9f3;min-height:48px;padding:10px 23px;border-radius:4px;gap:16px;font-weight:550}.ds-control svg{transition:transform .2s ease}.ds-control:is(:hover,:active) svg{transform:translateX(3px)}@media(prefers-reduced-motion:reduce){.ds-control,.ds-control svg{transition:none}}.ds-control:hover{background:#803715}.ds-control:active{background:#6d2e13}.ds-control[aria-disabled=true]{background:#edf0f2;color:#52616d;cursor:not-allowed}"
     },
     {
-      "name": "Secondary Button",
+      "name": "Header action",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Panel-fill action behind a strong hairline for the supporting task.",
-      "html": "<button class=\"ds-btn-secondary\" type=\"button\">View evidence</button>",
-      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);color:var(--ink);font-family:var(--font-ui);font-size:0.9375rem;font-weight:600;line-height:1;box-shadow:inset 0 1px 0 rgb(255 255 255 / 0.05);cursor:pointer;transition:background-color 140ms cubic-bezier(0.22,1,0.36,1),border-color 140ms cubic-bezier(0.22,1,0.36,1),color 140ms cubic-bezier(0.22,1,0.36,1)}.ds-btn-secondary:hover{border-color:var(--ink-3);background:var(--panel-2)}.ds-btn-secondary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}.ds-btn-secondary:disabled{cursor:not-allowed;opacity:0.5}"
+      "refersTo": "button-header",
+      "description": "Request a guided pilot.",
+      "html": "<div class=\"ds-frame\"><a class=\"ds-control\" href=\"/early-access/\">Request a guided pilot<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-frame{display:grid;justify-items:center;align-items:center;box-sizing:border-box;padding:18px;background:#003d47;font:16px/1.5 Geist,sans-serif;color:#fff9ec}.ds-control{font:inherit;cursor:pointer;background:none;border:none;text-decoration:none;color:inherit;padding:0;box-sizing:border-box}.ds-control:focus-visible{outline:3px solid #ffbc8c;outline-offset:4px}.ds-control{display:flex;align-items:center;justify-content:center;border:1px solid #90bfbe;color:#ffbc8c;min-height:42px;padding:8px 17px;border-radius:4px;gap:16px;font-size:15px;font-weight:550}.ds-control:is(:hover,:active){background:#175762}.ds-control svg{transition:transform .2s ease}.ds-control:is(:hover,:active) svg{transform:translateX(3px)}@media(prefers-reduced-motion:reduce){.ds-control,.ds-control svg{transition:none}}"
     },
     {
-      "name": "Ghost Button",
+      "name": "Inline link",
+      "kind": "nav",
+      "refersTo": "inline-link",
+      "description": "Review the restart.",
+      "html": "<div class=\"ds-frame\"><a class=\"ds-control\" href=\"#approval\">Review the restart<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-frame{display:grid;justify-items:center;align-items:center;box-sizing:border-box;padding:18px;background:#f7f9f6;font:16px/1.5 Geist,sans-serif;color:#102f37}.ds-control{font:inherit;cursor:pointer;background:none;border:none;text-decoration:none;color:inherit;padding:0;box-sizing:border-box}.ds-control:focus-visible{outline:3px solid #005b6b;outline-offset:4px}.ds-control{display:flex;align-items:center;justify-content:center;min-height:40px;gap:12px;color:#005b6b;font-weight:540}.ds-control:is(:hover,:active){text-decoration:underline;text-underline-offset:5px}.ds-control svg{transition:transform .2s ease}.ds-control:is(:hover,:active) svg{transform:translateX(3px)}@media(prefers-reduced-motion:reduce){.ds-control,.ds-control svg{transition:none}}"
+    },
+    {
+      "name": "HTTP record",
+      "kind": "custom",
+      "refersTo": "service-record",
+      "description": "Compact Service Anatomy preview with selectable software evidence and separate healthy state markers.",
+      "html": "<div class=\"ds-frame\"><button class=\"ds-control\" aria-pressed=\"true\"><svg viewBox=\"0 0 320 124\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M36 8h-19v82h19 M284 8h19v82h-19\" opacity=\"0.52\"/><path d=\"M35 9.45h-19v82h19 M285 9.45h19v82h-19\" opacity=\"0.49\"/><path d=\"M34 10.9h-19v82h19 M286 10.9h19v82h-19\" opacity=\"0.46\"/><path d=\"M33 12.35h-19v82h19 M287 12.35h19v82h-19\" opacity=\"0.43\"/><path d=\"M32 13.8h-19v82h19 M288 13.8h19v82h-19\" opacity=\"0.4\"/><path d=\"M31 15.25h-19v82h19 M289 15.25h19v82h-19\" opacity=\"0.37\"/><path d=\"M30 16.7h-19v82h19 M290 16.7h19v82h-19\" opacity=\"0.34\"/><path d=\"M29 18.15h-19v82h19 M291 18.15h19v82h-19\" opacity=\"0.31\"/><path d=\"M28 19.6h-19v82h19 M292 19.6h19v82h-19\" opacity=\"0.28\"/><path d=\"M27 21.05h-19v82h19 M293 21.05h19v82h-19\" opacity=\"0.25\"/><path d=\"M26 22.5h-19v82h19 M294 22.5h19v82h-19\" opacity=\"0.22\"/><path d=\"M25 23.95h-19v82h19 M295 23.95h19v82h-19\" opacity=\"0.19\"/><path d=\"M24 25.4h-19v82h19 M296 25.4h19v82h-19\" opacity=\"0.16\"/><path d=\"M23 26.85h-19v82h19 M297 26.85h19v82h-19\" opacity=\"0.13\"/><path d=\"M22 28.3h-19v82h19 M298 28.3h19v82h-19\" opacity=\"0.1\"/><path d=\"M21 29.75h-19v82h19 M299 29.75h19v82h-19\" opacity=\"0.07\"/><path d=\"M20 31.2h-19v82h19 M300 31.2h19v82h-19\" opacity=\"0.04\"/><path d=\"M36 8H17v82h19M284 8h19v82h-19\" stroke-width=\"2.5\"/><g fill=\"#74edb0\" stroke=\"none\"><rect x=\"192\" y=\"61\" width=\"2.5\" height=\"17\" opacity=\"0.36\"/><rect x=\"195.7\" y=\"55\" width=\"2.5\" height=\"23\" opacity=\"0.387\"/><rect x=\"199.4\" y=\"64\" width=\"2.5\" height=\"14\" opacity=\"0.414\"/><rect x=\"203.1\" y=\"60\" width=\"2.5\" height=\"18\" opacity=\"0.441\"/><rect x=\"206.8\" y=\"63\" width=\"2.5\" height=\"15\" opacity=\"0.468\"/><rect x=\"210.5\" y=\"56\" width=\"2.5\" height=\"22\" opacity=\"0.495\"/><rect x=\"214.2\" y=\"49\" width=\"2.5\" height=\"29\" opacity=\"0.522\"/><rect x=\"217.9\" y=\"47\" width=\"2.5\" height=\"31\" opacity=\"0.549\"/><rect x=\"221.6\" y=\"60\" width=\"2.5\" height=\"18\" opacity=\"0.576\"/><rect x=\"225.3\" y=\"55\" width=\"2.5\" height=\"23\" opacity=\"0.603\"/><rect x=\"229\" y=\"53\" width=\"2.5\" height=\"25\" opacity=\"0.63\"/><rect x=\"232.7\" y=\"63\" width=\"2.5\" height=\"15\" opacity=\"0.657\"/><rect x=\"236.4\" y=\"57\" width=\"2.5\" height=\"21\" opacity=\"0.684\"/><rect x=\"240.1\" y=\"60\" width=\"2.5\" height=\"18\" opacity=\"0.711\"/><rect x=\"243.8\" y=\"54\" width=\"2.5\" height=\"24\" opacity=\"0.738\"/><rect x=\"247.5\" y=\"49\" width=\"2.5\" height=\"29\" opacity=\"0.765\"/><rect x=\"251.2\" y=\"44\" width=\"2.5\" height=\"34\" opacity=\"0.792\"/><rect x=\"254.9\" y=\"51\" width=\"2.5\" height=\"27\" opacity=\"0.819\"/><rect x=\"258.6\" y=\"59\" width=\"2.5\" height=\"19\" opacity=\"0.846\"/><rect x=\"262.3\" y=\"53\" width=\"2.5\" height=\"25\" opacity=\"0.873\"/><rect x=\"266\" y=\"62\" width=\"2.5\" height=\"16\" opacity=\"0.9\"/><rect x=\"269.7\" y=\"57\" width=\"2.5\" height=\"21\" opacity=\"0.927\"/><rect x=\"273.4\" y=\"54\" width=\"2.5\" height=\"24\" opacity=\"0.954\"/><rect x=\"277.1\" y=\"50\" width=\"2.5\" height=\"28\" opacity=\"0.981\"/></g></svg><span>GET /health</span><small>200 OK · 52 ms</small></button></div>",
+      "css": ".ds-frame{display:grid;justify-items:center;align-items:center;box-sizing:border-box;padding:18px;background:#003d47;font:16px/1.5 Geist,sans-serif;color:#fff9ec}.ds-control{font:inherit;cursor:pointer;background:none;border:none;text-decoration:none;color:inherit;padding:0;box-sizing:border-box}.ds-control:focus-visible{outline:3px solid #ffbc8c;outline-offset:4px}.ds-frame{padding:50px 16px;container-type:inline-size}.ds-control{position:relative;transform:skewY(-13deg);width:min(320px,100%);aspect-ratio:320/124;font:500 min(23px,7.17cqw)/1 \"Geist Mono\",monospace;color:#9ee1e5;transition:translate .35s ease-out,color .25s;text-align:left}.ds-control svg{position:absolute;inset:0;width:100%}.ds-control span,.ds-control small{position:absolute;top:17%;left:12%}.ds-control small{top:46%;font-size:59%;font-weight:425;color:#c8e2e1}.ds-control:is(:hover,:active),.ds-control[aria-pressed=true]{color:#ffbc8c;translate:0 max(-14px,-4.6cqw)}.ds-control[aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}@media(prefers-reduced-motion:reduce){.ds-control,.ds-control svg{transition:none}}"
+    },
+    {
+      "name": "Replay checks",
       "kind": "button",
-      "description": "Text-only tertiary action that gains a panel fill on hover.",
-      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Reject hypothesis</button>",
-      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font-family:var(--font-ui);font-size:0.9375rem;font-weight:600;line-height:1;cursor:pointer;transition:background-color 140ms cubic-bezier(0.22,1,0.36,1),color 140ms cubic-bezier(0.22,1,0.36,1)}.ds-btn-ghost:hover{background:var(--panel-2);color:var(--ink)}.ds-btn-ghost:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}"
+      "refersTo": "replay",
+      "description": "Start the synthetic monitoring history.",
+      "html": "<div class=\"ds-frame\"><button class=\"ds-control\"><svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"currentColor\"><path d=\"M2 0l10 6-10 6z\"/></svg>Replay checks</button></div>",
+      "css": ".ds-frame{display:grid;justify-items:center;align-items:center;box-sizing:border-box;padding:18px;background:#f7f9f6;font:16px/1.5 Geist,sans-serif;color:#102f37}.ds-control{font:inherit;cursor:pointer;background:none;border:none;text-decoration:none;color:inherit;padding:0;box-sizing:border-box}.ds-control:focus-visible{outline:3px solid #005b6b;outline-offset:4px}.ds-control{display:flex;align-items:center;gap:9px;border:1px solid #a2bfc0;border-radius:40px;min-height:40px;min-width:144px;font-size:14px;justify-content:center;padding-inline:15px}.ds-control:is(:hover,:active){background:color-mix(in srgb,#005b6b 10%,#f7f9f6);color:#005b6b}"
     },
     {
-      "name": "Pending Gate Badge",
+      "name": "History scrubber",
+      "kind": "input",
+      "refersTo": "history-range",
+      "description": "Static preview of the service check range with a synthetic outage.",
+      "html": "<div class=\"ds-frame\"><div class=\"ds-plot\"><svg viewBox=\"0 0 1200 192\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><rect x=\"1.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"11.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"21.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"31.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"41.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"51.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"61.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"71.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"81.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"91.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"101.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"111.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"121.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"131.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"141.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"151.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"161.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"171.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"181.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"191.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"201.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"211.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"221.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"231.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"241.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"251.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"261.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"271.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"281.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"291.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"301.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"311.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"321.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"331.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"341.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"351.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"361.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"371.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"381.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"391.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"401.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"411.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"421.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"431.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"441.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"451.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"461.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"471.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"481.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"491.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"501.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"511.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"521.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"531.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"541.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"551.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"561.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"571.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"581.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"591.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"601.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"611.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"621.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"631.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"641.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"651.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"661.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"671.3\" y=\"168\" width=\"7.4\" height=\"18\" rx=\"1.6\" fill=\"#ad231f\"/><rect x=\"681.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"691.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"701.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"711.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"721.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"731.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"741.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"751.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"761.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"771.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"781.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"791.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"801.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"811.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"821.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"831.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"841.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"851.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"861.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"871.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"881.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"891.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"901.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"911.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"921.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"931.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"941.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"951.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"961.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"971.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"981.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"991.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1001.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1011.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1021.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1031.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1041.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1051.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1061.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1071.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1081.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1091.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1101.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1111.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1121.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1131.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1141.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1151.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1161.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1171.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1181.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><rect x=\"1191.3\" y=\"99\" width=\"7.4\" height=\"87\" rx=\"1.6\" fill=\"#006342\"/><path d=\"M422 108v-10h256v10\" fill=\"none\" stroke=\"#ad231f\" vector-effect=\"non-scaling-stroke\"/></svg><code>Inactive</code><input type=\"range\" class=\"ds-control\" min=\"0\" max=\"119\" value=\"83\" aria-label=\"Inspect a minute of check history\"/></div></div>",
+      "css": ".ds-frame{display:grid;justify-items:center;align-items:center;box-sizing:border-box;padding:18px;background:#f7f9f6;font:16px/1.5 Geist,sans-serif;color:#102f37}.ds-control{font:inherit;cursor:pointer;background:none;border:none;text-decoration:none;color:inherit;padding:0;box-sizing:border-box}.ds-control:focus-visible{outline:3px solid #005b6b;outline-offset:4px}.ds-plot{width:100%;position:relative;height:178px;border-bottom:1px solid #a2bfc0}.ds-plot code{position:absolute;left:45.83%;top:45%;transform:translate(-50%,-100%);color:#ad231f;font:450 14px/1.45 \"Geist Mono\",monospace}.ds-control{appearance:none;margin:0;position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize}.ds-control::-webkit-slider-thumb{appearance:none;width:2px;height:178px;background:#102f37}.ds-control:is(:hover,:active){cursor:ew-resize}.ds-control:focus-visible{outline-width:2px}"
+    },
+    {
+      "name": "Human review",
+      "kind": "custom",
+      "refersTo": "relay-stop",
+      "description": "Mark the human decision at the end of a specialist investigation.",
+      "html": "<div class=\"ds-frame\"><button class=\"ds-control\" aria-pressed=\"false\"><strong>Human review</strong><code>Restart proposed</code></button></div>",
+      "css": ".ds-frame{display:grid;justify-items:center;align-items:center;box-sizing:border-box;padding:18px;background:#d2e8e7;font:16px/1.5 Geist,sans-serif;color:#102f37}.ds-control{font:inherit;cursor:pointer;background:none;border:none;text-decoration:none;color:inherit;padding:0;box-sizing:border-box}.ds-control:focus-visible{outline:3px solid #005b6b;outline-offset:4px}.ds-control{background:#d2e8e7;padding:10px clamp(7px,.9vw,16px);text-align:left}.ds-control strong{display:flex;align-items:center;gap:8px;font-size:clamp(16px,1.33vw,23px);font-weight:570;letter-spacing:-.02em;line-height:1.3}.ds-control strong:before{content:\"\";width:9px;height:9px;border-radius:1px;background:#705600}.ds-control code{display:block;margin-top:5px;font:450 clamp(12px,.94vw,16px)/1.45 \"Geist Mono\",monospace;color:#405d62}.ds-control:is(:hover,:active) strong,.ds-control[aria-pressed=true] strong{color:#005b6b;text-decoration:underline;text-underline-offset:4px}"
+    },
+    {
+      "name": "Cited observation",
       "kind": "chip",
-      "refersTo": "badge",
-      "description": "Amber mono label marking a human decision that is still pending.",
-      "html": "<span class=\"ds-badge ds-badge-warn\"><span class=\"ds-badge-dot\" aria-hidden=\"true\"></span>Awaiting approval</span>",
-      "css": ".ds-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid transparent;border-radius:6px;font-family:var(--font-code);font-size:0.6875rem;font-weight:500;line-height:1;letter-spacing:0.06em;text-transform:uppercase}.ds-badge-warn{border-color:color-mix(in srgb,var(--warn) 30%,transparent);background:var(--warn-soft);color:var(--warn)}.ds-badge-dot{width:6px;height:6px;border-radius:999px;background:currentColor}"
+      "refersTo": "evidence",
+      "description": "Show a reference beneath an AI Engineer answer.",
+      "html": "<div class=\"ds-frame\"><code class=\"ds-reference\">orders.service inactive</code></div>",
+      "css": ".ds-frame{display:grid;justify-items:center;align-items:center;box-sizing:border-box;padding:18px;background:#f7f9f6;font:16px/1.5 Geist,sans-serif;color:#102f37}.ds-reference{font:450 12px/1.45 \"Geist Mono\",monospace;padding:3px 7px;border:1px solid #a2bfc0;border-radius:4px;color:#005b6b}"
     },
     {
-      "name": "Healthy Badge",
-      "kind": "chip",
-      "refersTo": "badge",
-      "description": "Green mono label for verified or recovered state.",
-      "html": "<span class=\"ds-badge ds-badge-ok\"><span class=\"ds-badge-dot\" aria-hidden=\"true\"></span>Verified</span>",
-      "css": ".ds-badge-ok{border-color:color-mix(in srgb,var(--ok) 30%,transparent);background:var(--ok-soft);color:var(--ok)}.ds-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid transparent;border-radius:6px;font-family:var(--font-code);font-size:0.6875rem;font-weight:500;line-height:1;letter-spacing:0.06em;text-transform:uppercase}.ds-badge-dot{width:6px;height:6px;border-radius:999px;background:currentColor}"
-    },
-    {
-      "name": "Record Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Panel card with hairline border and shallow functional shadow.",
-      "html": "<div class=\"ds-card\"><p class=\"ds-card-kicker\">Incident</p><h3 class=\"ds-card-title\">checkout-api exited</h3><p class=\"ds-card-copy\">Unit reloaded twice; evidence contradicts an OOM kill.</p></div>",
-      "css": ".ds-card{padding:20px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow-panel)}.ds-card-kicker{margin:0 0 8px;font-family:var(--font-code);font-size:0.6875rem;font-weight:560;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-3)}.ds-card-title{margin:0 0 8px;font-family:var(--font-display);font-size:1.0625rem;font-weight:570;line-height:1.35;letter-spacing:-0.014em}.ds-card-copy{margin:0;font-size:1rem;line-height:1.66;color:var(--ink-2)}"
-    },
-    {
-      "name": "Eyebrow Label",
+      "name": "Approval progress",
       "kind": "custom",
-      "description": "Mono cobalt kicker with a short leading rule, used above section titles.",
-      "html": "<p class=\"ds-eyebrow\">Human approval</p>",
-      "css": ".ds-eyebrow{display:inline-flex;align-items:center;gap:0.55rem;margin:0;color:var(--accent);font-family:var(--font-code);font-size:0.6875rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase}.ds-eyebrow::before{content:\"\";width:14px;height:1.5px;background:currentColor;opacity:0.85}"
-    },
-    {
-      "name": "Evidence Surface",
-      "kind": "custom",
-      "description": "Signature Manager record frame for incident, approval and verification evidence.",
-      "html": "<figure class=\"ds-console\"><figcaption class=\"ds-console-bar\">Manager · Incident 1184</figcaption><div class=\"ds-console-body\"><h4 class=\"ds-console-title\">checkout-api exited</h4><p class=\"ds-console-copy\">Unit reloaded twice; journal contradicts an OOM kill.</p></div></figure>",
-      "css": ".ds-console{margin:0;overflow:clip;border:1px solid var(--console-line-strong);border-radius:10px;background:var(--console-bg);color:var(--console-ink);box-shadow:var(--shadow-float);font-family:var(--font-text);font-size:0.875rem;line-height:1.5}.ds-console-bar{display:flex;align-items:center;height:34px;padding:0 12px;border-bottom:1px solid var(--console-line);background:var(--console-bar);font-family:var(--font-code);font-size:0.6875rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--console-ink-3)}.ds-console-body{padding:14px}.ds-console-title{margin:0 0 6px;font-family:var(--font-display);font-size:1.05rem;font-weight:600;line-height:1.18;letter-spacing:-0.02em;color:var(--console-ink)}.ds-console-copy{margin:0;color:var(--console-ink-2)}"
-    },
-    {
-      "name": "Status Dot",
-      "kind": "custom",
-      "description": "Six-pixel current-color dot with an optional live pulse; motion disabled under reduced motion.",
-      "html": "<span class=\"ds-status-dot\" aria-hidden=\"true\"></span>",
-      "css": ".ds-status-dot{display:inline-block;width:6px;height:6px;border-radius:999px;background:currentColor;animation:ds-pulse 2.6s cubic-bezier(0.65,0,0.35,1) infinite}@keyframes ds-pulse{0%,100%{opacity:1}50%{opacity:0.7}}@media (prefers-reduced-motion:reduce){.ds-status-dot{animation:none}}"
+      "refersTo": "approval",
+      "description": "One explicitly labelled approved vote and one pending vote; neither claims verified recovery.",
+      "html": "<div class=\"ds-frame\"><div class=\"ds-votes\"><span><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Admin 1 · Approved</span><span><i></i>Admin 2 · Pending</span></div></div>",
+      "css": ".ds-frame{display:grid;justify-items:center;align-items:center;box-sizing:border-box;padding:18px;background:#003d47;font:16px/1.5 Geist,sans-serif;color:#fff9ec}.ds-votes,.ds-votes span{display:flex;align-items:center;gap:27px}.ds-votes span{font:14px \"Geist Mono\",monospace;gap:8px;color:#ffdc75}.ds-votes span:first-child{color:#74edb0}.ds-votes i{width:14px;height:14px;border:1px solid currentColor;border-radius:50%;box-sizing:border-box}"
     }
   ],
   "narrative": {
-    "northStar": "Operational Editorial",
-    "overview": "Sentrune reads like an operations record set in editorial typography. Warm-neutral paper carries explanation; graphite instrument panels carry evidence; a single steel-cobalt signal connects the two. The system presents a credible infrastructure product by showing a realistic synthetic incident record — detection, evidence, investigation, approval, execution and verification — rather than claiming outcomes in decorative chrome. Typography does the persuading: large, tightly tracked display type for the claim, quiet lead paragraphs for the reasoning, and mono labels for the facts an operator would actually read.\n\nThe palette is deliberately unglamorous. Warm paper and graphite form a duotone reading environment; steel cobalt is reserved for connection, focus and brand action; amber appears only at a pending human gate; operational green, rust and slate carry state meaning and stay independent of the brand. Bands alternate between reading surfaces and instrument surfaces so the visitor can tell explanation from product evidence at a glance.\n\nThe system rejects SaaS gloss (glassmorphism, glow gradients, oversized rounded cards, decorative AI sparkle), consumer-AI product language (chat-first layouts, purple gradients, anthropomorphic assistant personas) and terminal cosplay (fake scanlines, CRT green, hacker clichés as ornament). It also rejects generic dashboard marketing: no KPI walls, repetitive metric grids, excessive information density or full application dashboards used indiscriminately as illustration. Product previews, interactive demonstrations, technical vectors and motion stay only where they communicate an actual capability.",
+    "northStar": "Service Anatomy",
+    "overview": "An on-call engineer can have a reachable Linux host and a failing application. Sentrune makes that distinction visible. Open brackets hold the host, service, port and HTTP readings along a rising line. Selecting one reveals what the check actually tells us.\n\nThe same evidence takes different forms as the question changes. Bars show when a check failed. Branching lines show which specialists examined it. A proposal and its human review sit side by side so a platform lead can see exactly what the team would authorize.",
     "keyCharacteristics": [
-      "Warm paper and graphite bands alternate; instrument surfaces stay theme-true and crisp.",
-      "One steel-cobalt brand accent; amber is a gate, not a decoration; status colors keep their own meaning.",
-      "Hairline borders and tonal layering carry structure; shadows are functional and shallow.",
-      "Geist Sans editorial display with a hard tracking floor; Geist Mono only for identifiers and short technical values.",
-      "Near-square geometry: 2–10px radii on controls, cards and surfaces.",
-      "Observation, hypothesis, authorization and verification states are always visually separable."
+      "Open records with repeated strokes, precise brackets and readable identifiers.",
+      "Broad fields of mineral paper and deep petrol separated by thin rules.",
+      "A visible distinction between observations, proposals, human decisions and recovery checks."
     ],
     "rules": [
-      { "name": "The One Accent Rule", "body": "Steel cobalt is the only brand accent. If a second color attracts attention, it is status, not brand — label it accordingly or remove it.", "section": "colors" },
-      { "name": "The Amber Gate Rule", "body": "Amber appears only where a human decision is pending. It never marks urgency, marketing emphasis or ordinary warnings.", "section": "colors" },
-      { "name": "The No Green Cast Rule", "body": "Neutrals stay neutral: cool graphite and charcoal, warm paper and stone. Never tint neutrals sage or green.", "section": "colors" },
-      { "name": "The Status Independence Rule", "body": "Operational colors mean the same thing in both themes and are never restyled as brand colors. Meaning survives theme switching.", "section": "colors" },
-      { "name": "The Tracking Floor Rule", "body": "Display tracking never exceeds -0.036em (tighter is forbidden); Geist's wider counters close up and the claim loses legibility. Body copy never drops below 16px.", "section": "typography" },
-      { "name": "The Mono Is Not Prose Rule", "body": "Geist Mono is for short technical values — identifiers, commands, timestamps, status labels. If it reads as a sentence, it is set in Geist Sans.", "section": "typography" },
-      { "name": "The Hairline Rule", "body": "If a 1px border can express the boundary, do not add a shadow. Shadows separate floating instruments from reading surfaces, nothing more.", "section": "elevation" },
-      { "name": "The No Glow Rule", "body": "No luminous gradients, glass edges or colored drop shadows. Accent light appears only as the masked hero halo or a soft tint fill.", "section": "elevation" }
+      {
+        "name": "The Brand and State Rule",
+        "body": "Brand, action, selection and diagram roles describe the interface. Only state roles describe an observation or decision result. The compatibility alias `--green` always resolves to `--brand-accent`; it never means healthy. Use `--status-healthy` or its `--ok` alias for a passed check.",
+        "section": "colors"
+      },
+      {
+        "name": "The Human Review Rule",
+        "body": "Keep the final specialist handoff visibly distinct with a pending-gold marker and the words “Human review”. Show each pending approval as an open circle and each recorded approval as a check with an explicit “Approved” label. That check records a human decision; it does not claim the service recovered.",
+        "section": "colors"
+      },
+      {
+        "name": "The Verification Rule",
+        "body": "“Executed” and “Verified” are separate states. A successful command may be reported as executed while recovery remains unknown. Show “Recovery verified” only after independent checks pass; a failed check retains the failed state and leaves the incident open for review.",
+        "section": "colors"
+      }
     ],
     "dos": [
-      "Do alternate paper reading bands with graphite instrument bands so explanation and evidence stay distinct.",
-      "Do use steel cobalt for exactly one job per region: connection, focus or primary action.",
-      "Do keep amber for a pending human approval and label it as such.",
-      "Do keep display tracking at or above -0.036em and body copy at 16px or larger.",
-      "Do use Geist Mono only for identifiers, commands, timestamps and short labels.",
-      "Do keep radii at 2–10px for controls, cards and records, with 8px controls.",
-      "Do preserve authentic product previews, interactive demonstrations, technical vectors and meaningful motion where they communicate a real capability.",
-      "Do verify both themes at 320–1920px with WCAG AA contrast, visible focus and reduced-motion support."
+      "Do keep the Sentrune rune and Geist wordmark together.",
+      "Do label the demonstration “Illustrative example · synthetic data”.",
+      "Do pair changing readings with a text explanation and a keyboard-operable control.",
+      "Do use the role tokens for the current theme and surface; keep brand emphasis separate from operational state."
     ],
     "donts": [
-      "Don't use glassmorphism, glow gradients, oversized rounded cards or decorative AI sparkle.",
-      "Don't build chat-first layouts, purple gradients or anthropomorphic assistant treatments.",
-      "Don't use scanlines, CRT green or hacker clichés as ornament.",
-      "Don't ship generic dashboard templates, repetitive KPI grids, excessive information density or full application dashboards used indiscriminately as marketing illustration.",
-      "Don't tint neutrals sage or green, or restyle status colors as brand accents.",
-      "Don't turn every section into a card or repeat one card template across pages.",
-      "Don't add scroll-triggered reveals, constant motion or permanent decorative animation.",
-      "Don't set paragraphs in mono or push display tracking tighter than the floor."
+      "Don't use a successful restart as proof that the endpoint recovered.",
+      "Don't let a specialist recommendation stand in for human approval.",
+      "Don't use warning orange, pending gold or unknown slate interchangeably, or use `--green` to indicate health.",
+      "Don't shrink the wide relay into a phone viewport. Switch to its portrait drawing at 880px."
     ]
   }
 }
