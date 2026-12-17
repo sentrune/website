@@ -53,8 +53,53 @@ const stages = [
 ] as const;
 
 function SoftwarePlane({ id }: { id: string }) {
-  return <svg className="security-connection-plane" viewBox="0 0 360 200" preserveAspectRatio="none" fill="none" aria-hidden="true"><title>{id}</title>{Array.from({ length: 7 }, (_, index) => <path key={index} d={`M${20 - index * 1.4} ${20 + index * 4} H${338 - index * 1.4} V${166 + index * 4} H${20 - index * 1.4} Z`} stroke="currentColor" opacity={0.62 - index * 0.065} />)}</svg>;
+  return (
+    <svg className="security-connection-plane" viewBox="0 0 360 210" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <title>{id}</title>
+      <path d="M28 18H332V180H28Z" fill="var(--surface-raised)" />
+      {Array.from({ length: 8 }, (_, index) => (
+        <path
+          key={index}
+          d={`M${46 - index * 2.1} ${18 + index * 2.4} H${28 - index * 2.1} V${180 + index * 2.4} H${46 - index * 2.1} M${314 + index * 2.1} ${18 + index * 2.4} H${332 + index * 2.1} V${180 + index * 2.4} H${314 + index * 2.1}`}
+          stroke="currentColor"
+          strokeWidth={index === 0 ? "1.8" : "1"}
+          opacity={index === 0 ? 0.92 : 0.54 - index * 0.064}
+        />
+      ))}
+    </svg>
+  );
 }
+
+const verifiedProperties = [
+  {
+    id: "outbound",
+    icon: ArrowRight,
+    label: "Outbound initiation",
+    detail: "Edge initiates from your Linux host. No inbound management port.",
+    stages: ["transport", "lifecycle"],
+  },
+  {
+    id: "tls",
+    icon: LockKeyhole,
+    label: "Verified TLS",
+    detail: "CA and server-name checks pass before tunnel credentials are sent.",
+    stages: ["transport"],
+  },
+  {
+    id: "identity",
+    icon: Fingerprint,
+    label: "Bound identity",
+    detail: "Single-use enrollment token and workspace-bound Edge credentials.",
+    stages: ["identity", "authentication", "lifecycle"],
+  },
+  {
+    id: "enforcement",
+    icon: ShieldCheck,
+    label: "Local enforcement",
+    detail: "Edge validates human authorization and local policy on your host.",
+    stages: ["operations"],
+  },
+] as const;
 
 export function SecurityConnection() {
   const [selected, select] = useState(1);
@@ -79,8 +124,16 @@ export function SecurityConnection() {
   return (
     <figure className="security-connection" aria-label="Interactive Edge connection and evidence-processing example">
       <figcaption><strong>Follow the connection and the evidence</strong><span>Illustrative example · synthetic data</span></figcaption>
+      <dl className="security-verified-strip" aria-label="Verified connection-security properties">
+        {verifiedProperties.map(({ id, icon: PropIcon, label, detail, stages: matched }) => (
+          <div key={id} data-active={(matched as readonly string[]).includes(stage.target) ? "true" : undefined}>
+            <dt><PropIcon size={15} aria-hidden="true" /><span>{label}</span></dt>
+            <dd>{detail}</dd>
+          </div>
+        ))}
+      </dl>
       <div className="security-connection-tabs" role="tablist" aria-label="Connection lifecycle">
-        {stages.map(({ name, icon: StageIcon }, index) => <button type="button" role="tab" id={`security-connection-tab-${index}`} key={name} aria-selected={selected === index} aria-controls="security-connection-panel" tabIndex={selected === index ? 0 : -1} onClick={() => selectStage(index)} onKeyDown={(event) => navigate(event, index)}><StageIcon size={17} aria-hidden="true" />{name}</button>)}
+        {stages.map(({ name, icon: StageIcon }, index) => <button type="button" role="tab" id={`security-connection-tab-${index}`} key={name} aria-selected={selected === index} aria-controls="security-connection-panel" tabIndex={selected === index ? 0 : -1} onClick={() => selectStage(index)} onKeyDown={(event) => navigate(event, index)}><span className="security-tab-step" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><StageIcon size={16} aria-hidden="true" /><span>{name}</span></button>)}
       </div>
       <div className="security-connection-diagram" data-stage={stage.target} data-refused={refused}>
         <div className="security-connection-customer">

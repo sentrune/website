@@ -17,8 +17,13 @@ function LocalBoundary() {
   return (
     <figure className="security-local" aria-label="An approved proposal meets the local Edge execution boundary on a customer-owned Linux host">
       <div className="security-request"><span>From Manager</span><strong>Human-approved proposal</strong><div><Fingerprint size={17} aria-hidden="true" /><span>Action · target · proposal hash · window</span></div></div>
-      <div className="security-local-connector" aria-hidden="true"><ArrowDown size={22} /></div>
+      <div className="security-local-connector" aria-hidden="true"><ArrowDown size={20} /></div>
       <div className="security-host-boundary">
+        <svg className="security-host-depth" viewBox="0 0 460 320" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          {Array.from({ length: 6 }, (_, i) => (
+            <path key={i} d={`M${22 - i * 2.4} ${6 + i * 2.8} H${8 - i * 2.4} V${302 + i * 2.8} H${22 - i * 2.4} M${438 + i * 2.4} ${6 + i * 2.8} H${452 + i * 2.4} V${302 + i * 2.8} H${438 + i * 2.4}`} stroke="currentColor" strokeWidth={i === 0 ? "1.6" : "1"} opacity={0.55 - i * 0.08} />
+          ))}
+        </svg>
         <div className="security-host-label"><span>Your Linux host</span><LockKeyhole size={17} aria-hidden="true" /></div>
         <div className="security-edge-title"><strong>Edge</strong><span>Local enforcement</span></div>
         <ul><li><Check size={17} aria-hidden="true" />Check authorization</li><li><Check size={17} aria-hidden="true" />Apply local policy</li><li><Check size={17} aria-hidden="true" />Run only the permitted action</li></ul>

@@ -21,6 +21,7 @@
   border: 1px solid var(--rule);
   border-radius: 12px;
   overflow: hidden;
+  background: var(--paper);
 }
 .chat-head,
 .chat-head strong,
@@ -67,30 +68,420 @@
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
 }
+.everyday-conversation {
+  grid-template-columns: minmax(0, 1.95fr) minmax(0, 0.85fr);
+}
 .conversation > * { min-width: 0; }
-.everyday-context, .everyday-source, .everyday-tool summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.everyday-context { font-size: 14px; color: var(--muted); }
-.everyday-context code { color: var(--green); padding: 5px 9px; background: var(--sky); border: 1px solid var(--rule); border-radius: 4px; }
-.everyday-composer { display: grid; gap: 9px; font-size: 14px; }
-.everyday-composer textarea { resize: vertical; width: 100%; min-height: 96px; padding: 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--wire); border-radius: 6px; font: inherit; line-height: 1.55; }
-.everyday-send { display: flex; flex-wrap: wrap; }
-.everyday-conversation .dialogue > small { font-size: 13px; color: var(--muted); line-height: 1.6; }
-.everyday-result { display: grid; gap: 20px; scroll-margin-block: 24px; }
-.everyday-result .thread-start { margin-left: auto; }
-.everyday-tool { border-block: 1px solid var(--rule); font-size: 14px; }
-.everyday-tool summary { cursor: pointer; min-height: 54px; padding-block: 12px; }
-.everyday-tool summary code { overflow-wrap: anywhere; }
-.everyday-tool summary span { color: var(--muted); }
-.everyday-tool > div { padding-bottom: 18px; }
-.everyday-tool pre { overflow-wrap: anywhere; white-space: pre-wrap; font: 13px/1.65 var(--mono); margin-block: 9px 16px; }
-.everyday-followup { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; padding: 13px; border: 1px solid var(--wire); border-radius: 6px; font-size: 15px; color: var(--green); }
-.everyday-followup:hover { background: var(--sky); }
-.everyday-session { gap: 20px; font-size: 15px; line-height: 1.6; }
-.everyday-session .evidence-heading { padding-bottom: 0; }
-.everyday-source { padding-block: 16px; border-block: 1px solid var(--rule); }
-.everyday-source span { display: block; font-size: 13px; color: var(--muted); }
-.everyday-session .suggestion { margin-top: auto; }
-.everyday-session .suggestion .inline { margin-top: 18px; }
+.home-sr-only,
+.home-message-role {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.home-message-mention {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--brand-accent) 10%, transparent);
+  color: var(--brand-accent);
+  font: 500 13px/1.6 var(--mono);
+  vertical-align: baseline;
+}
+.home-message-mention > svg {
+  flex-shrink: 0;
+}
+.everyday-dialogue {
+  gap: 22px;
+}
+.everyday-thread {
+  display: grid;
+  gap: 24px;
+  scroll-margin-block: 24px;
+}
+.everyday-thread:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+.everyday-user-turn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.everyday-user-turn .thread-start {
+  padding: 13px 18px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--surface-raised);
+  border: 1px solid var(--rule);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.everyday-user-turn .thread-start p {
+  margin: 0;
+}
+.everyday-assistant-turn {
+  display: grid;
+  gap: 14px;
+}
+.everyday-byline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.everyday-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--brand-accent);
+  color: var(--brand-on-accent);
+  flex-shrink: 0;
+}
+.everyday-fixed-label {
+  font-size: 12px;
+  line-height: 1.55;
+  padding: 10px 13px;
+  border-radius: 5px;
+  background: var(--status-info-surface);
+  color: var(--status-info);
+  margin: 0;
+}
+.everyday-answer-copy p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.72;
+  max-width: 64ch;
+  color: var(--ink);
+}
+.everyday-evidence-strip {
+  display: grid;
+  gap: 6px;
+  padding-top: 2px;
+}
+.everyday-evidence-strip > span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.everyday-evidence-strip > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.everyday-evidence-item {
+  display: inline-flex;
+  align-items: start;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.everyday-evidence-item > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--muted);
+}
+.everyday-evidence-item > span {
+  display: grid;
+  gap: 1px;
+}
+.everyday-evidence-item strong {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.everyday-evidence-item code {
+  font-size: 12px;
+  color: var(--ink);
+}
+.everyday-evidence-item[data-state="unknown"] > svg,
+.everyday-evidence-item[data-state="unknown"] code {
+  color: var(--status-unknown);
+}
+.everyday-tool {
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+}
+.everyday-tool summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 8px;
+  list-style: none;
+  color: var(--ink);
+}
+.everyday-tool summary::-webkit-details-marker {
+  display: none;
+}
+.everyday-tool summary > svg:first-child {
+  color: var(--status-healthy);
+  flex-shrink: 0;
+}
+.everyday-tool[data-has-gap="true"] summary > svg:first-child {
+  color: var(--status-unknown);
+}
+.everyday-tool summary > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  font-weight: 530;
+}
+.everyday-tool summary small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.everyday-tool summary small code {
+  font-size: 12px;
+  color: var(--diagram-label);
+}
+.everyday-tool summary > svg:last-child {
+  color: var(--muted);
+  transition: transform 160ms ease-out;
+}
+.everyday-tool[open] summary > svg:last-child {
+  transform: rotate(180deg);
+}
+.everyday-tool-body {
+  padding: 12px 14px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--sky);
+  margin-bottom: 4px;
+}
+.everyday-tool-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.everyday-tool-row > svg {
+  margin-top: 3px;
+  color: var(--muted);
+}
+.everyday-tool-row strong {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.everyday-tool-body pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font: 12px/1.6 var(--mono);
+  margin-block: 6px 12px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.everyday-tool-body pre:last-child {
+  margin-bottom: 0;
+}
+.everyday-tool-body p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 6px;
+  color: var(--muted);
+}
+.everyday-turn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding-top: 2px;
+}
+.everyday-followup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--green);
+  text-align: left;
+}
+.everyday-followup:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.everyday-state-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.everyday-state-toggle:hover {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.everyday-followup-turn {
+  display: grid;
+  gap: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  animation: reply-in 0.28s ease-out;
+}
+.everyday-composer-box {
+  margin-top: auto;
+  border: 1px solid color-mix(in srgb, var(--wire) 72%, var(--rule));
+  border-radius: 14px;
+  background: var(--sky);
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+.everyday-composer-box:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--brand-accent);
+}
+.everyday-composer-box textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  min-height: 68px;
+  padding: 14px 16px 6px;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.everyday-composer-box textarea:focus-visible {
+  outline: 0;
+}
+.everyday-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 10px 10px 14px;
+}
+.everyday-composer-resource {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 0;
+}
+.everyday-composer-resource code {
+  font-size: 12px;
+  color: var(--ink);
+}
+.everyday-send-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--brand-action);
+  color: var(--brand-on-action);
+  transition: background-color 150ms ease-out;
+}
+.everyday-send-btn > svg {
+  width: 18px;
+  height: 18px;
+}
+.everyday-send-btn:hover:not(:disabled) {
+  background: var(--brand-action-hover);
+}
+.everyday-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.everyday-tour-note {
+  display: block;
+  margin-top: -12px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.everyday-session {
+  gap: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.everyday-session-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+}
+.everyday-session-heading > svg {
+  color: var(--muted);
+}
+.everyday-session-group {
+  display: grid;
+  gap: 10px;
+}
+.everyday-session-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+.everyday-source {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+}
+.everyday-source > svg {
+  color: var(--green);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.everyday-source code {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+}
+.everyday-source span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.everyday-session-note {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.everyday-session .suggestion {
+  margin-top: auto;
+  font-size: 13px;
+}
+.everyday-session .suggestion p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.everyday-session .suggestion .inline {
+  margin-top: 14px;
+  font-size: 13px;
+}
 .incident-conversation-note { font-size: 13px; line-height: 1.6; color: var(--muted); padding: 14px var(--gutter); border-bottom: 1px solid var(--rule); }
 .dialogue,
 .inspector {
@@ -288,7 +679,8 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
-  .conversation {
+  .conversation,
+  .everyday-conversation {
     display: block;
   }
   .inspector {
@@ -353,5 +745,13 @@
   }
   .chat .inline {
     font-size: 15px;
+  }
+  .everyday-send-btn {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
+  .everyday-composer-box textarea {
+    font-size: 16px;
   }
 }

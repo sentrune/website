@@ -118,8 +118,24 @@ html, .ink-field, [data-color-context] {
   flex-wrap: wrap;
   min-width: 0;
 }
-#links a { white-space: nowrap; }
-#links a:hover,
+#links a {
+  white-space: nowrap;
+  padding-block: 6px;
+  color: var(--text-secondary);
+  transition: color 150ms ease-out;
+}
+#links a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+#links a[aria-current="page"] {
+  color: var(--brand-accent);
+  font-weight: 580;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
 .inline:hover,
 .base nav a:hover {
   text-decoration: underline;
@@ -137,6 +153,13 @@ html, .ink-field, [data-color-context] {
   height: 42px;
   display: grid;
   place-items: center;
+  border-radius: 4px;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+#theme:hover,
+#menu:hover {
+  background: var(--low);
+  color: var(--brand-accent);
 }
 #menu {
   display: none;
@@ -271,12 +294,16 @@ html:not(.dark) .lucide-sun {
     display: grid;
     width: 100%;
     background: var(--sky);
-    padding: 18px 24px;
-    gap: 0;
+    padding: 14px 24px;
+    gap: 2px;
     border: 1px solid var(--rule);
+    border-radius: 0 0 6px 6px;
   }
   #links a {
     padding: 12px 0;
+  }
+  #links.show a + a {
+    border-top: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
   }
   .tools {
     margin-left: auto;

@@ -1,20 +1,20 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, CheckCheck, CircleX, FileCheck2, GitBranch, LockKeyhole, RotateCcw, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 const stages = [
-  { id: "detect", title: "Detect", owner: "Declared checks", time: "12:42:00", heading: "A failure with a precise target.", description: "The host still responds. The Orders API does not. A failed check opens an incident around the affected service, rather than turning every host signal into a cause." },
-  { id: "evidence", title: "Collect evidence", owner: "Edge diagnostics", time: "12:42:03", heading: "Bound the evidence to the incident.", description: "Collect a timestamped snapshot of the host, service, port and HTTP target. These readings describe this moment; they are not a promise of complete logs, metrics or traces." },
-  { id: "delegate", title: "Delegate", owner: "AI coordinator", time: "12:42:05", heading: "Select specialists for the symptom.", description: "The connection failure calls for network checks. The inactive unit calls for service lifecycle investigation. The coordinator assigns these two questions to different specialists." },
-  { id: "investigate", title: "Investigate", owner: "Incident investigator", time: "12:42:12", heading: "Connect findings without inventing a cause.", description: "The investigator combines the specialist results. An inactive service is consistent with the missing listener and refused connection. Why the service stopped is still uncertain." },
-  { id: "critique", title: "Critique", owner: "AI critic · example path", time: "12:42:16", heading: "Challenge the leap from symptom to cause.", description: "In this example, a critic inspects the supplied evidence and asks whether the causal claim is supported. It can challenge a conclusion; it cannot supply missing observations or approve a change." },
-  { id: "propose", title: "Propose", owner: "Scoped recommendation", time: "12:42:20", heading: "One action. One named target.", description: "The proposal is a restart of one service on one host, with an explicit recovery check. It is a recommendation for your team to consider, not permission to run a command." },
-  { id: "review", title: "Review", owner: "AI reviewer · example path", time: "12:42:24", heading: "Review the action, then hand over.", description: "This example’s reviewer checks target, risk and safeguards. A positive AI review advances the proposal to people. It does not produce an authorization grant." },
-  { id: "approve", title: "Human approval", owner: "Your workspace administrators", time: "12:43:00", heading: "The decision belongs to people.", description: "For this governed example, two different Workspace Admins must approve the same scoped proposal. Try approving or declining it. This signer count illustrates this policy, not every Sentrune action." },
-  { id: "execute", title: "Execute", owner: "Authorization checks → Edge", time: "12:44:00", heading: "Permission is checked before action.", description: "Inspect this stage at any time. The simulated restart stays locked until both example approvals exist and a valid, matching grant passes the check. Expired or mismatched permission is refused." },
-  { id: "verify", title: "Verify", owner: "Fresh recovery checks", time: "12:44:06", heading: "A receipt is not a recovery result.", description: "After an authorized action, fresh service and HTTP observations are checked separately. Choose an illustrative outcome to see why execution success can still end in failed or inconclusive recovery." },
+  { id: "detect", phase: "Observe", title: "Detect", owner: "Declared checks", time: "12:42:00", heading: "A failure with a precise target.", description: "The host still responds. The Orders API does not. A failed check opens an incident around the affected service, rather than turning every host signal into a cause." },
+  { id: "evidence", phase: "Observe", title: "Collect evidence", owner: "Edge diagnostics", time: "12:42:03", heading: "Bound the evidence to the incident.", description: "Collect a timestamped snapshot of the host, service, port and HTTP target. These readings describe this moment; they are not a promise of complete logs, metrics or traces." },
+  { id: "delegate", phase: "Investigate", title: "Delegate", owner: "AI coordinator", time: "12:42:05", heading: "Select specialists for the symptom.", description: "The connection failure calls for network checks. The inactive unit calls for service lifecycle investigation. The coordinator assigns these two questions to different specialists." },
+  { id: "investigate", phase: "Investigate", title: "Investigate", owner: "Incident investigator", time: "12:42:12", heading: "Connect findings without inventing a cause.", description: "The investigator combines the specialist results. An inactive service is consistent with the missing listener and refused connection. Why the service stopped is still uncertain." },
+  { id: "critique", phase: "Investigate", title: "Critique", owner: "AI critic · example path", time: "12:42:16", heading: "Challenge the leap from symptom to cause.", description: "In this example, a critic inspects the supplied evidence and asks whether the causal claim is supported. It can challenge a conclusion; it cannot supply missing observations or approve a change." },
+  { id: "propose", phase: "Investigate", title: "Propose", owner: "Scoped recommendation", time: "12:42:20", heading: "One action. One named target.", description: "The proposal is a restart of one service on one host, with an explicit recovery check. It is a recommendation for your team to consider, not permission to run a command." },
+  { id: "review", phase: "Authorize", title: "Review", owner: "AI reviewer · example path", time: "12:42:24", heading: "Review the action, then hand over.", description: "This example’s reviewer checks target, risk and safeguards. A positive AI review advances the proposal to people. It does not produce an authorization grant." },
+  { id: "approve", phase: "Authorize", title: "Human approval", owner: "Your workspace administrators", time: "12:43:00", heading: "The decision belongs to people.", description: "For this governed example, two different Workspace Admins must approve the same scoped proposal. Try approving or declining it. This signer count illustrates this policy, not every Sentrune action." },
+  { id: "execute", phase: "Act & Verify", title: "Execute", owner: "Authorization checks → Edge", time: "12:44:00", heading: "Permission is checked before action.", description: "Inspect this stage at any time. The simulated restart stays locked until both example approvals exist and a valid, matching grant passes the check. Expired or mismatched permission is refused." },
+  { id: "verify", phase: "Act & Verify", title: "Verify", owner: "Fresh recovery checks", time: "12:44:06", heading: "A receipt is not a recovery result.", description: "After an authorized action, fresh service and HTTP observations are checked separately. Choose an illustrative outcome to see why execution success can still end in failed or inconclusive recovery." },
 ] as const;
 
 type GrantCondition = "valid" | "expired" | "mismatch";
@@ -241,6 +241,14 @@ export default function JourneyExperience() {
   const bothApproved = approvals.every(Boolean) && !declined;
   const authorized = bothApproved && condition === "valid" && grantCheck === "valid";
 
+  useEffect(() => {
+    const tab = tabs.current[selected];
+    const list = tab?.parentElement;
+    if (!tab || !list || list.scrollWidth <= list.clientWidth) return;
+    const targetLeft = tab.offsetLeft - (list.clientWidth - tab.clientWidth) / 2;
+    list.scrollLeft = Math.max(0, Math.min(list.scrollWidth - list.clientWidth, targetLeft));
+  }, [selected]);
+
   function choose(index: number, focus = false, reveal = true) {
     const target = Math.max(0, Math.min(stages.length - 1, index));
     const url = new URL(window.location.href);
@@ -348,17 +356,49 @@ export default function JourneyExperience() {
     </>; break;
   }
 
+  const phases = [
+    { name: "Observe", range: "01–02", active: selected <= 1, passed: selected > 1, gate: false },
+    { name: "Investigate", range: "03–06", active: selected >= 2 && selected <= 5, passed: selected > 5, gate: false },
+    { name: "Authorize", range: "07–08", active: selected >= 6 && selected <= 7, passed: selected > 7, gate: true },
+    { name: "Act & Verify", range: "09–10", active: selected >= 8, passed: false, gate: false },
+  ];
+
+  const remaining = stages.length - 1 - selected;
+  const nextStage = selected < stages.length - 1 ? stages[selected + 1] : null;
+
   return <section id="incident" className="journey-experience ink-field" aria-label="Interactive synthetic incident journey">
     <div className="wrap">
       <div className="journey-incident-heading"><div><strong>Orders API</strong><code>web-01 · orders.service · TCP 8080</code></div><span>Illustrative example · synthetic data</span><button type="button" onClick={reset}><RotateCcw size={15} aria-hidden="true" />Reset example</button></div>
-      <div className="journey-stage-list" role="tablist" aria-label="Incident stages">{stages.map((item, index) => <button type="button" key={item.id} id={`journey-tab-${item.id}`} ref={(element) => { tabs.current[index] = element; }} role="tab" aria-selected={selected === index} aria-controls={`journey-panel-${item.id}`} tabIndex={selected === index ? 0 : -1} onKeyDown={(event) => navigate(event, index)} onClick={() => choose(index, false, true)}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{item.title}</button>)}</div>
+      <div className="journey-phase-rail" aria-hidden="true">{phases.map((item) => <div key={item.name} data-active={item.active} data-passed={item.passed} data-gate={item.gate ? "human" : undefined}><span>{item.name}</span><code>{item.range}</code></div>)}</div>
+      <div className="journey-stage-list" role="tablist" aria-label="Incident stages">{stages.map((item, index) => <button type="button" key={item.id} id={`journey-tab-${item.id}`} ref={(element) => { tabs.current[index] = element; }} role="tab" aria-selected={selected === index} aria-controls={`journey-panel-${item.id}`} tabIndex={selected === index ? 0 : -1} data-gate={item.id === "approve" ? "human" : undefined} data-passed={index < selected ? "true" : undefined} onKeyDown={(event) => navigate(event, index)} onClick={() => choose(index, false, true)}><span className="journey-stage-num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span className="journey-stage-label">{item.title}</span></button>)}</div>
+      <div className="journey-mobile-progress" aria-label={`Stage ${selected + 1} of ${stages.length}, ${remaining === 0 ? "final stage" : `${remaining} remaining`}`}>
+        <div className="journey-mobile-progress-text">
+          <strong>Stage {selected + 1} of {stages.length} · {stage.title}</strong>
+          <span>{remaining === 0 ? "Final stage" : `${remaining} remaining`}</span>
+        </div>
+        <div className="journey-mobile-progress-bar" aria-hidden="true">
+          {stages.map((item, index) => (
+            <span key={item.id} data-state={index === selected ? "current" : index < selected ? "passed" : "upcoming"} data-gate={item.id === "approve" ? "human" : undefined} />
+          ))}
+        </div>
+      </div>
       <div className="journey-main-scene">
         <div className="journey-visual"><IncidentRouting stage={selected} executed={executed} outcome={outcome} granted={authorized} approvalCount={approvals.filter(Boolean).length} declined={declined} grantCheck={grantCheck} /><p>Investigation can continue autonomously.<br /><strong>Every change stays human-authorized.</strong></p></div>
         <div key={stage.id} className="journey-stage-record" role="tabpanel" id={`journey-panel-${stage.id}`} aria-labelledby={`journey-tab-${stage.id}`} tabIndex={0}>
           <button className="journey-back-to-stages" type="button" onClick={() => { tabs.current[selected]?.focus(); document.querySelector(".journey-stage-list")?.scrollIntoView({ block: "start", behavior: "instant" }); }}><ArrowLeft size={15} aria-hidden="true" />Browse all 10 stages</button>
-          <div className="journey-record-meta"><span>{stage.owner}</span><code>{stage.time} UTC</code></div>
+          <div className="journey-record-meta"><span><strong className="journey-phase-pill" data-gate={stage.id === "approve" ? "human" : undefined}>{stage.phase}</strong> · {stage.owner}</span><code>{String(selected + 1).padStart(2, "0")}/10 · {stage.time} UTC</code></div>
           <h2>{stage.heading}</h2><p className="journey-stage-description">{stage.description}</p>
           <div className="journey-stage-content">{content}</div>
+          <div className="journey-mobile-next">
+            <button type="button" disabled={selected === 0} onClick={() => choose(selected - 1, false, true)}><ArrowLeft size={15} aria-hidden="true" />Previous</button>
+            {nextStage ? (
+              <button type="button" className="journey-mobile-next-primary" onClick={() => choose(selected + 1, false, true)}>Next: {nextStage.title} <ArrowRight size={15} aria-hidden="true" /></button>
+            ) : outcome ? (
+              <Link href={outcomeNext[outcome].href} className="journey-mobile-next-primary">{outcomeNext[outcome].label} <ArrowRight size={15} aria-hidden="true" /></Link>
+            ) : (
+              <button type="button" className="journey-mobile-next-primary" onClick={() => choose(executed ? 9 : 7, false, true)}>{executed ? "Inspect fresh checks" : "Go to human decision"} <ArrowRight size={15} aria-hidden="true" /></button>
+            )}
+          </div>
         </div>
       </div>
       {stages.filter((item) => item.id !== stage.id).map((item) => <div key={item.id} role="tabpanel" id={`journey-panel-${item.id}`} aria-labelledby={`journey-tab-${item.id}`} hidden />)}

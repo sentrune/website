@@ -1,57 +1,334 @@
 import { useRef, useState } from "react";
 import {
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
+  AtSign,
   Check,
   ChevronDown,
+  CircleHelp,
+  FileText,
   MessagesSquare,
   RotateCcw,
   ScanSearch,
-  Send,
   Server,
+  Terminal,
 } from "lucide-react";
 import { examples, type Example } from "./examples";
 import "./engineer.css";
 
+const DEFAULT_QUESTION = "Which processes use the most memory on @web-01?";
+
+function EngineerMark() {
+  return (
+    <svg viewBox="136 129 235 254" width="16" height="18" aria-hidden="true">
+      <path
+        d="M347 153H223L160 214l43 42h106l43 42-63 61H165"
+        stroke="currentColor"
+        fill="none"
+        strokeWidth="52"
+        strokeLinejoin="bevel"
+        strokeLinecap="square"
+      />
+    </svg>
+  );
+}
+
+function MentionText({ text }: { text: string }) {
+  const normalized = /@web-01\b/.test(text) ? text : `@web-01 ${text}`;
+  return (
+    <p>
+      {normalized.split(/(@web-01\b)/).map((part, index) =>
+        part === "@web-01" ? (
+          <span key={index} className="home-message-mention">
+            <Server size={12} aria-hidden="true" />
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </p>
+  );
+}
+
 function EverydayConversation() {
-  const [draft, setDraft] = useState("Which processes use the most memory on web-01?");
-  const [submittedDraft, setSubmittedDraft] = useState("");
-  const [sent, setSent] = useState(false);
+  const [draft, setDraft] = useState(DEFAULT_QUESTION);
+  const [submittedDraft, setSubmittedDraft] = useState(DEFAULT_QUESTION);
   const [available, setAvailable] = useState(true);
   const [followup, setFollowup] = useState(false);
   const result = useRef<HTMLDivElement>(null);
+  const followupRef = useRef<HTMLDivElement>(null);
+
   function send() {
-    setSubmittedDraft(draft);
-    setSent(true);
+    if (!draft.trim()) return;
+    setSubmittedDraft(draft.trim());
     setFollowup(false);
-    requestAnimationFrame(() => result.current?.focus({ preventScroll: false }));
+    requestAnimationFrame(() =>
+      result.current?.focus({ preventScroll: true }),
+    );
   }
+
   return (
     <div className="conversation everyday-conversation">
-      <div className="dialogue">
-        <div className="everyday-context"><Server size={17} aria-hidden="true" /><code>web-01</code><span>Mentioned Linux host</span></div>
-        <div className="reply"><strong>AI Engineer</strong><p>Find where memory is being used before deciding whether anything needs to change.</p></div>
-        <label className="everyday-composer" htmlFor="home-engineer-question">
-          Your operational question
-          <textarea id="home-engineer-question" value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={240} rows={2} aria-describedby="home-engineer-tour-note" />
-        </label>
-        <div className="everyday-send"><button type="button" className="pill green" disabled={!draft.trim()} onClick={send}>Show the process example <Send size={17} aria-hidden="true" /></button></div>
-        <small id="home-engineer-tour-note">You can edit the draft. This local tour always shows the same process lookup and a fixed reply. No message is sent.</small>
-        {sent && <div ref={result} className="everyday-result" tabIndex={-1}>
-          <div className="thread-start"><code>@web-01</code> {submittedDraft}</div>
-          <details className="everyday-tool"><summary>{available ? <Check size={16} aria-hidden="true" /> : <ScanSearch size={16} aria-hidden="true" />}<code>get_host_processes</code><span>{available ? "Completed" : "Result unavailable"}</span></summary><div><strong>Arguments</strong><pre>{'{"device_ids":[7],"top_n":5,"sort_by":"mem"}'}</pre><strong>Illustrative result</strong>{available ? <pre>{'application  1.2 GiB RSS\npostgres     640 MiB RSS\nSample       13:01:08 UTC'}</pre> : <p>The example has no fresh process sample. A previous result cannot establish current memory use.</p>}</div></details>
-          <div className="reply" aria-live="polite" aria-atomic="true"><strong>AI Engineer</strong><p>{available ? "The application process has the largest resident-memory use in this sample. This is a point-in-time ranking. It does not establish a leak or justify a restart." : "I can’t establish which process is using memory without a current sample. Check the host connection and request another bounded observation before reaching a conclusion."}</p></div>
-          {available && !followup && <button type="button" className="everyday-followup" onClick={() => setFollowup(true)}>Does that mean we should restart it? <ArrowUpRight size={17} aria-hidden="true" /></button>}
-          {available && followup && <div className="reply" aria-live="polite"><strong>Follow-up</strong><p>A large resident set alone is insufficient. Compare the process over time and relate it to workload. Any proposed change still needs its own review and human authorization.</p></div>}
-          <button className="inline" type="button" onClick={() => { setAvailable(!available); setFollowup(false); }}>{available ? "Try an unavailable result" : "Restore the example sample"}<ArrowRight size={17} aria-hidden="true" /></button>
-        </div>}
+      <div className="dialogue everyday-dialogue">
+        <div
+          ref={result}
+          className="everyday-thread"
+          tabIndex={-1}
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <div className="everyday-user-turn">
+            <span className="home-message-role">You</span>
+            <div className="thread-start">
+              <MentionText text={submittedDraft} />
+            </div>
+          </div>
+
+          <div className="everyday-assistant-turn">
+            <div className="everyday-byline">
+              <span className="everyday-mark">
+                <EngineerMark />
+              </span>
+              <strong>AI Engineer</strong>
+            </div>
+            {submittedDraft !== DEFAULT_QUESTION && (
+              <p className="everyday-fixed-label">
+                Fixed sample reply: Process memory. Edits to your question are
+                shown above; this local tour does not interpret them.
+              </p>
+            )}
+            <div className="everyday-answer-copy">
+              <p>
+                {available
+                  ? "The application process has the largest resident-memory use in this sample. This is a point-in-time ranking — it does not establish a leak or justify a restart."
+                  : "I can’t establish which process is using memory without a current sample. Check the host connection and request another bounded observation before reaching a conclusion."}
+              </p>
+            </div>
+
+            <div
+              className="everyday-evidence-strip"
+              aria-label="Illustrative evidence summary"
+            >
+              <span>Example evidence</span>
+              <div>
+                {available ? (
+                  <>
+                    <span className="everyday-evidence-item">
+                      <FileText size={13} aria-hidden="true" />
+                      <span>
+                        <strong>application</strong>
+                        <code>1.2 GiB RSS</code>
+                      </span>
+                    </span>
+                    <span className="everyday-evidence-item">
+                      <FileText size={13} aria-hidden="true" />
+                      <span>
+                        <strong>postgres</strong>
+                        <code>640 MiB RSS</code>
+                      </span>
+                    </span>
+                    <span className="everyday-evidence-item">
+                      <Check size={13} aria-hidden="true" />
+                      <span>
+                        <strong>Sample</strong>
+                        <code>13:01:08 UTC</code>
+                      </span>
+                    </span>
+                  </>
+                ) : (
+                  <span
+                    className="everyday-evidence-item"
+                    data-state="unknown"
+                  >
+                    <CircleHelp size={13} aria-hidden="true" />
+                    <span>
+                      <strong>Process sample</strong>
+                      <code>Result unavailable</code>
+                    </span>
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <details className="everyday-tool" data-has-gap={!available}>
+              <summary>
+                {available ? (
+                  <Check size={15} aria-hidden="true" />
+                ) : (
+                  <CircleHelp size={15} aria-hidden="true" />
+                )}
+                <span>
+                  Tool activity
+                  <small>
+                    <code>get_host_processes</code> ·{" "}
+                    {available ? "1 result returned" : "Result unavailable"}
+                  </small>
+                </span>
+                <ChevronDown size={15} aria-hidden="true" />
+              </summary>
+              <div className="everyday-tool-body">
+                <div className="everyday-tool-row">
+                  <Terminal size={14} aria-hidden="true" />
+                  <div>
+                    <strong>Arguments</strong>
+                    <pre>{'{"device_ids":[7],"top_n":5,"sort_by":"mem"}'}</pre>
+                    <strong>Illustrative result</strong>
+                    {available ? (
+                      <pre>
+                        {
+                          "application  1.2 GiB RSS\npostgres     640 MiB RSS\nSample       13:01:08 UTC"
+                        }
+                      </pre>
+                    ) : (
+                      <p>
+                        The example has no fresh process sample. A previous
+                        result cannot establish current memory use.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div className="everyday-turn-actions">
+              {available && !followup && (
+                <button
+                  type="button"
+                  className="everyday-followup"
+                  onClick={() => {
+                    setFollowup(true);
+                    requestAnimationFrame(() =>
+                      followupRef.current?.focus({ preventScroll: true }),
+                    );
+                  }}
+                >
+                  Does that mean we should restart it?{" "}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </button>
+              )}
+              <button
+                className="everyday-state-toggle"
+                type="button"
+                onClick={() => {
+                  setAvailable(!available);
+                  setFollowup(false);
+                }}
+              >
+                {available
+                  ? "Try an unavailable result"
+                  : "Restore the example sample"}
+                <ArrowRight size={15} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          {available && followup && (
+            <div
+              className="everyday-followup-turn"
+              ref={followupRef}
+              tabIndex={-1}
+            >
+              <div className="everyday-user-turn">
+                <span className="home-message-role">You</span>
+                <div className="thread-start">
+                  <p>Does that mean we should restart it?</p>
+                </div>
+              </div>
+              <div className="everyday-assistant-turn">
+                <div className="everyday-byline">
+                  <span className="everyday-mark">
+                    <EngineerMark />
+                  </span>
+                  <strong>AI Engineer</strong>
+                </div>
+                <div className="everyday-answer-copy">
+                  <p>
+                    A large resident set alone is insufficient. Compare the
+                    process over time and relate it to workload. Any proposed
+                    change still needs its own review and human authorization.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="everyday-composer-box">
+          <label className="home-sr-only" htmlFor="home-engineer-question">
+            Your operational question
+          </label>
+          <textarea
+            id="home-engineer-question"
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            maxLength={240}
+            rows={2}
+            aria-describedby="home-engineer-tour-note"
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+                event.preventDefault();
+                send();
+              }
+            }}
+          />
+          <div className="everyday-composer-footer">
+            <span className="everyday-composer-resource">
+              <AtSign size={14} aria-hidden="true" />
+              <code>web-01</code>
+              <span>Linux host</span>
+            </span>
+            <button
+              type="button"
+              className="everyday-send-btn"
+              aria-label="Show the process example"
+              title="Show the process example"
+              disabled={!draft.trim()}
+              onClick={send}
+            >
+              <ArrowUp size={18} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        <small id="home-engineer-tour-note" className="everyday-tour-note">
+          You can edit the draft. This local tour always shows the same process
+          lookup and a fixed reply. No message is sent.
+        </small>
       </div>
-      <section className="inspector everyday-session" aria-label="Conversation context example">
-        <div className="evidence-heading"><strong>Session context</strong></div>
-        <p>The resource mentioned in this example is <code>web-01</code>. In the Console, Session context links mentioned objects and available knowledge references back to their source messages.</p>
-        <div className="everyday-source"><Server size={18} aria-hidden="true" /><div><strong>web-01</strong><span>Linux host · mentioned resource</span></div></div>
-        <p>Measurements and tool results belong to the conversation. Context identifies the resource being discussed.</p>
-        <div className="suggestion"><strong>No active incident required</strong><p>Inspect host load, review a process snapshot or clarify an observation in an ordinary conversation.</p><a className="inline" href="/product/?view=chat#product-workspace">Explore the workspace <ArrowRight size={17} aria-hidden="true" /></a></div>
+
+      <section
+        className="inspector everyday-session"
+        aria-label="Conversation context example"
+      >
+        <div className="everyday-session-heading">
+          <Server size={15} aria-hidden="true" />
+          <strong>Session context</strong>
+        </div>
+        <div className="everyday-session-group">
+          <span className="everyday-session-label">Mentioned resource</span>
+          <div className="everyday-source">
+            <Server size={16} aria-hidden="true" />
+            <div>
+              <code>web-01</code>
+              <span>Linux host · example conversation</span>
+            </div>
+          </div>
+        </div>
+        <p className="everyday-session-note">
+          Measurements and tool results stay in the thread. Session context
+          tracks the mentioned host back to its source message.
+        </p>
+        <div className="suggestion">
+          <strong>No active incident required</strong>
+          <p>
+            Inspect host load, review a process snapshot or clarify an
+            observation in an ordinary conversation.
+          </p>
+          <a className="inline" href="/product/?view=chat#product-workspace">
+            Explore the workspace <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        </div>
       </section>
     </div>
   );

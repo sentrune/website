@@ -91,7 +91,13 @@ export function ProblemExplorer() {
         <div className="feature-example-caption"><strong>{selected.service} <code>{selected.host}</code></strong><span>Illustrative example · synthetic data · <time>{observationTime} UTC</time></span></div>
         <div className="feature-anatomy">
           <svg viewBox="0 0 1200 220" preserveAspectRatio="none" fill="none" aria-hidden="true">{Array.from({ length: 11 }, (_, index) => <path key={index} d={`M0 ${164 + index * 3} C300 ${164 + index * 3} 260 ${114 + index * 3} 560 ${114 + index * 3} S930 ${44 + index * 3} 1200 ${44 + index * 3}`} stroke="var(--diagram-rest)" strokeWidth="1" opacity={0.23 + index * 0.035} />)}</svg>
-          {selected.readings.map((item, index) => <button key={item.label} className="feature-record" type="button" data-layer={index} aria-pressed={reading === index} data-state={before ? "healthy" : item.state} onClick={() => setReading(index)}><span className="feature-record-label">{item.label}</span><code>{item.target}</code><strong>{before ? item.before : item.value}</strong><span className="feature-record-corners" aria-hidden="true" /></button>)}
+          {selected.readings.map((item, index) => <button key={item.label} className="feature-record" type="button" data-layer={index} aria-pressed={reading === index} data-state={before ? "healthy" : item.state} onClick={() => setReading(index)}>
+            <svg className="feature-record-depth" viewBox="0 0 280 170" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path d="M22 14H258V146H22Z" fill="var(--feature-plane-face)" />
+              {Array.from({ length: 7 }, (_, j) => <path key={j} d={`M${38 - j * 2} ${14 + j * 2.2} H${22 - j * 2} V${146 + j * 2.2} H${38 - j * 2} M${242 + j * 2} ${14 + j * 2.2} H${258 + j * 2} V${146 + j * 2.2} H${242 + j * 2}`} stroke="currentColor" strokeWidth={j === 0 ? "1.8" : "1"} opacity={j === 0 ? 0.92 : 0.52 - j * 0.068} />)}
+            </svg>
+            <span className="feature-record-label">{item.label}</span><code>{item.target}</code><strong>{before ? item.before : item.value}</strong>
+          </button>)}
         </div>
         <div className="feature-time-study">
           <div><MoveHorizontal size={17} aria-hidden="true" /><span>Compare the checks</span></div>

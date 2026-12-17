@@ -30,7 +30,7 @@
 .sa-page details:last-child { border-bottom: 1px solid var(--rule); }
 
 .sa-mast, .sa-banner {
-  background: linear-gradient(var(--sky), var(--band));
+  background: var(--surface-raised);
   border-bottom: 1px solid var(--rule);
 }
 .sa-mast { padding-block: var(--section-space); text-align: center; }

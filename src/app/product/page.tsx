@@ -13,24 +13,73 @@ export const metadata = pageMetadata({
   path: "/product/",
 });
 
+function PlatformRouteLink({
+  outbound = false,
+  label,
+  detail,
+}: {
+  outbound?: boolean;
+  label: string;
+  detail: string;
+}) {
+  return (
+    <div className="product-route-link" data-outbound={outbound ? "true" : undefined}>
+      <span className="product-route-link-label">{label}</span>
+      <svg viewBox="0 0 180 56" fill="none" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((line) => (
+          <path
+            key={line}
+            d={`M178 ${18 + line * 4.5} C122 ${18 + line * 4.5} 102 ${26 + line * 4.5} 14 ${26 + line * 4.5}`}
+            stroke="var(--diagram-rest)"
+            strokeWidth="1"
+            opacity={0.28 + line * 0.12}
+          />
+        ))}
+        <path
+          d="M174 28 C118 28 98 28 10 28"
+          stroke={outbound ? "var(--diagram-selected)" : "var(--diagram-flow)"}
+          strokeWidth="2"
+          strokeDasharray={outbound ? "4 5" : undefined}
+        />
+        <path
+          d="m22 20-12 8 12 8"
+          stroke={outbound ? "var(--diagram-selected)" : "var(--diagram-flow)"}
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <small>{detail}</small>
+    </div>
+  );
+}
+
 function PlatformRoute() {
   return (
     <figure className="product-route" aria-label="Edge on customer-owned Linux infrastructure initiates the outbound connection through Frontier in Sentrune’s control plane. Manager coordinates evidence, policy and approvals.">
-      <div className="product-route-ownership"><span>Sentrune control plane</span><span>Your Linux infrastructure</span></div>
-      <div className="product-route-nodes">
-        <div><strong>Manager</strong><p>Identity, evidence,<br /> policy and approvals</p></div>
-        <div><strong>Frontier</strong><p>Authenticated tunnel broker.<br /> No inbound host port.</p></div>
-        <div><strong>Edge</strong><p>Bounded diagnostics.<br /> Local policy enforcement.</p></div>
+      <div className="product-route-ownership">
+        <span>Sentrune control plane</span>
+        <span>Your Linux infrastructure</span>
       </div>
-      <svg viewBox="0 0 1200 230" fill="none" aria-hidden="true" preserveAspectRatio="none">
-        {Array.from({ length: 21 }, (_, i) => (
-          <g key={i} stroke="var(--diagram-rest)" opacity={0.25 + i * 0.03}>
-            <path d={`M200 ${50 + i * 2.5} C370 ${50 + i * 2.5} 410 ${90 + i * 2.5} 600 ${90 + i * 2.5} S830 ${50 + i * 2.5} 1000 ${50 + i * 2.5}`} />
-          </g>
-        ))}
-        <path d="M1000 160C830 160 790 200 600 200S370 160 200 160" stroke="var(--diagram-selected)" strokeWidth="2" strokeDasharray="3 7" />
-        <path d="m214 153-14 7 14 7M810 175l-13 10 16 4M410 191l-13-10 16-4" stroke="var(--diagram-selected)" strokeWidth="2" />
-      </svg>
+      <div className="product-route-flow">
+        <div className="product-route-node" data-zone="control">
+          <span className="product-route-role">Control &amp; approvals</span>
+          <strong>Manager</strong>
+          <p>Identity, evidence,<br /> policy and approvals</p>
+        </div>
+        <PlatformRouteLink label="Authenticated routing" detail="Workspace-scoped" />
+        <div className="product-route-node" data-zone="control">
+          <span className="product-route-role">Tunnel broker</span>
+          <strong>Frontier</strong>
+          <p>Authenticated tunnel broker.<br /> No inbound host port.</p>
+        </div>
+        <PlatformRouteLink outbound label="Outbound TLS" detail="Initiated by Edge" />
+        <div className="product-route-node" data-zone="customer">
+          <span className="product-route-role">Host agent</span>
+          <strong>Edge</strong>
+          <p>Bounded diagnostics.<br /> Local policy enforcement.</p>
+        </div>
+      </div>
       <figcaption><span>Edge initiates the outbound connection.</span><span>Approval stays in Manager. Enforcement stays on the host.</span></figcaption>
     </figure>
   );
