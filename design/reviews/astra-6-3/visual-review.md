@@ -1,5 +1,7 @@
 # Astra 6.3 visual review · 13 December 2026
 
+> **Pruning note:** The historical screenshots referenced below were intentionally pruned from the repository because this Astra 6.3 design was superseded by Sentrune V3. This written review is retained as historical context only.
+
 ## Baseline
 
 Branch `design/astra-6-3-adaptive` matched origin at `7a3beff69a2186dae5269518da01533775e2d3e9`. No tracked changes. Preserved after2/ and the twelve existing baseline JPEGs. Added four wide captures. The preview began low on the page, recovery preceded the approval explanation, and visitors had to find relevant product examples themselves.
