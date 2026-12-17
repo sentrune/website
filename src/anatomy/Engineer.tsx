@@ -57,6 +57,7 @@ function EverydayConversation() {
   const [submittedDraft, setSubmittedDraft] = useState(DEFAULT_QUESTION);
   const [available, setAvailable] = useState(true);
   const [followup, setFollowup] = useState(false);
+  const [turnVersion, setTurnVersion] = useState(0);
   const result = useRef<HTMLDivElement>(null);
   const followupRef = useRef<HTMLDivElement>(null);
 
@@ -64,6 +65,7 @@ function EverydayConversation() {
     if (!draft.trim()) return;
     setSubmittedDraft(draft.trim());
     setFollowup(false);
+    setTurnVersion((v) => v + 1);
     requestAnimationFrame(() =>
       result.current?.focus({ preventScroll: true }),
     );
@@ -79,14 +81,20 @@ function EverydayConversation() {
           aria-live="polite"
           aria-atomic="true"
         >
-          <div className="everyday-user-turn">
+          <div
+            key={`u-${turnVersion}`}
+            className={turnVersion > 0 ? "everyday-user-turn everyday-turn-enter" : "everyday-user-turn"}
+          >
             <span className="home-message-role">You</span>
             <div className="thread-start">
               <MentionText text={submittedDraft} />
             </div>
           </div>
 
-          <div className="everyday-assistant-turn">
+          <div
+            key={`a-${turnVersion}-${available}`}
+            className={turnVersion > 0 ? "everyday-assistant-turn everyday-turn-enter" : "everyday-assistant-turn"}
+          >
             <div className="everyday-byline">
               <span className="everyday-mark">
                 <EngineerMark />
@@ -214,6 +222,7 @@ function EverydayConversation() {
                 onClick={() => {
                   setAvailable(!available);
                   setFollowup(false);
+                  setTurnVersion((v) => v + 1);
                 }}
               >
                 {available

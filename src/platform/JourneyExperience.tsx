@@ -246,7 +246,13 @@ export default function JourneyExperience() {
     const list = tab?.parentElement;
     if (!tab || !list || list.scrollWidth <= list.clientWidth) return;
     const targetLeft = tab.offsetLeft - (list.clientWidth - tab.clientWidth) / 2;
-    list.scrollLeft = Math.max(0, Math.min(list.scrollWidth - list.clientWidth, targetLeft));
+    const clamped = Math.max(0, Math.min(list.scrollWidth - list.clientWidth, targetLeft));
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (typeof list.scrollTo === "function") {
+      list.scrollTo({ left: clamped, behavior: reduced ? "instant" : "smooth" });
+    } else {
+      list.scrollLeft = clamped;
+    }
   }, [selected]);
 
   function choose(index: number, focus = false, reveal = true) {

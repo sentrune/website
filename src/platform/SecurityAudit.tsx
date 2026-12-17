@@ -27,8 +27,8 @@ export function SecurityAudit() {
         {records.map((item, index) => <li key={item.title}><button type="button" aria-pressed={selected === index} aria-controls="security-ledger-record" onClick={() => select(index)}><span><code>{241 + index}</code><time>{item.time} UTC</time></span><strong>{item.title}</strong><ArrowRight size={17} aria-hidden="true" /></button></li>)}
       </ol>
       <div id="security-ledger-record" className="security-ledger-record" aria-live="polite" aria-atomic="true">
-        <div><div className="security-ledger-actor"><Link2 size={17} aria-hidden="true" /><span>Recorded by {record.actor}</span></div><h3>{record.question}</h3><p>{record.detail}</p></div>
-        <dl>{record.fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}<div data-outcome={selected === 4 ? "failed" : undefined}><dt>Recorded outcome</dt><dd>{record.outcome}</dd></div></dl>
+        <div key={`info-${selected}`} className="security-ledger-swap"><div className="security-ledger-actor"><Link2 size={17} aria-hidden="true" /><span>Recorded by {record.actor}</span></div><h3>{record.question}</h3><p>{record.detail}</p></div>
+        <dl key={`fields-${selected}`} className="security-ledger-swap">{record.fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}<div data-outcome={selected === 4 ? "failed" : undefined}><dt>Recorded outcome</dt><dd>{record.outcome}</dd></div></dl>
       </div>
       <div className="security-ledger-integrity">
         <div className="security-ledger-test"><strong>A record can be readable without being trustworthy.</strong><p>Change the sample, then inspect its retained chain.</p><div role="group" aria-label="Audit integrity condition">{conditions.map((label, index) => <button type="button" aria-pressed={condition === index} key={label} onClick={() => { setCondition(index); check(false); }}>{label}</button>)}</div><button className="security-ledger-check" type="button" onClick={() => check(true)}>Inspect retained chain <ArrowRight size={16} aria-hidden="true" /></button></div>

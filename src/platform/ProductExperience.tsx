@@ -241,7 +241,7 @@ function SpecialistRibbons({ scenario, active }: { scenario: Scenario; active: s
     measure();
     return () => observer.disconnect();
   }, [scenario]);
-  return <svg ref={drawing} className="product-specialist-ribbons" viewBox={`0 0 ${layout.width} ${layout.height}`} fill="none" aria-hidden="true" preserveAspectRatio="none">{layout.routes.map(({ id, paths }) => <g key={`${scenario.id}-${id}-${active}`} stroke={id === active ? "var(--diagram-selected)" : "var(--diagram-rest)"} opacity={id === active || active === "default" ? 0.85 : 0.35}>{paths.map((path, index) => <path key={index} d={path} strokeWidth="1" strokeOpacity={0.6 + index * 0.04} vectorEffect="non-scaling-stroke" />)}</g>)}</svg>;
+  return <svg ref={drawing} className="product-specialist-ribbons" viewBox={`0 0 ${layout.width} ${layout.height}`} fill="none" aria-hidden="true" preserveAspectRatio="none">{layout.routes.map(({ id, paths }) => <g key={`${scenario.id}-${id}`} stroke={id === active ? "var(--diagram-selected)" : "var(--diagram-rest)"} opacity={id === active || active === "default" ? 0.85 : 0.35}>{paths.map((path, index) => <path key={index} d={path} strokeWidth="1" strokeOpacity={0.6 + index * 0.04} vectorEffect="non-scaling-stroke" />)}</g>)}</svg>;
 }
 
 export function SpecialistExplorer() {

@@ -58,6 +58,15 @@
   min-height: 40px;
   border-radius: 6px;
   font-size: 14px;
+  transition:
+    background-color var(--dur-feedback) ease-out,
+    color var(--dur-feedback) ease-out,
+    border-color var(--dur-feedback) ease-out,
+    transform 110ms var(--ease-arrive);
+}
+.history-layers button:active,
+.history-play:active {
+  transform: scale(0.975);
 }
 
 .history-layers button {
@@ -129,6 +138,7 @@
   width: 2px;
   transform: translateX(-50%);
   background: var(--ink);
+  transition: left 180ms var(--ease-arrive);
 }
 
 .history-cursor span {
@@ -140,6 +150,7 @@
   border-radius: 50%;
   background: var(--paper);
   transform: translate(-50%, -50%);
+  transition: top 180ms var(--ease-arrive);
 }
 
 .history-label {
@@ -150,6 +161,25 @@
   background: var(--ink);
   color: var(--paper);
   white-space: nowrap;
+  transition:
+    left 180ms var(--ease-arrive),
+    transform 180ms var(--ease-arrive);
+}
+.history-plot[data-playing="true"] .history-cursor {
+  transition: left 130ms linear;
+}
+.history-plot[data-playing="true"] .history-cursor span {
+  transition: top 130ms linear;
+}
+.history-plot[data-playing="true"] .history-label {
+  transition:
+    left 130ms linear,
+    transform 130ms linear;
+}
+.history-plot[data-dragging="true"] .history-cursor,
+.history-plot[data-dragging="true"] .history-cursor span,
+.history-plot[data-dragging="true"] .history-label {
+  transition: none;
 }
 
 .history-ticks {
@@ -179,6 +209,9 @@
   color: var(--muted);
   border-bottom: 2px solid transparent;
   font-size: 15px;
+  transition:
+    color var(--dur-feedback) ease-out,
+    border-color var(--dur-feedback) ease-out;
 }
 
 .history-events button:hover {
@@ -213,6 +246,7 @@
 .history-readout code {
   color: var(--ok);
   font-weight: 550;
+  transition: color 180ms ease-out;
 }
 .history-readout[data-failed="true"] code {
   color: var(--fail);
@@ -226,6 +260,7 @@
 .history-footer svg {
   vertical-align: middle;
   margin-inline: 8px;
+  transition: transform 180ms var(--ease-arrive);
 }
 .history-footer a {
   color: var(--green);
@@ -235,6 +270,9 @@
 .history-footer a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+.history-footer a:hover svg {
+  transform: translateX(3px);
 }
 
 @media (max-width: 970px) {

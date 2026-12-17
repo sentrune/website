@@ -131,6 +131,9 @@
   display: grid;
   gap: 14px;
 }
+.everyday-turn-enter {
+  animation: reply-in 200ms var(--ease-arrive);
+}
 .everyday-byline {
   display: flex;
   align-items: center;
@@ -223,6 +226,10 @@
   padding-block: 8px;
   list-style: none;
   color: var(--ink);
+  transition: color var(--dur-feedback) ease-out;
+}
+.everyday-tool summary:hover {
+  color: var(--green);
 }
 .everyday-tool summary::-webkit-details-marker {
   display: none;
@@ -252,7 +259,7 @@
 }
 .everyday-tool summary > svg:last-child {
   color: var(--muted);
-  transition: transform 160ms ease-out;
+  transition: transform 180ms var(--ease-arrive);
 }
 .everyday-tool[open] summary > svg:last-child {
   transform: rotate(180deg);
@@ -398,14 +405,24 @@
   border-radius: 50%;
   background: var(--brand-action);
   color: var(--brand-on-action);
-  transition: background-color 150ms ease-out;
+  transition:
+    background-color var(--dur-feedback) var(--ease-arrive),
+    transform 110ms var(--ease-arrive);
 }
 .everyday-send-btn > svg {
   width: 18px;
   height: 18px;
+  transition: transform 180ms var(--ease-arrive);
 }
 .everyday-send-btn:hover:not(:disabled) {
   background: var(--brand-action-hover);
+}
+.everyday-send-btn:hover:not(:disabled) > svg {
+  transform: translateY(-1px);
+}
+.everyday-send-btn:active:not(:disabled) {
+  background: var(--brand-action-active);
+  transform: scale(0.94);
 }
 .everyday-send-btn:disabled {
   opacity: 0.45;
@@ -589,6 +606,14 @@
   padding: 10px 14px;
   border-radius: 6px;
   border: 1px solid var(--wire);
+  transition:
+    background-color var(--dur-feedback) ease-out,
+    border-color var(--dur-feedback) ease-out,
+    color var(--dur-feedback) ease-out,
+    transform 110ms var(--ease-arrive);
+}
+.prompts button:active {
+  transform: scale(0.975);
 }
 .prompts button:hover,
 .source button:hover {
@@ -616,6 +641,10 @@
   padding: 11px 0;
   width: 100%;
   font-size: 15px;
+  transition: background-color var(--dur-feedback) ease-out;
+}
+.source button svg {
+  transition: transform 180ms var(--ease-arrive);
 }
 .source button span:first-child {
   display: grid;
@@ -635,6 +664,7 @@
 .source p {
   font-size: 15px;
   padding: 0 10px 16px 0;
+  animation: sa-reveal 180ms var(--ease-arrive);
 }
 .suggestion {
   border-top: 1px solid var(--rule);

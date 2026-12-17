@@ -7,8 +7,46 @@ html {
   --space: clamp(64px, 7.4vw, 122px);
   --mono: var(--font-geist-mono), monospace;
   --lead: clamp(17px, 1.34vw, 22px);
+  --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-feedback: 140ms;
+  --dur-press: 65ms;
+  --dur-state: 200ms;
+  --dur-reveal: 220ms;
   color-scheme: light;
   scroll-behavior: smooth;
+  interpolate-size: allow-keywords;
+}
+@keyframes sa-reveal {
+  from {
+    opacity: 0.55;
+    transform: translateY(4px);
+  }
+}
+@keyframes sa-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+details:not(.product-session-context)::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow: clip;
+  transition:
+    block-size 180ms var(--ease-arrive),
+    opacity 140ms ease-out,
+    overflow 180ms allow-discrete,
+    content-visibility 180ms allow-discrete;
+}
+details:not(.product-session-context)[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+  overflow: visible;
+  transition:
+    block-size var(--dur-reveal) var(--ease-arrive),
+    opacity 180ms ease-out,
+    overflow var(--dur-reveal) allow-discrete,
+    content-visibility var(--dur-reveal) allow-discrete;
 }
 .ink-field {
   background: var(--forest);
@@ -154,12 +192,19 @@ html, .ink-field, [data-color-context] {
   display: grid;
   place-items: center;
   border-radius: 4px;
-  transition: background-color 150ms ease-out, color 150ms ease-out;
+  transition:
+    background-color var(--dur-feedback) var(--ease-arrive),
+    color var(--dur-feedback) var(--ease-arrive),
+    transform 110ms var(--ease-arrive);
 }
 #theme:hover,
 #menu:hover {
   background: var(--low);
   color: var(--brand-accent);
+}
+#theme:active,
+#menu:active {
+  transform: scale(0.94);
 }
 #menu {
   display: none;
@@ -174,6 +219,14 @@ html, .ink-field, [data-color-context] {
   border-radius: 4px;
   font-weight: 550;
   justify-content: center;
+  transition:
+    background-color var(--dur-feedback) var(--ease-arrive),
+    border-color var(--dur-feedback) var(--ease-arrive),
+    color var(--dur-feedback) var(--ease-arrive),
+    transform 110ms var(--ease-arrive);
+}
+.pill:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
 }
 .green {
   background: var(--brand-action);
@@ -181,6 +234,11 @@ html, .ink-field, [data-color-context] {
 }
 .green:hover { background: var(--brand-action-hover); }
 .green:active { background: var(--brand-action-active); }
+button:active:not(:disabled),
+.pill:active,
+[role="tab"]:active {
+  transition-duration: var(--dur-press);
+}
 button:disabled,
 [aria-disabled="true"] {
   color: var(--status-unknown);
@@ -199,7 +257,7 @@ button:disabled,
 .mast .pill > span { min-width: 0; }
 .pill svg,
 .inline svg {
-  transition: transform 0.2s ease;
+  transition: transform 180ms var(--ease-arrive);
 }
 .pill:hover svg,
 .inline:hover svg {
@@ -208,6 +266,9 @@ button:disabled,
 .mast .pill:hover {
   background: var(--low);
 }
+.mast .pill:active {
+  background: var(--band);
+}
 .inline {
   width: fit-content;
   color: var(--green);
@@ -215,6 +276,7 @@ button:disabled,
   gap: 12px;
   margin-top: 24px;
   min-height: 40px;
+  transition: color var(--dur-feedback) ease-out;
 }
 .dark .lucide-moon,
 html:not(.dark) .lucide-sun {
@@ -298,6 +360,7 @@ html:not(.dark) .lucide-sun {
     gap: 2px;
     border: 1px solid var(--rule);
     border-radius: 0 0 6px 6px;
+    animation: sa-drawer-in 180ms var(--ease-arrive);
   }
   #links a {
     padding: 12px 0;
@@ -364,7 +427,8 @@ html:not(.dark) .lucide-sun {
   }
   *,
   *::before,
-  *::after {
+  *::after,
+  details::details-content {
     animation: none !important;
     transition: none !important;
   }

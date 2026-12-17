@@ -115,8 +115,10 @@
 .sa-journal li::marker { color: var(--active); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sa-page summary svg { transition: transform 180ms ease-out; }
-  .sa-options button { transition: color 150ms, background-color 150ms; }
+  .sa-page summary { transition: color var(--dur-feedback) ease-out; }
+  .sa-page summary svg { transition: transform 180ms var(--ease-arrive); }
+  .sa-options button { transition: color var(--dur-feedback) ease-out, background-color var(--dur-feedback) ease-out, transform 110ms var(--ease-arrive); }
+  .sa-options button:active:not(:disabled) { transform: scale(0.975); }
 }
 @media (max-width: 980px) {
   .sa-intro, .sa-split, .sa-index { gap: 32px; }

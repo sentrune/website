@@ -72,13 +72,13 @@
 .security-decision { padding: 16px 24px 22px; }
 .security-approval-ledger > div { display: flex; justify-content: space-between; gap: 20px; padding-block: 12px; border-bottom: 1px solid var(--border-subtle); font-size: 13px; }
 .security-approval-ledger dt { color: var(--text-secondary); }
-.security-approval-ledger dd { text-align: end; min-width: 0; overflow-wrap: anywhere; }
+.security-approval-ledger dd { text-align: end; min-width: 0; overflow-wrap: anywhere; transition: color var(--dur-feedback) ease-out; }
 .security-approval-ledger dd > code { font-size: 12px; }
 .security-approval-ledger dd > span { display: block; font-size: 11px; }
 .security-approval-ledger > div[data-mismatch="true"] dd { color: var(--status-failed); font-weight: 550; }
 .security-approval-ledger > div[data-mismatch="true"] dd code { color: inherit; }
 .security-approval-ledger > div[data-pending="true"] dd { color: var(--status-pending); font-weight: 550; }
-.security-verdict { display: flex; align-items: center; gap: 10px; color: var(--status-pending); margin-top: 20px; padding: 13px 15px; border-radius: 4px; background: var(--status-pending-surface); border: 1px solid var(--status-pending); }
+.security-verdict { display: flex; align-items: center; gap: 10px; color: var(--status-pending); margin-top: 20px; padding: 13px 15px; border-radius: 4px; background: var(--status-pending-surface); border: 1px solid var(--status-pending); transition: background-color var(--dur-state) var(--ease-arrive), border-color var(--dur-state) var(--ease-arrive), color var(--dur-state) var(--ease-arrive); }
 .security-verdict > strong { font-size: 16px; font-weight: 560; line-height: 1.4; }
 .security-verdict[data-allowed="true"] { color: var(--status-healthy); background: var(--status-healthy-surface); border-color: var(--status-healthy); }
 .security-verdict-reason { margin-top: 12px; font-size: 13px; color: var(--text-secondary); min-height: 76px; }
@@ -111,7 +111,8 @@
 .security-ledger > figcaption span { font-size: 12px; color: var(--text-secondary); }
 .security-ledger-sequence { list-style: none; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; padding: 0; margin: 0; }
 .security-ledger-sequence li { min-width: 0; }
-.security-ledger-sequence button { display: grid; grid-template-columns: 1fr auto; width: 100%; padding: 16px 16px 15px; gap: 14px 10px; text-align: left; min-height: 98px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--surface-canvas); transition: background-color 150ms ease-out, border-color 150ms ease-out; }
+.security-ledger-sequence button { display: grid; grid-template-columns: 1fr auto; width: 100%; padding: 16px 16px 15px; gap: 14px 10px; text-align: left; min-height: 98px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--surface-canvas); transition: background-color var(--dur-feedback) ease-out, border-color var(--dur-feedback) ease-out, transform 110ms var(--ease-arrive); }
+.security-ledger-sequence button:active { transform: scale(0.975); }
 .security-ledger-sequence button > span { display: flex; justify-content: space-between; gap: 7px; grid-column: 1 / -1; font-size: 11px; color: var(--text-secondary); }
 .security-ledger-sequence button code { color: inherit; font-size: 11px; }
 .security-ledger-sequence button time { font-family: var(--mono); }
@@ -135,12 +136,14 @@
 .security-ledger-test > strong { font-size: 16px; font-weight: 540; }
 .security-ledger-test > p { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
 .security-ledger-test > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.security-ledger-test > div button { padding: 9px 13px; min-height: 40px; border: 1px solid var(--border-control); border-radius: 4px; background: var(--surface-canvas); font-size: 12px; }
+.security-ledger-test > div button { padding: 9px 13px; min-height: 40px; border: 1px solid var(--border-control); border-radius: 4px; background: var(--surface-canvas); font-size: 12px; transition: background-color var(--dur-feedback) ease-out, border-color var(--dur-feedback) ease-out, color var(--dur-feedback) ease-out, transform 110ms var(--ease-arrive); }
+.security-ledger-test > div button:active { transform: scale(0.97); }
 .security-ledger-test > div button:hover { background: var(--surface-hover); }
 .security-ledger-test > div button[aria-pressed="true"] { background: var(--brand-accent); color: var(--brand-on-accent); border-color: var(--brand-accent); font-weight: 550; }
-.security-ledger-check { display: inline-flex; align-items: center; gap: 9px; color: var(--brand-on-action); background: var(--brand-action); padding: 9px 17px; border-radius: 4px; min-height: 44px; margin-top: 16px; font-size: 13px; font-weight: 550; }
+.security-ledger-check { display: inline-flex; align-items: center; gap: 9px; color: var(--brand-on-action); background: var(--brand-action); padding: 9px 17px; border-radius: 4px; min-height: 44px; margin-top: 16px; font-size: 13px; font-weight: 550; transition: background-color var(--dur-feedback) var(--ease-arrive), transform 110ms var(--ease-arrive); }
 .security-ledger-check:hover { background: var(--brand-action-hover); }
-.security-ledger-verdict { display: flex; gap: 14px; align-self: center; padding: 18px 20px; border-radius: 6px; border: 1px solid var(--status-unknown); background: var(--status-unknown-surface); }
+.security-ledger-check:active { background: var(--brand-action-active); transform: scale(0.975); }
+.security-ledger-verdict { display: flex; gap: 14px; align-self: center; padding: 18px 20px; border-radius: 6px; border: 1px solid var(--status-unknown); background: var(--status-unknown-surface); transition: background-color var(--dur-state) var(--ease-arrive), border-color var(--dur-state) var(--ease-arrive), color var(--dur-state) var(--ease-arrive); }
 .security-ledger-verdict > svg { flex-shrink: 0; color: var(--status-unknown); margin-top: 2px; }
 .security-ledger-verdict strong { font-size: 19px; font-weight: 550; line-height: 1.3; display: block; color: var(--status-unknown); }
 .security-ledger-verdict p { font-size: 13px; margin-top: 8px; color: var(--text-secondary); }
@@ -171,8 +174,19 @@
 @media (prefers-reduced-motion: no-preference) {
   .security-conditions > button,
   .security-connection-tabs button,
-  .security-connection-test button { transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out; }
-  .security-questions summary > svg { transition: transform 160ms ease-out; }
+  .security-connection-test button { transition: background-color var(--dur-feedback) ease-out, color var(--dur-feedback) ease-out, border-color var(--dur-feedback) ease-out, transform 110ms var(--ease-arrive); }
+  .security-conditions > button:active,
+  .security-connection-tabs button:active,
+  .security-connection-test button:active { transform: scale(0.975); }
+  .security-questions details > summary { transition: color var(--dur-feedback) ease-out; }
+  .security-questions summary > svg { transition: transform 180ms var(--ease-arrive); }
+  .security-connection-edge,
+  .security-connection-transport,
+  .security-connection-transport > svg,
+  .security-connection-services > div,
+  .security-connection-services strong { transition: color var(--dur-state) var(--ease-arrive), border-color var(--dur-state) var(--ease-arrive), opacity var(--dur-state) ease-out; }
+  .security-connection-result { transition: background-color var(--dur-state) var(--ease-arrive), border-color var(--dur-state) var(--ease-arrive), color var(--dur-state) var(--ease-arrive); }
+  .security-ledger-swap { animation: sa-reveal 180ms var(--ease-arrive); }
 }
 @media (max-width: 1100px) {
   .security-hero-layout { gap: 5%; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); }

@@ -156,6 +156,14 @@
   border-radius: 4px;
   color: var(--muted);
   font-size: 15px;
+  transition:
+    background-color var(--dur-feedback) ease-out,
+    border-color var(--dur-feedback) ease-out,
+    color var(--dur-feedback) ease-out,
+    transform 110ms var(--ease-arrive);
+}
+.subject button:active {
+  transform: scale(0.97);
 }
 .subject button[aria-pressed="true"] {
   color: var(--fail);
@@ -173,6 +181,14 @@
   height: 44px;
   display: grid;
   place-items: center;
+  transition:
+    background-color var(--dur-feedback) ease-out,
+    border-color var(--dur-feedback) ease-out,
+    color var(--dur-feedback) ease-out,
+    transform 110ms var(--ease-arrive);
+}
+.motion:active {
+  transform: scale(0.94);
 }
 .subject button:hover,
 .motion:hover {
@@ -192,6 +208,9 @@
 .anatomy figcaption button {
   padding: 11px 0;
   border-bottom: 2px solid transparent;
+  transition:
+    color var(--dur-feedback) ease-out,
+    border-color var(--dur-feedback) ease-out;
 }
 .anatomy figcaption button[aria-pressed="true"],
 .anatomy figcaption button:hover {
@@ -509,6 +528,9 @@
   width: 100%;
   border-block-end: 1px solid var(--rule);
   position: relative;
+  transition:
+    background-color var(--dur-feedback) ease-out,
+    color var(--dur-feedback) ease-out;
 }
 .branches button:first-child {
   border-top: 1px solid var(--rule);
@@ -531,6 +553,10 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
+  transition:
+    background-color var(--dur-feedback) ease-out,
+    border-color var(--dur-feedback) ease-out,
+    color var(--dur-feedback) ease-out;
 }
 .branches button:hover {
   background: var(--sky);
@@ -669,6 +695,7 @@
   gap: 7px;
   font: 13px var(--mono);
   color: var(--amber);
+  transition: color 180ms ease-out;
 }
 .votes i {
   width: 12px;
@@ -729,6 +756,7 @@
   color: var(--muted);
   font-family: var(--mono);
   font-size: 14px;
+  transition: color var(--dur-state) ease-out;
 }
 .test-row code {
   color: var(--ink);
@@ -926,6 +954,14 @@
   display: block;
   width: 100%;
 }
+.tunnel svg g,
+.tunnel svg circle,
+.tunnel svg path {
+  transition:
+    stroke var(--dur-state) var(--ease-arrive),
+    fill var(--dur-state) var(--ease-arrive),
+    opacity var(--dur-state) ease-out;
+}
 .check-trace {
   stroke-dasharray: 4 110;
   stroke-dashoffset: -16;
@@ -949,6 +985,11 @@
   gap: 6px;
   align-content: start;
   position: relative;
+  transition:
+    background-color var(--dur-feedback) ease-out,
+    border-color var(--dur-feedback) ease-out,
+    box-shadow var(--dur-state) var(--ease-arrive),
+    color var(--dur-feedback) ease-out;
 }
 .connection-tabs button:hover {
   background: var(--sky);
@@ -993,6 +1034,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+  transition: color var(--dur-feedback) ease-out;
+}
+.connect-guide summary:hover,
+.connect-guide[open] summary {
+  color: var(--green);
 }
 .connect-guide summary::-webkit-details-marker {
   display: none;
@@ -1005,6 +1051,7 @@
   border-bottom: 1.5px solid;
   transform: rotate(45deg);
   margin-right: 5px;
+  transition: transform 180ms var(--ease-arrive);
 }
 .connect-guide[open] summary:after {
   transform: rotate(225deg);
@@ -1124,11 +1171,13 @@
   padding: 18px 0 24px;
   border-bottom: 1px solid var(--rule);
   margin-bottom: 14px;
+  animation: sa-reveal 200ms var(--ease-arrive);
 }
 .outcome-compare strong {
   font-size: clamp(19px, 1.65vw, 26px);
   letter-spacing: -0.025em;
   color: var(--unknown);
+  transition: color 180ms ease-out;
 }
 .outcome-compare[data-status="healthy"] strong {
   color: var(--ok);

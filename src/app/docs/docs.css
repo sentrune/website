@@ -37,6 +37,7 @@
   padding-inline: 10px 4px;
   min-height: 43px;
   background: var(--surface-canvas);
+  transition: border-color var(--dur-feedback) ease-out;
 }
 .docs-search-control:focus-within {
   outline: 2px solid var(--focus-ring);
@@ -55,11 +56,12 @@
 }
 .docs-search-control input::-webkit-search-cancel-button { display: none; }
 .docs-search-control input::placeholder { color: var(--text-secondary); opacity: 1; }
-.docs-search-control button { display: grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 3px; }
+.docs-search-control button { display: grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 3px; transition: background-color var(--dur-feedback) ease-out, color var(--dur-feedback) ease-out, transform 110ms var(--ease-arrive); }
 .docs-search-control button:hover { background: var(--surface-hover); }
+.docs-search-control button:active { transform: scale(0.94); }
 .docs-search-status { font-size: 12px; margin-top: 9px; line-height: 1.5; }
 .docs-navigation { margin-top: 28px; }
-.docs-navigation a { display: block; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 4px; }
+.docs-navigation a { display: block; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 4px; transition: background-color var(--dur-feedback) ease-out, color var(--dur-feedback) ease-out; }
 .docs-navigation a:hover { background: var(--surface-raised); }
 .docs-navigation a[aria-current="page"] { color: var(--brand-accent); background: var(--surface-band); font-weight: 620; }
 .docs-nav-group { margin-top: 26px; }
@@ -70,7 +72,7 @@
 .docs-mobile-navigation { display: none; }
 .docs-search-results { margin-top: 22px; }
 .docs-search-results li + li { border-top: 1px solid var(--border-subtle); }
-.docs-search-results a { display: grid; gap: 6px; padding: 16px 8px; border-radius: 4px; }
+.docs-search-results a { display: grid; gap: 6px; padding: 16px 8px; border-radius: 4px; transition: background-color var(--dur-feedback) ease-out; }
 .docs-search-results a:hover { background: var(--surface-raised); }
 .docs-search-results strong { font-size: 14px; line-height: 1.4; }
 .docs-search-results span { font-size: 12px; color: var(--text-secondary); line-height: 1.55; overflow-wrap: anywhere; }
@@ -137,7 +139,7 @@
 .docs-toc { position: sticky; top: 32px; padding: 4px 0 4px 20px; border-left: 1px solid var(--border-subtle); }
 .docs-toc h2 { font-size: 12px; line-height: 1.5; margin-bottom: 16px; font-weight: 650; }
 .docs-toc li + li { margin-top: 11px; }
-.docs-toc a { display: block; color: var(--text-secondary); font-size: 12px; line-height: 1.55; padding-block: 3px; }
+.docs-toc a { display: block; color: var(--text-secondary); font-size: 12px; line-height: 1.55; padding-block: 3px; transition: color var(--dur-feedback) ease-out; }
 .docs-toc a:hover { color: var(--brand-accent); text-decoration: underline; text-underline-offset: 4px; }
 .docs-toc > p { border-top: 1px solid var(--border-subtle); padding-top: 22px; margin-top: 26px; font-size: 12px; line-height: 1.7; }
 .docs-mobile-toc { display: none; }
@@ -145,9 +147,11 @@
 .docs-related h2 { font-size: 19px; }
 .docs-related ul { list-style: none; padding: 0; margin: 15px 0 0; }
 .docs-related a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 11px; font-size: 14px; color: var(--brand-accent); }
+.docs-related a svg, .docs-pagination a svg, .docs-start-path > a svg, .docs-index-groups a svg { transition: transform 180ms var(--ease-arrive); }
+.docs-related a:hover svg, .docs-pagination a:hover svg, .docs-start-path > a:hover svg, .docs-index-groups a:hover svg { transform: translateX(3px); }
 .docs-related a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .docs-pagination { border-top: 1px solid var(--border-subtle); margin-top: 24px; padding-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-.docs-pagination a { display: flex; gap: 12px; align-items: center; padding-block: 9px; font-size: 13px; line-height: 1.6; }
+.docs-pagination a { display: flex; gap: 12px; align-items: center; padding-block: 9px; font-size: 13px; line-height: 1.6; transition: color var(--dur-feedback) ease-out; }
 .docs-pagination .docs-pagination-next { text-align: right; justify-content: end; }
 .docs-pagination small { display: block; font-size: 11px; margin-bottom: 4px; }
 .docs-pagination a:hover { color: var(--brand-accent); }
@@ -183,7 +187,8 @@
   .docs-content { grid-template-columns: minmax(0, 1fr); }
   .docs-toc { display: none; }
   .docs-mobile-toc { display: block; border-bottom: 1px solid var(--border-subtle); padding-block: 16px; }
-  .docs-mobile-toc summary { cursor: pointer; font-size: 13px; color: var(--text-secondary); }
+  .docs-mobile-toc summary { cursor: pointer; font-size: 13px; color: var(--text-secondary); transition: color var(--dur-feedback) ease-out; }
+  .docs-mobile-toc summary:hover, .docs-mobile-toc[open] summary { color: var(--brand-accent); }
   .docs-mobile-toc nav { padding-block: 14px 4px; }
   .docs-mobile-toc a { display: block; font-size: 13px; padding-block: 7px; color: var(--brand-accent); }
   .docs-start-path { align-items: start; flex-direction: column; gap: 12px; }
@@ -194,8 +199,10 @@
   .docs-search-control { min-height: 46px; }
   .docs-desktop-navigation { display: none; }
   .docs-mobile-navigation { display: block; margin-top: 20px; border-block: 1px solid var(--border-subtle); }
-  .docs-mobile-navigation > summary { padding-block: 14px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 550; cursor: pointer; list-style: none; }
+  .docs-mobile-navigation > summary { padding-block: 14px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 550; cursor: pointer; list-style: none; transition: color var(--dur-feedback) ease-out; }
+  .docs-mobile-navigation > summary:hover, .docs-mobile-navigation[open] > summary { color: var(--brand-accent); }
   .docs-mobile-navigation > summary::-webkit-details-marker { display: none; }
+  .docs-mobile-navigation > summary svg { transition: transform 180ms var(--ease-arrive); }
   .docs-mobile-navigation[open] > summary svg { transform: rotate(180deg); }
   .docs-mobile-navigation .docs-navigation { margin-top: 0; padding-block: 5px 24px; }
   .docs-mobile-navigation .docs-nav-group { margin-top: 20px; }

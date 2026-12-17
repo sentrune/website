@@ -36,6 +36,7 @@ export function EngineerConversation({ activeIndex, onSend, inspect }: Props) {
   const [message, setMessage] = useState(conversations[activeIndex].prompt);
   const [sent, setSent] = useState({ index: activeIndex, question: conversations[activeIndex].prompt });
   const [followup, showFollowup] = useState(false);
+  const [turnVersion, setTurnVersion] = useState(0);
   const response = useRef<HTMLDivElement>(null);
   const followupResponse = useRef<HTMLDivElement>(null);
   const conversation = conversations[activeIndex];
@@ -51,6 +52,7 @@ export function EngineerConversation({ activeIndex, onSend, inspect }: Props) {
     if (!message.trim()) return;
     showFollowup(false);
     setSent({ index: draft, question: message.trim() });
+    setTurnVersion((v) => v + 1);
     onSend(draft);
     requestAnimationFrame(() => response.current?.focus({ preventScroll: true }));
   }
@@ -69,8 +71,8 @@ export function EngineerConversation({ activeIndex, onSend, inspect }: Props) {
         </details>
       </div>
       <div className="product-conversation-thread" ref={response} tabIndex={-1} aria-live="polite" aria-atomic="true">
-        <div className="product-thread-question"><span className="product-message-role">You</span><Question text={question} /></div>
-        <div className="product-chat-response">
+        <div key={`q-${turnVersion}-${activeIndex}`} className={turnVersion > 0 ? "product-thread-question product-turn-enter" : "product-thread-question"}><span className="product-message-role">You</span><Question text={question} /></div>
+        <div key={`r-${turnVersion}-${activeIndex}`} className={turnVersion > 0 ? "product-chat-response product-turn-enter" : "product-chat-response"}>
           <div className="product-answer-byline"><span className="product-conversation-mark"><EngineerMark /></span><strong>AI Engineer</strong></div>
           {question !== conversation.prompt && <p className="product-example-response-label">Recorded sample response: {conversation.label}. Edits to your question are shown above; this tour does not interpret them.</p>}
           <div className="product-answer-copy">{conversation.answer.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>

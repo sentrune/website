@@ -100,6 +100,7 @@ const Samples = memo(function Samples({ check }: { check: number }) {
 export default function Timeline() {
   const [check, setCheck] = useState(0);
   const [minute, setMinute] = useState(83);
+  const [dragging, setDragging] = useState(false);
   const [playback, setPlayback] = useState<"idle" | "playing" | "paused">(
     "idle",
   );
@@ -195,7 +196,11 @@ export default function Timeline() {
                   : "Play checks"}
             </button>
           </div>
-          <div className="history-plot">
+          <div
+            className="history-plot"
+            data-dragging={dragging}
+            data-playing={playing}
+          >
             <Samples check={check} />
             <code className="history-outage" aria-hidden="true">
               {check === 0 && <span>Connection </span>}
@@ -234,6 +239,10 @@ export default function Timeline() {
                 ", " +
                 active.label
               }
+              onPointerDown={() => setDragging(true)}
+              onPointerUp={() => setDragging(false)}
+              onPointerCancel={() => setDragging(false)}
+              onBlur={() => setDragging(false)}
               onChange={(event) => seek(Number(event.target.value))}
             />
           </div>

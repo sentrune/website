@@ -255,11 +255,11 @@ export default function Relay() {
             aria-live="polite"
             aria-atomic="true"
           >
-            <div>
+            <div key={`label-${scenario}-${selected}`} className="relay-swap">
               <strong>{source}</strong>
               {selected > 0 && <small>{stageNote}</small>}
             </div>
-            <div>
+            <div key={`detail-${scenario}-${selected}`} className="relay-swap">
               <p id="relay-detail">{detail}</p>
               <div className="relay-records">
                 {readings

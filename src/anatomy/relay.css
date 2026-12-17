@@ -39,6 +39,7 @@
   font-weight: 510;
   gap: 9px;
   color: var(--muted);
+  transition: color var(--dur-feedback) ease-out;
 }
 .relay-controls button::before {
   content: "";
@@ -48,6 +49,10 @@
   border-radius: 50%;
   box-sizing: border-box;
   flex-shrink: 0;
+  transition:
+    background-color var(--dur-feedback) ease-out,
+    border-color var(--dur-feedback) ease-out,
+    box-shadow var(--dur-feedback) ease-out;
 }
 .relay-controls button[aria-pressed="true"]::before {
   background: currentColor;
@@ -102,8 +107,12 @@
   white-space: nowrap;
   border-radius: 6px;
   transition:
-    color 180ms ease,
-    background-color 180ms ease;
+    color 180ms ease-out,
+    background-color 180ms ease-out,
+    scale 110ms var(--ease-arrive);
+}
+.relay-stop:active {
+  scale: 0.98;
 }
 .relay-stop strong {
   display: flex;
@@ -189,6 +198,9 @@
   grid-template-columns: 180px 1fr;
   gap: 24px;
   align-items: baseline;
+}
+.relay-swap {
+  animation: sa-reveal 180ms var(--ease-arrive);
 }
 #relay-explanation strong {
   font-size: 18px;
