@@ -13,9 +13,10 @@ import {
 } from 'lucide-react';
 import { Mark, Tech } from './ui';
 
-type Navigation = {
+export type Navigation = {
   go: (section: number) => void;
   ask: (topic: number) => void;
+  trace: () => void;
 };
 
 const machines = [
@@ -140,7 +141,11 @@ export function Overview({ go, ask }: Navigation) {
   );
 }
 
-export function Inventory({ apps, go, ask }: Navigation & { apps: boolean }) {
+export function Inventory({
+  apps,
+  trace,
+  ask,
+}: Navigation & { apps: boolean }) {
   const [selected, set] = useState(0);
   const app = workloads[selected];
   const host = machines[apps ? app.host : selected];
@@ -218,7 +223,7 @@ export function Inventory({ apps, go, ask }: Navigation & { apps: boolean }) {
             Ask AI Engineer
           </button>
           {apps && selected === 0 && (
-            <button className="jump" onClick={() => go(5)}>
+            <button className="jump" onClick={trace}>
               Trace request <ArrowRight />
             </button>
           )}
@@ -248,8 +253,12 @@ export function Waterfall() {
   );
 }
 
-export function Observability({ go, ask }: Navigation) {
-  const [tab, set] = useState(0);
+export function Observability({
+  go,
+  ask,
+  initialTab,
+}: Navigation & { initialTab: number }) {
+  const [tab, set] = useState(initialTab);
   return (
     <div className="desk">
       <div className="desk-title">

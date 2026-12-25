@@ -40,7 +40,7 @@ const contentTypes = {
   ".map": "application/json",
 };
 
-const compressible = /^(text\/|application\/(json|xml|javascript))/;
+const compressible = /^(text\/|application\/(json|xml|javascript)|image\/svg\+xml)/;
 
 function insideRoot(file) {
   const relative = resolve(file).replace(root, "");

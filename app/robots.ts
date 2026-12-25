@@ -1,8 +1,7 @@
 import type { MetadataRoute } from 'next';
+import { origin } from './metadata';
 
 export const dynamic = 'force-static';
-
-const origin = 'https://sentrune.com';
 
 export default function robots(): MetadataRoute.Robots {
   return {

@@ -1,0 +1,126 @@
+.feature-title h1 {
+  font-size: clamp(56px, 5.65vw, 84px);
+  line-height: 1;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brand-text);
+  font: 550 13px/1.4 var(--mono);
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+.kicker::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: var(--brand);
+}
+.feature-lead {
+  font-size: clamp(18px, 1.43vw, 21px);
+  line-height: 1.48;
+  letter-spacing: -0.024em;
+  margin-block: 22px;
+}
+.feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand-text);
+  font-size: 15px;
+  font-weight: 550;
+  min-height: 36px;
+}
+.feature-link svg {
+  transition: transform 0.2s;
+}
+.feature-link:hover svg {
+  transform: translateX(4px);
+}
+.pilot-strip {
+  background: var(--quiet);
+  border-block: 1px solid var(--line);
+}
+.pilot-strip .section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding-block: 72px;
+}
+.pilot-strip h2 {
+  font-size: clamp(36px, 4vw, 54px);
+}
+.pilot-strip h2 span {
+  color: var(--brand);
+}
+.pilot-strip p {
+  max-width: 530px;
+  margin-top: 16px;
+  font-size: 17px;
+}
+.pilot-strip .actions {
+  margin: 0;
+  flex-direction: column;
+}
+.sample-panel {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  text-align: left;
+  font-size: 15px;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+}
+.sample-heading {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 17px 24px;
+  font-size: 14px;
+  font-weight: 560;
+}
+.sample-heading .synthetic {
+  font-weight: 400;
+}
+body .sample-panel p {
+  font-size: inherit;
+  margin: 0;
+  line-height: 1.55;
+  letter-spacing: inherit;
+}
+@media (max-width: 760px) {
+  .feature-title h1 {
+    font-size: clamp(40px, 10vw, 60px);
+  }
+  .feature-lead,
+  .pilot-strip p {
+    font-size: 16px;
+    margin-block: 16px;
+  }
+  .pilot-strip .section {
+    padding-block: 52px;
+    align-items: start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pilot-strip .actions {
+    align-items: start;
+    gap: 8px;
+  }
+  .sample-heading {
+    padding: 14px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .sample-panel {
+    font-size: 14px;
+  }
+  .kicker {
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+}

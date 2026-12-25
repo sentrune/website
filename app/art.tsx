@@ -7,7 +7,7 @@ const paper = 'var(--paper)',
   orange = 'var(--signal)';
 
 // Orthographic projection with a shared 1:2 slope across all equipment.
-function Rack({
+export function Rack({
   x,
   y,
   w = 100,
@@ -74,7 +74,7 @@ function Rack({
   );
 }
 
-function Database({ x, y }: { x: number; y: number }) {
+export function Database({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       {range(4).map((i) => (
@@ -114,7 +114,7 @@ function Database({ x, y }: { x: number; y: number }) {
   );
 }
 
-function Bus({ d, count = 4 }: { d: string; count?: number }) {
+export function Bus({ d, count = 4 }: { d: string; count?: number }) {
   return (
     <g fill="none">
       {range(count).map((i) => (
@@ -230,9 +230,11 @@ export function Machine() {
   );
 }
 
-export function Specialist({ type }: { type: number }) {
+export function Specialist({ type, width }: { type: number; width?: number }) {
   return (
     <svg
+      width={width}
+      height={width && (width * 157) / 180}
       viewBox="0 0 180 157"
       className="specialist"
       fill={paper}

@@ -218,9 +218,12 @@ function Team() {
       <div className="center">
         <h2>Meet your AI SRE team.</h2>
         <p>
-          Your AI Engineer brings in the right specialist to check the evidence
-          and propose a fix.
+          Ask what changed overnight, plan maintenance or investigate an
+          incident. AI Engineer brings in specialists to check the evidence.
         </p>
+        <a className="text-link" href="/ai-engineer/">
+          Meet AI Engineer <ArrowRight />
+        </a>
       </div>
       <div className="lineup">
         {tasks.map(([name], n) => (
@@ -385,6 +388,9 @@ function Infrastructure() {
               {connected ? 'Reset demo' : 'Connect demo host'}
               {connected ? <RotateCcw /> : <ArrowRight />}
             </button>
+            <a className="text-link" href="/infrastructure/">
+              Explore service discovery <ArrowRight />
+            </a>
           </div>
           <div className={'discovery' + (connected ? ' found' : '')}>
             <Machine />
@@ -438,9 +444,13 @@ function Infrastructure() {
           <div>
             <h3>Ask across your stack.</h3>
             <p>
-              Follow a request through processes, logs, and telemetry.
-              Configured tools add deeper checks for selected services.
+              Trace application errors and slow requests across services.
+              With configured tools, check worker backlogs, database locks
+              and connection pressure.
             </p>
+            <a className="text-link" href="/applications/">
+              Explore applications and databases <ArrowRight />
+            </a>
           </div>
           <div>
             <div className="stack-keys">
@@ -580,8 +590,11 @@ function Signals() {
         <div className="center">
           <h2>Keep the tools you trust.</h2>
           <p>
-            See how automated root cause analysis explains a slow request.
+            Follow metrics, logs and traces from connected tools to find the likely cause of a slow request.
           </p>
+          <a className="text-link" href="/integrations/">
+            Explore integrations <ArrowRight />
+          </a>
         </div>
         <div className="evidence">
           <div className="sources">
@@ -652,7 +665,7 @@ function Signals() {
                 ][source]
               }
             </p>
-            <a href="#source">
+            <a href="/source-releases/">
               See what changed <ArrowRight />
             </a>
           </div>
@@ -663,9 +676,14 @@ function Signals() {
           <div>
             <h2>Wake up to answers.</h2>
             <p>
-              Start an AI incident investigation from an alert or a schedule.
-              Get findings and next steps in your team’s channel.
+              Sentrune continuously monitors configured applications and
+              services. Eligible alerts and failed checks can automatically
+              start an investigation under your policies. Send findings and
+              next steps to your team’s connected channel.
             </p>
+            <a className="text-link" href="/proactive-operations/">
+              Follow a proactive investigation <ArrowRight />
+            </a>
             <div className="channels">
               {channels.map((c, i) => (
                 <button
@@ -805,6 +823,9 @@ function Extend() {
     <section id="extend" className="section extend">
       <div className="center">
         <h2>Teach it how your team works.</h2>
+        <a className="text-link" href="/extensibility/">
+          Explore tools and runbooks <ArrowRight />
+        </a>
       </div>
       <div className="extensions">
         {extensions.map(([name, Symbol], n) => (
@@ -874,10 +895,13 @@ function Authority() {
             the change.
           </h2>
           <p>
-            AI-powered remediation follows your policies and requires human
-            approval. High-risk actions can require independent administrator
-            approvals.
+            Consequential changes require human approval. Your policies can
+            require independent reviewers for higher-risk actions. After
+            execution, check separately whether the service recovered.
           </p>
+          <a className="text-link" href="/security/">
+            Review security and approvals <ArrowRight />
+          </a>
         </div>
         <div className="approval">
           <b>

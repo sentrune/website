@@ -48,6 +48,7 @@ test('check a stalled recovery and use a configured tool', async ({ page }) => {
 
 test('explore the console and change sections', async ({ page }) => {
   await page.getByRole('link', { name: 'Explore the product' }).click();
+  await expect(page).toHaveURL(/\/product\/$/);
   const demo = page.locator('#console');
   await expect(demo.getByText('Synthetic data', { exact: true })).toBeVisible();
   const menu = demo.getByRole('button', { name: 'Console menu' });
@@ -58,17 +59,15 @@ test('explore the console and change sections', async ({ page }) => {
   await expect(demo.getByText('web-01', { exact: true }).first()).toBeVisible();
 });
 
-test('early access is a private local preview', async ({ page }) => {
+test('early access stays closed on a static host without the Worker', async ({ page }) => {
   await page
     .locator('main')
     .getByRole('button', { name: 'Request early access' })
     .first()
     .click();
-  const form = page.getByRole('dialog');
-  await form.getByLabel('Work email').fill('sheila@example.com');
-  await form.getByLabel('Company').fill('Example');
-  await form.getByRole('button', { name: 'Preview request' }).click();
-  await expect(form.getByText(/nothing was sent/i)).toBeVisible();
+  const form = page.getByRole('dialog', { name: /request/i });
+  await expect(form.getByRole('status')).toContainText('currently unavailable');
+  await expect(form.locator('input, textarea')).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(form).toBeHidden();
 });
@@ -106,4 +105,52 @@ test('local questions, history and theme', async ({ page }) => {
   await page.getByRole('button', { name: 'Toggle color theme' }).click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('sample recommendations follow the named scenario and reject unknown topics', async ({ page }) => {
+  const demo = page.locator('#console');
+  const input = demo.getByRole('textbox');
+  const ask = async (text: string) => {
+    await input.fill(text);
+    await input.press('Enter');
+  };
+  for (const [question, answer] of [
+    ['How do I fix disk usage?', 'rotation timer'],
+    ['What do you recommend for PostgreSQL connection issues?', 'pool limit'],
+    ['How do I fix the application worker backlog?', 'queue drains'],
+    ['What should I do next?', 'queue drains'],
+    ['Fix checkout API latency', 'pool limit'],
+    ['Next steps for disk usage?', 'rotation timer'],
+  ]) {
+    await ask(question);
+    await expect(demo.locator('.flyout')).toContainText(answer);
+    await demo.getByLabel('Close panel').click();
+  }
+  for (const question of [
+    'Fix my printer',
+    'What next?',
+    'Recommend a hosting plan',
+  ]) {
+    await ask(question);
+    await expect(demo.locator('.flyout')).toContainText('sample answers');
+    await demo.getByLabel('Close panel').click();
+  }
+  await ask('What is using disk space?');
+  await expect(demo).toContainText('/var/log/nginx');
+  await ask('How do I fix it?');
+  await expect(demo.locator('.flyout')).toContainText('rotation timer');
+});
+
+test('homepage connects the demos to product tours and qualifies approvals', async ({ page }) => {
+  const main = page.locator('main');
+  for (const route of [
+    'product', 'ai-engineer', 'infrastructure', 'applications', 'integrations',
+    'proactive-operations', 'source-releases', 'extensibility', 'security', 'solutions',
+  ]) {
+    await expect(main.locator(`a[href="/${route}/"]`)).toBeVisible();
+  }
+  await expect(main.locator('#notifications')).toContainText('configured applications');
+  await expect(main.locator('#authority')).toContainText('Consequential changes require human approval');
+  await main.locator('a[href="/security/"]').click();
+  await expect(page.locator('main')).toContainText('low-risk operations');
 });

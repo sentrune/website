@@ -1,6 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowRight, X } from 'lucide-react';
-import { useState } from 'react';
+import { X } from 'lucide-react';
 
 export function Mark({ size = 32 }: { size?: number }) {
   return (
@@ -18,7 +17,7 @@ export function Mark({ size = 32 }: { size?: number }) {
 
 export function Brand() {
   return (
-    <a className="brand" href="#home">
+    <a className="brand" href="/">
       <Mark />
       Sentrune
     </a>
@@ -32,7 +31,7 @@ export function Tech({ name, size = 20 }: { name: string; size?: number }) {
       style={{
         width: size,
         height: size,
-        backgroundImage: `url(/icons/${name}.svg)`,
+        backgroundImage: `url(/icons/${name}.${name === 'linux' ? 'png' : 'svg'})`,
       }}
     />
   );
@@ -42,13 +41,20 @@ export function Modal({
   title,
   children,
   close,
+  busy = false,
 }: {
   title: string;
   children: React.ReactNode;
   close: () => void;
+  busy?: boolean;
 }) {
   return (
-    <Dialog.Root open onOpenChange={close}>
+    <Dialog.Root
+      open
+      onOpenChange={() => {
+        if (!busy) close();
+      }}
+    >
       <Dialog.Portal>
         <Dialog.Overlay className="shade" />
         <Dialog.Content
@@ -56,7 +62,11 @@ export function Modal({
           aria-describedby={undefined}
           onCloseAutoFocus={(e) => e.preventDefault()}
         >
-          <Dialog.Close className="icon close" aria-label="Close">
+          <Dialog.Close
+            disabled={busy}
+            className="icon close"
+            aria-label="Close"
+          >
             <X />
           </Dialog.Close>
           <Mark />
@@ -65,83 +75,5 @@ export function Modal({
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
-  );
-}
-
-export function Access({ close }: { close: () => void }) {
-  const [preview, setPreview] = useState(false);
-  const [error, setError] = useState('');
-  const [data, setData] = useState({ email: '', company: '', goal: '' });
-  return (
-    <Modal
-      title={preview ? 'Your request preview' : 'Request early access'}
-      close={close}
-    >
-      {preview ? (
-        <div className="request" role="status">
-          <p>Demo only. Nothing was sent or saved.</p>
-          <strong>{data.company}</strong>
-          <span>{data.email}</span>
-          {data.goal && <p>{data.goal}</p>}
-          <button className="btn primary" onClick={close}>
-            Done
-          </button>
-          <button onClick={() => setPreview(false)}>Edit details</button>
-        </div>
-      ) : (
-        <form
-          className="request"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (
-              !data.company.trim() ||
-              !/^\S+@\S+\.\S+$/.test(data.email.trim())
-            ) {
-              setError('Enter a valid work email and company name.');
-              return;
-            }
-            setError('');
-            setPreview(true);
-          }}
-        >
-          <p>
-            Sentrune is invitation-only. Preview a guided pilot request here.
-            This demo keeps your details in this window and sends nothing.
-          </p>
-          <label>
-            Work email
-            <input
-              type="email"
-              autoComplete="email"
-              required
-              placeholder="you@company.com"
-              value={data.email}
-              onChange={(e) => setData({ ...data, email: e.target.value })}
-            />
-          </label>
-          <label>
-            Company
-            <input
-              required
-              autoComplete="organization"
-              value={data.company}
-              onChange={(e) => setData({ ...data, company: e.target.value })}
-            />
-          </label>
-          <label>
-            What would you like to investigate? (optional)
-            <textarea
-              rows={3}
-              value={data.goal}
-              onChange={(e) => setData({ ...data, goal: e.target.value })}
-            />
-          </label>
-          {error && <span role="alert">{error}</span>}
-          <button className="btn primary">
-            Preview request <ArrowRight />
-          </button>
-        </form>
-      )}
-    </Modal>
   );
 }

@@ -1,0 +1,49 @@
+.updates {
+  max-width: 940px;
+}
+.updates ol {
+  padding: 0;
+  margin: clamp(38px, 6vw, 72px) 0 0;
+  list-style: none;
+}
+.updates li {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  border-top: 1px solid var(--line);
+  padding-block: 36px;
+}
+.updates time,
+.updates .update-topic {
+  color: var(--brand-text);
+  font: 500 14px/2 var(--mono);
+}
+.updates article {
+  grid-column: 2;
+}
+.updates article h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+.updates h2 a:hover {
+  color: var(--brand-text);
+}
+.updates article p {
+  font-size: 17px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+.updates .feature-link {
+  margin-top: 12px;
+}
+@media (max-width: 700px) {
+  .updates li {
+    display: block;
+    padding-block: 28px;
+  }
+  .updates time,
+  .updates .update-topic {
+    display: block;
+    margin-bottom: 8px;
+  }
+}

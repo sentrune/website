@@ -1,0 +1,28 @@
+.legal {
+  width: min(88%, 700px);
+  margin-inline: auto;
+  padding-block: clamp(48px, 7vw, 96px);
+  font-size: clamp(16px, 1.5vw, 17px);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.legal .feature-title h1 {
+  font-size: clamp(40px, 6vw, 68px);
+}
+.legal .feature-lead {
+  margin-bottom: 0;
+}
+.legal h2 {
+  margin-block: 2.1rem 0.7rem;
+  font-size: clamp(23px, 3vw, 28px);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+.legal p + p {
+  margin-top: 0.85em;
+}
+.legal a {
+  color: var(--brand-text);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

@@ -1,0 +1,203 @@
+.platform-band {
+  margin-top: clamp(44px, 5vw, 76px);
+  background: var(--quiet);
+  border-block: 1px solid var(--line);
+  text-align: center;
+  scroll-margin-top: -24px;
+}
+.platform-band .section {
+  padding-block: clamp(48px, 5.2vw, 78px) clamp(32px, 4vw, 60px);
+}
+.platform-band .kicker {
+  justify-content: center;
+}
+.platform-band .feature-lead {
+  max-width: 680px;
+  margin: 18px auto 24px;
+  text-wrap: balance;
+  font-size: 18px;
+}
+.platform-map {
+  display: grid;
+  grid-template-columns: 1fr 0.96fr 1fr;
+  gap: 1.5%;
+}
+.platform-branches {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  text-align: left;
+}
+.platform-branches a,
+.platform-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 22px;
+}
+.platform-branches a + a,
+.platform-tools {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
+}
+.platform-band h3 {
+  font-size: clamp(18px, 1.5vw, 21px);
+  transition: color 0.2s;
+}
+.platform-band h3 svg {
+  width: 16px;
+  vertical-align: middle;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+.platform-band a:is(:hover, :focus-visible) h3,
+.platform-band a:is(:hover, :focus-visible) h3 svg {
+  color: var(--brand-text);
+}
+.platform-band a:is(:hover, :focus-visible) h3 svg {
+  transform: translate(2px, -2px);
+}
+.platform-branches a > svg,
+.platform-tools > svg {
+  width: 23px;
+  height: 23px;
+  color: var(--brand-text);
+}
+.platform-branches p,
+.platform-tools p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.platform-branches p {
+  margin-top: 7px;
+}
+.platform-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: radial-gradient(closest-side, var(--art-shadow), transparent);
+}
+.platform-core .platform-wires {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.platform-core .processor {
+  display: block;
+  width: 74%;
+  height: auto;
+  overflow: visible;
+}
+.processor-lid {
+  transition: transform 0.32s ease-out;
+}
+.platform-core:is(:hover, :focus-visible) .processor-lid {
+  transform: translateY(-10px);
+}
+.platform-core h3 {
+  position: absolute;
+  top: 81%;
+  letter-spacing: -0.04em;
+}
+.platform-tools {
+  text-align: left;
+  align-items: center;
+  padding: 26px 0 0;
+}
+.platform-tools h3 {
+  min-width: max-content;
+  margin-right: auto;
+}
+.platform-tools p {
+  width: 68%;
+  padding-left: 2%;
+}
+@media (min-width: 901px) and (max-width: 1120px) {
+  .platform-map {
+    grid-template-columns: 1fr 0.8fr 1fr;
+  }
+  .platform-branches a {
+    gap: 10px;
+  }
+  .platform-branches p {
+    font-size: 14px;
+  }
+  .platform-core h3 {
+    top: 73%;
+  }
+}
+@media (max-width: 900px) {
+  .platform-map {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 5%;
+  }
+  .platform-core {
+    order: -1;
+    grid-column: 1 / -1;
+    min-height: 218px;
+    margin-bottom: 15px;
+    padding-bottom: 28px;
+  }
+  .platform-core .processor {
+    width: 220px;
+  }
+  .platform-core .platform-wires {
+    height: 180px;
+    max-width: 420px;
+    top: 4px;
+  }
+  .platform-core h3 {
+    top: auto;
+    bottom: 0;
+  }
+  .platform-branches a {
+    padding-block: 16px;
+  }
+  .platform-band .feature-lead {
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+}
+@media (max-width: 680px) {
+  .platform-map {
+    display: flex;
+    flex-direction: column;
+  }
+  .platform-core {
+    min-height: 192px;
+    margin-bottom: 22px;
+  }
+  .platform-core .processor {
+    width: 190px;
+  }
+  .platform-core .platform-wires {
+    height: 155px;
+  }
+  .platform-branches {
+    display: contents;
+  }
+  .platform-branches a,
+  .platform-tools {
+    display: grid;
+    grid-template-columns: 23px 1fr;
+    gap: 0 14px;
+    padding-block: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .platform-branches a > svg {
+    align-self: start;
+  }
+  .platform-tools p {
+    grid-column: 2;
+    margin-top: 7px;
+    padding: 0;
+    width: auto;
+  }
+  .platform-branches p,
+  .platform-tools p {
+    font-size: 14px;
+  }
+  .platform-tools {
+    padding-bottom: 0;
+  }
+}

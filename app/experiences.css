@@ -510,6 +510,12 @@
   margin-top: 22px;
   width: fit-content;
 }
+.center .text-link {
+  margin: 12px auto 0;
+}
+.notifications a.text-link {
+  color: inherit;
+}
 .correlation a:hover,
 .text-link:hover,
 .candidate button:hover {

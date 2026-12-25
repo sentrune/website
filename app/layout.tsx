@@ -4,9 +4,12 @@ import { GeistMono } from 'geist/font/mono';
 import './globals.css';
 import './console.css';
 import './experiences.css';
+import './capabilities.css';
+import Site from './site';
+import { origin } from './metadata';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://sentrune.com'),
+  metadataBase: new URL(origin),
 };
 
 export default function RootLayout({
@@ -27,7 +30,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <Site>{children}</Site>
+      </body>
     </html>
   );
 }

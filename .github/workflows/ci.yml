@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'release/website-v1']
   pull_request:
 
 permissions:
@@ -23,8 +23,6 @@ jobs:
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 11.7.0
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -40,3 +38,9 @@ jobs:
 
       - name: Static build
         run: pnpm build
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: Test the static export and Worker
+        run: pnpm test --workers=2

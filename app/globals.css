@@ -233,6 +233,14 @@ button svg:not(.lucide) {
 .skip:focus {
   top: 12px;
 }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 header {
   position: sticky;
   top: 0;
@@ -258,8 +266,8 @@ footer {
   width: max-content;
 }
 .desktop-nav {
-  gap: 35px;
-  margin-left: 6%;
+  gap: clamp(20px, 2.4vw, 35px);
+  margin-left: 5%;
   font-size: 14px;
   font-weight: 500;
 }
@@ -269,6 +277,7 @@ footer {
 .desktop-nav button svg {
   width: 14px;
 }
+header [aria-current],
 .desktop-nav a:hover,
 .desktop-nav button:hover,
 footer a:not(.brand):hover,
@@ -284,7 +293,7 @@ footer button:hover {
   top: calc(100% + 16px);
   left: -20px;
   padding: 8px;
-  width: 230px;
+  width: 326px;
   border-radius: 14px;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -299,7 +308,25 @@ footer button:hover {
   padding: 12px;
   border-radius: 8px;
 }
-.dropdown a:hover {
+.dropdown {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: min(632px, 68vw);
+  max-height: calc(100dvh - var(--header) - 12px);
+  overflow-y: auto;
+}
+.dropdown small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--secondary);
+  margin-top: 2px;
+}
+.desktop-nav button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.dropdown a:is(:hover, :focus-visible),
+.mobile-nav a:hover {
   background: var(--quiet);
 }
 .header-actions {
@@ -351,10 +378,14 @@ h1 span,
 .closing p {
   font-size: clamp(18px, 1.43vw, 21px);
   line-height: 1.45;
-  max-width: 615px;
+  max-width: 720px;
   margin: 22px auto 0;
   letter-spacing: -0.023em;
   text-wrap: balance;
+}
+.closing p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .stage {
   position: relative;
@@ -493,9 +524,14 @@ h1 span,
 }
 .foot-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 1.65fr 1.15fr 1fr 1fr;
+  align-items: start;
   gap: 24px;
   padding: 68px 0;
+}
+.foot-grid > .brand {
+  line-height: 1;
+  margin-top: -5px;
 }
 .foot-grid div {
   display: flex;
@@ -529,7 +565,8 @@ h1 span,
     gap: 18px;
     margin: 0;
   }
-  .header-inner {
+  .header-inner,
+  footer {
     width: 94%;
   }
   .field {
@@ -557,6 +594,9 @@ h1 span,
     display: flex;
   }
   .mobile-nav {
+    max-height: calc(100dvh - var(--header));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     width: 100%;
     left: 0;
     top: 100%;
@@ -564,8 +604,9 @@ h1 span,
     flex-direction: column;
     padding: 10px 4%;
   }
-  .mobile-nav a {
-    justify-content: space-between;
+  .mobile-nav svg:last-child {
+    margin-left: auto;
+    color: var(--muted);
   }
   .header-actions {
     gap: 9px;
@@ -601,12 +642,10 @@ h1 span,
   }
   .foot-grid > .brand {
     grid-column: 1/-1;
+    margin-top: 0;
   }
 }
 @media (max-width: 670px) {
-  .header-inner {
-    width: 94%;
-  }
   .header-actions {
     gap: 4px;
   }
@@ -681,23 +720,48 @@ h1 span,
     width: 53%;
   }
   .foot-grid {
-    grid-template-columns: 1fr 1fr;
-    padding: 44px 0;
-    gap: 28px 10px;
-  }
-  .foot-grid > .brand {
-    grid-column: auto;
+    grid-template-columns: 1.2fr 1fr;
+    padding: 40px 0 30px;
+    gap: 24px 16px;
   }
   .foot-grid div {
-    font-size: 13px;
+    font-size: 14px;
+    gap: 12px;
+  }
+  .foot-grid div:last-child {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px 16px;
+    justify-items: start;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+  .foot-grid div:last-child strong {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .foot-grid button {
+    text-align: left;
   }
   .modal {
     padding: 24px;
   }
 }
 @media (max-width: 375px) {
-  .compact {
-    display: none;
+  .header-actions {
+    gap: 0;
+  }
+  .header-actions .compact {
+    padding: 0 7px;
+    font-size: 11px;
+  }
+  .header-inner .brand {
+    font-size: 18px;
+    gap: 4px;
+  }
+  .header-inner .brand svg {
+    width: 21px;
   }
   .actions .btn {
     font-size: 12px;
@@ -706,8 +770,8 @@ h1 span,
   .actions .primary svg {
     display: none;
   }
-  .foot-grid > .brand {
-    grid-column: 1/-1;
+  .foot-grid div {
+    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -718,4 +782,54 @@ h1 span,
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+.request fieldset {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.request .pilot-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+.request small {
+  color: var(--secondary);
+  font-size: 13px;
+  margin-top: -6px;
+}
+.request .pilot-ack {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+}
+.request .pilot-ack input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin-top: 2px;
+  accent-color: var(--brand-text);
+}
+.request a {
+  text-decoration: underline;
+}
+.request button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+@media (max-width: 400px) {
+  .request .pilot-pair {
+    grid-template-columns: 1fr;
+  }
+}
+.pilot-verification {
+  display: grid;
+  justify-items: center;
+  text-align: center;
 }

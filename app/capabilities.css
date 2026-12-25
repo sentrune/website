@@ -1,0 +1,139 @@
+.cap-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: 7%;
+}
+.cap-heading {
+  text-align: center;
+  margin-inline: auto;
+}
+.cap-heading .kicker {
+  justify-content: center;
+}
+.cap-heading .feature-lead {
+  max-width: 670px;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.cap-heading h2 {
+  max-width: 880px;
+  margin-inline: auto;
+}
+.cap-link {
+  margin-top: 18px;
+}
+.demo-label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.demo-label span {
+  padding-inline: 3px;
+}
+.specialist-note {
+  display: flex;
+  gap: 16px;
+  align-items: start;
+  animation: enter 0.24s ease-out;
+}
+.specialist-note .specialist {
+  width: 62px;
+  flex: none;
+}
+.specialist-note b {
+  display: block;
+  font-size: 15px;
+  font-weight: 560;
+  margin-bottom: 5px;
+}
+.specialist-note p {
+  font-size: 15px;
+}
+.cap-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.cap-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 520;
+  font-size: 15px;
+  padding: 11px 17px;
+  color: var(--secondary);
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+.cap-tabs button:hover {
+  background: var(--quiet);
+  color: var(--text);
+}
+.cap-tabs button[aria-pressed='true'] {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 2px 5px var(--art-shadow);
+  color: var(--text);
+}
+.cap-tabs button[aria-pressed='true']::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.cap-pair .btn.compact {
+  display: flex;
+  width: fit-content;
+  font-size: 14px;
+  height: 42px;
+  padding-inline: 16px;
+}
+.cap-ink {
+  stroke: var(--ink);
+  stroke-linejoin: round;
+  fill: none;
+  display: block;
+  width: 100%;
+}
+@media (max-width: 1000px) {
+  .cap-pair {
+    gap: 4%;
+  }
+}
+@media (max-width: 800px) {
+  .cap-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .cap-pair .feature-lead {
+    max-width: 560px;
+  }
+  .cap-tabs button {
+    font-size: 14px;
+    padding: 10px;
+    gap: 6px;
+  }
+  .cap-tabs button[aria-pressed='true']::after {
+    display: none;
+  }
+  .cap-tabs button[aria-pressed='true'] {
+    border-color: var(--brand);
+  }
+  .specialist-note {
+    gap: 10px;
+  }
+  .specialist-note .specialist {
+    width: 46px;
+  }
+  .specialist-note p {
+    font-size: 14px;
+  }
+  .demo-label {
+    font-size: 12px;
+  }
+}

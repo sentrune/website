@@ -1,0 +1,310 @@
+.trust-intro {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 46px 4%;
+  padding-block: clamp(48px, 5vw, 80px) 62px;
+}
+.trust-intro .feature-lead {
+  max-width: 490px;
+  margin-bottom: 16px;
+}
+.trust-entry {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.trust-entry h2,
+.trust-data h3 {
+  font-size: 22px;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  margin-bottom: 10px;
+}
+.trust-team.cap-pair,
+.trust-approval.cap-pair,
+.trust-data.cap-pair {
+  grid-template-columns: 1fr 1.05fr;
+  gap: 8%;
+}
+.company-scope,
+.access-branches > div {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.company-scope {
+  margin: auto;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  padding: 16px 22px;
+  font-weight: 550;
+}
+.company-scope span {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--secondary);
+  font-weight: 450;
+}
+.workspace-proof svg,
+.trust-data h3 svg {
+  width: 24px;
+  height: 24px;
+  color: var(--brand-text);
+}
+.access-branches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  position: relative;
+  padding-top: 62px;
+  text-align: center;
+}
+.access-branches::before,
+.access-branches::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 30px;
+  border-left: 2px solid var(--brand);
+}
+.access-branches::after {
+  top: 28px;
+  left: 23.75%;
+  width: 52.5%;
+  height: 34px;
+  border: 2px solid var(--brand);
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
+}
+.access-branches > div {
+  padding: 23px 6px;
+}
+.access-branches h3 {
+  margin: 7px 0;
+  font-size: 22px;
+}
+.access-branches p,
+.access-branches b {
+  font-size: 15px;
+}
+.workspace-proof > p {
+  margin: 26px auto 10px;
+  max-width: 465px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 15px;
+}
+.workspace-proof .demo-label {
+  text-align: center;
+}
+.scope-check .sample-heading svg {
+  color: var(--brand-text);
+}
+.scope-test {
+  padding: 24px 5%;
+}
+.scope-test dl {
+  margin: 0 0 24px;
+}
+.scope-test dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.scope-test dl div + div {
+  margin-top: 12px;
+}
+.scope-test dt {
+  color: var(--secondary);
+}
+.scope-test dd {
+  font: 14px var(--mono);
+  margin: 0;
+}
+.scope-test .cap-tabs {
+  background: var(--quiet);
+  padding: 4px;
+  gap: 0;
+  border-radius: 12px;
+}
+.scope-test .cap-tabs button {
+  flex: 1;
+  padding: 9px 4px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.scope-test .cap-tabs button::after {
+  display: none;
+}
+.scope-test [role='status'] {
+  padding-top: 22px;
+  min-height: 162px;
+}
+.scope-test b {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 16px 0 8px;
+  font-size: 19px;
+  color: var(--brand-text);
+}
+.scope-test .in-scope {
+  color: var(--positive);
+}
+.trust-record {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 8%;
+  border-bottom: 1px solid var(--line);
+}
+.trust-record > div:first-child {
+  order: 1;
+}
+.probe-log > div,
+.probe-log ol {
+  font: 13px var(--mono);
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.probe-log > div span {
+  font-family: var(--font-geist-sans);
+  color: var(--muted);
+}
+.probe-log svg {
+  margin-top: 16px;
+}
+.probe-log ol {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 22px;
+}
+.probe-log p {
+  font-size: 15px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.probe-log b {
+  color: var(--text);
+}
+.trust-data h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.trust-data p + h3 {
+  margin-top: 28px;
+}
+.trust-record .actions {
+  flex-wrap: wrap;
+  justify-content: start;
+  gap: 12px 20px;
+}
+.evidence-path {
+  margin-top: 32px;
+}
+.data-caption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 13px;
+}
+@media (min-width: 801px) {
+  .trust-team > div:first-child {
+    order: 1;
+  }
+}
+@media (max-width: 1000px) {
+  .trust-team.cap-pair,
+  .trust-approval.cap-pair,
+  .trust-data.cap-pair,
+  .trust-record {
+    column-gap: 4%;
+  }
+  .trust-intro .feature-title h1 {
+    font-size: 5.9vw;
+  }
+  .scope-test .cap-tabs button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 800px) {
+  .trust-intro,
+  .trust-team.cap-pair,
+  .trust-approval.cap-pair,
+  .trust-data.cap-pair,
+  .trust-record {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .trust-intro .feature-title h1 {
+    font-size: clamp(42px, 10.5vw, 65px);
+  }
+  .scope-lock,
+  .workspace-proof,
+  .scope-check,
+  .probe-log {
+    max-width: 540px;
+    width: 100%;
+    margin: auto;
+  }
+  .trust-entry {
+    gap: 24px;
+    grid-template-columns: 1fr;
+    padding-top: 24px;
+  }
+  .trust-entry p,
+  .trust-data p {
+    font-size: 15px;
+  }
+  .trust-record > div:first-child {
+    order: 0;
+  }
+
+  .trust-data h3,
+  .trust-entry h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 480px) {
+  .trust-intro {
+    gap: 18px;
+  }
+  .company-scope {
+    font-size: 14px;
+    padding: 14px 10px;
+    gap: 7px;
+  }
+  .company-scope span {
+    padding-left: 8px;
+    font-size: 12px;
+  }
+  .access-branches h3 {
+    font-size: 18px;
+  }
+  .access-branches p,
+  .access-branches b {
+    font-size: 13px;
+  }
+  .scope-test .cap-tabs button {
+    font-size: 12px;
+    text-wrap: balance;
+  }
+  .scope-test dd {
+    font-size: 13px;
+  }
+  .probe-log > div,
+  .probe-log ol {
+    font-size: 11px;
+  }
+}

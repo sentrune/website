@@ -20,13 +20,20 @@ import {
   Menu,
   PanelRight,
   Plus,
+  Puzzle,
   Server,
   Sparkles,
   Workflow,
   X,
 } from 'lucide-react';
 import { Mark, Tech } from './ui';
-import { Inventory, Observability, Overview, ReleaseReview } from './workspace';
+import {
+  Inventory,
+  Observability,
+  Overview,
+  ReleaseReview,
+  type Navigation,
+} from './workspace';
 
 const sections = [
   'Overview',
@@ -92,7 +99,7 @@ const cases = [
   {
     question: 'Why is the checkout API slowing down?',
     title: 'Checkout latency',
-    match: /slow|latency|checkout|database|postgres|pool|release|change/i,
+    match: /\b(checkout|latency|database|postgres(?:ql)?|db|connection pool|pool limit|slow (?:app|application|api|requests?)|(?:app|application|api) (?:is )?slow)\b/i,
     answer: (
       <>
         I traced the slowdown to <b>PostgreSQL connection saturation</b> after
@@ -117,7 +124,7 @@ const cases = [
   {
     question: 'What is using disk space on web-01?',
     title: 'Disk usage',
-    match: /disk|linux|storage|host|web-01/i,
+    match: /\b(disk|storage|filesystem|log rotation)\b/i,
     answer: (
       <>
         The largest directory is <b>/var/log/nginx</b>. Access logs have grown
@@ -142,7 +149,7 @@ const cases = [
   {
     question: 'Why are Python jobs backing up?',
     title: 'Job backlog',
-    match: /python|worker|jobs|backlog|queue|redis/i,
+    match: /\b(workers?|jobs?|backlog|queues?|redis)\b/i,
     answer: (
       <>
         Two <b>order workers</b> stopped after a Redis timeout. The queue is
@@ -167,7 +174,7 @@ const cases = [
   {
     title: 'Daily changes',
     question: 'What changed today?',
-    match: /changed|today|deploy/i,
+    match: /\b(what changed|daily changes|deployments?|recent changes|changes today)\b/i,
     answer: (
       <>
         Two production changes stand out. The team refreshed the{' '}
@@ -193,7 +200,7 @@ const cases = [
   {
     title: 'Database dependencies',
     question: 'Which services use PostgreSQL?',
-    match: /depend|which services|use postgres|uses postgres|share/i,
+    match: /\b(who|which services|what services) (?:use[sd]?|depend[s]? on|share[s]?) (?:the |this )?(?:postgres(?:ql)?|database)\b|\bdatabase dependencies\b/i,
     answer: (
       <>
         I found two active clients on <b>postgres-prod</b>. The checkout API
@@ -219,7 +226,7 @@ const cases = [
   {
     title: 'Memory usage',
     question: 'What’s using memory on worker-01?',
-    match: /memory|\bram\b|resident/i,
+    match: /\b(memory|ram|resident)\b/i,
     answer: (
       <>
         Redis is the largest process on <b>worker-01</b> at 3.2 GB. The Python
@@ -244,7 +251,16 @@ const cases = [
   },
 ];
 
-function Timeline({ index }: { index: number }) {
+const recommendation = /\b(fix|next|recommend(?:ations?)?|solutions?|resolve)\b/i;
+
+// Only topic-free follow-ups can reuse the active sample.
+const followUps = [
+  /^what (?:next|should (?:i|we) do(?: next)?|do you recommend)$/i,
+  /^(?:how (?:do|can) (?:i|we) )?fix (?:it|this|that)$/i,
+  /^(?:show )?(?:the )?(?:proposed fix|fix|solution|next steps?|recommendations?)$/i,
+];
+
+export function Timeline({ index }: { index: number }) {
   return (
     <svg
       className="timeline"
@@ -290,15 +306,30 @@ function Timeline({ index }: { index: number }) {
   );
 }
 
-export default function Console() {
+type TourViews = Record<
+  'overview' | 'incident' | 'extensions',
+  React.ComponentType<Navigation>
+>;
+
+export default function Console({ tour }: { tour?: TourViews }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [expanded, expand] = useState(false);
-  const [section, setSection] = useState(1);
+  const [section, setSection] = useState(tour ? 0 : 1);
+  const [initialTab, setInitialTab] = useState(0);
+  const pages = tour ? [...sections, 'Extensions'] : sections;
+  const TourView =
+    section === 0
+      ? tour?.overview
+      : section === 4
+        ? tour?.incident
+        : section === sections.length
+          ? tour?.extensions
+          : undefined;
   const [index, setIndex] = useState(0);
   const [step, setStep] = useState(-1);
   const [panel, setPanel] = useState('');
   const [query, setQuery] = useState('');
-  const [message, setMessage] = useState('');
+  const [unsupported, setUnsupported] = useState(false);
   const [question, setQuestion] = useState(cases[0].question);
   const [history, setHistory] = useState([0]);
   const [context, setContext] = useState(true);
@@ -311,15 +342,16 @@ export default function Console() {
     setHistory((old) => [i, ...old.filter((j) => j !== i)]);
     setPanel('');
     setStep(-1);
-    setMessage('');
+    setUnsupported(false);
     setQuery('');
     scroller.current?.scrollTo(0, 0);
   };
-  const go = (n: number) => {
+  const go = (n: number, tab = 0) => {
+    setInitialTab(tab);
     setSection(n);
     setPanel('');
   };
-  const navigation = { go, ask: select };
+  const navigation = { go, ask: select, trace: () => go(5, 2) };
   const chart = [0, 1, 2, 0, 0, 3][index];
   useEffect(() => {
     if (!panel) return;
@@ -335,16 +367,13 @@ export default function Console() {
   const toggle = (name: string) => setPanel(panel === name ? '' : name);
   const nav = (
     <>
-      {sections.map((s, i) => {
-        const Icon = icons[i];
+      {pages.map((s, i) => {
+        const Icon = icons[i] ?? Puzzle;
         return (
           <button
             key={s}
             aria-current={i === section ? 'page' : undefined}
-            onClick={() => {
-              setSection(i);
-              setPanel('');
-            }}
+            onClick={() => go(i)}
           >
             <Icon />
             {s}
@@ -401,8 +430,7 @@ export default function Console() {
     <div className="console-slot">
       <dialog
         ref={dialog}
-        role={expanded ? 'dialog' : 'presentation'}
-        aria-label={expanded ? 'Expanded Console preview' : undefined}
+        aria-label={expanded ? 'Expanded Console preview' : 'Console preview'}
         onCancel={(e) => {
           if (panel) {
             e.preventDefault();
@@ -417,6 +445,7 @@ export default function Console() {
           aria-label="Interactive Console demo"
           className="console"
         >
+          <h2 className="sr-only">Interactive Console demo</h2>
           <aside className="rail">
             <div className="console-brand">
               <Mark size={23} />
@@ -437,7 +466,7 @@ export default function Console() {
               >
                 <Menu />
               </button>
-              <strong>{sections[section]}</strong>
+              <strong aria-live="polite">{pages[section]}</strong>
               {section === 1 && (
                 <>
                   <ChevronRight className="crumb" />
@@ -485,7 +514,9 @@ export default function Console() {
                 {expanded ? <Minimize2 /> : <Maximize2 />}
               </button>
             </div>
-            {section === 1 ? (
+            {TourView ? (
+              <TourView {...navigation} />
+            ) : section === 1 ? (
               <div className="engineer">
                 <div className="dialogue">
                   <div className="conversation" ref={scroller}>
@@ -541,22 +572,22 @@ export default function Console() {
                         toggle('new');
                         return;
                       }
-                      if (/fix|next|recommend|solution/i.test(text)) {
-                        setPanel('proposal');
-                        setQuery('');
-                        return;
-                      }
-                      const match = [4, 5, 3, 1, 2, 0].find((i) =>
+                      const match = [4, 5, 1, 2, 0, 3].find((i) =>
                         cases[i].match.test(text),
                       );
-                      if (match === undefined) {
-                        setMessage(
-                          'This local demo uses sample answers. Choose a question to explore.',
-                        );
-                        setPanel('new');
+                      if (match !== undefined) {
+                        select(match, text);
+                        if (recommendation.test(text)) setPanel('proposal');
                         return;
                       }
-                      select(match, text);
+                      const prompt = text.replace(/[?.!]+$/, '').trim();
+                      if (!unsupported && followUps.some((q) => q.test(prompt))) {
+                        setQuery('');
+                        setPanel('proposal');
+                        return;
+                      }
+                      setUnsupported(true);
+                      setPanel('new');
                     }}
                   >
                     <button
@@ -571,7 +602,7 @@ export default function Console() {
                       maxLength={130}
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      placeholder="Ask AI Engineer…"
+                      placeholder="Ask about the sample data…"
                       aria-label="Ask AI Engineer"
                     />
                     <button className="icon send" aria-label="Send question">
@@ -586,7 +617,7 @@ export default function Console() {
             ) : section === 2 || section === 3 ? (
               <Inventory key={section} apps={section === 3} {...navigation} />
             ) : section === 5 ? (
-              <Observability {...navigation} />
+              <Observability initialTab={initialTab} {...navigation} />
             ) : section === 7 ? (
               <div className="desk release-desk">
                 <ReleaseReview />
@@ -665,7 +696,11 @@ export default function Console() {
                           ? 'Recent investigations'
                           : 'Try a question'}
                       </h4>
-                      {message && <p>{message}</p>}
+                      {unsupported && panel === 'new' && (
+                        <p>
+                          This demo uses sample answers only. Choose a question below.
+                        </p>
+                      )}
                       {(panel === 'history' ? history : [3, 4, 5, 1, 2, 0]).map(
                         (i) => (
                           <button
