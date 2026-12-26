@@ -75,6 +75,7 @@ test('keyboard submission waits for the Worker receipt and blocks duplicates', a
             }),
         },
         PILOT_LIMIT: { limit: async () => ({ success: true }) },
+        SITE_CONTENT: { get: async (key: string) => key === 'pilot' ? 'open' : null },
         PILOT_APPROVED: 'true',
         TURNSTILE_SITE_KEY: 'local-example',
         TURNSTILE_SECRET: 'local-example',

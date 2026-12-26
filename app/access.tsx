@@ -31,6 +31,7 @@ declare global {
 
 export default function Access({ close }: { close: () => void }) {
   const [siteKey, setSiteKey] = useState<string | null>();
+  const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
   const [token, setToken] = useState('');
   const [verificationError, setVerificationError] = useState('');
@@ -51,6 +52,7 @@ export default function Access({ close }: { close: () => void }) {
     })
       .then(async (response) => {
         const config = response.ok ? await response.json() : null;
+        setPaused(config?.paused === true);
         setSiteKey(typeof config?.siteKey === 'string' ? config.siteKey : null);
       })
       .catch(() => {
@@ -183,7 +185,9 @@ export default function Access({ close }: { close: () => void }) {
         <p role="status">
           {siteKey === undefined
             ? 'Checking guided pilot availability…'
-            : 'Guided pilots are invitation-only. Online enquiries are currently unavailable.'}
+            : paused
+              ? 'Guided pilots are invitation-only. We’ve paused new enquiries for now.'
+              : 'Guided pilots are invitation-only. Online enquiries are currently unavailable.'}
         </p>
       ) : (
         <form

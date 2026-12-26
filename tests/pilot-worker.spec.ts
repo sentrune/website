@@ -33,6 +33,7 @@ const env = {
         headers: { 'Content-Type': 'text/html' },
       }),
   },
+  SITE_CONTENT: { get: async (key: string) => key === 'pilot' ? 'open' : null },
   PILOT_APPROVED: 'true',
   TURNSTILE_SITE_KEY: 'public-example',
   TURNSTILE_SECRET: 'example-only',
@@ -245,4 +246,62 @@ test('missing receipt, provider failure and transport errors never confirm submi
     expect(response.status).toBeGreaterThanOrEqual(500);
     expect(await response.json()).toEqual({ accepted: false });
   }
+});
+
+test('availability is checked again on submission and KV failures close intake', async () => {
+  let state: string | null = 'open';
+  const controlled = {
+    ...env,
+    SITE_CONTENT: {
+      async get(key: string) {
+        if (key !== 'pilot' || state === 'offline') throw new Error('Unavailable');
+        return state;
+      },
+    },
+  };
+  expect(await (await worker.fetch(config, controlled)).json()).toEqual({
+    siteKey: 'public-example',
+  });
+  let calls = 0;
+  for (state of ['paused', 'closed', 'offline', 'OPEN', null]) {
+    const result = await worker.fetch(config, controlled);
+    expect(await result.json()).toEqual(
+      state === 'paused' ? { siteKey: null, paused: true } : { siteKey: null },
+    );
+    expect(result.headers.get('Cache-Control')).toBe('no-store');
+    expect((await pilot(post(), controlled, async () => {
+      calls++;
+      return Response.json(verified);
+    })).status).toBe(503);
+  }
+  expect(calls).toBe(0);
+  expect((await pilot(post(), { ...env, SITE_CONTENT: undefined }, mocked)).status).toBe(503);
+});
+
+test('announcement endpoint returns only current, validated public content', async () => {
+  const url = origin + '/api/announcements';
+  const item = {
+    id: 'updates', enabled: true, message: 'Product updates',
+    link: '/changelog/', linkText: 'Read more',
+  };
+  const read = (raw: string | null, request = new Request(url)) =>
+    worker.fetch(request, {
+      ...env,
+      SITE_CONTENT: { get: async (key) => key === 'announcement' ? raw : null },
+    });
+  const response = await read(JSON.stringify({ ...item, internal: 'ignored' }));
+  expect(await response.json()).toEqual(item);
+  expect(response.headers.get('cache-control')).toBe('private, max-age=60');
+  for (const override of [
+    { enabled: false }, { id: '' }, { link: '//example.com' },
+    { link: 'javascript:alert(1)' }, { link: '/privacy/' }, { message: 'x'.repeat(141) },
+    { linkText: '' }, { expiresAt: '2000-01-01T00:00:00Z' },
+    { startsAt: '2999-01-01T00:00:00Z' }, { startsAt: '2025-02-30T00:00:00Z' },
+  ]) {
+    expect(await (await read(JSON.stringify({ ...item, ...override }))).json()).toBeNull();
+  }
+  expect(await (await read(null)).json()).toBeNull();
+  expect((await read('invalid')).status).toBe(204);
+  expect((await read(null, new Request(url, { method: 'POST' }))).status).toBe(405);
+  expect((await read(null, new Request(url + '?key=pilot'))).status).toBe(400);
 });

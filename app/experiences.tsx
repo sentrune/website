@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import {
   ArrowRight,
+  BatteryFull,
   BookOpen,
   Check,
+  ChevronDown,
   CircleCheck,
   CircleDot,
   Clock,
@@ -15,8 +17,10 @@ import {
   RotateCcw,
   Server,
   ShieldCheck,
+  Signal,
   SlidersHorizontal,
   Webhook,
+  Wifi,
   Workflow,
   Zap,
 } from 'lucide-react';
@@ -517,13 +521,71 @@ const evidence = [
   ],
 ];
 const channels = [
-  'Slack',
-  'Telegram',
-  'Feishu / Lark',
-  'DingTalk',
-  'WeCom',
-  'Webhook',
+  { name: 'Slack', destination: '#on-call' },
+  { name: 'Telegram', destination: 'On-call group' },
+  { name: 'Feishu / Lark', destination: 'Operations' },
+  { name: 'DingTalk', destination: 'On-call group' },
+  { name: 'WeCom', destination: 'Operations' },
+  { name: 'Webhook', destination: 'POST /alerts' },
 ];
+
+function NotificationPreview({ channel }: { channel: typeof channels[number] }) {
+  const [expanded, expand] = useState(false);
+  const webhook = channel.name === 'Webhook';
+  return (
+    <div className="notice-wrap" data-device={webhook ? 'webhook' : 'phone'}>
+      {!webhook && (
+        <div className="phone-status" aria-hidden="true">
+          <span>09:14</span>
+          <Signal />
+          <Wifi />
+          <BatteryFull />
+        </div>
+      )}
+      <div className="notice">
+        <div className="notice-top" aria-live="polite" aria-atomic="true">
+          {channel.name === 'Slack' ? (
+            <Tech name="slack" />
+          ) : webhook ? (
+            <Webhook />
+          ) : (
+            <MessagesSquare />
+          )}
+          {channel.name}
+          <span>{channel.destination}</span>
+        </div>
+        <div className="notice-main">
+          <b><Mark size={19} /> Sentrune <small>09:14 UTC</small></b>
+          <h3>Orders are piling up</h3>
+          <p>
+            Two Python workers exited after a Redis timeout. Redis is
+            responding again, but 620 jobs are still waiting.
+          </p>
+          <p>
+            <strong>Recommendation</strong> Restart the two workers with
+            approval, then check that the backlog falls.
+          </p>
+          <button
+            className="text-link"
+            onClick={() => expand(!expanded)}
+            aria-expanded={expanded}
+            aria-controls="notice-evidence"
+          >
+            {expanded ? 'Hide evidence' : 'View evidence'} <ChevronDown />
+          </button>
+          <ul id="notice-evidence" hidden={!expanded}>
+            <li><time>09:10</time> Queue alert triggered</li>
+            <li><span>Logs</span> Two worker exits</li>
+            <li><time>09:13</time> Redis health check passed</li>
+          </ul>
+        </div>
+      </div>
+      <small className="preview-label">
+        Illustrative {webhook ? 'webhook summary' : 'notification'}
+      </small>
+    </div>
+  );
+}
 
 function SignalSample({ source }: { source: number }) {
   if (source === 3) return <Waterfall />;
@@ -582,8 +644,7 @@ function SignalSample({ source }: { source: number }) {
 
 function Signals() {
   const [source, setSource] = useState(1);
-  const [channel, setChannel] = useState(0);
-  const [expanded, expand] = useState(false);
+  const [channel, setChannel] = useState(channels[0]);
   return (
     <>
       <section id="integrations" className="section signals">
@@ -684,61 +745,19 @@ function Signals() {
             <a className="text-link" href="/proactive-operations/">
               Follow a proactive investigation <ArrowRight />
             </a>
-            <div className="channels">
-              {channels.map((c, i) => (
+            <div className="channels" role="group" aria-label="Notification destination">
+              {channels.map((option) => (
                 <button
-                  key={c}
-                  aria-pressed={channel === i}
-                  onClick={() => setChannel(i)}
+                  key={option.name}
+                  aria-pressed={channel === option}
+                  onClick={() => setChannel(option)}
                 >
-                  {c}
+                  {option.name}
                 </button>
               ))}
             </div>
           </div>
-          <div className="notice-wrap">
-            <div className="notice">
-              <div className="notice-top">
-                {channel === 0 ? (
-                  <Tech name="slack" />
-                ) : channel === 5 ? (
-                  <Webhook />
-                ) : (
-                  <MessagesSquare />
-                )}
-                {channels[channel]}{' '}
-                <span>{channel === 5 ? 'POST /alerts' : '#on-call'}</span>
-              </div>
-              <div className="notice-main">
-                <b>
-                  <Mark size={21} />
-                  Sentrune <small>09:14</small>
-                </b>
-                <h3>Orders are piling up</h3>
-                <p>
-                  Two Python workers exited after a Redis timeout. Redis is
-                  responding again, but 620 jobs are still waiting.
-                </p>
-                {expanded && (
-                  <p className="details">
-                    Queue alert at 09:10 → worker logs show two exits → Redis
-                    health check passed at 09:13.
-                  </p>
-                )}
-                <p>
-                  <strong>Recommendation:</strong> Restart the two workers with
-                  approval, then check that the backlog falls.
-                </p>
-                <button
-                  className="text-link"
-                  onClick={() => expand(!expanded)}
-                  aria-expanded={expanded}
-                >
-                  {expanded ? 'Hide evidence' : 'View evidence'} <ArrowRight />
-                </button>
-              </div>
-            </div>
-          </div>
+          <NotificationPreview channel={channel} />
         </div>
       </section>
     </>

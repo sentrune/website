@@ -1,0 +1,27 @@
+---
+title: Approvals and recovery
+description: Review a proposed change, check what actually ran and verify whether the original symptom has cleared.
+---
+
+Suppose a service stopped responding and an investigation recommends a restart. Before anyone approves it, define what a successful recovery would look like. For a web service that might mean an active unit, repeated successful health checks and a return to normal request latency.
+
+## Review the proposal
+
+In **Approvals**, compare the proposed action with the incident evidence.
+
+- **Target** — Is this the affected Workspace, host and service instance?
+- **Action** — What will change, and what work could be interrupted?
+- **Timing** — Is the maintenance window still suitable?
+- **Evidence** — What supports the recommendation, and what could rule it out?
+
+Ask for a revised proposal if the scope is wrong. An eligible reviewer must authorize a risky change. Some operations require multiple independent reviewers. Your pilot must also support execution for the selected target.
+
+## Check what ran
+
+Read the execution result separately from the approval decision. Confirm the target and time. If the result is missing or uncertain, inspect the current service state before considering another attempt. Repeating a restart could interrupt a service that is already recovering.
+
+## Verify recovery independently
+
+For supported service recovery workflows, Sentrune can repeat systemd and HTTP checks after execution. Compare those results with the symptom that led to the change.
+
+If a restart succeeded but the endpoint still times out, keep investigating. If checks could not run, treat recovery as unverified. Even when local checks pass, review [request traces and error rates](/docs/integrations/) if the original problem affected users beyond the host.

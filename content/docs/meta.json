@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "---Start here---",
+    "index",
+    "getting-started",
+    "ai-engineer",
+    "---Connect your stack---",
+    "infrastructure",
+    "applications",
+    "databases",
+    "integrations",
+    "---Operate services---",
+    "proactive-operations",
+    "recovery",
+    "source-releases",
+    "---Manage your workspace---",
+    "extensibility",
+    "security",
+    "troubleshooting"
+  ]
+}

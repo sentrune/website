@@ -59,8 +59,6 @@
   grid-template-columns: 1.14fr 1fr;
   gap: 6%;
   align-items: center;
-  max-width: 980px;
-  margin: auto;
   border-block: 1px solid var(--line);
   padding: 26px 0 22px;
   animation: enter 0.24s ease-out;

@@ -1,3 +1,5 @@
+import { publisher, StructuredData } from '../structured-data';
+import { origin } from '../metadata';
 import {
   ArrowDown,
   ArrowRight,
@@ -46,6 +48,11 @@ const teams = [
 export default function ProductPage() {
   return (
     <>
+      <StructuredData data={{
+        '@type': 'SoftwareApplication', name: 'Sentrune',
+        url: origin + '/product/', description: metadata.description,
+        applicationCategory: 'DeveloperApplication', publisher,
+      }} />
       <section className="product-lead section">
         <FeatureTitle label="Product overview">
           Your AI SRE

@@ -38,7 +38,6 @@
   padding-top: 16px;
 }
 .questions > div:first-child p {
-  max-width: 410px;
   font-size: 18px;
   letter-spacing: -0.022em;
   margin: 18px 0 26px;
@@ -46,7 +45,6 @@
 .question-choices {
   display: grid;
   gap: 5px;
-  max-width: 410px;
 }
 .question-choices button {
   display: flex;
@@ -283,10 +281,8 @@
   .questions > div:first-child p {
     font-size: 16px;
     margin: 14px 0 20px;
-    max-width: none;
   }
   .question-choices {
-    max-width: none;
     grid-template-columns: 1fr 1fr;
   }
   .questions .question-choices {

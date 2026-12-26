@@ -13,15 +13,19 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "preview": "node scripts/preview.mjs",
-    "start": "node scripts/preview.mjs",
+    "build": "next build && node --experimental-strip-types scripts/export-markdown.mjs",
+    "preview": "node --experimental-strip-types scripts/preview.mjs",
+    "start": "node --experimental-strip-types scripts/preview.mjs",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "test:ui": "playwright test --ui"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.1.15",
+    "@types/mdx": "2.0.14",
+    "fumadocs-core": "17.0.6",
+    "fumadocs-mdx": "16.1.6",
+    "fumadocs-ui": "17.0.6",
     "geist": "1.10.0",
     "lucide-react": "1.94.0",
     "motion": "15.0.3",
@@ -36,6 +40,7 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "parse5": "8.1.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2"
   },

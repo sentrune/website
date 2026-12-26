@@ -1,0 +1,27 @@
+---
+title: Applications and logs
+description: Connect a discovered service to its logs, verify collection and use recurring errors to narrow an investigation.
+---
+
+Open **Services** and locate the service on the intended Edge. Compare the service name, running process and port with your deployment records. Two instances with similar names may belong to different environments.
+
+## Select a log source
+
+- **systemd journal** works well when the service writes its output to journald. Match the source to the exact unit.
+- **File logs** are useful when the application writes to a dedicated file. Confirm the active path and how the application rotates logs.
+
+Review the source for sensitive data before enabling collection. Limit access to the records your team needs for the investigation.
+
+## Verify a sample
+
+Compare a collected sample with an event you know occurred, such as a routine health request. Check the timestamp, service and host. If a file has rotated, confirm that new entries are still arriving.
+
+A running service with no new samples may be quiet, writing elsewhere or missing the permissions needed for collection. [Check the source](/docs/troubleshooting/) before interpreting a gap as a drop in errors.
+
+## Investigate repeated failures
+
+Sentrune can group similar errors even when request IDs and timestamps differ. Choose a group and compare the first occurrence, frequency and affected instances.
+
+> Do these timeouts appear on every application instance or only on the host that restarted? Compare the first occurrence with database connection usage.
+
+If all instances show the same symptom, follow the shared dependency into [database evidence](/docs/databases/) or [distributed traces](/docs/integrations/). If one instance stands out, start with that host's service state and recent changes.

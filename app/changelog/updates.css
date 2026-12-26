@@ -1,5 +1,8 @@
-.updates {
-  max-width: 940px;
+.section.updates {
+  max-width: var(--article-width);
+}
+.updates .feature-lead {
+  max-width: 68ch;
 }
 .updates ol {
   padding: 0;

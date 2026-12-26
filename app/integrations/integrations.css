@@ -5,8 +5,7 @@
   max-width: 735px;
 }
 .correlator {
-  max-width: 1050px;
-  margin: 38px auto 0;
+  margin-top: 38px;
 }
 .signal-caption,
 .signal-verdict,

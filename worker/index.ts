@@ -1,9 +1,11 @@
-import { origin } from '../app/metadata';
+import { activeAnnouncement, announcementPath } from '../announcement';
+import { origin, representation } from '../public-routes';
 import { endpoint, limits, notice, validate, type Details } from '../pilot';
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   PILOT_LIMIT: { limit(input: { key: string }): Promise<{ success: boolean }> };
+  SITE_CONTENT?: { get(key: string): Promise<string | null> };
   PILOT_APPROVED?: string;
   TURNSTILE_SITE_KEY?: string;
   TURNSTILE_SECRET?: string;
@@ -13,6 +15,31 @@ interface Env {
 const maxBytes = 12 * 1024;
 const reply = (status: number, data: object = { accepted: false }) =>
   Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
+
+async function announcement(request: Request, env: Env) {
+  if (request.method !== 'GET')
+    return new Response(null, { status: 405, headers: { Allow: 'GET' } });
+  if (new URL(request.url).search) return reply(400);
+  try {
+    const raw = await env.SITE_CONTENT?.get('announcement');
+    const item = raw && raw.length <= 4096 ? activeAnnouncement(JSON.parse(raw)) : null;
+    return Response.json(item, {
+      headers: { 'Cache-Control': 'private, max-age=60' },
+    });
+  } catch {
+    return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+  }
+}
+
+async function pilotAvailability(env: Env) {
+  if (!(await noticeApproved(env))) return 'closed';
+  try {
+    const state = await env.SITE_CONTENT?.get('pilot');
+    return state === 'open' || state === 'paused' ? state : 'closed';
+  } catch {
+    return 'closed';
+  }
+}
 
 async function readBody(request: Request) {
   const reader = request.body?.getReader();
@@ -61,13 +88,11 @@ export async function pilot(request: Request, env: Env, send = fetch) {
     env.RESEND_API_KEY &&
     env.TURNSTILE_SECRET &&
     env.TURNSTILE_SITE_KEY;
-  if (url.pathname === endpoint + '/config' && request.method === 'GET')
-    return reply(
-      200,
-      enabled && (await noticeApproved(env))
-        ? { siteKey: env.TURNSTILE_SITE_KEY }
-        : { siteKey: null },
-    );
+  if (url.pathname === endpoint + '/config' && request.method === 'GET') {
+    const state = enabled ? await pilotAvailability(env) : 'closed';
+    if (state === 'paused') return reply(200, { siteKey: null, paused: true });
+    return reply(200, { siteKey: state === 'open' ? env.TURNSTILE_SITE_KEY : null });
+  }
   if (url.pathname !== endpoint) return reply(404);
   if (request.method !== 'POST')
     return new Response(null, {
@@ -89,7 +114,7 @@ export async function pilot(request: Request, env: Env, send = fetch) {
 
   try {
     if (!(await env.PILOT_LIMIT.limit({ key: ip })).success) return reply(429);
-    if (!(await noticeApproved(env))) return reply(503);
+    if ((await pilotAvailability(env)) !== 'open') return reply(503);
     const body = await readBody(request).catch(() => undefined);
     if (body === null) return reply(413);
     if (!body || typeof body !== 'object' || Array.isArray(body))
@@ -186,11 +211,33 @@ export async function pilot(request: Request, env: Env, send = fetch) {
   }
 }
 
+async function asset(request: Request, env: Env) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
+  const { path, vary } = representation(request);
+  const url = new URL(request.url);
+  url.pathname = path;
+  const response = await env.ASSETS.fetch(new Request(url, request));
+  const markdown = path.endsWith('.md') && response.ok;
+  if (!vary && !markdown) return response;
+
+  const headers = new Headers(response.headers);
+  if (vary && !headers.get('Vary')?.split(',').some((name) => /^(accept|\*)$/i.test(name.trim())))
+    headers.append('Vary', 'Accept');
+  if (markdown) {
+    headers.set('Content-Type', 'text/markdown; charset=utf-8');
+    headers.set('X-Content-Type-Options', 'nosniff');
+  }
+  return new Response(request.method === 'HEAD' ? null : response.body, {
+    status: response.status, statusText: response.statusText, headers,
+  });
+}
+
 export default {
   fetch(request: Request, env: Env) {
     const path = new URL(request.url).pathname;
+    if (path === announcementPath) return announcement(request, env);
     if (path === endpoint || path.startsWith(endpoint + '/'))
       return pilot(request, env);
-    return env.ASSETS.fetch(request);
+    return asset(request, env);
   },
 };

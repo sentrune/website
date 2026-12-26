@@ -194,8 +194,7 @@
   grid-template-columns: repeat(4, 1fr);
   padding: 0;
   list-style: none;
-  max-width: 944px;
-  margin: 44px auto 26px;
+  margin: 44px 0 26px;
   text-align: center;
 }
 .response-path li {
@@ -249,8 +248,6 @@
 }
 .response-decision {
   justify-content: space-between;
-  max-width: 944px;
-  margin: auto;
   gap: 24px;
   padding: 30px 0;
   border-block: 1px solid var(--line);

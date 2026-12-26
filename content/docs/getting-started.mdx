@@ -1,0 +1,31 @@
+---
+title: Getting started
+description: Plan a guided pilot around one Linux service and a question your team can independently verify.
+---
+
+Sentrune pilots are invitation-only. If you are exploring a pilot, contact [hello@sentrune.com](mailto:hello@sentrune.com) with a short description of your use case. Leave out credentials, private logs and customer data. The website demonstrations use synthetic examples.
+
+## Choose a first question
+
+Pick a service with a known owner and a familiar pattern of activity. For example, if a scheduled report uses substantial CPU each morning, your team can check whether AI Engineer identifies the right process and time window.
+
+Agree on which environment to observe, who can review the results and which data sources your team permits. A first investigation can be read-only.
+
+## Prepare the Workspace
+
+1. Sign in to the Console with your pilot invitation and select the intended Workspace. A Workspace groups operational resources such as hosts, incidents and approvals.
+2. Have an authorized administrator [enroll the host](/docs/infrastructure/). Confirm the host identity and last contact.
+3. Locate the service in **Services** and [verify a recent log sample](/docs/applications/).
+4. Confirm that your team has approved the [AI processing arrangements](/docs/security/) and enabled the model and tools you plan to use.
+
+## Run the investigation
+
+In **AI investigations**, attach the host and ask a focused question. Substitute the service name, time and time zone from your environment.
+
+> Which processes used the most CPU while the report ran this morning? Compare that period with the preceding hour. Show the evidence you found and flag missing history.
+
+Check the answer against the report schedule and the available metrics. If only current process data is available, plan to capture the next run before drawing a conclusion about the previous one.
+
+## Decide what to add next
+
+If the evidence answered your question, try a [follow-up with AI Engineer](/docs/ai-engineer/). If an important signal was missing, [check collection and access](/docs/troubleshooting/) before expanding to more hosts.

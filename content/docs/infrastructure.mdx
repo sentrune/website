@@ -1,0 +1,23 @@
+---
+title: Linux infrastructure
+description: Connect a customer-owned Linux host through Edge and confirm that Sentrune can identify its services.
+---
+
+Edge is the agent your team installs on a Linux host. It initiates an authenticated outbound connection to Sentrune. The standard connection requires no new inbound port on that host.
+
+## Prepare the host
+
+Confirm the operating system, processor architecture, outbound connectivity and installation permissions with your administrator. The guided setup covers supported Linux systems running systemd on AMD64 or ARM64. Alpine Linux with OpenRC on x86-64 has a separate manual installation path. Check compatibility with your pilot team before installation.
+
+## Enroll one server
+
+1. Select the Workspace that should own the host. In **Infrastructure**, have an authorized administrator start Edge enrollment.
+2. Choose the correct host platform. For guided installation, review the command shown by the Console and run it on the intended server using your approved installation process.
+3. Treat the enrollment credential as a secret. It is short-lived and single-use. If it expires before use, request a fresh enrollment instead of sharing or reusing the old command.
+4. Return to the Console and compare the connected host identity with your inventory. Check the latest contact time before relying on its data.
+
+## Confirm service discovery
+
+Open the host details. Match a known service with its process and listening port, where available. If you see several instances, identify the one handling the traffic you plan to investigate.
+
+A connected Edge can report host information even when application logs have yet to be selected. Continue with [application log sources](/docs/applications/) or [troubleshoot a missing service](/docs/troubleshooting/).

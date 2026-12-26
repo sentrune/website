@@ -15,6 +15,7 @@ import {
   GitBranch,
   History,
   LayoutDashboard,
+  LockKeyhole,
   Maximize2,
   Minimize2,
   Menu,
@@ -328,6 +329,10 @@ export default function Console({ tour }: { tour?: TourViews }) {
   const [index, setIndex] = useState(0);
   const [step, setStep] = useState(-1);
   const [panel, setPanel] = useState('');
+  const reviewOrigin = useRef<HTMLElement | null>(null);
+  const flyout = useRef<HTMLDivElement>(null);
+  const composerInput = useRef<HTMLInputElement>(null);
+  const sectionTitle = useRef<HTMLElement>(null);
   const [query, setQuery] = useState('');
   const [unsupported, setUnsupported] = useState(false);
   const [question, setQuestion] = useState(cases[0].question);
@@ -335,6 +340,16 @@ export default function Console({ tour }: { tour?: TourViews }) {
   const [context, setContext] = useState(true);
   const scroller = useRef<HTMLDivElement>(null);
   const current = cases[index];
+  const reviewTitle = index >= 3 ? 'Recommendation' : 'Proposed fix';
+  const showReview = (origin: HTMLElement | null = composerInput.current) => {
+    reviewOrigin.current = origin;
+    setPanel('proposal');
+  };
+  const closePanel = () => {
+    setPanel('');
+    if (panel === 'proposal') reviewOrigin.current?.focus({ preventScroll: true });
+    reviewOrigin.current = null;
+  };
   const select = (i: number, q = cases[i].question) => {
     setSection(1);
     setQuestion(q);
@@ -347,6 +362,8 @@ export default function Console({ tour }: { tour?: TourViews }) {
     scroller.current?.scrollTo(0, 0);
   };
   const go = (n: number, tab = 0) => {
+    if (panel === 'proposal') sectionTitle.current?.focus({ preventScroll: true });
+    reviewOrigin.current = null;
     setInitialTab(tab);
     setSection(n);
     setPanel('');
@@ -355,10 +372,13 @@ export default function Console({ tour }: { tour?: TourViews }) {
   const chart = [0, 1, 2, 0, 0, 3][index];
   useEffect(() => {
     if (!panel) return;
+    if (panel === 'proposal') {
+      flyout.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
     function escape(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         e.preventDefault();
-        setPanel('');
+        closePanel();
       }
     }
     document.addEventListener('keydown', escape);
@@ -434,7 +454,7 @@ export default function Console({ tour }: { tour?: TourViews }) {
         onCancel={(e) => {
           if (panel) {
             e.preventDefault();
-            setPanel('');
+            closePanel();
           }
         }}
         onClose={() => expand(false)}
@@ -466,7 +486,9 @@ export default function Console({ tour }: { tour?: TourViews }) {
               >
                 <Menu />
               </button>
-              <strong aria-live="polite">{pages[section]}</strong>
+              <strong ref={sectionTitle} aria-live="polite" tabIndex={-1}>
+                {pages[section]}
+              </strong>
               {section === 1 && (
                 <>
                   <ChevronRight className="crumb" />
@@ -547,7 +569,9 @@ export default function Console({ tour }: { tour?: TourViews }) {
                       </div>
                       <button
                         className="proposal"
-                        onClick={() => toggle('proposal')}
+                        aria-haspopup="dialog"
+                        aria-expanded={panel === 'proposal'}
+                        onClick={(event) => showReview(event.currentTarget)}
                       >
                         <FileCode2 />
                         {index >= 3
@@ -577,13 +601,13 @@ export default function Console({ tour }: { tour?: TourViews }) {
                       );
                       if (match !== undefined) {
                         select(match, text);
-                        if (recommendation.test(text)) setPanel('proposal');
+                        if (recommendation.test(text)) showReview();
                         return;
                       }
                       const prompt = text.replace(/[?.!]+$/, '').trim();
                       if (!unsupported && followUps.some((q) => q.test(prompt))) {
                         setQuery('');
-                        setPanel('proposal');
+                        showReview();
                         return;
                       }
                       setUnsupported(true);
@@ -599,6 +623,7 @@ export default function Console({ tour }: { tour?: TourViews }) {
                       <Plus />
                     </button>
                     <input
+                      ref={composerInput}
                       maxLength={130}
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
@@ -620,7 +645,7 @@ export default function Console({ tour }: { tour?: TourViews }) {
               <Observability initialTab={initialTab} {...navigation} />
             ) : section === 7 ? (
               <div className="desk release-desk">
-                <ReleaseReview />
+                <ReleaseReview initial={initialTab} />
               </div>
             ) : (
               <div className="view" key={section}>
@@ -652,13 +677,20 @@ export default function Console({ tour }: { tour?: TourViews }) {
                 <button
                   className="dismiss"
                   aria-label="Dismiss panel"
-                  onClick={() => setPanel('')}
+                  tabIndex={-1}
+                  onClick={closePanel}
                 />
-                <div className={`flyout ${panel}`}>
+                <div
+                  ref={flyout}
+                  className="flyout"
+                  data-panel={panel}
+                  role={panel === 'proposal' ? 'dialog' : undefined}
+                  aria-label={panel === 'proposal' ? reviewTitle : undefined}
+                >
                   <button
                     autoFocus
                     className="close icon"
-                    onClick={() => setPanel('')}
+                    onClick={closePanel}
                     aria-label="Close panel"
                   >
                     <X />
@@ -669,12 +701,22 @@ export default function Console({ tour }: { tour?: TourViews }) {
                     contextInfo
                   ) : panel === 'proposal' ? (
                     <>
-                      <h4>{index >= 3 ? 'Recommendation' : 'Proposed fix'}</h4>
+                      <h3>
+                        <FileCode2 /> {reviewTitle}
+                      </h3>
+                      <div className="review-signal">
+                        <span>{current.metric}</span>
+                        <strong>{current.value}</strong>
+                      </div>
                       <p>{current.fix}</p>
-                      <p>Review only · No changes made</p>
+                      <div className="review-status">
+                        <LockKeyhole /> Review only · No changes made
+                      </div>
                       <button
-                        className="proposal"
-                        onClick={() => go([7, 2, 4, 7, 3, 2][index])}
+                        className="btn compact"
+                        onClick={() =>
+                          go([7, 2, 4, 7, 3, 2][index], index === 0 ? 1 : 0)
+                        }
                       >
                         {
                           [

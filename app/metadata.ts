@@ -1,21 +1,9 @@
 import type { Metadata } from 'next';
 import { notice } from '../pilot';
-export const origin = 'https://sentrune.com';
-export const routes = [
-  '/',
-  '/product/',
-  '/ai-engineer/',
-  '/infrastructure/',
-  '/applications/',
-  '/proactive-operations/',
-  '/integrations/',
-  '/source-releases/',
-  '/extensibility/',
-  '/security/',
-  '/solutions/',
-  '/about/',
-  '/changelog/',
-] as const;
+import { origin, publicRoutes as routes, markdownPath } from '../public-routes';
+
+export { origin, routes };
+
 const image = {
   url: '/sentrune-social.png',
   width: 1200,
@@ -24,14 +12,18 @@ const image = {
 };
 
 export function pageMetadata(
-  path: (typeof routes)[number] | typeof notice | '/terms/',
+  path: (typeof routes)[number] | typeof notice | '/terms/' | `/docs/${string}`,
   title: string,
   description: string,
 ): Metadata {
   return {
     title,
     description,
-    alternates: { canonical: origin + path },
+    alternates: {
+      canonical: origin + path,
+      types: path === notice || path === '/terms/' ? undefined
+        : { 'text/markdown': origin + markdownPath(path) },
+    },
     openGraph: {
       type: 'website',
       siteName: 'Sentrune',

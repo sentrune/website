@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import {
+  BookOpen,
   ArrowRight,
   ChevronDown,
   Activity,
@@ -21,6 +22,7 @@ import {
 } from 'lucide-react';
 import { Brand, Modal } from './ui';
 import Access from './access';
+import Announcement from './announcement';
 import { notice } from '../pilot';
 
 const products = [
@@ -78,7 +80,8 @@ const platform = [
   security,
 ] as const;
 const productMenu = [...products, integrations, extensibility];
-const links = [products[1], solutions, integrations, security];
+const docs = ['Docs', '/docs/', BookOpen] as const;
+const links = [products[1], solutions, integrations, security, docs];
 
 function Header({ request }: { request: () => void }) {
   const [menu, setMenu] = useState('');
@@ -87,7 +90,7 @@ function Header({ request }: { request: () => void }) {
   const productActive =
     productMenu.some(([, href]) => href === path) &&
     !links.some(([, href]) => href === path);
-  const current = (href: string) => (path === href ? 'page' : undefined);
+  const current = (href: string) => (path === href ? 'page' : href === docs[1] && path.startsWith(href) ? 'location' : undefined);
   useEffect(() => {
     if (!menu) return;
     const outside = (e: Event) => {
@@ -191,7 +194,7 @@ function Header({ request }: { request: () => void }) {
       </div>
       {menu === 'mobile' && (
         <nav className="mobile-nav" aria-label="Main">
-          {[...products, ...platform].map(([label, href, Icon]) => (
+          {[...products, ...platform, docs].map(([label, href, Icon]) => (
             <a href={href} key={href} aria-current={current(href)}>
               <Icon /> {label}
               <ArrowRight />
@@ -236,6 +239,7 @@ export default function Site({ children }: { children: React.ReactNode }) {
       <a href={home ? '#console' : '#main'} className="skip">
         {home ? 'Skip to interactive demo' : 'Skip to content'}
       </a>
+      <Announcement />
       <Header request={request} />
       <RequestContext value={request}>
         <main id="main">{children}</main>
@@ -253,6 +257,7 @@ export default function Site({ children }: { children: React.ReactNode }) {
           </div>
           <div>
             <strong>Platform</strong>
+            <a href="/docs/">Documentation</a>
             {platform.map(([label, href]) => (
               <a key={href} href={href}>
                 {label}

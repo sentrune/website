@@ -1,5 +1,8 @@
 .console-slot {
-  height: 555px;
+  --console-label: calc(13px + var(--desktop-step));
+  --console-caption: calc(12px + var(--desktop-step));
+  --console-height: calc(555px + 32 * var(--desktop-step));
+  height: var(--console-height);
 }
 .console-dialog {
   display: block;
@@ -16,8 +19,8 @@
 .console-dialog:modal {
   position: fixed;
   margin: auto;
-  width: min(1300px, 94vw);
-  height: min(820px, 90dvh);
+  width: var(--page-width);
+  height: calc(100dvh - 2 * var(--page-gutter));
   animation: enter 0.24s ease-out;
 }
 .console-dialog::backdrop {
@@ -28,22 +31,18 @@ html:has(.console-dialog:modal) {
 }
 .console-dialog:modal .console {
   width: 100%;
+  max-width: none;
   height: 100%;
   box-shadow: var(--shadow);
 }
 .console-dialog:modal .rail {
   overflow: auto;
 }
-.console-dialog:modal .desk {
-  padding-block: 5%;
-  max-width: 930px;
-  width: 100%;
-  margin-inline: auto;
-}
 .console {
-  width: min(76%, 1100px);
+  width: var(--page-width);
+  max-width: var(--workspace-width);
   margin: auto;
-  height: 555px;
+  height: var(--console-height);
   display: flex;
   background: var(--surface);
   border-radius: 17px;
@@ -56,13 +55,13 @@ html:has(.console-dialog:modal) {
   overflow: hidden;
   text-align: left;
   letter-spacing: -0.012em;
-  font-size: 14px;
+  font-size: calc(14px + var(--desktop-step));
   line-height: 1.5;
   position: relative;
 }
 .console .lucide {
-  width: 16px;
-  height: 16px;
+  width: calc(16px + var(--desktop-step));
+  height: calc(16px + var(--desktop-step));
 }
 .rail {
   width: 19%;
@@ -90,12 +89,12 @@ html:has(.console-dialog:modal) {
 }
 .console-brand,
 .toolbar {
-  height: 56px;
+  height: calc(56px + 3 * var(--desktop-step));
   flex: none;
   padding: 0 20px;
 }
 .console-brand {
-  font-size: 19px;
+  font-size: calc(19px + var(--desktop-step));
   font-weight: 640;
   letter-spacing: -0.05em;
   gap: 7px;
@@ -107,10 +106,10 @@ html:has(.console-dialog:modal) {
   width: 100%;
   text-align: left;
   border-radius: 7px;
-  padding: 8px 10px;
+  padding: calc(8px + var(--desktop-step) / 2) 10px;
   margin-bottom: 2px;
   color: var(--secondary);
-  font-size: 13px;
+  font-size: var(--console-label);
   font-weight: 470;
 }
 .console nav button:hover,
@@ -136,7 +135,7 @@ html:has(.console-dialog:modal) {
 .workspace {
   margin: auto 16px 15px;
   font-weight: 550;
-  font-size: 13px;
+  font-size: var(--console-label);
 }
 .workspace span,
 .user-line span {
@@ -147,7 +146,7 @@ html:has(.console-dialog:modal) {
   border-radius: 7px;
   background: var(--text);
   color: var(--canvas);
-  font-size: 12px;
+  font-size: var(--console-caption);
   flex-shrink: 0;
 }
 .workarea,
@@ -168,14 +167,14 @@ html:has(.console-dialog:modal) {
 .toolbar .crumb,
 .thread {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--console-label);
 }
 .thread:hover {
   color: var(--text);
 }
 .toolbar .icon {
-  width: 29px;
-  height: 29px;
+  width: calc(29px + 3 * var(--desktop-step));
+  height: calc(29px + 3 * var(--desktop-step));
 }
 .toolbar .thread svg,
 .toolbar .crumb {
@@ -189,6 +188,9 @@ html:has(.console-dialog:modal) {
   border-radius: 6px;
   background: var(--quiet);
   white-space: nowrap;
+}
+.toolbar .synthetic {
+  font-size: calc(11px + var(--desktop-step));
 }
 .console .rail-toggle {
   display: none;
@@ -243,14 +245,23 @@ html:has(.console-dialog:modal) {
 }
 .answer > p {
   color: var(--text);
+  max-width: 76ch;
   margin: 11px 0 14px;
   line-height: 1.6;
+}
+@media (min-width: 1151px) and (max-height: 950px) {
+  .stage .conversation {
+    padding-top: 16px;
+  }
+  .stage .byline {
+    margin-top: 16px;
+  }
 }
 .answer b {
   font-weight: 600;
 }
 .checks button {
-  font-size: 13px;
+  font-size: var(--console-label);
   color: var(--secondary);
   text-align: left;
   padding: 6px 0;
@@ -270,12 +281,12 @@ html:has(.console-dialog:modal) {
 }
 .checks p {
   margin: 0 0 8px 26px;
-  font-size: 13px;
+  font-size: var(--console-label);
 }
 .proposal {
   font-weight: 530;
   color: var(--brand-text);
-  font-size: 13px;
+  font-size: var(--console-label);
   margin-top: 14px;
   padding: 9px 12px;
   border: 1px solid var(--line);
@@ -320,17 +331,20 @@ html:has(.console-dialog:modal) {
 .context {
   width: 28.5%;
   min-width: 195px;
-  padding: 24px 20px;
+  padding: 16px 20px;
   border-left: 1px solid var(--line);
 }
+.context > h4 {
+  margin-bottom: 10px;
+}
 .console h4 {
-  font-size: 14px;
+  font-size: calc(14px + var(--desktop-step));
   font-weight: 580;
   margin-bottom: 14px;
 }
 .resources > div {
-  font-size: 13px;
-  padding: 8px 0;
+  font-size: var(--console-label);
+  padding: 7px 0;
   gap: 9px;
 }
 .resources .tech {
@@ -348,7 +362,7 @@ html:has(.console-dialog:modal) {
   border-top: 1px solid var(--line);
   margin-top: 18px;
   padding-top: 20px;
-  font-size: 13px;
+  font-size: var(--console-label);
   color: var(--secondary);
 }
 .metric strong {
@@ -368,7 +382,7 @@ html:has(.console-dialog:modal) {
 .metric div {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-step));
   color: var(--muted);
 }
 .context .metric {
@@ -386,7 +400,7 @@ html:has(.console-dialog:modal) {
 }
 .daily h4 {
   margin-bottom: 6px;
-  font-size: 13px;
+  font-size: var(--console-label);
 }
 .daily button,
 .shortcuts button,
@@ -404,7 +418,7 @@ html:has(.console-dialog:modal) {
   text-align: left;
   padding: 5px 0;
   color: var(--secondary);
-  font-size: 12px;
+  font-size: var(--console-caption);
 }
 .daily button:hover,
 .shortcuts button:hover,
@@ -421,7 +435,7 @@ html:has(.console-dialog:modal) {
 }
 .more-questions {
   color: var(--secondary);
-  font-size: 12px;
+  font-size: var(--console-caption);
   margin: 14px 0 0 14px;
   vertical-align: middle;
 }
@@ -699,10 +713,6 @@ html:has(.console-dialog:modal) {
     transform: scaleX(0.1);
   }
 }
-.release-desk .editor {
-  max-width: 690px;
-  margin: auto;
-}
 .review-tabs {
   display: flex;
   border-bottom: 1px solid #383737;
@@ -728,18 +738,28 @@ html:has(.console-dialog:modal) {
   width: 16px;
 }
 @media (max-width: 1000px) {
+  .toolbar .icon {
+    width: clamp(28px, 20vw - 36px, 40px);
+    height: 40px;
+  }
+  .checks button,
+  .answer .proposal,
+  .more-questions,
+  .desk .jump {
+    min-height: 40px;
+  }
+  .composer .icon {
+    width: 40px;
+    height: 40px;
+  }
+  .composer {
+    padding: 5px;
+  }
   .inventory-table button {
     grid-template-columns: 22px 1fr 108px 16px;
   }
   .inventory-table button > span:not(.tech) {
     display: none;
-  }
-  .console .more-questions {
-    display: block;
-    margin: 10px 0;
-  }
-  .desk .jump {
-    font-size: 12px;
   }
   .shortcuts button {
     font-size: 12px;
@@ -822,8 +842,22 @@ html:has(.console-dialog:modal) {
     padding-inline: 3px;
   }
   .console .more-questions {
-    display: inline-block;
     margin-left: 10px;
+  }
+}
+@media (max-width: 389px) {
+  .conversation .byline {
+    margin-top: 12px;
+  }
+  .answer > p {
+    margin-block: 8px;
+  }
+  .answer .proposal {
+    margin-top: 6px;
+  }
+  .console .more-questions {
+    display: block;
+    margin: 0;
   }
 }
 .dismiss {
@@ -846,13 +880,69 @@ html:has(.console-dialog:modal) {
 .flyout p {
   margin: 10px 0;
 }
-.flyout.menu {
+.flyout[data-panel='proposal'] {
+  top: 70px;
+  right: 14px;
+  width: min(390px, 100% - 28px);
+  max-height: calc(100% - 84px);
+  padding: clamp(16px, 3vw, 24px);
+  box-shadow: 0 12px 36px #17120e1f, 0 2px 6px #17120e0a;
+}
+.flyout[data-panel='proposal'] h3,
+.review-signal,
+.review-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.flyout[data-panel='proposal'] h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+  padding-right: 32px;
+}
+.flyout[data-panel='proposal'] h3 svg {
+  color: var(--brand-text);
+  width: 20px;
+  height: 20px;
+}
+.review-signal {
+  justify-content: space-between;
+  color: var(--secondary);
+  background: var(--quiet);
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+.review-signal strong {
+  font: 550 14px var(--mono);
+  color: var(--text);
+}
+.flyout[data-panel='proposal'] p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-block: 16px;
+  color: var(--text);
+}
+.review-status {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.flyout .compact {
+  width: 100%;
+  margin-top: 14px;
+  height: 42px;
+  font-size: 14px;
+}
+.flyout[data-panel='menu'] {
   left: 0;
   top: 0;
   max-height: 100%;
   padding: 10px 30px 10px 5px;
 }
-.flyout.menu .close {
+.flyout[data-panel='menu'] .close {
   right: 3px;
   top: 3px;
 }
@@ -878,11 +968,8 @@ html:has(.console-dialog:modal) {
   margin-top: 4px;
 }
 @media (max-width: 1150px) {
-  .console {
-    width: 83%;
-  }
   .context {
-    padding: 22px 14px;
+    padding-inline: 14px;
   }
   .conversation {
     padding: 22px 4%;
@@ -895,9 +982,6 @@ html:has(.console-dialog:modal) {
 @media (max-width: 900px) {
   .context {
     display: none;
-  }
-  .console {
-    width: 90%;
   }
 }
 @media (max-width: 670px) {
@@ -919,7 +1003,6 @@ html:has(.console-dialog:modal) {
     padding: 3px 5px;
   }
   .console {
-    width: 92%;
     height: 550px;
     font-size: 13px;
     border-radius: 12px;
@@ -941,10 +1024,7 @@ html:has(.console-dialog:modal) {
     margin-top: 20px;
   }
   .conversation {
-    padding: 20px 16px 8px;
-  }
-  .toolbar .icon {
-    width: 26px;
+    padding: clamp(12px, 20vw - 58px, 20px) 16px 8px;
   }
   .console nav button {
     padding-block: 9px;

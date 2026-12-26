@@ -1,7 +1,22 @@
 .section {
-  width: min(86%, var(--width));
+  width: var(--page-width);
+  max-width: 1600px;
   margin: auto;
   padding: 88px 0;
+}
+.section.team {
+  max-width: var(--pair-width);
+}
+/* Homepage demos have room to grow, but stay narrower than the Console. */
+.section#team,
+.section:is(.split, .infrastructure, .signals, .extend) {
+  max-width: clamp(var(--pair-width), 50vw + 640px, 1800px);
+  --demo-label: calc(14px + var(--desktop-step));
+  font-size: calc(16px + var(--desktop-step));
+}
+.center h2,
+.split h2 {
+  font-size: clamp(36px, 4.2vw, 60px + 4 * var(--desktop-step));
 }
 .center {
   text-align: center;
@@ -9,13 +24,13 @@
 .center p,
 .split > div > p,
 .extension-body p {
-  font-size: 18px;
+  font-size: calc(18px + var(--desktop-step));
   line-height: 1.55;
   letter-spacing: -0.022em;
   margin-top: 18px;
 }
 .center p {
-  max-width: 600px;
+  max-width: 33.33em;
   margin-inline: auto;
   text-wrap: balance;
 }
@@ -34,7 +49,7 @@
   margin-top: 26px;
   width: fit-content;
   height: 45px;
-  font-size: 14px;
+  font-size: var(--demo-label, 14px);
 }
 .section .dark:hover {
   opacity: 0.85;
@@ -60,8 +75,7 @@
 }
 .lineup {
   display: flex;
-  margin: 32px auto 0;
-  max-width: 800px;
+  margin-top: 32px;
   justify-content: center;
 }
 .lineup button {
@@ -78,6 +92,9 @@
   max-width: 116px;
   transition: transform 0.3s ease-out;
   transform-origin: center bottom;
+}
+.lineup .specialist {
+  max-width: calc(116px + 10 * var(--desktop-step));
 }
 .lineup button:hover .specialist,
 .lineup button[aria-pressed='true'] .specialist {
@@ -114,8 +131,6 @@
   border: 1px solid var(--line);
   border-radius: 20px;
   box-shadow: var(--shadow);
-  max-width: 1020px;
-  margin: auto;
 }
 .finding > div,
 .extension-body,
@@ -150,7 +165,7 @@
 .finding b {
   color: var(--brand-text);
   margin-top: 20px;
-  font-size: 14px;
+  font-size: var(--demo-label, 14px);
 }
 .diagnosis h3 {
   font-size: clamp(24px, 2.3vw, 32px);
@@ -173,7 +188,7 @@
 }
 .diagnostic-top {
   font-weight: 550;
-  font-size: 14px;
+  font-size: var(--demo-label, 14px);
   flex-wrap: wrap;
 }
 .diagnostic-top small {
@@ -184,7 +199,7 @@
   width: 100%;
   display: block;
   margin: 10px auto 0;
-  max-height: 108px;
+  max-height: clamp(108px, 10vw, 180px);
 }
 .diagnostic-key {
   justify-content: space-between;
@@ -222,8 +237,7 @@
   margin-top: 6px;
 }
 .finding p,
-.correlation p,
-.notice p {
+.correlation p {
   margin-top: 12px;
   line-height: 1.55;
 }
@@ -263,7 +277,7 @@
 }
 .inventory span:not(.tech) {
   margin-top: 13px;
-  font-size: 14px;
+  font-size: var(--demo-label, 14px);
 }
 .inventory span svg {
   width: 18px;
@@ -323,7 +337,6 @@
 }
 .example {
   grid-area: 1/2/3/3;
-  font-size: 16px;
   background: var(--surface);
   box-shadow: var(--shadow);
   border-radius: 16px;
@@ -343,7 +356,7 @@
   margin-top: 15px;
 }
 .example b {
-  font-size: 14px;
+  font-size: var(--demo-label, 14px);
 }
 .example b {
   color: var(--text);
@@ -413,7 +426,7 @@
 .correlation a,
 .text-link,
 .candidate button {
-  font-size: 14px;
+  font-size: var(--demo-label, 14px);
   color: var(--brand-text);
   font-weight: 550;
 }
@@ -527,13 +540,18 @@
   overflow: hidden;
 }
 .notifications .section {
-  padding-block: 82px;
+  padding-block: 0;
+  min-height: 550px;
 }
 .notifications h2 {
-  font-size: clamp(48px, 5.5vw, 80px);
-  max-width: 520px;
+  font-size: clamp(48px, 5.5vw, 80px + 4 * var(--desktop-step));
+  max-width: max(520px, 6.5em);
+}
+.notifications .section > div:first-child {
+  padding-block: 64px;
 }
 .notifications .split > div > p {
+  max-width: 62ch;
   color: inherit;
 }
 .channels {
@@ -546,74 +564,164 @@
   border: 1px solid #331a1090;
   border-radius: 7px;
   padding: 7px 12px;
-  font-size: 14px;
+  font-size: var(--demo-label);
   font-weight: 510;
 }
-.channels button:hover {
+.channels button:focus-visible,
+.notifications a:focus-visible {
+  outline-color: #271b16;
+}
+.channels button[aria-pressed='false']:hover {
   background: #ff895c;
 }
 .channels [aria-pressed='true'] {
   color: #fff;
   background: #271b16;
 }
-.notice-wrap {
-  position: relative;
-  isolation: isolate;
-  padding: 0 5%;
+@media (max-width: 1299px) {
+  .channels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 480px;
+  }
+  .channels button {
+    padding-inline: 4px;
+    min-height: 40px;
+  }
 }
-.notice-wrap:before,
-.notice-wrap:after {
+.notice-wrap {
+  width: min(100%, 420px + 22 * var(--desktop-step));
+  justify-self: center;
+  color: var(--text);
+}
+.notice-wrap[data-device='phone'] {
+  align-self: end;
+  margin-top: 52px;
+  padding: 0 14px 30px;
+  background: var(--quiet);
+  border: 8px solid #1c1b1a;
+  border-bottom: 0;
+  border-radius: 50px 50px 0 0;
+  box-shadow: 0 0 0 2px #857c75, 0 0 0 4px #332922, 0 20px 55px #80290050;
+}
+.phone-status {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 5px;
+  height: 52px;
+  padding-inline: 14px;
+  font-size: var(--demo-label, 14px);
+  font-weight: 620;
+}
+.phone-status span {
+  margin-right: auto;
+}
+.phone-status::before {
   content: '';
   position: absolute;
-  inset: 5% 4%;
-  transform: rotate(-8deg);
-  background: #ffb698;
-  border-radius: 18px;
-  z-index: -1;
-  border: 1px solid #3720173b;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 25%;
+  height: 22px;
+  background: #121211;
+  border-radius: 14px;
 }
-.notice-wrap:after {
-  transform: rotate(6deg);
-  background: #ff905e;
+.phone-status .lucide {
+  width: 15px;
+  stroke-width: 2.25;
+}
+.phone-status svg:last-child {
+  width: 21px;
+  height: 21px;
 }
 .notice {
   background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 18px 60px #75250942;
-  border-radius: 17px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  font-size: calc(15px + var(--desktop-step));
 }
 .notice-top,
 .editor-head {
   height: 55px;
   border-bottom: 1px solid var(--line);
   padding-inline: 26px;
-  font-size: 14px;
+  font-size: var(--demo-label, 14px);
   font-weight: 560;
 }
-.notice-top span {
+.notice-top {
+  padding-inline: 20px;
+  height: 50px;
+  gap: 8px;
+}
+.notice-top > span:last-child,
+.notice-main small {
   margin-left: auto;
   color: var(--muted);
+  font-size: 13px;
   font-weight: 400;
 }
 .notice-main {
-  padding: 24px 28px 30px;
+  padding: 18px 20px 10px;
 }
 .notice h3 {
-  font-size: 22px;
-  margin-top: 20px;
+  font-size: 21px;
+  margin: 16px 0 8px;
 }
-.notice .details {
-  font-size: 14px;
-  border-block: 1px solid var(--line);
-  padding-block: 12px;
+.notice p {
+  line-height: 1.5;
 }
 .notice strong {
-  font-weight: 590;
+  display: block;
+  margin: 14px 0 2px;
+  font-weight: 600;
   color: var(--text);
+}
+.notice .text-link {
+  margin-top: 8px;
+  min-height: 40px;
+  gap: 6px;
+}
+.notice .text-link[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.notice ul {
+  list-style: none;
+  border-top: 1px solid var(--line);
+  padding: 10px 0 4px;
+  margin: 0;
+  font-size: 13px;
+}
+.notice li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 8px;
+  padding: 3px 0;
+}
+.notice li > * {
+  font: 12px/1.6 var(--mono);
+  color: var(--secondary);
+}
+.section .preview-label {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  margin-top: 15px;
+  color: var(--secondary);
+}
+.notice-wrap[data-device='webhook'] {
+  width: min(100%, 530px);
+  padding-block: 44px;
+}
+[data-device='webhook'] .notice-top span {
+  font: 13px var(--mono);
+}
+[data-device='webhook'] .preview-label {
+  color: #231710;
 }
 .git {
   margin-top: 28px;
-  font-size: 14px;
+  font-size: var(--demo-label, 14px);
 }
 @media (min-width: 801px) {
   .source {
@@ -646,7 +754,7 @@
 .validate,
 .candidate {
   padding: 18px 24px;
-  font-size: 14px;
+  font-size: var(--demo-label, 14px);
 }
 .patch > div {
   background: #282828;
@@ -661,7 +769,7 @@
   margin: 0;
   line-height: 2;
   padding-inline: 24px;
-  font-size: 14px;
+  font-size: var(--demo-label, 14px);
 }
 .patch pre:first-of-type {
   padding-top: 17px;
@@ -705,7 +813,7 @@
   margin-top: 12px;
 }
 .candidate p {
-  font-size: 14px;
+  font-size: var(--demo-label, 14px);
 }
 .editor .review-row {
   font-size: 13px;
@@ -724,19 +832,23 @@
   gap: 10px;
   flex-wrap: wrap;
 }
+@media (min-width: 1051px) {
+  .extensions button {
+    flex: 1;
+    justify-content: center;
+  }
+}
 .extension-body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 10%;
-  max-width: 960px;
-  margin: auto;
   padding: 32px 5%;
   border-radius: 16px;
   background: var(--quiet);
 }
 .extension-body p {
-  font-size: 16px;
+  font-size: inherit;
   margin-top: 10px;
 }
 .tool-output {
@@ -797,7 +909,7 @@
   padding: 12px 0;
 }
 .steps div {
-  font-size: 14px;
+  font-size: var(--demo-label, 14px);
   color: var(--secondary);
   padding: 5px 0;
 }
@@ -809,12 +921,9 @@
   color: var(--positive);
 }
 .split .approval p {
-  font-size: 14px;
+  font-size: var(--demo-label, 14px);
 }
 @media (max-width: 1050px) {
-  .section {
-    width: 90%;
-  }
   .split {
     gap: 5%;
   }
@@ -903,17 +1012,14 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
   }
-  .notifications .section {
-    padding: 60px 0;
-  }
-  .notice-wrap {
-    padding: 0;
+  .notice-wrap[data-device='phone'] {
+    padding-inline: 9px;
   }
   .notice-main {
-    padding: 18px;
+    padding-inline: 14px;
   }
-  .notice p {
-    font-size: 15px;
+  .phone-status {
+    padding-inline: 10px;
   }
   .approval {
     padding: 24px;
@@ -931,9 +1037,7 @@
   }
 }
 @media (max-width: 670px) {
-  .section,
-  .notifications .section {
-    width: 90%;
+  .section {
     padding: 46px 0;
   }
   .center p,
@@ -1108,7 +1212,14 @@
     margin-top: 14px;
   }
   .notifications .section {
-    gap: 39px;
+    gap: 0;
+    min-height: 0;
+  }
+  .notifications .section > div:first-child {
+    padding: 46px 0 0;
+  }
+  .notice-wrap[data-device='phone'] {
+    margin-top: 36px;
   }
   .channels {
     gap: 5px;
@@ -1116,10 +1227,7 @@
   }
   .channels button {
     font-size: 13px;
-    padding: 6px 9px;
-  }
-  .notice-wrap {
-    margin: 0 1%;
+    padding: 6px 2px;
   }
   .git {
     margin-top: 16px;

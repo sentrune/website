@@ -154,3 +154,45 @@ test('homepage connects the demos to product tours and qualifies approvals', asy
   await main.locator('a[href="/security/"]').click();
   await expect(page.locator('main')).toContainText('low-risk operations');
 });
+
+test('the proposed fix fits the Console and opens the matching release patch', async ({ page }) => {
+  const demo = page.locator('#console');
+  const trigger = demo.getByRole('button', { name: 'Review proposed fix' });
+  await trigger.click();
+  const review = demo.getByRole('dialog', { name: 'Proposed fix' });
+  await expect(review).toContainText('No changes made');
+  await expect(review.getByLabel('Close panel')).toBeFocused();
+  const fits = await review.evaluate((panel) => {
+    const heading = panel.querySelector('h3')!.getBoundingClientRect();
+    const copy = panel.querySelector('p')!.getBoundingClientRect();
+    return panel.scrollWidth <= panel.clientWidth && copy.top >= heading.bottom &&
+      copy.width > panel.clientWidth * 0.75;
+  });
+  expect(fits).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await review.getByRole('button', { name: 'Inspect release' }).click();
+  await expect(demo.getByRole('button', { name: 'Proposed patch' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(demo).toContainText('No Git writes');
+});
+
+test('notification previews switch between messaging apps and a webhook', async ({ page }) => {
+  const section = page.locator('#notifications');
+  const destination = section.getByRole('group', { name: 'Notification destination' });
+  for (const label of ['Slack', 'Telegram', 'Feishu / Lark', 'DingTalk', 'WeCom', 'Webhook']) {
+    const choice = destination.getByRole('button', { name: label });
+    await choice.click();
+    await expect(choice).toHaveAttribute('aria-pressed', 'true');
+    const preview = section.locator('.notice-wrap');
+    await expect(preview).toContainText(label);
+    await expect(preview).toContainText('620 jobs');
+    await expect(preview.locator('.phone-status')).toHaveCount(label === 'Webhook' ? 0 : 1);
+    if (label === 'Webhook') await expect(preview).toContainText('POST /alerts');
+  }
+  await destination.getByRole('button', { name: 'Slack' }).click();
+  await section.getByRole('button', { name: 'View evidence' }).click();
+  await expect(section.getByText('09:13')).toBeVisible();
+  await section.getByRole('button', { name: 'Hide evidence' }).click();
+  await expect(section.getByText('09:13')).toBeHidden();
+});

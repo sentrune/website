@@ -160,8 +160,7 @@
   color: var(--negative);
 }
 .release-pass {
-  margin: 42px auto 0;
-  max-width: 860px;
+  margin-top: 42px;
 }
 .release-ticket {
   display: grid;

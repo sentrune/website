@@ -14,7 +14,7 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: 'node scripts/preview.mjs',
+    command: 'node --experimental-strip-types scripts/preview.mjs',
     env: { HOST: '127.0.0.1', PORT: '3185' },
     url: 'http://127.0.0.1:3185',
     reuseExistingServer: false,
