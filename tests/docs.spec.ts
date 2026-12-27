@@ -33,6 +33,22 @@ test('guides fit both themes and link to the next topic', async ({ page, isMobil
   await expect(page).toHaveURL(/#run-the-investigation$/);
 });
 
+test('guide controls keep their contrast as the theme changes', async ({ page }) => {
+  await page.goto('/docs/');
+  await page.locator('.guides').evaluate((guides) => {
+    // Freeze the first frame so a fast transition cannot finish before Axe samples it.
+    document.documentElement.dataset.theme = 'dark';
+    for (const animation of guides.getAnimations({ subtree: true })) {
+      if (animation instanceof CSSTransition) {
+        animation.pause();
+        animation.currentTime = 0;
+      }
+    }
+  });
+  const audit = await new AxeBuilder({ page }).include('.guides').withRules(['color-contrast']).analyze();
+  expect(audit.violations.flatMap((entry) => entry.nodes.map((node) => node.target))).toEqual([]);
+});
+
 test('static search stays in the browser and supports keyboard selection and Escape', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', (request) => requests.push(request.url()));
@@ -78,8 +94,8 @@ test('copy, view and AI links share only the public Markdown', async ({ page, co
   await expect(page.getByText('View Markdown')).toBeHidden();
 });
 
-test('all sitemap entries have matching Markdown, HTML and discovery links', async ({ request, isMobile }) => {
-  test.skip(isMobile, 'Static files are independent of viewport');
+test('all sitemap entries have matching Markdown, HTML and discovery links', async ({ context }) => {
+  const { request } = context;
   const read = async (path: string) => {
     const response = await request.get(path);
     expect(response.status(), path).toBe(200);

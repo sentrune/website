@@ -8,6 +8,10 @@
   gap: clamp(24px, 3vw, 60px);
   align-items: start;
 }
+/* Switch text and control colors in the same frame as the page background. */
+.guides :is(a, button) {
+  transition: box-shadow 0.2s, transform 0.2s;
+}
 .guide-rail, .guide-toc {
   position: sticky;
   top: calc(var(--header) + 32px);

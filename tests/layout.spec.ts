@@ -78,13 +78,15 @@ test('demos, paired sections and articles use their own wide-screen limits', asy
   }
 });
 
-test('homepage scales the demo with the screen and keeps the first review action in view', async ({
+test('homepage scales the demo and keeps the first review action reachable', async ({
   page, isMobile,
 }) => {
-  test.skip(isMobile);
+  const sizes = isMobile
+    ? [[320, 568], [390, 844], [768, 1024]]
+    : [[1440, 900], [1920, 1080], [2560, 1440]];
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  for (const [width, height] of [[1440, 900], [1920, 1080], [2560, 1440]]) {
+  for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height });
     const layout = await page.evaluate(() => {
       const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
@@ -97,11 +99,19 @@ test('homepage scales the demo with the screen and keeps the first review action
       };
     });
     expect(layout.titleLines).toBe(2);
-    expect(layout.actionBottom, String(width)).toBeLessThanOrEqual(height);
     expect(layout.demo).toBeGreaterThanOrEqual(width * 0.8);
     expect(layout.pair).toBeGreaterThanOrEqual(width * 0.7);
     expect(layout.pair).toBeLessThanOrEqual(layout.demo);
-    expect(layout.answerSize).toBeGreaterThanOrEqual(width >= 1920 ? 16 : 14);
+    if (isMobile) {
+      expect(layout.answerSize).toBeGreaterThanOrEqual(13);
+      const review = page.getByRole('button', { name: 'Review proposed fix' });
+      await review.scrollIntoViewIfNeeded();
+      await expect(review).toBeInViewport({ ratio: 1 });
+      await review.tap({ trial: true });
+    } else {
+      expect(layout.actionBottom, String(width)).toBeLessThanOrEqual(height);
+      expect(layout.answerSize).toBeGreaterThanOrEqual(width >= 1920 ? 16 : 14);
+    }
   }
 });
 
