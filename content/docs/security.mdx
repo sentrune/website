@@ -1,0 +1,26 @@
+---
+title: Access and data sharing
+description: Decide who can work in a Workspace, what operational evidence to collect and which external services may process it.
+---
+
+Before connecting a workload, identify its owner and the information needed to answer the pilot question. For a host capacity review, process and resource metrics may be sufficient without collecting application request logs.
+
+## Choose the right scope
+
+A **Company** can manage shared policies and AI configuration across Workspaces. A **Workspace** groups operational resources, including hosts, telemetry, incidents and approvals.
+
+Confirm membership and role in the target Workspace before inviting someone to investigate or review a change. Company-level access to usage information alone does not grant operational authority over a Workspace.
+
+## Review where data travels
+
+- **Edge** runs on your Linux host and sends configured evidence to Sentrune through an authenticated outbound connection.
+- **AI providers** may process prompts and relevant evidence outside your infrastructure. Check the provider and permitted data categories before enabling an investigation.
+- **External tools and notifications** may receive tool inputs or incident details. Review each integration and destination before enabling it.
+
+Running an investigation worker on your own infrastructure, where available, determines where that worker runs. An external model can still receive data. Using your own provider key also leaves the provider's processing arrangements relevant.
+
+## Set boundaries for changes
+
+Identify who can propose, review and execute a change. Check that the reviewer understands the affected service and the proposed action. Risky operations require human authorization, and some require independent reviewers.
+
+Use [approvals and recovery checks](/docs/recovery/) to distinguish what the team authorized, what ran and what the service did afterward.

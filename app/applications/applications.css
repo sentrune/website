@@ -1,0 +1,339 @@
+.section.app-lead {
+  padding-block: clamp(46px, 5vw, 78px) 60px;
+}
+.app-lead .feature-lead {
+  max-width: 730px;
+  margin-bottom: 27px;
+}
+.workload-demo > .demo-label {
+  text-align: center;
+  margin-top: 18px;
+}
+.request-path {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+  margin: 28px auto 34px;
+  isolation: isolate;
+}
+.request-path > div {
+  text-align: center;
+  animation: enter 0.24s ease-out;
+}
+.request-stream {
+  position: absolute;
+  width: 100%;
+  height: calc(100% - 27px);
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, black 8% 92%, transparent);
+}
+.request-gate {
+  width: min(60%, 172px);
+  position: relative;
+  margin: 0 auto 6px;
+}
+.request-gate .tech {
+  position: absolute;
+  top: 50.6%;
+  left: 46.25%;
+  transform: translate(-50%, -50%);
+  max-width: 30%;
+  max-height: 30%;
+}
+.gate-light {
+  fill: var(--positive);
+}
+.bottleneck .gate-light {
+  fill: var(--signal);
+  stroke: var(--wire-edge);
+}
+.request-path b {
+  font: 540 15px var(--mono);
+  letter-spacing: -0.02em;
+}
+.bottleneck b {
+  color: var(--brand-text);
+}
+.workload-result {
+  display: grid;
+  grid-template-columns: 1.14fr 1fr;
+  gap: 6%;
+  align-items: center;
+  border-block: 1px solid var(--line);
+  padding: 26px 0 22px;
+  animation: enter 0.24s ease-out;
+}
+.workload-result h2 {
+  margin-bottom: 8px;
+  font-size: 25px;
+}
+.workload-result .feature-link {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.workload-result [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.workload-result code {
+  display: block;
+  white-space: pre-line;
+  font: 12px/1.65 var(--mono);
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--quiet);
+}
+.workload-result .specialist-note {
+  border-left: 1px solid var(--line);
+  padding: 12px 0 12px 9%;
+}
+.data-services .cap-tabs {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.data-services .cap-tabs button {
+  justify-content: start;
+}
+.data-services .cap-tabs button:hover {
+  background: var(--canvas);
+}
+.db-example > div + div {
+  padding: 28px;
+  animation: enter 0.24s ease-out;
+}
+.db-example .specialist-note {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.lock-chart,
+.db-plot {
+  text-align: center;
+  margin: 24px auto;
+  font: 13px var(--mono);
+  max-width: 430px;
+}
+.lock-chart > div:first-child {
+  width: fit-content;
+  margin: auto;
+  padding: 10px 15px;
+  background: var(--tint);
+  color: var(--brand-text);
+  border: 1px solid var(--brand);
+  border-radius: 8px;
+}
+.lock-chart svg {
+  display: block;
+  width: 100%;
+  height: 66px;
+}
+.lock-chart > div:last-of-type {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.lock-chart > div:last-of-type span {
+  background: var(--quiet);
+  padding: 8px 0;
+  margin: 0 4%;
+  border-radius: 6px;
+}
+.lock-chart small,
+.db-plot small {
+  display: block;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.db-plot > div,
+.error-plot {
+  display: flex;
+  align-items: end;
+  height: 140px;
+  gap: 1.4%;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--line) 0 1px,
+    transparent 1px 25%
+  );
+}
+.db-plot i,
+.error-plot i {
+  flex: 1;
+  background: var(--brand);
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+  animation: grow 0.3s ease-out;
+}
+.db-plot i:nth-child(-n + 7) {
+  background: var(--ink);
+}
+.error-story.cap-pair {
+  grid-template-columns: 1fr 1.08fr;
+  gap: 9%;
+}
+.error-strip {
+  padding: 32px;
+  color: #faf9f6;
+  background: #20201f;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.error-caption,
+.error-route,
+.error-times {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 13px var(--mono);
+}
+.error-strip .synthetic {
+  color: #d8d8d5;
+  background: #383837;
+}
+.error-plot {
+  margin: 26px 0 10px;
+  height: 114px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #ffffff1a 0 1px,
+    transparent 1px 25%
+  );
+  gap: 1%;
+}
+.error-plot i {
+  background: #ff794d;
+}
+.error-plot i:nth-child(-n + 30) {
+  background: #aaa9a2;
+}
+.error-times {
+  justify-content: space-between;
+  color: #c8c6c1;
+  font-size: 11px;
+}
+.error-times span:nth-child(2) {
+  margin-left: auto;
+}
+.error-strip h3 {
+  margin: 28px 0 10px;
+}
+.error-strip p {
+  color: #d6d4cf;
+  font-size: 15px;
+}
+.error-route {
+  margin-top: 23px;
+  font: 500 14px var(--font-geist-sans);
+  color: #ff966e;
+}
+.environments {
+  border-top: 1px solid var(--line);
+}
+.environments h2 {
+  max-width: 740px;
+}
+.environments > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  margin: 42px auto 14px;
+}
+.environments .tech {
+  margin-right: 14px;
+}
+.environments h3 {
+  font-size: 21px;
+  margin: 16px 0 10px;
+}
+.environments p {
+  font-size: 15px;
+}
+@media (max-width: 1050px) {
+  .error-story.cap-pair {
+    gap: 4%;
+  }
+  .error-strip {
+    padding: 22px;
+  }
+  .db-example > div + div {
+    padding: 20px;
+  }
+}
+@media (max-width: 800px) {
+  .error-story.cap-pair,
+  .environments > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .error-strip {
+    order: 1;
+  }
+  .environments > div {
+    margin-top: 30px;
+  }
+  .environments h3 {
+    margin: 8px 0;
+  }
+  .workload-result {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .workload-result .specialist-note {
+    border: none;
+    padding: 0;
+  }
+  .db-example {
+    width: 100%;
+  }
+}
+@media (max-width: 580px) {
+  .app-lead .cap-tabs {
+    gap: 1px;
+  }
+  .app-lead .cap-tabs button {
+    flex-direction: column;
+    flex: 1;
+    padding: 8px 2px;
+    font-size: 12px;
+  }
+  .request-path {
+    margin: 22px 0 24px;
+  }
+  .request-gate {
+    width: 75%;
+  }
+  .request-path b {
+    font-size: clamp(10px, 2.85vw, 14px);
+  }
+  .workload-result {
+    padding-top: 20px;
+  }
+  .workload-result h2 {
+    font-size: 21px;
+  }
+  .workload-result p {
+    font-size: 15px;
+  }
+  .lock-chart {
+    font-size: 11px;
+  }
+  .db-example > div + div {
+    padding: 18px 13px;
+  }
+  .db-example h3 {
+    font-size: 20px;
+  }
+  .db-example .sample-heading {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+  .db-example .synthetic {
+    padding-inline: 4px;
+  }
+  .error-strip {
+    padding: 20px 16px;
+  }
+  .error-route {
+    font-size: 12px;
+    gap: 5px;
+  }
+}

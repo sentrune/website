@@ -1,0 +1,26 @@
+---
+title: Observability integrations
+description: Use your existing metrics, logs, traces and alerts to follow one request across services.
+---
+
+A slow request can cross several systems before it fails. To compare evidence, keep the environment, service name and time window consistent across sources. Check time zones before you interpret the order of events.
+
+## Verify each connection
+
+Have an authorized administrator review the configured integrations for the Workspace. Test each source against a known event in your environment.
+
+- **Prometheus-compatible metrics** reveal when latency or error rates changed. Compare the affected service with a healthy instance over the same interval.
+- **Loki logs** can show the first application error. Use the labels actually attached to the service and narrow the window around that event.
+- **Tempo traces** can show where a request spent its time. Check whether the slow span covers the application, a downstream call or a database operation.
+
+A successful connection test confirms only part of the path. Verify that the source contains recent data for the workload in question. Trace sampling can leave some requests without a matching trace.
+
+## Bring in an Alertmanager incident
+
+If your pilot uses Alertmanager, configure the authorized webhook for the intended Workspace. With your team’s permission, send a controlled firing alert and confirm that the matching incident appears in **Incidents**.
+
+Check the incident status in Sentrune separately when Alertmanager clears the alert. Review the original symptom before closing the investigation.
+
+## Confirm the notification path
+
+Treat a notification test as a real message to the configured destination. Use an approved channel and harmless example content. Confirm receipt with the intended team, then check whether the [proactive monitoring rule](/docs/proactive-operations/) routes the right events there.

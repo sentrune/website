@@ -1,9 +1,26 @@
 {
   "name": "sentrune",
   "compatibility_date": "2026-12-05",
+  "main": "./worker/index.ts",
+  "kv_namespaces": [{ "binding": "SITE_CONTENT" }],
+  "ratelimits": [
+    { "name": "PILOT_LIMIT", "namespace_id": "61001", "simple": { "limit": 5, "period": 60 } }
+  ],
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/announcements", "/api/pilot", "/api/pilot/*",
+      "/", "/*.md", "/docs", "/docs/*", "!/docs/*.txt", "!/docs/*.json",
+      "/product", "/product/", "/ai-engineer", "/ai-engineer/",
+      "/infrastructure", "/infrastructure/", "/applications", "/applications/",
+      "/proactive-operations", "/proactive-operations/", "/integrations", "/integrations/",
+      "/source-releases", "/source-releases/", "/extensibility", "/extensibility/",
+      "/security", "/security/", "/solutions", "/solutions/",
+      "/about", "/about/", "/changelog", "/changelog/"
+    ],
     "directory": "./out",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  "previews": {}
 }

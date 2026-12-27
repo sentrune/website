@@ -1,0 +1,27 @@
+---
+title: Databases and caches
+description: Compare application symptoms with PostgreSQL, MySQL, MongoDB or Redis telemetry and identify which questions the available data can answer.
+---
+
+Start by checking the database target, the most recent sample and which metrics the exporter collects. Database exporters require configuration and appropriate credentials. Direct PostgreSQL and Redis diagnostics require a separate connection and permissions.
+
+## Trace a PostgreSQL timeout
+
+Suppose a service reports that it waited too long for a connection.
+
+1. Compare application timeouts with connection usage on the correct database instance over the same interval.
+2. Check whether other services using that database experienced a similar delay.
+3. If direct PostgreSQL diagnostics are available, inspect active sessions, long-running transactions and lock waits. Look for a blocking transaction that overlaps the failures.
+4. Compare those findings with the application's connection pool settings and demand. A service can exhaust its own pool while the database still has capacity.
+
+Terminating a session can interrupt other work. Review the target and impact through the [approval process](/docs/recovery/) before taking action.
+
+## Investigate Redis memory pressure
+
+Compare memory growth with client activity and host pressure. Where direct inspection is enabled, review fragmentation, blocked clients and samples of large keys. A sample can point to a pattern without accounting for every key.
+
+## Check MySQL and MongoDB coverage
+
+Inspect the metrics the configured exporter actually returns, such as connection counts or replication signals. If a metric is missing, check collector settings and permissions. A missing series cannot establish that replication lag is zero.
+
+For a broader view, [correlate metrics with application logs and traces](/docs/integrations/).

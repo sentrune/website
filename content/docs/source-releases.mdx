@@ -1,0 +1,26 @@
+---
+title: Source and releases
+description: Trace a runtime symptom to a possible code change, evaluate a proposed repair and understand the separate steps required for deployment.
+---
+
+Source investigation requires access to the relevant repository. Build and deployment workflows need separate qualification for your pilot. Confirm which steps are enabled before planning a release.
+
+## Identify a candidate change
+
+Start with the affected service, the first known failure and the revision that was actually running. With connected source, AI Engineer can inspect history and diffs. Where source mappings exist, a slow database query or HTTP route can help locate the relevant code.
+
+> Compare the request handler in the deployed revision with the previous working revision. Which changes could explain the new timeout? What evidence would rule them out?
+
+A recent commit may never have reached the affected host. Check the deployment timeline before attributing the incident to that commit.
+
+## Review a repair
+
+Inspect the proposed diff, affected files and validation results. Check that the tests cover the failure you observed. A repair proposal leaves the repository unchanged. It creates no branch, commit or pull request.
+
+A qualified release workflow can apply a proposed repair in an isolated build environment and test a candidate package. Record which candidate passed the checks so reviewers can identify the exact artifact.
+
+## Authorize a deployment
+
+For an enabled Edge deployment, review the candidate, one target Edge and the maintenance window in **Releases**. Two distinct administrators must approve the deployment. Dispatch is disabled by default.
+
+Review the execution result and subsequent HTTP checks separately. If the service remains unhealthy, follow your [recovery process](/docs/recovery/). The standard rollback path requires a new approval to deploy a previously verified candidate.

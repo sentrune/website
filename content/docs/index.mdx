@@ -1,0 +1,29 @@
+---
+title: Sentrune overview
+description: Use Sentrune as an AI infrastructure engineer for applications and services running on your own Linux servers.
+---
+
+Start with a question you need to answer. You might want to know what depends on a host before maintenance, why a service started failing, or whether a change restored normal operation.
+
+Sentrune brings the evidence into one Workspace. Your team chooses what to connect, reviews findings and controls changes. These guides cover invitation-only pilots. Your pilot configuration and permissions determine which tools and workflows you can use.
+
+## Start with one service
+
+1. [Plan your first investigation](/docs/getting-started/) with a service your team knows well.
+2. [Connect a Linux host](/docs/infrastructure/) and check which processes and services Sentrune can see.
+3. [Confirm log collection](/docs/applications/) for the application you want to understand.
+4. [Ask AI Engineer](/docs/ai-engineer/) a question you can check against what you already know.
+
+## Follow a slow request
+
+Suppose a checkout request begins timing out. Start with the first affected request and work outward.
+
+- Compare [metrics, logs and traces](/docs/integrations/) for the same time window.
+- Check [database and cache signals](/docs/databases/) for a blocked query or a shortage of available connections.
+- If the timing points to a deployment, [compare the running revision with connected source](/docs/source-releases/).
+
+## Keep watch after the investigation
+
+Set up [proactive checks](/docs/proactive-operations/) for a known failure mode. When a check fails, review the evidence and decide whether a change is justified. [Verify recovery](/docs/recovery/) against the original symptom after the action runs.
+
+Before broadening access, review [permissions and data sharing](/docs/security/) with your team.

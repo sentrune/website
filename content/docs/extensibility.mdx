@@ -1,0 +1,24 @@
+---
+title: Tools and extensions
+description: Choose between a runbook, an assistant, a skill, an Edge plugin or an external MCP tool based on what your investigation needs.
+---
+
+Consider a queue that occasionally stops draining. Your team already has a recovery procedure, but an investigator also needs the current backlog. Those are two different needs. One calls for documented knowledge and the other for a live signal.
+
+## Give AI Engineer context
+
+Use **Knowledge** to maintain the runbook or sync approved documentation from a connected Git repository. Include the queue owner, expected behavior, escalation conditions and checks that confirm recovery. Verify that the current version is available before relying on it.
+
+A custom assistant can use existing tools with instructions tailored to a task. For example, ask it to compare queue growth against consumer activity and report any missing evidence. The assistant still operates within its permissions.
+
+## Add a signal or a tool
+
+- **Edge plugins** collect host-specific data, such as metrics from a configured Prometheus endpoint or database exporter.
+- **Skills** package reusable tasks. Check which signed packages your administrator permits and what the selected skill can do.
+- **Model Context Protocol (MCP)** connects AI Engineer to tools offered by an external server. Review the server, permissions and data destination before registering it.
+
+## Test one read-only question
+
+For a queue lookup, inspect the available tools and select a read-only operation. Compare the returned backlog with the broker's own view at the same time. If the numbers differ, verify the environment, queue name and sample time.
+
+A successful lookup grants no permission to drain a queue. Review [access and authorization](/docs/security/) before enabling additional operations.

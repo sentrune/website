@@ -1,0 +1,30 @@
+---
+title: Troubleshooting
+description: Find the first missing signal when a host, service, investigation or recovery check does not behave as expected.
+---
+
+Start with the Workspace, host, service and time window. Check each step against one known event. If a signal disappears between two steps, investigate that connection before changing the workload.
+
+## A host is missing or stale
+
+Confirm the Workspace and compare the host identity with your inventory. Check the last Edge contact time. For a newly enrolled server, verify that installation completed on the intended host and that outbound connectivity is available. Review [Edge enrollment](/docs/infrastructure/) before attempting another registration.
+
+## A service has no recent logs
+
+Check the process and unit on the host. Verify the selected journal source or active log file, including rotation and read permissions. Look for a known event in the [collected sample](/docs/applications/). A quiet period alone tells you little about collection health.
+
+## An incident has no AI findings
+
+Check whether [automatic investigation](/docs/proactive-operations/) is enabled for this source. Review any pending, failed or incomplete investigation and ask your administrator to confirm available capacity, model configuration and Workspace limits. Continue manually with the incident timeline and recent telemetry while you wait.
+
+## A chart is empty
+
+Compare the time range and service labels with a known sample in the original [metrics backend](/docs/integrations/). If the source itself lacks the metric, check the exporter and collector settings. If the source has data, review access and query filters.
+
+## An action succeeded but the service still fails
+
+Compare the execution target and time with the latest independent checks. If the unit is healthy but requests fail, examine the endpoint, dependency timing and external traffic path. Keep [recovery unverified](/docs/recovery/) until the relevant checks establish that the symptom has cleared.
+
+## Ask for help
+
+Share a brief description with your pilot contact, including the approximate time and time zone, expected behavior and the step where evidence stopped. Omit private logs, tokens, credentials and customer information from email.

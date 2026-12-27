@@ -1,0 +1,27 @@
+---
+title: Proactive operations
+description: Monitor a configured application or service continuously and review the evidence when a scheduled check fails.
+---
+
+Choose a symptom that matters to users. A service process might still be running while its HTTP endpoint fails to respond. Checking both signals helps distinguish a stopped service from a running one that cannot serve requests.
+
+## Define a service check
+
+1. In **Metrics**, locate the service missions available in your Workspace. A mission is a recurring check for a selected service.
+2. Select the exact Edge and systemd unit. Choose a safe, read-only HTTP health path reachable locally on that host.
+3. Set an interval appropriate for the service. Confirm with your administrator that scheduled checks are enabled.
+4. Review a normal result for the unit and endpoint. Confirm that the endpoint belongs to the intended service.
+
+A local health check can succeed even when a public load balancer is failing. Use [external telemetry](/docs/integrations/) to assess the wider request path.
+
+## Review a failed check
+
+Repeated failures can open an incident or update an existing one. Open **Incidents** and compare the event history with recent service state, log errors and recorded changes.
+
+When automatic investigation is enabled, eligible incidents can start a background investigation. Workspace policy, available capacity and investigation limits affect whether it runs. An incident can exist without a completed investigation.
+
+## Decide what happens next
+
+Read the observations behind each likely cause. If the unit is active but HTTP fails, check the listening port and dependency errors before considering a restart. Ask [AI Engineer](/docs/ai-engineer/) to follow up on missing evidence.
+
+If a service change is warranted, [review the proposal and verify recovery](/docs/recovery/). An investigation finding alone does not authorize the change.

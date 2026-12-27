@@ -1,0 +1,30 @@
+---
+title: AI Engineer
+description: Ask a focused engineering question, inspect the evidence behind the answer and continue the investigation in the same conversation.
+---
+
+In **AI investigations**, use a resource mention to bring a host or incident into the conversation. Include the time window, the result you expected and the decision you need to make. State any limits on the work, such as a read-only review.
+
+## Plan maintenance
+
+Before restarting a host, ask which services could be affected.
+
+> List the active services on this host and their listening ports. Compare them with the dependencies recorded in Topology. Which service owners should I check with before maintenance?
+
+Compare the response with your own service inventory. A discovered process may have no recorded owner, and a missing dependency in Topology may still carry traffic. Resolve those gaps before setting the maintenance window.
+
+## Investigate a change
+
+For a service that has started returning errors, attach the incident and ask for a timeline.
+
+> What changed around the first failed request? Compare recent service restarts with application error groups and trace timing. Separate observations from likely causes.
+
+Inspect the tool results in the conversation. Check the target, timestamps and whether each source returned usable data. An empty query and a failed query support different conclusions.
+
+## Ask a follow-up
+
+Continue in the saved session to narrow the question. If the first answer suggests a network problem, ask for a comparison.
+
+> Does the same dependency respond from another affected host? Compare name resolution, connection results and HTTP responses where available.
+
+AI Engineer can delegate focused questions to specialists in areas such as networking, compute or storage. Their findings depend on the same available evidence and permissions. If a change is proposed, follow the [authorization and recovery workflow](/docs/recovery/).

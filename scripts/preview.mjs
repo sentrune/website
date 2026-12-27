@@ -10,6 +10,7 @@
  *
  * Usage: pnpm preview   (PORT=4173 HOST=0.0.0.0 by default)
  */
+import { markdownCanonicalLink, representation } from "../public-routes.ts";
 import { createServer } from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { networkInterfaces } from "node:os";
@@ -27,6 +28,7 @@ if (!existsSync(root)) {
 }
 
 const contentTypes = {
+  ".md": "text/markdown; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -40,7 +42,7 @@ const contentTypes = {
   ".map": "application/json",
 };
 
-const compressible = /^(text\/|application\/(json|xml|javascript))/;
+const compressible = /^(text\/|application\/(json|xml|javascript)|image\/svg\+xml)/;
 
 function insideRoot(file) {
   const relative = resolve(file).replace(root, "");
@@ -91,15 +93,18 @@ const server = createServer((req, res) => {
     return;
   }
 
-  let pathname;
+  let variant, result;
   try {
-    pathname = new URL(req.url, `http://${req.headers.host || "localhost"}`).pathname;
+    variant = representation(new Request(new URL(req.url, "http://localhost"), {
+      headers: { Accept: req.headers.accept ?? "" },
+    }));
+    result = resolveRequest(variant.path);
   } catch {
     res.writeHead(400).end("Bad request");
     return;
   }
 
-  const { status, file } = resolveRequest(pathname);
+  const { status, file } = result;
   const type = contentTypes[extname(file)] || "application/octet-stream";
   const headers = {
     "Content-Type": type,
@@ -107,13 +112,16 @@ const server = createServer((req, res) => {
     "X-Content-Type-Options": "nosniff",
   };
 
+  const canonical = status === 200 && markdownCanonicalLink(variant.path);
+  if (canonical) headers["Link"] = canonical;
   const wantsGzip = /\bgzip\b/.test(req.headers["accept-encoding"] || "");
   const canGzip = compressible.test(type) && wantsGzip;
 
-  if (canGzip) {
-    headers["Content-Encoding"] = "gzip";
-    headers["Vary"] = "Accept-Encoding";
-  }
+  const vary = [];
+  if (variant.vary) vary.push("Accept");
+  if (compressible.test(type)) vary.push("Accept-Encoding");
+  if (vary.length) headers["Vary"] = vary.join(", ");
+  if (canGzip) headers["Content-Encoding"] = "gzip";
 
   res.writeHead(status, headers);
   if (req.method === "HEAD") {
