@@ -25,7 +25,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { Machine, Specialist } from './art';
-import { Mark, Tech } from './ui';
+import { Mark, Tech, Wordmark } from './ui';
 import { ReleaseReview, Waterfall } from './workspace';
 
 const tasks = [
@@ -555,7 +555,7 @@ function NotificationPreview({ channel }: { channel: typeof channels[number] }) 
           <span>{channel.destination}</span>
         </div>
         <div className="notice-main">
-          <b><Mark size={19} /> Sentrune <small>09:14 UTC</small></b>
+          <b><Wordmark /> <small>09:14 UTC</small></b>
           <h3>Orders are piling up</h3>
           <p>
             Two Python workers exited after a Redis timeout. Redis is

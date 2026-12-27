@@ -51,7 +51,8 @@ export default function HomePage() {
           </h2>
           <p>
             <a href="/solutions/">See how teams use Sentrune</a> or explore
-            one service on your own Linux servers in an invitation-only guided pilot.
+            one service on your own Linux servers in an invitation-only{' '}
+            <a href="/docs/getting-started/">guided pilot</a>.
           </p>
           <AccessButton />
         </div>

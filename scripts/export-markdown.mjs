@@ -25,25 +25,26 @@ function metadata(html, url) {
   if (!title || !description || /noindex/i.test(meta('robots')) || !sitemap.includes(`<loc>${url}</loc>`)) {
     throw new Error(`Missing or unlisted page: ${url}`);
   }
-  return { title: title.split(' | ')[0], description };
+  return { title, description };
 }
 
 function publish(path, file) {
   const html = read(`out${path}index.html`);
   const url = origin + path;
   const { title, description } = metadata(html, url);
-  const text = file ? read('out/llms.mdx/' + file) : commercialMarkdown(html, url);
+  const text = file ? read('out/llms.mdx/' + file) : commercialMarkdown(html, url, title);
   if (!text.startsWith('# ') || !text.includes('Source: ' + url + '\n') || /<\/?[A-Za-z][^>]*>/.test(text))
     throw new Error(`Check Markdown source and formatting for ${path}`);
   write(markdownPath(path), text);
-  return { text, link: `- [${title}](${origin}${markdownPath(path)}): ${description}` };
+  const label = title.split(' | ')[0];
+  return { text, link: `- [${label}](${origin}${markdownPath(path)}): ${description}` };
 }
 
 const pages = publicRoutes.map((path) => publish(path));
 const docs = guides.map((slug) => publish(slug === 'index' ? '/docs/' : `/docs/${slug}/`, slug + '.md'));
 const intro = '> Sentrune is an autonomous AI infrastructure engineer for applications and services running on customer-owned Linux infrastructure. Access is by invitation through guided pilots. Capabilities depend on configuration and permissions.';
 const links = (items) => items.map(({ link }) => link).join('\n');
-const full = (items) => items.map(({ text }) => text.trim()).join('\n\n---\n\n') + '\n';
+const full = (items) => intro + '\n\n' + items.map(({ text }) => text.trim()).join('\n\n---\n\n') + '\n';
 const directory = '## Documentation\n\n' + links(docs);
 
 write('/.md', pages[0].text);

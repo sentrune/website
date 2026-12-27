@@ -16,5 +16,21 @@ export const publisher = {
   '@id': origin + '/#organization',
   name: 'Sentrune',
   url: origin + '/',
+  logo: origin + '/icon.svg',
   email: 'hello@sentrune.com',
+};
+
+export const website = {
+  '@type': 'WebSite',
+  '@id': origin + '/#website',
+  name: 'Sentrune',
+  url: origin + '/',
+};
+
+export const software = {
+  '@type': 'SoftwareApplication',
+  '@id': origin + '/product/#software',
+  name: 'Sentrune',
+  url: origin + '/product/',
+  applicationCategory: 'DeveloperApplication',
 };

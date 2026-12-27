@@ -16,7 +16,7 @@ import {
   Webhook,
 } from 'lucide-react';
 import { DemoLabel } from '../capabilities';
-import { Mark, Tech } from '../ui';
+import { Mark, Tech, Wordmark } from '../ui';
 
 const events = [
   {
@@ -275,8 +275,7 @@ export function Delivery() {
         </div>
         <div className="outbound" key={channel}>
           <div>
-            <Mark size={22} />
-            Sentrune <small>02:16 UTC</small>
+            <Wordmark /> <small>02:16 UTC</small>
           </div>
           <h3>Catalog is offline on web-02</h3>
           <p>

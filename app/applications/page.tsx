@@ -6,8 +6,8 @@ import './applications.css';
 
 export const metadata = pageMetadata(
   '/applications/',
-  'Application & Database Intelligence for Linux | Sentrune',
-  'Investigate application errors, worker backlogs and database pressure. Connect Linux service evidence to traces, query waits and recent changes with Sentrune AI Engineer.',
+  'AI Application Troubleshooting & Database Analysis | Sentrune',
+  'Troubleshoot slow Linux applications with Sentrune AI Engineer. Compare worker backlogs, database performance and query waits with application logs and traces.',
 );
 
 export default function ApplicationsPage() {
@@ -65,8 +65,8 @@ export default function ApplicationsPage() {
           <div className="kicker">Application signals</div>
           <h2>Catch the pattern before the next ticket.</h2>
           <p className="feature-lead">
-            Sentrune continuously checks configured file and journal logs for
-            recurring errors. A burst can trigger a background investigation and
+            Sentrune continuously checks configured file and journal logs for{' '}
+            <a className="guide-link" href="/docs/applications/#investigate-repeated-failures">recurring errors</a>. A burst can trigger a background investigation and
             send findings and a suggested response to your team’s channel.
           </p>
           <p>

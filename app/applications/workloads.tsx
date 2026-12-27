@@ -339,7 +339,9 @@ export function DataServices() {
           <div className="kicker">Database intelligence</div>
           <h2>See what the application is waiting for.</h2>
           <p className="feature-lead">
-            Configured exporters show how database load changes over time.
+            Configured exporters show how{' '}
+            <a className="guide-link" href="/docs/databases/">database load</a>{' '}
+            changes over time.
             Separate PostgreSQL and Redis adapters can inspect the sessions,
             locks or keys behind a spike.
           </p>

@@ -8,8 +8,8 @@ import './engineer.css';
 
 export const metadata = pageMetadata(
   '/ai-engineer/',
-  'AI Engineer — Investigate Applications and Linux Infrastructure | Sentrune',
-  'Ask Sentrune about your Linux hosts, services and databases. Follow specialist investigations, inspect evidence and review proposed changes before approval.',
+  'AI Engineer for Linux Troubleshooting | Sentrune',
+  'Use AI-assisted root cause analysis to investigate Linux service failures. Compare logs, traces and recent changes, then review likely causes and proposed fixes.',
 );
 
 export default function EngineerPage() {
@@ -49,8 +49,9 @@ export default function EngineerPage() {
             and limits.
           </p>
           <p>
-            Pick up the findings in a conversation. Ask what failed, inspect the
-            evidence and decide whether to act. Consequential changes need human
+            Pick up the findings in a conversation.{' '}
+            <a className="guide-link" href="/docs/ai-engineer/#ask-a-follow-up">Ask a follow-up</a>,
+            inspect the evidence and decide whether to act. Consequential changes need human
             authorization. Where execution is enabled, Sentrune records the
             action and checks for recovery separately.
           </p>

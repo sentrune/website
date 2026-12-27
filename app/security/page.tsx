@@ -72,7 +72,8 @@ export default function SecurityPage() {
             </p>
             <EvidencePath />
             <p className="data-caption">
-              External processing depends on the AI tools you enable.
+              <a className="guide-link" href="/docs/security/#review-where-data-travels">External processing</a>{' '}
+              depends on the AI tools you enable.
             </p>
           </div>
           <div>
@@ -179,8 +180,8 @@ export default function SecurityPage() {
           <h2>Did the service recover?</h2>
           <p className="feature-lead">
             Follow the proposal, reviewer decision, tool execution and result in
-            the audit records. After an approved restart, separate probes check
-            the service repeatedly.
+            the audit records. After an approved restart, separate probes{' '}
+            <a className="guide-link" href="/docs/recovery/#verify-recovery-independently">check the service repeatedly</a>.
           </p>
           <div className="actions">
             <AccessButton />

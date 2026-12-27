@@ -23,6 +23,13 @@
   letter-spacing: -0.024em;
   margin-block: 22px;
 }
+.guide-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide-link:hover {
+  color: var(--brand-text);
+}
 .feature-link {
   display: inline-flex;
   align-items: center;

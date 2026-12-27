@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useLayoutEffect } from 'react';
 import {
   Activity,
   AppWindow,
@@ -27,7 +27,7 @@ import {
   Workflow,
   X,
 } from 'lucide-react';
-import { Mark, Tech } from './ui';
+import { Mark, Tech, Wordmark } from './ui';
 import {
   Inventory,
   Observability,
@@ -307,6 +307,8 @@ export function Timeline({ index }: { index: number }) {
   );
 }
 
+type Panel = 'menu' | 'history' | 'context' | 'new' | 'proposal';
+
 type TourViews = Record<
   'overview' | 'incident' | 'extensions',
   React.ComponentType<Navigation>
@@ -328,8 +330,8 @@ export default function Console({ tour }: { tour?: TourViews }) {
           : undefined;
   const [index, setIndex] = useState(0);
   const [step, setStep] = useState(-1);
-  const [panel, setPanel] = useState('');
-  const reviewOrigin = useRef<HTMLElement | null>(null);
+  const [panel, setPanel] = useState<Panel | ''>('');
+  const returnFocus = useRef<HTMLElement | null>(null);
   const flyout = useRef<HTMLDivElement>(null);
   const composerInput = useRef<HTMLInputElement>(null);
   const sectionTitle = useRef<HTMLElement>(null);
@@ -341,16 +343,17 @@ export default function Console({ tour }: { tour?: TourViews }) {
   const scroller = useRef<HTMLDivElement>(null);
   const current = cases[index];
   const reviewTitle = index >= 3 ? 'Recommendation' : 'Proposed fix';
-  const showReview = (origin: HTMLElement | null = composerInput.current) => {
-    reviewOrigin.current = origin;
-    setPanel('proposal');
+  const openPanel = (name: Panel, origin: HTMLElement | null = composerInput.current) => {
+    returnFocus.current = origin;
+    setPanel(name);
   };
-  const closePanel = () => {
-    setPanel('');
-    if (panel === 'proposal') reviewOrigin.current?.focus({ preventScroll: true });
-    reviewOrigin.current = null;
+  const closePanel = () => setPanel('');
+  const toggle = (name: Panel, origin: HTMLElement) => {
+    if (panel === name) closePanel();
+    else openPanel(name, origin);
   };
   const select = (i: number, q = cases[i].question) => {
+    if (panel) returnFocus.current = sectionTitle.current;
     setSection(1);
     setQuestion(q);
     setIndex(i);
@@ -362,29 +365,26 @@ export default function Console({ tour }: { tour?: TourViews }) {
     scroller.current?.scrollTo(0, 0);
   };
   const go = (n: number, tab = 0) => {
-    if (panel === 'proposal') sectionTitle.current?.focus({ preventScroll: true });
-    reviewOrigin.current = null;
+    if (panel) returnFocus.current = sectionTitle.current;
     setInitialTab(tab);
     setSection(n);
     setPanel('');
   };
   const navigation = { go, ask: select, trace: () => go(5, 2) };
   const chart = [0, 1, 2, 0, 0, 3][index];
-  useEffect(() => {
-    if (!panel) return;
-    if (panel === 'proposal') {
-      flyout.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  useLayoutEffect(() => {
+    const target = panel ? flyout.current : returnFocus.current;
+    if (!target) return;
+    if (panel) {
+      target.querySelector('button')?.focus({ preventScroll: true });
+    } else {
+      returnFocus.current = null;
+      target.focus({ preventScroll: true });
     }
-    function escape(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closePanel();
-      }
+    if (!dialog.current?.matches(':modal')) {
+      target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     }
-    document.addEventListener('keydown', escape);
-    return () => document.removeEventListener('keydown', escape);
   }, [panel]);
-  const toggle = (name: string) => setPanel(panel === name ? '' : name);
   const nav = (
     <>
       {pages.map((s, i) => {
@@ -468,8 +468,7 @@ export default function Console({ tour }: { tour?: TourViews }) {
           <h2 className="sr-only">Interactive Console demo</h2>
           <aside className="rail">
             <div className="console-brand">
-              <Mark size={23} />
-              Sentrune
+              <Wordmark />
             </div>
             <nav aria-label="Console views">{nav}</nav>
             <div className="workspace">
@@ -482,7 +481,7 @@ export default function Console({ tour }: { tour?: TourViews }) {
                 className="icon rail-toggle"
                 aria-label="Console menu"
                 aria-expanded={panel === 'menu'}
-                onClick={() => toggle('menu')}
+                onClick={(event) => toggle('menu', event.currentTarget)}
               >
                 <Menu />
               </button>
@@ -492,7 +491,10 @@ export default function Console({ tour }: { tour?: TourViews }) {
               {section === 1 && (
                 <>
                   <ChevronRight className="crumb" />
-                  <button className="thread" onClick={() => toggle('history')}>
+                  <button
+                    className="thread"
+                    onClick={(event) => toggle('history', event.currentTarget)}
+                  >
                     {current.title}
                     <ChevronDown />
                   </button>
@@ -504,16 +506,16 @@ export default function Console({ tour }: { tour?: TourViews }) {
                   <button
                     className="icon"
                     aria-label="Conversation history"
-                    onClick={() => toggle('history')}
+                    onClick={(event) => toggle('history', event.currentTarget)}
                   >
                     <History />
                   </button>
                   <button
                     className="icon context-toggle"
                     aria-label="Toggle context"
-                    onClick={() =>
+                    onClick={(event) =>
                       window.matchMedia('(max-width: 900px)').matches
-                        ? toggle('context')
+                        ? toggle('context', event.currentTarget)
                         : setContext(!context)
                     }
                   >
@@ -548,7 +550,7 @@ export default function Console({ tour }: { tour?: TourViews }) {
                     </div>
                     <div className="answer" key={index} aria-live="polite">
                       <div className="byline">
-                        <Mark size={21} />
+                        <Mark size="1.05em" />
                         AI Engineer <small>14:10</small>
                       </div>
                       <p>{current.answer}</p>
@@ -571,7 +573,7 @@ export default function Console({ tour }: { tour?: TourViews }) {
                         className="proposal"
                         aria-haspopup="dialog"
                         aria-expanded={panel === 'proposal'}
-                        onClick={(event) => showReview(event.currentTarget)}
+                        onClick={(event) => openPanel('proposal', event.currentTarget)}
                       >
                         <FileCode2 />
                         {index >= 3
@@ -581,7 +583,7 @@ export default function Console({ tour }: { tour?: TourViews }) {
                       </button>
                       <button
                         className="more-questions"
-                        onClick={() => toggle('new')}
+                        onClick={(event) => toggle('new', event.currentTarget)}
                       >
                         Try another question
                       </button>
@@ -593,7 +595,7 @@ export default function Console({ tour }: { tour?: TourViews }) {
                       e.preventDefault();
                       const text = query.trim();
                       if (!text) {
-                        toggle('new');
+                        openPanel('new');
                         return;
                       }
                       const match = [4, 5, 1, 2, 0, 3].find((i) =>
@@ -601,24 +603,24 @@ export default function Console({ tour }: { tour?: TourViews }) {
                       );
                       if (match !== undefined) {
                         select(match, text);
-                        if (recommendation.test(text)) showReview();
+                        if (recommendation.test(text)) openPanel('proposal');
                         return;
                       }
                       const prompt = text.replace(/[?.!]+$/, '').trim();
                       if (!unsupported && followUps.some((q) => q.test(prompt))) {
                         setQuery('');
-                        showReview();
+                        openPanel('proposal');
                         return;
                       }
                       setUnsupported(true);
-                      setPanel('new');
+                      openPanel('new');
                     }}
                   >
                     <button
                       type="button"
                       className="icon"
                       aria-label="Example questions"
-                      onClick={() => toggle('new')}
+                      onClick={(event) => toggle('new', event.currentTarget)}
                     >
                       <Plus />
                     </button>
@@ -663,7 +665,7 @@ export default function Console({ tour }: { tour?: TourViews }) {
                   className="proposal"
                   onClick={() => {
                     setSection(1);
-                    setPanel('new');
+                    openPanel('new', sectionTitle.current);
                   }}
                 >
                   <Sparkles />
@@ -681,14 +683,38 @@ export default function Console({ tour }: { tour?: TourViews }) {
                   onClick={closePanel}
                 />
                 <div
+                  key={panel}
                   ref={flyout}
                   className="flyout"
                   data-panel={panel}
-                  role={panel === 'proposal' ? 'dialog' : undefined}
-                  aria-label={panel === 'proposal' ? reviewTitle : undefined}
+                  role="dialog"
+                  tabIndex={-1}
+                  aria-label={{
+                    menu: 'Console menu',
+                    history: 'Recent investigations',
+                    context: 'Context',
+                    new: 'Try a question',
+                    proposal: reviewTitle,
+                  }[panel]}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Escape') {
+                      event.preventDefault();
+                      closePanel();
+                    } else if (event.key === 'Tab') {
+                      const buttons = event.currentTarget.querySelectorAll('button');
+                      const first = buttons[0];
+                      const last = buttons[buttons.length - 1];
+                      if (
+                        event.target === event.currentTarget ||
+                        event.target === (event.shiftKey ? first : last)
+                      ) {
+                        event.preventDefault();
+                        (event.shiftKey ? last : first).focus();
+                      }
+                    }
+                  }}
                 >
                   <button
-                    autoFocus
                     className="close icon"
                     onClick={closePanel}
                     aria-label="Close panel"

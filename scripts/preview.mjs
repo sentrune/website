@@ -10,7 +10,7 @@
  *
  * Usage: pnpm preview   (PORT=4173 HOST=0.0.0.0 by default)
  */
-import { representation } from "../public-routes.ts";
+import { markdownCanonicalLink, representation } from "../public-routes.ts";
 import { createServer } from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { networkInterfaces } from "node:os";
@@ -112,6 +112,8 @@ const server = createServer((req, res) => {
     "X-Content-Type-Options": "nosniff",
   };
 
+  const canonical = status === 200 && markdownCanonicalLink(variant.path);
+  if (canonical) headers["Link"] = canonical;
   const wantsGzip = /\bgzip\b/.test(req.headers["accept-encoding"] || "");
   const canGzip = compressible.test(type) && wantsGzip;
 

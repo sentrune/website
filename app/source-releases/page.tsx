@@ -7,8 +7,8 @@ import './source.css';
 
 export const metadata = pageMetadata(
   '/source-releases/',
-  'Source & Releases | Sentrune AI Engineer',
-  'Investigate runtime symptoms with read-only Git history. Review repair proposals, validate in isolation and see how configured release candidates require separate approval.',
+  'Git Investigation & Release Approvals | Sentrune',
+  'Trace a service regression through read-only Git history. Review proposed repairs, test in isolation and approve qualified deployments separately.',
 );
 
 export default function SourcePage() {
@@ -44,8 +44,9 @@ export default function SourcePage() {
           <h2>Approve the exact package and destination.</h2>
           <p className="feature-lead">
             Approval alone leaves production untouched. Where deployment is
-            enabled, Sentrune rechecks the approved revision, package and
-            time window before sending the build to the specified Edge host.
+            enabled, Sentrune rechecks the{' '}
+            <a className="guide-link" href="/docs/source-releases/#authorize-a-deployment">approved revision, package and
+            time window</a> before sending the build to the specified Edge host.
           </p>
         </div>
         <Candidate />

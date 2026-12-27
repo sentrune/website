@@ -162,6 +162,11 @@ test('the proposed fix fits the Console and opens the matching release patch', a
   const review = demo.getByRole('dialog', { name: 'Proposed fix' });
   await expect(review).toContainText('No changes made');
   await expect(review.getByLabel('Close panel')).toBeFocused();
+  const inspect = review.getByRole('button', { name: 'Inspect release' });
+  await page.keyboard.press('Shift+Tab');
+  await expect(inspect).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(review.getByLabel('Close panel')).toBeFocused();
   const fits = await review.evaluate((panel) => {
     const heading = panel.querySelector('h3')!.getBoundingClientRect();
     const copy = panel.querySelector('p')!.getBoundingClientRect();
@@ -175,6 +180,54 @@ test('the proposed fix fits the Console and opens the matching release patch', a
   await review.getByRole('button', { name: 'Inspect release' }).click();
   await expect(demo.getByRole('button', { name: 'Proposed patch' })).toHaveAttribute('aria-pressed', 'true');
   await expect(demo).toContainText('No Git writes');
+});
+
+test('Console panels stay in view and return focus when dismissed', async ({ page, isMobile }) => {
+  const demo = page.locator('#console');
+  const panel = demo.locator('.flyout');
+  const controls = ['Conversation history', 'Example questions', 'Try another question'];
+  if (isMobile) controls.unshift('Console menu', 'Toggle context');
+  for (const name of controls) {
+    const opener = demo.getByRole('button', { name, exact: true });
+    await opener.click();
+    await expect(panel.getByLabel('Close panel')).toBeFocused();
+    await expect(panel).toBeInViewport({ ratio: 0.99 });
+    await page.keyboard.press('Escape');
+    await expect(opener).toBeFocused();
+  }
+  await demo.getByLabel('Expand Console').click();
+  const history = demo.getByLabel('Conversation history');
+  await history.click();
+  await panel.getByText('New investigation').click();
+  await expect(panel.getByLabel('Close panel')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(history).toBeFocused();
+  await expect(page.locator('.console-dialog:modal')).toBeVisible();
+});
+
+test('small screens keep the Console menu below the header and demo actions easy to tap', async ({ page }) => {
+  for (const [width, height] of [[320, 568], [390, 844], [667, 375]]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const panel = page.locator('#console .flyout');
+    for (const name of ['Console menu', 'Toggle context']) {
+      const opener = page.getByRole('button', { name, exact: true });
+      await opener.click();
+      await expect(panel).toBeInViewport({ ratio: 0.99 });
+      const bounds = await panel.boundingBox();
+      const header = await page.locator('header').boundingBox();
+      expect(bounds!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+      if (height >= 568) {
+        expect(await panel.evaluate(el => el.scrollHeight - el.clientHeight), name).toBe(0);
+      }
+      await panel.getByLabel('Close panel').click();
+      await expect(opener).toBeFocused();
+    }
+    const short = await page.locator(
+      '.diagnostic button, .text-link, .correlation a, .validate button, .foot-grid a, .foot-grid button',
+    ).evaluateAll(nodes => nodes.filter(n => n.getBoundingClientRect().height < 40).map(n => n.textContent));
+    expect(short).toEqual([]);
+  }
 });
 
 test('notification previews switch between messaging apps and a webhook', async ({ page }) => {

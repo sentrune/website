@@ -1,6 +1,5 @@
 import HomePage from './homepage';
-import { publisher, StructuredData } from './structured-data';
-import { origin } from './metadata';
+import { publisher, software, StructuredData, website } from './structured-data';
 import { pageMetadata } from './metadata';
 
 export const metadata = pageMetadata(
@@ -13,8 +12,7 @@ export default function Page() {
   return (
     <>
       <StructuredData data={{
-        '@type': 'WebSite', url: origin + '/', name: 'Sentrune',
-        description: metadata.description, publisher,
+        ...website, description: metadata.description, publisher, about: software,
       }} />
       <HomePage />
     </>

@@ -1,5 +1,4 @@
-import { publisher, StructuredData } from '../structured-data';
-import { origin } from '../metadata';
+import { publisher, software, StructuredData } from '../structured-data';
 import {
   ArrowDown,
   ArrowRight,
@@ -18,7 +17,7 @@ import './product.css';
 export const metadata = pageMetadata(
   '/product/',
   'Sentrune Console — AI SRE Workspace for Linux',
-  'Explore the Sentrune Console. See how AI Engineer connects Linux hosts, applications, database evidence, incidents and releases in one workspace.',
+  'Explore Sentrune’s AI SRE workspace for Linux servers. Investigate slow applications, review proposed fixes and verify recovery in an invitation-only guided pilot.',
 );
 
 const teams = [
@@ -49,9 +48,13 @@ export default function ProductPage() {
   return (
     <>
       <StructuredData data={{
-        '@type': 'SoftwareApplication', name: 'Sentrune',
-        url: origin + '/product/', description: metadata.description,
-        applicationCategory: 'DeveloperApplication', publisher,
+        ...software, description: metadata.description, publisher,
+        mainEntityOfPage: software.url,
+        featureList: [
+          'Linux service discovery', 'Application and database troubleshooting',
+          'Continuous monitoring of configured services', 'Read-only source investigation',
+          'Human approval for consequential changes', 'Independent recovery checks',
+        ],
       }} />
       <section className="product-lead section">
         <FeatureTitle label="Product overview">
@@ -60,7 +63,8 @@ export default function ProductPage() {
         </FeatureTitle>
         <div>
           <p className="feature-lead">
-            Connect your Linux servers to Sentrune. Ask about a service, have AI
+            Connect your Linux servers to Sentrune.{' '}
+            <a className="guide-link" href="/docs/ai-engineer/">Ask about a service</a>, have AI
             Engineer investigate a failed check, or review a proposed repair
             with your team in the Console.
           </p>

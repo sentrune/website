@@ -1,5 +1,5 @@
 import { activeAnnouncement, announcementPath } from '../announcement';
-import { origin, representation } from '../public-routes';
+import { markdownCanonicalLink, origin, representation } from '../public-routes';
 import { endpoint, limits, notice, validate, type Details } from '../pilot';
 
 interface Env {
@@ -224,6 +224,8 @@ async function asset(request: Request, env: Env) {
   if (vary && !headers.get('Vary')?.split(',').some((name) => /^(accept|\*)$/i.test(name.trim())))
     headers.append('Vary', 'Accept');
   if (markdown) {
+    const canonical = markdownCanonicalLink(path);
+    if (canonical) headers.append('Link', canonical);
     headers.set('Content-Type', 'text/markdown; charset=utf-8');
     headers.set('X-Content-Type-Options', 'nosniff');
   }

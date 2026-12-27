@@ -6,19 +6,24 @@ test('navigation and footer align while sections stay centered within their boun
   const widths = isMobile ? [320, 390, 768] : [901, 1081, 1440, 1920, 2560];
   for (const path of ['/', '/product/', '/docs/', '/changelog/']) {
     await page.goto(path);
+    const footer = page.getByRole('contentinfo');
+    await expect(footer.locator('.footer-wordmark svg')).toBeVisible();
+    await expect(footer.locator('.footer-wordmark')).toHaveJSProperty('tabIndex', -1);
+    await expect(footer.getByRole('link', { name: /Back to top/ })).toHaveAttribute('href', '#home');
+    await expect(page.getByRole('link', { name: 'Sentrune home' })).toHaveAttribute('href', '/');
     await page.evaluate(() => document.fonts.ready);
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
       const { overflow, edges } = await page.evaluate(() => {
         const root = document.documentElement;
-        const blocks = document.querySelectorAll('.header-inner, .section, .product-tour, .guides, footer');
+        const blocks = document.querySelectorAll('.header-inner, .section, .product-tour, .guides, footer, .footer-wordmark svg');
         return {
           overflow: root.scrollWidth - root.clientWidth,
           edges: Array.from(blocks, (block) => {
             const rect = block.getBoundingClientRect();
             return {
               left: rect.left, right: root.clientWidth - rect.right,
-              shell: block.matches('.header-inner, .product-tour, footer'),
+              shell: block.matches('.header-inner, .product-tour, footer, .footer-wordmark svg'),
             };
           }),
         };

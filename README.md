@@ -117,7 +117,8 @@ resulting text for missing copy or synthetic demo data.
 
 The local preview and Worker also serve Markdown on a public page URL when
 the client prefers `Accept: text/markdown`. HTML remains the default.
-The responses vary by `Accept`. The Worker runs first for eligible pages
+The responses vary by `Accept`. Direct and negotiated Markdown responses
+include a canonical `Link` header pointing to the HTML page. The Worker runs first for eligible pages
 and Markdown paths, so these page requests count toward Worker usage. They
 do not require KV for conversion. Hashed bundles, images and the search
 index stay on the static asset path.
@@ -126,6 +127,23 @@ index stay on the static asset path.
 curl -H 'Accept: text/markdown' http://localhost:4173/docs/getting-started/
 curl http://localhost:4173/llms.txt
 ```
+
+### Search visibility at launch
+
+1. Check HTTPS on `https://sentrune.com/` and redirect any alternate hosts to
+   that origin. Verify that the HTML and Markdown responses above remain
+   distinct through the CDN. Check `/robots.txt` and `/sitemap.xml` on the live host.
+2. Confirm that Cloudflare allows verified Googlebot, Bingbot and OAI-SearchBot
+   requests to read public pages without a browser challenge. The repository
+   allows all crawlers by default. Decide separately whether to allow training
+   crawlers such as GPTBot. See [OpenAI crawler controls](https://developers.openai.com/api/docs/bots/).
+3. Verify the site in [Google Search Console](https://search.google.com/search-console)
+   and [Bing Webmaster Tools](https://www.bing.com/webmasters/), then submit
+   `https://sentrune.com/sitemap.xml` to both. Inspect the homepage, product
+   overview and one guide for indexability and the selected canonical URL.
+4. Validate the live structured data, check the documentation breadcrumbs
+   with Google's [Rich Results Test](https://search.google.com/test/rich-results),
+   and monitor indexing, search queries and Core Web Vitals as data becomes available.
 
 ## Configuration and deployment
 

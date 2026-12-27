@@ -21,7 +21,9 @@ export default function ExtensibilityPage() {
             Your team’s playbook
           </FeatureTitle>
           <p className="feature-lead">
-            Give AI Engineer the tools and runbooks your team uses on call.
+            Give AI Engineer the{' '}
+            <a className="guide-link" href="/docs/extensibility/">tools and runbooks</a>{' '}
+            your team uses on call.
             Choose which checks assistants can run, reuse skills across shifts
             and keep operational decisions in your hands.
           </p>

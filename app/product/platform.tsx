@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Bus } from '../art';
+import { foldPath } from '../ui';
 import './platform.css';
 
 type Capability = {
@@ -137,7 +138,7 @@ function Processor() {
             transform="matrix(1.48 .74 -1.48 .74 0 -90)"
             stroke="none"
             fill="#fffefa"
-            d="M9 1H36L29 10H11L7 15H0ZM10 13H34L26 23H2ZM0 35L7 26H25L29 21H36L27 35Z"
+            d={foldPath}
           />
         </g>
       </g>

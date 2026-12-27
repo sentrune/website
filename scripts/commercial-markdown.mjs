@@ -45,7 +45,7 @@ function inline(node, url) {
   return node.tagName === 'a' ? link(node, text.trim(), url) : text;
 }
 
-export function commercialMarkdown(html, url) {
+export function commercialMarkdown(html, url, pageTitle) {
   const blocks = [];
   const clean = (node) => inline(node, url).replace(/\s+/g, ' ').trim();
 
@@ -60,7 +60,8 @@ export function commercialMarkdown(html, url) {
       if (!child.tagName || hidden(child)) continue;
       const tag = child.tagName;
       if (tag === 'h1') {
-        blocks.push(`# ${clean(child)}`, `Source: ${url}`);
+        // The document title names the product and topic even when the hero is a question.
+        blocks.push(`# ${pageTitle}`, `Source: ${url}`);
       } else if (tag === 'a') {
         // Product cards wrap both the linked heading and its description.
         const title = find(child, 'h3');

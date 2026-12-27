@@ -95,9 +95,6 @@ html:has(.console-dialog:modal) {
 }
 .console-brand {
   font-size: calc(19px + var(--desktop-step));
-  font-weight: 640;
-  letter-spacing: -0.05em;
-  gap: 7px;
 }
 .console nav {
   padding: 10px;
@@ -866,6 +863,7 @@ html:has(.console-dialog:modal) {
   background: #14121024;
 }
 .flyout {
+  --panel-space: calc(100dvh - var(--header) - 36px);
   position: absolute;
   right: 8px;
   top: 56px;
@@ -873,9 +871,40 @@ html:has(.console-dialog:modal) {
   padding: 24px;
   width: min(360px, 96%);
   border: 1px solid var(--line);
-  max-height: calc(100% - 64px);
+  max-height: min(100% - 64px, var(--panel-space));
+  overscroll-behavior: contain;
+  scroll-margin-bottom: 8px;
   box-shadow: var(--shadow);
   border-radius: 12px;
+}
+.console-dialog:modal .flyout {
+  --panel-space: 100%;
+}
+.flyout .close,
+.flyout .daily button,
+.flyout nav button {
+  min-height: 40px;
+}
+.flyout .daily button {
+  font-size: 13px;
+}
+.flyout[data-panel='context'] {
+  padding: 14px 16px 8px;
+}
+.flyout[data-panel='context'] > h4 {
+  margin-bottom: 8px;
+}
+.flyout .resources > div {
+  padding-block: 4px;
+}
+.flyout .metric,
+.flyout .daily {
+  margin-top: 6px;
+  padding-top: 8px;
+}
+.flyout .timeline {
+  height: 40px;
+  margin-block: 4px;
 }
 .flyout p {
   margin: 10px 0;
@@ -884,7 +913,7 @@ html:has(.console-dialog:modal) {
   top: 70px;
   right: 14px;
   width: min(390px, 100% - 28px);
-  max-height: calc(100% - 84px);
+  max-height: min(100% - 84px, var(--panel-space));
   padding: clamp(16px, 3vw, 24px);
   box-shadow: 0 12px 36px #17120e1f, 0 2px 6px #17120e0a;
 }
@@ -939,8 +968,19 @@ html:has(.console-dialog:modal) {
 .flyout[data-panel='menu'] {
   left: 0;
   top: 0;
-  max-height: 100%;
+  max-height: min(100% - 8px, var(--panel-space));
   padding: 10px 30px 10px 5px;
+}
+.flyout[data-panel='menu'] nav {
+  padding-block: 0;
+}
+@media (max-height: 610px) {
+  .flyout[data-panel='menu'] nav button {
+    margin-block: 0;
+  }
+  .flyout[data-panel='menu'] nav button:nth-child(7) {
+    margin-top: 4px;
+  }
 }
 .flyout[data-panel='menu'] .close {
   right: 3px;
@@ -999,7 +1039,7 @@ html:has(.console-dialog:modal) {
     font-size: 13px;
   }
   .toolbar .synthetic {
-    font-size: 10px;
+    font-size: clamp(11px, 3.1vw, 12px);
     padding: 3px 5px;
   }
   .console {
@@ -1018,7 +1058,14 @@ html:has(.console-dialog:modal) {
   }
   .checks button {
     padding: 9px 0;
+    font-size: 13px;
+  }
+  .console .byline small,
+  .console .metric div {
     font-size: 12px;
+  }
+  .review-status {
+    font-size: 13px;
   }
   .byline {
     margin-top: 20px;

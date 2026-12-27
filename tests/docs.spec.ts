@@ -89,12 +89,19 @@ test('all sitemap entries have matching Markdown, HTML and discovery links', asy
     ['/sitemap.xml', '/llms.txt', '/llms-full.txt', '/docs/llms.txt', '/docs/llms-full.txt'].map(read)
   );
   const pages = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+  const htmlByUrl = new Map<string, string>();
+  const targets = new Set<string>();
   expect(pages).toContain(origin + '/docs/');
   expect(await read('/.md')).toEqual(await read('/home.md'));
   for (const url of pages) {
     const path = new URL(url).pathname;
     const md = markdownPath(path);
-    const [html, text] = await Promise.all([read(path), read(md)]);
+    const [html, direct] = await Promise.all([read(path), request.get(md)]);
+    htmlByUrl.set(url, html);
+    const text = await direct.text();
+    expect(direct.status()).toBe(200);
+    expect(direct.headers().link).toBe(`<${url}>; rel="canonical"`);
+    expect(text.split('\n')[0]).toMatch(/^# .*Sentrune/);
     expect(html).toContain(`rel="canonical" href="${url}"`);
     expect(html).toContain(`type="text/markdown" href="${origin}${md}"`);
     expect(directory).toContain(`](${origin}${md})`);
@@ -102,15 +109,24 @@ test('all sitemap entries have matching Markdown, HTML and discovery links', asy
     expect(text).toContain('Source: ' + url + '\n');
     const negotiated = await request.get(path, { headers: { Accept: 'text/markdown' } });
     expect(negotiated.headers()['content-type']).toContain('text/markdown');
+    expect(negotiated.headers().link).toBe(direct.headers().link);
     expect(negotiated.headers().vary).toMatch(/\bAccept\b/);
     expect(await negotiated.text()).toEqual(text);
     if (path.startsWith('/docs/')) {
       expect(guides).toContain(`](${origin}${md})`);
       expect(allGuides).toContain(text.trim());
       expect(html).toContain('"@type":"TechArticle"');
-      for (const [, href] of text.matchAll(/\]\((https:\/\/sentrune\.com\/[^)]+)\)/g))
-        expect(pages).toContain(href.split('#')[0]);
+      expect(html).toContain('"@type":"BreadcrumbList"');
+    } else if (!['/about/', '/changelog/'].includes(path)) {
+      expect(text, path).toContain('](https://sentrune.com/docs/');
     }
+    for (const [, href] of text.matchAll(/\]\((https:\/\/sentrune\.com\/[^)]+)\)/g))
+      targets.add(href);
+  }
+  for (const href of targets) {
+    const [url, fragment] = href.split('#');
+    expect(htmlByUrl.has(url), href).toBe(true);
+    if (fragment) expect(htmlByUrl.get(url), href).toContain(`id="${fragment}"`);
   }
   expect(directory + full + guides + allGuides).not.toMatch(/\/privacy[./]|\/terms[./]|localhost|TURNSTILE_SECRET|RESEND_API_KEY|web-01|#payments-ops|Approve in demo|<script/i);
   for (const path of ['/privacy.md', '/terms.md', '/docs/pilot.md', '/docs/website-data.md', '/docs/unknown.md']) {

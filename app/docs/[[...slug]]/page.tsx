@@ -4,7 +4,7 @@ import { findNeighbour } from 'fumadocs-core/page-tree';
 import { AnchorProvider, TOCItem } from 'fumadocs-core/toc';
 import { DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { pageMetadata, origin } from '@/app/metadata';
-import { publisher, StructuredData } from '@/app/structured-data';
+import { publisher, software, StructuredData, website } from '@/app/structured-data';
 import { markdownPath } from '@/public-routes';
 import { source, tree } from '../source';
 import { PageActions, Search, Dropdown } from '../tools';
@@ -30,6 +30,13 @@ export default async function GuidePage(props: Props) {
   const { title, description, body: Body, toc } = data;
   const { previous, next } = findNeighbour(tree, url);
   const markdown = markdownPath(url + '/');
+  const canonical = origin + url + '/';
+  const docs = origin + '/docs/';
+  const breadcrumbs = [
+    { name: website.name, item: website.url },
+    { name: 'Documentation', item: docs },
+  ];
+  if (canonical !== docs) breadcrumbs.push({ name: title, item: canonical });
   const navigation = (
     <nav aria-label="Documentation" className="guide-links">
       {tree.children.map((item, index) => item.type === 'separator'
@@ -44,9 +51,16 @@ export default async function GuidePage(props: Props) {
   return (
     <div className="guides">
       <StructuredData data={{
-        '@type': 'TechArticle', headline: title, description, url: origin + url + '/',
-        isPartOf: { '@type': 'CollectionPage', name: 'Sentrune Docs', url: origin + '/docs/' },
-        publisher,
+        '@type': 'TechArticle', '@id': canonical + '#article',
+        headline: title, description, url: canonical, mainEntityOfPage: canonical,
+        isPartOf: { '@type': 'CollectionPage', '@id': docs + '#collection', name: 'Sentrune Docs', url: docs, isPartOf: website },
+        publisher, about: software,
+      }} />
+      <StructuredData data={{
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          '@type': 'ListItem', position: index + 1, ...crumb,
+        })),
       }} />
       <div className="guide-rail">
         <Dropdown className="guide-mobile">

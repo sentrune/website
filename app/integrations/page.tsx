@@ -8,7 +8,7 @@ import './integrations.css';
 
 export const metadata = pageMetadata(
   '/integrations/',
-  'Integrations & Observability | Sentrune AI SRE',
+  'AI SRE Integrations for Metrics, Logs & Traces | Sentrune',
   'Connect Prometheus, Grafana, Loki and Tempo to Sentrune. Follow an Alertmanager incident across metrics, logs and OpenTelemetry traces with AI Engineer.',
 );
 
@@ -21,7 +21,9 @@ export default function IntegrationsPage() {
             One incident. Every signal
           </FeatureTitle>
           <p className="feature-lead">
-            Sentrune connects your observability tools to the hosts, databases
+            Sentrune connects your{' '}
+            <a className="guide-link" href="/docs/integrations/">observability tools</a>{' '}
+            to the hosts, databases
             and queues behind each request. See how AI Engineer investigates a
             latency alert across metrics, logs and traces.
           </p>

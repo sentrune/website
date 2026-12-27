@@ -99,3 +99,41 @@ test('engineering coverage and approval limits are visible without running demos
     page.locator('#tools').getByText(/human authorization/),
   ).toBeVisible();
 });
+
+test('website, software and guide structured data describe the same product', async ({ page }) => {
+  const root = 'https://sentrune.com/';
+  async function schema(path: string) {
+    await page.goto(path);
+    const entries = await page.locator('script[type="application/ld+json"]').allTextContents();
+    return entries.map((entry) => JSON.parse(entry));
+  }
+  const [site] = await schema('/');
+  const [product] = await schema('/product/');
+  expect(site['@type']).toBe('WebSite');
+  expect(product['@type']).toBe('SoftwareApplication');
+  expect(product.url).toBe(root + 'product/');
+  expect(product['@id']).toBe(site.about['@id']);
+  expect(product.publisher['@id']).toBe(root + '#organization');
+  expect(product.publisher).toEqual(site.publisher);
+  expect(product.featureList).toContain('Continuous monitoring of configured services');
+
+  for (const path of ['docs/', 'docs/recovery/']) {
+    const entries = await schema('/' + path);
+    const article = entries.find((item) => item['@type'] === 'TechArticle');
+    const trail = entries.find((item) => item['@type'] === 'BreadcrumbList');
+    expect(article.mainEntityOfPage).toBe(root + path);
+    expect(article.isPartOf.isPartOf['@id']).toBe(site['@id']);
+    expect(article.about['@id']).toBe(product['@id']);
+    expect(article.publisher).toEqual(site.publisher);
+    const urls = [...new Set([root, root + 'docs/', root + path])];
+    expect(trail.itemListElement).toEqual(urls.map((item, index) => ({
+      '@type': 'ListItem', name: expect.any(String), position: index + 1, item,
+    })));
+  }
+});
+
+test('robots allows search crawlers and advertises the canonical sitemap', async ({ request }) => {
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toMatch(/User-Agent: \*\s+Allow: \/\s/i);
+  expect(robots).toContain('Sitemap: https://sentrune.com/sitemap.xml');
+});

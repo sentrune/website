@@ -924,6 +924,25 @@
   font-size: var(--demo-label, 14px);
 }
 @media (max-width: 1050px) {
+  .text-link,
+  .correlation a,
+  .diagnostic button,
+  .validate button,
+  .candidate button,
+  .outcomes button {
+    min-height: 40px;
+  }
+  .text-link,
+  .correlation a,
+  .diagnostic button {
+    margin-top: 10px;
+  }
+  .center .text-link {
+    margin-top: 4px;
+  }
+  .editor .validate {
+    padding-block: 6px;
+  }
   .split {
     gap: 5%;
   }
@@ -1241,8 +1260,7 @@
     padding-inline: 14px;
   }
   .editor .commit,
-  .editor .patch > div,
-  .editor .validate {
+  .editor .patch > div {
     padding-block: 12px;
   }
   .editor-head {

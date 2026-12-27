@@ -7,8 +7,8 @@ import './operations.css';
 
 export const metadata = pageMetadata(
   '/proactive-operations/',
-  'Proactive AI Operations & Service Investigations | Sentrune',
-  'See how Sentrune AI SRE investigates eligible health check failures, alerts and application errors, shares findings and verifies human-approved actions.',
+  'Proactive Monitoring & AI Investigations for Linux | Sentrune',
+  'Monitor configured Linux services continuously. See how Sentrune investigates eligible alerts, shares evidence and checks recovery after approved changes.',
 );
 
 export default function OperationsPage() {
@@ -22,7 +22,8 @@ export default function OperationsPage() {
           </FeatureTitle>
           <p className="feature-lead">
             Sentrune continuously monitors configured applications and services
-            on Linux. Failed health checks, bursts of matching errors and metric
+            on Linux. <a className="guide-link" href="/docs/proactive-operations/#review-a-failed-check">Failed health checks</a>,
+            bursts of matching errors and metric
             alerts can prompt AI Engineer to investigate and recommend a
             response.
           </p>

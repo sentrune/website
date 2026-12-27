@@ -8,7 +8,7 @@ import './solutions.css';
 
 export const metadata = pageMetadata(
   '/solutions/',
-  'Solutions for Engineering & SRE Teams | Sentrune',
+  'AI SRE for Linux Servers and Applications | Sentrune',
   'See how teams use Sentrune to plan Linux maintenance, investigate application failures and database locks, and verify recovery after approved changes.',
 );
 
@@ -104,7 +104,9 @@ export default function SolutionsPage() {
             <h2>Start the call with evidence.</h2>
             <p className="feature-lead">
               Sentrune continuously monitors the Linux services and applications
-              you configure. When a check fails, AI Engineer can investigate
+              you configure. When a{' '}
+              <a className="guide-link" href="/docs/proactive-operations/#define-a-service-check">service check</a>{' '}
+              fails, AI Engineer can investigate
               eligible incidents before anyone asks.
             </p>
             <Dispatch />

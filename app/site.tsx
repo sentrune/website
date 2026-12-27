@@ -20,7 +20,7 @@ import {
   Boxes,
   Compass,
 } from 'lucide-react';
-import { Brand, Modal } from './ui';
+import { Brand, Modal, WordmarkLetters } from './ui';
 import Access from './access';
 import Announcement from './announcement';
 import { notice } from '../pilot';
@@ -246,7 +246,6 @@ export default function Site({ children }: { children: React.ReactNode }) {
       </RequestContext>
       <footer>
         <div className="foot-grid">
-          <Brand />
           <div>
             <strong>Product</strong>
             {products.map(([label, href]) => (
@@ -273,6 +272,9 @@ export default function Site({ children }: { children: React.ReactNode }) {
             <a href={notice}>Privacy Notice</a>
             <a href="/terms/">Terms of Use</a>
           </div>
+        </div>
+        <div className="footer-wordmark" aria-hidden="true">
+          <WordmarkLetters tight />
         </div>
         <div className="copyright">
           © 2026 Sentrune <a href="#home">Back to top ↑</a>

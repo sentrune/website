@@ -148,7 +148,8 @@ export function Enrollment() {
           <br /> in context
         </FeatureTitle>
         <p className="feature-lead">
-          Install the lightweight Edge agent on your Linux hosts. Sentrune
+          <a className="guide-link" href="/docs/infrastructure/#enroll-one-server">Install the lightweight Edge agent</a>{' '}
+          on your Linux hosts. Sentrune
           discovers running services, monitors the ones you configure and can
           start investigating when a check fails.
         </p>

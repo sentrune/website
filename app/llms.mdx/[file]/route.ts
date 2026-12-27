@@ -16,7 +16,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
   const { title, description, getText } = page.data;
   const text = (await getText('processed')).replace(/\]\((\/(?!\/)|#)/g, (_, start) =>
     '](' + (start === '#' ? url : origin) + start);
-  return new Response(`# ${title}\n\nSource: ${url}\n\n${description}\n\n${text.trim()}\n`, {
+  return new Response(`# ${title} | Sentrune Docs\n\nSource: ${url}\n\n${description}\n\n${text.trim()}\n`, {
     headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
   });
 }
