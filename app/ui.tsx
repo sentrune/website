@@ -1,6 +1,3 @@
-import * as Dialog from '@radix-ui/react-dialog';
-import { X } from 'lucide-react';
-
 export const foldPath =
   'M12 1H36L29.5 10H13L10.5 13.5H19.4L13 22.5H6.4L0 13.5L7 3.7Q9 1 12 1ZM24 35H0L6.5 26H23L25.5 22.5H16.6L23 13.5H29.6L36 22.5L29 32.3Q27 35 24 35Z';
 
@@ -79,43 +76,18 @@ export function Tech({ name, size = 20 }: { name: string; size?: number }) {
   );
 }
 
-export function Modal({
-  title,
+export function Reveal({
+  id,
+  open,
   children,
-  close,
-  busy = false,
 }: {
-  title: string;
+  id: string;
+  open: boolean;
   children: React.ReactNode;
-  close: () => void;
-  busy?: boolean;
 }) {
   return (
-    <Dialog.Root
-      open
-      onOpenChange={() => {
-        if (!busy) close();
-      }}
-    >
-      <Dialog.Portal>
-        <Dialog.Overlay className="shade" />
-        <Dialog.Content
-          className="modal"
-          aria-describedby={undefined}
-          onCloseAutoFocus={(e) => e.preventDefault()}
-        >
-          <Dialog.Close
-            disabled={busy}
-            className="icon close"
-            aria-label="Close"
-          >
-            <X />
-          </Dialog.Close>
-          <Mark />
-          <Dialog.Title>{title}</Dialog.Title>
-          {children}
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <div id={id} className="reveal" inert={!open}>
+      <div>{children}</div>
+    </div>
   );
 }

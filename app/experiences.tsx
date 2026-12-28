@@ -25,7 +25,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { Machine, Specialist } from './art';
-import { Mark, Tech, Wordmark } from './ui';
+import { Mark, Reveal, Tech, Wordmark } from './ui';
 import { ReleaseReview, Waterfall } from './workspace';
 
 const tasks = [
@@ -207,7 +207,7 @@ function Diagnostic({ index }: { index: number }) {
         {detail ? 'Back to summary' : 'Inspect evidence'}
         <ArrowRight />
       </button>
-      <code className={detail ? 'expanded' : ''}>
+      <code key={String(detail)} className={detail ? 'expanded' : ''}>
         {detail ? more : tasks[index][4]}
       </code>
     </div>
@@ -573,11 +573,13 @@ function NotificationPreview({ channel }: { channel: typeof channels[number] }) 
           >
             {expanded ? 'Hide evidence' : 'View evidence'} <ChevronDown />
           </button>
-          <ul id="notice-evidence" hidden={!expanded}>
-            <li><time>09:10</time> Queue alert triggered</li>
-            <li><span>Logs</span> Two worker exits</li>
-            <li><time>09:13</time> Redis health check passed</li>
-          </ul>
+          <Reveal id="notice-evidence" open={expanded}>
+            <ul>
+              <li><time>09:10</time> Queue alert triggered</li>
+              <li><span>Logs</span> Two worker exits</li>
+              <li><time>09:13</time> Redis health check passed</li>
+            </ul>
+          </Reveal>
         </div>
       </div>
       <small className="preview-label">

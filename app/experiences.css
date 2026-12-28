@@ -235,6 +235,7 @@
 .diagnostic code {
   min-height: 36px;
   margin-top: 6px;
+  animation: enter 160ms ease-out;
 }
 .finding p,
 .correlation p {

@@ -104,7 +104,6 @@
   padding: 24px 28px 28px;
 }
 .transcript,
-.reply,
 .check-body [role='status'] {
   animation: enter 0.24s ease-out;
 }
@@ -136,6 +135,9 @@
 }
 .transcript .checks button {
   padding: 9px 6px;
+}
+.transcript .checks button svg:last-child {
+  transition: transform 180ms ease-out;
 }
 .transcript .checks code {
   display: block;

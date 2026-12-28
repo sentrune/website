@@ -20,7 +20,8 @@ import {
   Boxes,
   Compass,
 } from 'lucide-react';
-import { Brand, Modal, WordmarkLetters } from './ui';
+import { Brand, Reveal, WordmarkLetters } from './ui';
+import { Modal } from './modal';
 import Access from './access';
 import Announcement from './announcement';
 import { notice } from '../pilot';
@@ -206,6 +207,42 @@ function Header({ request }: { request: () => void }) {
   );
 }
 
+const pilotQuestions = [
+  [
+    'Who can participate?',
+    'Access is by invitation for teams running applications on their own Linux servers.',
+  ],
+  [
+    'What can we explore?',
+    'Choose a workload, connect Edge, then investigate a real question with the tools your team configures. Release workflows require separate qualification.',
+  ],
+];
+
+function PilotFAQ() {
+  const [active, setActive] = useState(0);
+  return (
+    <div className="pilot-faq">
+      {pilotQuestions.map(([question, answer], i) => (
+        <div key={question}>
+          <h3>
+            <button
+              aria-expanded={active === i}
+              aria-controls={`pilot-answer-${i}`}
+              onClick={() => setActive(active === i ? -1 : i)}
+            >
+              {question}
+              <ChevronDown aria-hidden="true" />
+            </button>
+          </h3>
+          <Reveal id={`pilot-answer-${i}`} open={active === i}>
+            <p>{answer}</p>
+          </Reveal>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const RequestContext = createContext<() => void>(() => {});
 
 export function AccessButton() {
@@ -283,17 +320,7 @@ export default function Site({ children }: { children: React.ReactNode }) {
       {modal === 'access' && <Access close={close} />}
       {modal === 'pilot' && (
         <Modal title="Guided pilot FAQ" close={close}>
-          <h3>Who can participate?</h3>
-          <p>
-            Access is by invitation for teams running applications on their own
-            Linux servers.
-          </p>
-          <h3>What can we explore?</h3>
-          <p>
-            Choose a workload, connect Edge, then investigate a real question
-            with the tools your team configures. Release workflows require
-            separate qualification.
-          </p>
+          <PilotFAQ />
         </Modal>
       )}
     </div>

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { DemoLabel, Finding } from '../capabilities';
-import { Tech } from '../ui';
+import { Reveal, Tech } from '../ui';
 
 const cases = [
   {
@@ -212,12 +212,15 @@ export function Workloads() {
             <button
               className="feature-link"
               aria-expanded={show}
+              aria-controls="workload-evidence"
               onClick={() => reveal(!show)}
             >
               {show ? 'Hide evidence' : 'Inspect evidence'}
               <ChevronDown />
             </button>
-            {show && <code>{item.source}</code>}
+            <Reveal id="workload-evidence" open={show}>
+              <code>{item.source}</code>
+            </Reveal>
           </div>
           <Finding type={3} label="AI Engineer recommends">
             {item.next}

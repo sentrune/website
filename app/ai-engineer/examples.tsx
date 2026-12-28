@@ -13,7 +13,7 @@ import {
   Server,
 } from 'lucide-react';
 import { Specialist } from '../art';
-import { Mark, Tech } from '../ui';
+import { Mark, Reveal, Tech } from '../ui';
 
 const conversations = [
   {
@@ -137,25 +137,29 @@ function Conversation({
             <div key={label}>
               <button
                 aria-expanded={open === i}
+                aria-controls={`question-evidence-${i}`}
                 onClick={() => setOpen(open === i ? -1 : i)}
               >
                 <Check />
                 {label}
                 <ChevronDown />
               </button>
-              {open === i && <code>{detail}</code>}
+              <Reveal id={`question-evidence-${i}`} open={open === i}>
+                <code>{detail}</code>
+              </Reveal>
             </div>
           ))}
         </div>
         <button
           className="follow"
           aria-expanded={continued}
+          aria-controls="question-reply"
           onClick={() => setContinued(!continued)}
         >
           {example.follow}
           {continued ? <RotateCcw /> : <ArrowUp />}
         </button>
-        {continued && (
+        <Reveal id="question-reply" open={continued}>
           <div className="reply">
             <div className="byline">
               <Mark size={18} />
@@ -163,7 +167,7 @@ function Conversation({
             </div>
             <p>{example.reply}</p>
           </div>
-        )}
+        </Reveal>
       </div>
     </div>
   );

@@ -97,7 +97,7 @@
 }
 .shift-source,
 .shift-detail b,
-.outbound > div,
+.outbound > div:first-child,
 .shift-foot,
 .channel-options,
 .response-decision,
@@ -139,7 +139,7 @@
   padding: 24px 28px;
   animation: enter 0.2s ease-out;
 }
-.outbound > div {
+.outbound > div:first-child {
   font-weight: 600;
 }
 .outbound h3 {

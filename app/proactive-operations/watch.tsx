@@ -16,7 +16,7 @@ import {
   Webhook,
 } from 'lucide-react';
 import { DemoLabel } from '../capabilities';
-import { Mark, Tech, Wordmark } from '../ui';
+import { Mark, Reveal, Tech, Wordmark } from '../ui';
 
 const events = [
   {
@@ -286,17 +286,18 @@ export function Delivery() {
             className="feature-link"
             onClick={() => expand(!details)}
             aria-expanded={details}
+            aria-controls="delivery-evidence"
           >
             {details ? 'Hide evidence' : 'Inspect evidence'}
             <ChevronDown />
           </button>
-          {details && (
+          <Reveal id="delivery-evidence" open={details}>
             <ol>
               <li>02:14 · Unit failed. HTTP connection refused.</li>
               <li>02:15 · Journal: database connection timed out.</li>
               <li>02:16 · New PostgreSQL connection succeeded.</li>
             </ol>
-          )}
+          </Reveal>
         </div>
       </div>
       <div

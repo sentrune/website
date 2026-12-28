@@ -4,7 +4,8 @@ import Script from 'next/script';
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { endpoint, limits, notice, validate } from '../pilot';
-import { Modal } from './ui';
+import { Close } from '@radix-ui/react-dialog';
+import { Modal } from './modal';
 
 type Turnstile = {
   render(
@@ -177,9 +178,7 @@ export default function Access({ close }: { close: () => void }) {
             Your enquiry was accepted for delivery. Our team will review it for
             a guided pilot. This does not grant access.
           </p>
-          <button className="btn primary" onClick={close}>
-            Done
-          </button>
+          <Close className="btn primary">Done</Close>
         </div>
       ) : !siteKey ? (
         <p role="status">

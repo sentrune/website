@@ -537,6 +537,29 @@ h1 span,
   background: #17130f75;
   backdrop-filter: blur(6px);
   z-index: 50;
+  animation: shade-in 160ms ease-out;
+}
+.shade[data-state='closed'] {
+  animation: shade-out 130ms ease-in;
+}
+@keyframes shade-in {
+  from { opacity: 0; }
+}
+@keyframes shade-out {
+  to { opacity: 0; }
+}
+.modal, .guide-dialog {
+  animation: dialog-in 190ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:is(.modal, .guide-dialog)[data-state='closed'] {
+  animation: dialog-out 130ms ease-in;
+  pointer-events: none;
+}
+@keyframes dialog-in {
+  from { opacity: 0; translate: 0 6px; scale: 0.99; }
+}
+@keyframes dialog-out {
+  to { opacity: 0; translate: 0 3px; }
 }
 .modal {
   position: fixed;
@@ -552,18 +575,54 @@ h1 span,
   border-radius: 20px;
   box-shadow: var(--shadow);
   padding: 32px;
-  animation: enter 0.2s ease-out;
 }
 .modal h2 {
   font-size: 31px;
   margin: 16px 0;
 }
-.modal h3 {
-  font-size: 19px;
-  margin: 22px 0 6px;
-}
 .modal p {
   font-size: 15px;
+}
+.pilot-faq > div {
+  border-top: 1px solid var(--line);
+}
+.pilot-faq button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 550;
+}
+.pilot-faq svg {
+  width: 18px;
+  color: var(--secondary);
+  transition: transform 180ms ease-out;
+}
+.pilot-faq [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.pilot-faq p {
+  padding-bottom: 16px;
+}
+.reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 150ms ease-out, visibility 0s;
+}
+.reveal > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.reveal[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 160ms ease-in-out, opacity 120ms ease-in,
+    visibility 0s 160ms;
 }
 .close {
   position: absolute;
