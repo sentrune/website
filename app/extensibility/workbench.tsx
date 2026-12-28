@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { BookOpen, Check, Plug, Plus, RotateCcw, Play } from 'lucide-react';
-import { DemoLabel, Finding } from '../capabilities';
+import { DemoLabel, DemoResult, Finding } from '../capabilities';
 import { Mark } from '../ui';
 import Desk from './desk';
 
@@ -175,14 +175,14 @@ export function QueueCheck() {
           </g>
         ))}
       </svg>
-      <div role="status">
+      <DemoResult state={String(checked)}>
         <b>{checked ? '10:45 · 180 waiting' : '10:22 · 620 waiting'}</b>
         <p>
           {checked
             ? 'The backlog fell by 440 jobs. Keep monitoring until it clears.'
             : 'One reading tells us the size of the queue. Take another after maintenance.'}
         </p>
-      </div>
+      </DemoResult>
       <button className="feature-link" onClick={() => run(!checked)}>
         {checked ? <RotateCcw /> : <Play />}
         {checked ? 'Reset check' : 'Run example skill'}

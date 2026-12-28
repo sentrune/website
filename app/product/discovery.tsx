@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowRight, ChevronRight, Network } from 'lucide-react';
-import { Mark, Tech } from '../ui';
+import { Mark, Reveal, Tech } from '../ui';
 
 const layers = [
   {
@@ -74,12 +74,19 @@ export default function Discovery() {
         <div className="layers">
           {layers.map(({ name, copy }, i) => (
             <div key={name}>
-              <button onClick={() => setActive(i)} aria-pressed={i === active}>
+              <button
+                onClick={() => setActive(i)}
+                aria-expanded={i === active}
+                aria-controls={`layer-${i}`}
+                aria-disabled={i === active}
+              >
                 <span>0{i + 1}</span>
                 {name}
                 <ChevronRight />
               </button>
-              {active === i && <p>{copy}</p>}
+              <Reveal id={`layer-${i}`} open={active === i}>
+                <p>{copy}</p>
+              </Reveal>
             </div>
           ))}
         </div>

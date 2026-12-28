@@ -15,7 +15,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { FeatureTitle } from '../feature';
-import { DemoLabel, Finding } from '../capabilities';
+import { DemoLabel, DemoResult, Finding } from '../capabilities';
 import { Tech } from '../ui';
 
 const commits = [
@@ -302,7 +302,7 @@ export function Repair() {
             </button>
           ))}
         </div>
-        <div role="status">
+        <DemoResult state={String(checked)}>
           {checked ? (
             <>
               <b className={passed ? 'within-limit' : 'over-limit'}>
@@ -319,7 +319,7 @@ export function Repair() {
           ) : (
             <p>Check the proposed limit against the 20 reserved connections.</p>
           )}
-        </div>
+        </DemoResult>
         <button className="btn primary" onClick={() => validate(!checked)}>
           {checked ? 'Reset validation' : 'Simulate validation'}
           {checked ? <RotateCcw /> : <ArrowRight />}
@@ -359,7 +359,7 @@ export function Candidate() {
               </span>
             ))}
           </div>
-          <div role="status">
+          <DemoResult state={approvals}>
             <b>{approvals} of 2 approvals</b>
             <p>
               <LockKeyhole />
@@ -367,7 +367,7 @@ export function Candidate() {
                 ? 'Dispatch disabled'
                 : 'Deployment not authorized'}
             </p>
-          </div>
+          </DemoResult>
           <button
             className="feature-link"
             onClick={() => set((approvals + 1) % 3)}

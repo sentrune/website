@@ -92,7 +92,7 @@
   display: flex;
   align-items: start;
   gap: 18px;
-  animation: enter 0.24s ease-out;
+  animation: var(--panel-enter);
 }
 .host-assessment .specialist {
   width: 76px;

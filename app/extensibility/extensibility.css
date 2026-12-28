@@ -97,7 +97,7 @@
 }
 .studio-advice p {
   margin-top: 10px;
-  animation: enter 0.24s ease-out;
+  animation: var(--panel-enter);
 }
 .assistant-example .cap-tabs {
   margin-bottom: 18px;
@@ -107,7 +107,7 @@
 }
 .assistant-example dl {
   margin: 0 0 24px;
-  animation: enter 0.24s ease-out;
+  animation: var(--panel-enter);
 }
 .assistant-example dt {
   font: 13px var(--mono);
@@ -172,6 +172,9 @@
   .assistant-example .cap-tabs button {
     font-size: 14px;
     padding: 10px 8px;
+  }
+  .assistant-example .cap-tabs button::after {
+    display: none;
   }
 }
 @media (max-width: 800px) {

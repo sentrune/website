@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { CircleCheck, LockKeyhole, ShieldCheck } from 'lucide-react';
+import { DemoResult } from '../capabilities';
 
 const attempts = [
   {
@@ -69,7 +70,7 @@ export default function Approval() {
             </button>
           ))}
         </div>
-        <div role="status">
+        <DemoResult state={index}>
           <div>
             <code>
               Restart on {attempt.host} · {attempt.time} UTC
@@ -80,7 +81,7 @@ export default function Approval() {
             </b>
           </div>
           <p>{attempt.detail}</p>
-        </div>
+        </DemoResult>
       </div>
     </div>
   );

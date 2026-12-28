@@ -39,10 +39,10 @@
   font-weight: 550;
   min-height: 36px;
 }
-.feature-link svg {
-  transition: transform 0.2s;
+a.feature-link svg {
+  transition: transform var(--control-time) ease-out;
 }
-.feature-link:hover svg {
+a.feature-link:where(:hover, :focus-visible) svg {
   transform: translateX(4px);
 }
 .pilot-strip {

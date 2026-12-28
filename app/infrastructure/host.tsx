@@ -12,7 +12,7 @@ import {
   Server,
 } from 'lucide-react';
 import { Bus, Rack } from '../art';
-import { Finding, Plinth } from '../capabilities';
+import { DemoResult, Finding, Plinth } from '../capabilities';
 import { FeatureTitle } from '../feature';
 import { Tech } from '../ui';
 
@@ -161,13 +161,13 @@ export function Enrollment() {
       <div className="enroll-scene">
         <Connection step={step} />
         <div className="sample-panel enrollment">
-          <div aria-live="polite">
+          <DemoResult state={step}>
             <b>
               <Icon />
               {title}
             </b>
             <p>{body}</p>
-          </div>
+          </DemoResult>
           <div>
             {step < 2 ? (
               <button className="btn compact" onClick={() => setStep(step + 1)}>

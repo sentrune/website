@@ -89,7 +89,7 @@
 }
 .shift-detail > div {
   padding-right: 8%;
-  animation: enter 0.24s ease-out;
+  animation: var(--panel-enter);
 }
 .shift-detail > div + div {
   padding: 0 0 0 8%;
@@ -137,7 +137,7 @@
 }
 .outbound {
   padding: 24px 28px;
-  animation: enter 0.2s ease-out;
+  animation: var(--panel-enter);
 }
 .outbound > div:first-child {
   font-weight: 600;
@@ -148,9 +148,6 @@
 .outbound .feature-link {
   margin-top: 12px;
   font-size: 14px;
-}
-.outbound .feature-link[aria-expanded='true'] svg {
-  transform: rotate(180deg);
 }
 .outbound ol {
   padding: 14px;

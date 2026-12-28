@@ -21,7 +21,7 @@
   margin: auto;
   width: var(--page-width);
   height: calc(100dvh - 2 * var(--page-gutter));
-  animation: enter 0.24s ease-out;
+  animation: var(--panel-enter);
 }
 .console-dialog::backdrop {
   background: #13100df0;
@@ -229,7 +229,7 @@ html:has(.console-dialog:modal) {
 .answer,
 .view,
 .flyout {
-  animation: enter 0.25s ease-out;
+  animation: var(--panel-enter);
 }
 .byline {
   font-weight: 600;
@@ -272,9 +272,6 @@ html:has(.console-dialog:modal) {
 .checks button svg:last-child {
   width: 13px;
   margin-left: auto;
-}
-.checks button[aria-expanded='true'] svg:last-child {
-  transform: rotate(180deg);
 }
 .checks p {
   margin: 0 0 8px 26px;
@@ -440,7 +437,7 @@ html:has(.console-dialog:modal) {
   padding: 24px 4%;
   overflow: auto;
   scrollbar-width: thin;
-  animation: enter 0.25s ease-out;
+  animation: var(--panel-enter);
 }
 .desk-title {
   margin-bottom: 18px;
@@ -553,7 +550,7 @@ html:has(.console-dialog:modal) {
   border-top: 1px solid var(--line);
   padding-top: 18px;
   margin-top: 16px;
-  animation: enter 0.22s ease-out;
+  animation: var(--panel-enter);
 }
 .inspection-actions {
   justify-content: flex-start;
@@ -626,7 +623,7 @@ html:has(.console-dialog:modal) {
 .telemetry {
   margin-top: 18px;
   min-height: 151px;
-  animation: enter 0.2s ease-out;
+  animation: var(--panel-enter);
 }
 .samples {
   display: flex;

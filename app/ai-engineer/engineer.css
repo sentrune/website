@@ -105,7 +105,7 @@
 }
 .transcript,
 .check-body [role='status'] {
-  animation: enter 0.24s ease-out;
+  animation: var(--panel-enter);
 }
 .prompt-line {
   width: fit-content;
@@ -135,9 +135,6 @@
 }
 .transcript .checks button {
   padding: 9px 6px;
-}
-.transcript .checks button svg:last-child {
-  transition: transform 180ms ease-out;
 }
 .transcript .checks code {
   display: block;

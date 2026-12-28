@@ -233,18 +233,36 @@ test('small screens keep the Console menu below the header and demo actions easy
 test('notification previews switch between messaging apps and a webhook', async ({ page }) => {
   const section = page.locator('#notifications');
   const destination = section.getByRole('group', { name: 'Notification destination' });
+  const preview = section.locator('.notice-wrap');
+  const layout = () => preview.evaluate(el => {
+    const button = el.querySelector('.notice button')!.getBoundingClientRect();
+    return [button.left, button.top + window.scrollY].map(Math.round);
+  });
+  await page.evaluate(() => document.fonts.ready);
+  const initial = await layout();
   for (const label of ['Slack', 'Telegram', 'Feishu / Lark', 'DingTalk', 'WeCom', 'Webhook']) {
     const choice = destination.getByRole('button', { name: label });
     await choice.click();
     await expect(choice).toHaveAttribute('aria-pressed', 'true');
-    const preview = section.locator('.notice-wrap');
-    await expect(preview).toContainText(label);
+    await expect(preview.locator('.notice-top')).toContainText(label);
+    expect(await layout(), label).toEqual(initial);
     await expect(preview).toContainText('620 jobs');
     await expect(preview.locator('.phone-status')).toHaveCount(label === 'Webhook' ? 0 : 1);
-    if (label === 'Webhook') await expect(preview).toContainText('POST /alerts');
+    if (label === 'Webhook') {
+      await expect(preview).toContainText('POST /alerts');
+      await expect(preview).toContainText('Illustrative webhook summary');
+    }
   }
-  await destination.getByRole('button', { name: 'Slack' }).click();
   await section.getByRole('button', { name: 'View evidence' }).click();
+  await expect(section.getByText('09:13')).toBeVisible();
+  const expanded = await layout();
+  const slack = destination.getByRole('button', { name: 'Slack' });
+  await slack.focus();
+  await page.keyboard.press('Enter');
+  await expect(slack).toBeFocused();
+  await expect(slack).toHaveAttribute('aria-pressed', 'true');
+  await expect(preview.locator('.notice-top')).toContainText('Slack');
+  expect(await layout()).toEqual(expanded);
   await expect(section.getByText('09:13')).toBeVisible();
   await section.getByRole('button', { name: 'Hide evidence' }).click();
   await expect(section.getByText('09:13')).toBeHidden();

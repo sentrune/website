@@ -27,7 +27,7 @@ import {
   Workflow,
   X,
 } from 'lucide-react';
-import { Mark, Tech, Wordmark } from './ui';
+import { Mark, Reveal, Tech, Wordmark } from './ui';
 import {
   Inventory,
   Observability,
@@ -560,12 +560,15 @@ export default function Console({ tour }: { tour?: TourViews }) {
                             <button
                               onClick={() => setStep(step === i ? -1 : i)}
                               aria-expanded={step === i}
+                              aria-controls={`console-evidence-${i}`}
                             >
                               <Check />
                               {s}
                               <ChevronDown />
                             </button>
-                            {step === i && <p>{current.evidence[i]}</p>}
+                            <Reveal id={`console-evidence-${i}`} open={step === i}>
+                              <p>{current.evidence[i]}</p>
+                            </Reveal>
                           </div>
                         ))}
                       </div>

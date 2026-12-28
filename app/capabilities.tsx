@@ -20,6 +20,21 @@ export function Finding({
   );
 }
 
+// Animate only the changed result. Keep the live region and controls mounted.
+export function DemoResult({
+  state,
+  children,
+}: {
+  state: React.Key;
+  children: React.ReactNode;
+}) {
+  return (
+    <div role="status">
+      <div key={state} className="demo-result">{children}</div>
+    </div>
+  );
+}
+
 export function DemoLabel() {
   return (
     <span className="demo-label">

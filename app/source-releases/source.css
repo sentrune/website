@@ -77,7 +77,7 @@
   max-width: 560px;
 }
 .lens-diff {
-  animation: enter 0.24s ease-out;
+  animation: var(--panel-enter);
 }
 .revision-evidence .specialist-note {
   max-width: 505px;
@@ -256,7 +256,7 @@
   color: var(--positive);
   background: var(--success);
   border: 1px solid var(--positive);
-  animation: enter 0.2s ease-out;
+  animation: var(--panel-enter);
 }
 .approval-marks svg {
   width: 24px;

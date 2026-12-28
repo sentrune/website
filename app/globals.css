@@ -29,6 +29,10 @@
   --mono: var(--font-geist-mono), monospace;
   --shadow: 0 14px 42px #31240f0d, 0 2px 5px #31240f0a;
   --header: 76px;
+  --control-time: 180ms;
+  --panel-enter: enter 220ms ease-out;
+  --disclosure-open: 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --disclosure-close: 160ms ease-in-out;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -115,13 +119,11 @@ select {
   caret-color: var(--brand);
 }
 button,
-a {
+a,
+summary {
   touch-action: manipulation;
-  transition:
-    color 0.18s,
-    background 0.18s,
-    box-shadow 0.2s,
-    transform 0.2s;
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: var(--control-time);
   cursor: pointer;
   text-decoration: none;
 }
@@ -130,9 +132,18 @@ button {
   border: none;
   padding: 0;
 }
-button:active,
-.btn:active {
+button:enabled:not([aria-disabled='true']):active,
+a.btn:active,
+summary:active {
   transform: translateY(1px);
+}
+button[aria-expanded] > .lucide-chevron-down,
+summary > .lucide-chevron-down {
+  transition: transform var(--control-time) ease-out;
+}
+button[aria-expanded='true'] > .lucide-chevron-down,
+details[open] > summary > .lucide-chevron-down {
+  transform: rotate(180deg);
 }
 :focus-visible {
   outline: 3px solid var(--brand);
@@ -358,7 +369,7 @@ footer button:hover {
   border: 1px solid var(--line);
   background: var(--surface);
   box-shadow: var(--shadow);
-  animation: enter 0.2s ease-out;
+  animation: var(--panel-enter);
 }
 .dropdown a,
 .mobile-nav a {
@@ -381,9 +392,6 @@ footer button:hover {
   font-weight: 400;
   color: var(--secondary);
   margin-top: 2px;
-}
-.desktop-nav button[aria-expanded='true'] svg {
-  transform: rotate(180deg);
 }
 .dropdown a:is(:hover, :focus-visible),
 .mobile-nav a:hover {
@@ -599,10 +607,6 @@ h1 span,
 .pilot-faq svg {
   width: 18px;
   color: var(--secondary);
-  transition: transform 180ms ease-out;
-}
-.pilot-faq [aria-expanded='true'] svg {
-  transform: rotate(180deg);
 }
 .pilot-faq p {
   padding-bottom: 16px;
@@ -610,7 +614,7 @@ h1 span,
 .reveal {
   display: grid;
   grid-template-rows: 1fr;
-  transition: grid-template-rows 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+  transition: grid-template-rows var(--disclosure-open),
     opacity 150ms ease-out, visibility 0s;
 }
 .reveal > div {
@@ -621,7 +625,7 @@ h1 span,
   grid-template-rows: 0fr;
   opacity: 0;
   visibility: hidden;
-  transition: grid-template-rows 160ms ease-in-out, opacity 120ms ease-in,
+  transition: grid-template-rows var(--disclosure-close), opacity 120ms ease-in,
     visibility 0s 160ms;
 }
 .close {

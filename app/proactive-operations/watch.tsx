@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   Webhook,
 } from 'lucide-react';
-import { DemoLabel } from '../capabilities';
+import { DemoLabel, DemoResult } from '../capabilities';
 import { Mark, Reveal, Tech, Wordmark } from '../ui';
 
 const events = [
@@ -384,14 +384,14 @@ export function Response() {
         ))}
       </ol>
       <div className="response-decision">
-        <div aria-live="polite">
+        <DemoResult state={step}>
           <h3>{unresolved ? 'Recovery not verified' : title}</h3>
           <p>
             {unresolved
               ? 'The unit is active but /health still returns HTTP 503. Keep the incident open, inspect the new logs and review any further action separately.'
               : body}
           </p>
-        </div>
+        </DemoResult>
         <div>
           {step === 2 && (
             <div className="readback">

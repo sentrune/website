@@ -33,11 +33,14 @@
 .demo-label span {
   padding-inline: 3px;
 }
+.demo-result,
+.specialist-note {
+  animation: var(--panel-enter);
+}
 .specialist-note {
   display: flex;
   gap: 16px;
   align-items: start;
-  animation: enter 0.24s ease-out;
 }
 .specialist-note .specialist {
   width: 62px;
@@ -59,6 +62,7 @@
   gap: 6px;
 }
 .cap-tabs button {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -80,12 +84,19 @@
   box-shadow: 0 2px 5px var(--art-shadow);
   color: var(--text);
 }
-.cap-tabs button[aria-pressed='true']::after {
+.cap-tabs button::after {
+  position: absolute;
+  right: 6px;
+  opacity: 0;
+  transition: opacity var(--control-time);
   content: '';
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--brand);
+}
+.cap-tabs button[aria-pressed='true']::after {
+  opacity: 1;
 }
 .cap-pair .btn.compact {
   display: flex;
@@ -119,7 +130,7 @@
     padding: 10px;
     gap: 6px;
   }
-  .cap-tabs button[aria-pressed='true']::after {
+  .cap-tabs button::after {
     display: none;
   }
   .cap-tabs button[aria-pressed='true'] {

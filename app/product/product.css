@@ -172,13 +172,14 @@ button.topology > svg:not(.lucide) {
 }
 .layers button svg {
   margin-left: auto;
+  transition: transform var(--control-time) ease-out;
 }
-.layers button[aria-pressed='true'] svg {
+.layers button[aria-expanded='true'] svg {
   transform: rotate(90deg);
 }
 .layers button:hover,
-.layers button[aria-pressed='true'],
-.layers button[aria-pressed='true'] span {
+.layers button[aria-expanded='true'],
+.layers button[aria-expanded='true'] span {
   color: var(--brand-text);
 }
 .layers p {
@@ -186,7 +187,7 @@ button.topology > svg:not(.lucide) {
 }
 .inspector > div + div {
   padding: 12px 26px 24px;
-  animation: enter 0.22s ease-out;
+  animation: var(--panel-enter);
 }
 .fact {
   display: flex;
@@ -222,7 +223,7 @@ button.topology > svg:not(.lucide) {
   border-top: 1px solid var(--line);
   padding-top: 20px;
 }
-.solutions a:hover {
+.solutions a:is(:hover, :focus-visible) {
   border-color: var(--brand);
 }
 .solutions a div {
@@ -233,10 +234,11 @@ button.topology > svg:not(.lucide) {
   color: var(--secondary);
 }
 .solutions a div svg,
-.solutions a:hover h3 {
+.solutions a:is(:hover, :focus-visible) h3 {
   color: var(--brand-text);
 }
 .solutions h3 {
+  transition: color var(--control-time);
   display: flex;
   align-items: center;
   gap: 8px;

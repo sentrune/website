@@ -9,8 +9,8 @@
   align-items: start;
 }
 /* Switch text and control colors in the same frame as the page background. */
-.guides :is(a, button) {
-  transition: box-shadow 0.2s, transform 0.2s;
+.guides :is(a, button, summary) {
+  transition-property: box-shadow, transform;
 }
 .guide-rail, .guide-toc {
   position: sticky;
@@ -84,6 +84,26 @@
 .guides summary { cursor: pointer; list-style: none; }
 .guides summary::-webkit-details-marker { display: none; }
 .guide-mobile, .guide-outline { display: none; }
+.guide-mobile[open] > .guide-links,
+.guide-actions details[open] > div { animation: var(--panel-enter); }
+/* Keep native disclosure behavior in browsers without intrinsic size transitions. */
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    .guide-outline::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: block-size var(--disclosure-close), opacity 120ms ease-in,
+        content-visibility 160ms allow-discrete;
+    }
+    .guide-outline[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+      transition: block-size var(--disclosure-open), opacity 150ms ease-out;
+    }
+  }
+}
 .guide-actions { gap: 0; font-size: 13px; }
 .guide-actions > button, .guide-actions > a, .guide-actions summary { padding: 0 10px; height: 33px; border-radius: 8px; }
 .guide-actions svg, .guide-toc strong svg, .guide-pager svg { width: 15px; height: 15px; }
@@ -187,7 +207,6 @@
   .guide-rail { position: relative; top: auto; display: flex; gap: 10px; max-height: none; overflow: visible; margin-bottom: 24px; }
   .guide-mobile { display: block; flex: 1; }
   .guide-mobile summary svg:last-child { margin-left: auto; }
-  .guide-mobile[open] summary svg:last-child { transform: rotate(180deg); }
   .guide-search { width: auto; }
   .guide-links {
     position: absolute;
