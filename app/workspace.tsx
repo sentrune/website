@@ -8,8 +8,8 @@ import {
   GitCommitHorizontal,
   Layers,
   LockKeyhole,
+  MessageSquareCode,
   Server,
-  Sparkles,
 } from 'lucide-react';
 import { Mark, Tech } from './ui';
 
@@ -219,7 +219,7 @@ export function Inventory({
             className="jump"
             onClick={() => ask(apps ? app.topic : host.topic)}
           >
-            <Sparkles />
+            <MessageSquareCode />
             Ask AI Engineer
           </button>
           {apps && selected === 0 && (

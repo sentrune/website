@@ -19,11 +19,11 @@ import {
   Maximize2,
   Minimize2,
   Menu,
+  MessageSquareCode,
   PanelRight,
   Plus,
   Puzzle,
   Server,
-  Sparkles,
   Workflow,
   X,
 } from 'lucide-react';
@@ -51,7 +51,7 @@ const sections = [
 ];
 const icons = [
   LayoutDashboard,
-  Sparkles,
+  MessageSquareCode,
   Server,
   AppWindow,
   CircleAlert,
@@ -671,7 +671,7 @@ export default function Console({ tour }: { tour?: TourViews }) {
                     openPanel('new', sectionTitle.current);
                   }}
                 >
-                  <Sparkles />
+                  <MessageSquareCode />
                   Ask AI Engineer
                   <ChevronRight />
                 </button>
@@ -779,7 +779,7 @@ export default function Console({ tour }: { tour?: TourViews }) {
                             key={i}
                             onClick={() => select(i)}
                           >
-                            {panel === 'history' ? <Clock3 /> : <Sparkles />}
+                            {panel === 'history' ? <Clock3 /> : <MessageSquareCode />}
                             {cases[i].question}
                           </button>
                         ),

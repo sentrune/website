@@ -14,7 +14,7 @@ import {
   Moon,
   Sun,
   X,
-  Sparkles,
+  MessageSquareCode,
   Server,
   GitBranch,
   Boxes,
@@ -31,7 +31,7 @@ const products = [
   [
     'AI Engineer',
     '/ai-engineer/',
-    Sparkles,
+    MessageSquareCode,
     'Ask questions and review findings',
   ],
   [

@@ -611,7 +611,7 @@
 .notice-wrap[data-device='phone'] {
   background: var(--quiet);
   border-color: #1c1b1a;
-  box-shadow: 0 0 0 2px #857c75, 0 0 0 4px #332922, 0 20px 55px #80290050;
+  box-shadow: 0 0 0 2px #857c75, 0 0 0 4px #332922;
 }
 .phone-status {
   display: flex;
