@@ -10,6 +10,13 @@ import { origin } from './metadata';
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
+  icons: {
+    icon: [
+      { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
+    ],
+    apple: { url: '/apple-touch-icon.png', type: 'image/png', sizes: '180x180' },
+  },
 };
 
 export default function RootLayout({
